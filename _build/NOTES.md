@@ -1,0 +1,81 @@
+# Stock Market Guru Ji: project notes (handoff)
+
+Read this first when continuing the work in a new Claude chat or on another PC.
+This folder (`_build/`) is not published by GitHub Pages.
+
+## Who and what
+- Brand: **Stock Market Guru Ji** (a brand of CMS Tech Services, Mohali). Owner: Sachin Grover.
+- The owner writes in Hinglish. Reply in simple Hinglish; the websites themselves are in English.
+- GitHub account: `sachingrover07`. Commit with the GitHub noreply email.
+- Domain: `stockmarketguruji.co.in`, bought on GoDaddy (3 years, Dec 2026). Renew around Dec 2029.
+
+## Repos (all public, GitHub Pages from `main` / root)
+| Repo | Live at | What it is |
+|---|---|---|
+| `stockmarketguruji-website` | https://stockmarketguruji.co.in | Main site: Home, Courses, Trading Tools, Free Learning, Community, About, Contact, Policies |
+| `trading-journal` | https://journal.stockmarketguruji.co.in | PWA: home screen with Trading Journal + 4 calculators |
+| `trading-course` | https://course.stockmarketguruji.co.in | Options Trading Foundations sales page (Coming soon / waitlist) |
+| `telegram-post-maker` | https://sachingrover07.github.io/telegram-post-maker/ | Private tool to post option/stock STUDY posts to 2 Telegram channels |
+
+Clone them side by side in one folder:
+```
+gh repo clone sachingrover07/stockmarketguruji-website website
+gh repo clone sachingrover07/trading-journal
+gh repo clone sachingrover07/trading-course
+gh repo clone sachingrover07/telegram-post-maker telegram-post-tool
+```
+
+Always `git pull --rebase --autostash` before committing. Another Claude session also pushes to
+`telegram-post-maker`: never force-push, integrate with its work.
+
+## DNS (GoDaddy) — do not change unless needed
+- A `@` → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+- CNAME `www`, `journal`, `course` → `sachingrover07.github.io`
+- Each repo has a `CNAME` file. HTTPS is enforced on all three.
+- If a certificate ever gets stuck: remove the custom domain in the repo's Pages settings, add it back, wait, then enforce HTTPS.
+
+## Website (`stockmarketguruji-website`)
+- Pages are **generated**: edit `_build/build_site.py`, then run `python _build/build_site.py`.
+  It rewrites index, courses, tools, learn, community and contact.
+- Hand-edited files: `policies.html`, `assets/site.css`, `assets/site.js` (COURSES, SOCIAL, contact form, animations).
+- When CSS/JS changes, bump `?v=` in `build_site.py` (`site.css?v=3`, `site.js?v=3`) and rebuild.
+- Logo: `logo.svg`, `logo-icon.svg`; brand badge photo `img/guruji-badge.jpg` (About section and link previews).
+- Colours: navy #0b2545 / #0b1b33, green #16a34a / #22c55e, blue #1d4ed8.
+- Social links: YouTube @stockmarketguruji07 and @sptraderpunjabi, Instagram stockmarketguruji and sptraderpunjabi.
+  **No Telegram links anywhere on the site** (owner's request).
+- Contact: infocmstech24@gmail.com, Mohali, Punjab 160059.
+
+## Trading journal app (`trading-journal`)
+- Single `index.html` + `sw.js` + manifest. Data stays in the visitor's browser (localStorage `tj_trades`, `tj_settings`).
+- Routes: `#home`, journal `#add` `#list` `#stats`, calculators `#pos` `#rr` `#opt` `#sip`.
+- Lot sizes in `LOTS` (NIFTY 65, BANKNIFTY 30, FINNIFTY 60, MIDCPNIFTY 120, SENSEX 20, BANKEX 30).
+  When they change: update `LOTS` **and** bump `LOTS_VER` so saved old values reset.
+  To check: one site said SENSEX may become 25 from the Jan 2027 contracts — confirm with a BSE circular.
+- After any change, bump `CACHE` in `sw.js` (`trade-journal-vN`) so installed apps update.
+
+## Course page (`trading-course`)
+- `CONFIG` at the bottom: price 499, old price 999, `payLink` empty → buttons open a waitlist email.
+- When a payment link exists (Razorpay / course platform), put it in `payLink` and change the wording from waitlist to buy.
+
+## Telegram post tool (`telegram-post-maker`)
+- The bot token is **never** in code or on GitHub pages. It lives only in the owner's browser, locked with a PIN,
+  and in GitHub **Secrets** for the scheduled workflow. Never ask for the token in chat.
+- Scheduled daily poll workflow in `.github/` (cron about 7:17 AM IST; skipped after 9:15).
+
+## Rules (compliance) — important
+- The owner is **not SEBI-registered**. Everything is **education only**: no tips, no buy/sell calls,
+  no guaranteed returns, no "Investment Advisor" wording, no fake numbers or member counts.
+- Keep the risk disclosure on pages. Sample charts must say "Illustrative sample, not real results".
+- Payments, logins, KYC and domain purchases are done by the owner, not by Claude.
+
+## Open items
+- Real course content (videos, notes, quizzes) does not exist yet; course is "Coming soon" with an email waitlist.
+- Phase 2: member login, payments, dashboard. Suggested route: a ready course platform (Graphy / TagMango / Exly),
+  linked from the site; owner to choose and do KYC.
+- Affiliate option researched: Elearnmarkets (up to 20%), Traders Gurukul (20% + ₹40/lead). Owner to apply.
+  If added, the site must say that we earn a commission.
+- No admin panel; edits are done through Claude or GitHub.
+
+## Local preview
+`.claude/launch.json` in the parent folder (one level above the repos):
+post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http.server <port> --directory <folder>`.
