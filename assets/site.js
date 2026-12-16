@@ -1,0 +1,97 @@
+// Stock Market Guru Ji: shared site script (menu, data, motion)
+const EMAIL = "infocmstech24@gmail.com";
+const mail = (subject, body) => "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + (body ? "&body=" + encodeURIComponent(body) : "");
+
+// Social links: [type, label, handle, url]
+const SOCIAL = [
+  ["yt", "YouTube · Hindi", "@stockmarketguruji07", "https://www.youtube.com/@stockmarketguruji07"],
+  ["ig", "Instagram · Hindi", "@stockmarketguruji", "https://www.instagram.com/stockmarketguruji/"],
+  ["yt", "YouTube · Punjabi", "@sptraderpunjabi", "https://www.youtube.com/@sptraderpunjabi"],
+  ["ig", "Instagram · Punjabi", "@sptraderpunjabi", "https://www.instagram.com/sptraderpunjabi/"]
+];
+const ICON = {
+  yt: '<path d="M9.5 8.5v7l6-3.5z"/>',
+  ig: '<path d="M12 8.2a3.8 3.8 0 100 7.6 3.8 3.8 0 000-7.6zm0 6.2a2.4 2.4 0 110-4.8 2.4 2.4 0 010 4.8zM16.1 7a.9.9 0 100 1.8.9.9 0 000-1.8zM12 4c-2.2 0-2.5 0-3.3.1C6 4.2 4.2 6 4.1 8.7 4 9.5 4 9.8 4 12s0 2.5.1 3.3c.1 2.7 1.9 4.5 4.6 4.6.8.1 1.1.1 3.3.1s2.5 0 3.3-.1c2.7-.1 4.5-1.9 4.6-4.6.1-.8.1-1.1.1-3.3s0-2.5-.1-3.3C19.8 6 18 4.2 15.3 4.1 14.5 4 14.2 4 12 4zm0 1.4c2.1 0 2.4 0 3.2.1 2 .1 3.2 1.3 3.3 3.3.1.8.1 1.1.1 3.2s0 2.4-.1 3.2c-.1 2-1.3 3.2-3.3 3.3-.8.1-1.1.1-3.2.1s-2.4 0-3.2-.1c-2-.1-3.2-1.3-3.3-3.3-.1-.8-.1-1.1-.1-3.2s0-2.4.1-3.2c.1-2 1.3-3.2 3.3-3.3.8-.1 1.1-.1 3.2-.1z"/>'
+};
+
+// Courses. status: "soon" = launching next, "plan" = being prepared.
+// price/old: leave empty until the price is decided.
+const COURSES = [
+  { id: "options", tag: "OPTIONS", sub: "FOUNDATIONS", c1: "#0b2545", c2: "#1d4ed8",
+    title: "Options Trading Foundations", status: "soon", price: "₹499", old: "₹999",
+    desc: "Calls, puts, strike prices, the option chain, open interest and how to build a rule-based plan.",
+    learn: ["Call and put options in depth", "Option Greeks made simple", "Option chain and open interest", "Risk management and your trading plan"],
+    meta: ["8 modules", "Hindi"], link: "https://course.stockmarketguruji.co.in/" },
+  { id: "beginner", tag: "BEGINNER", sub: "STOCK MARKET BASICS", c1: "#14532d", c2: "#16a34a",
+    title: "Stock Market for Beginners", status: "plan",
+    desc: "How the market works, order types, reading candlesticks, support and resistance.",
+    learn: ["How NSE, BSE, brokers and demat accounts work", "Market, limit and stop-loss orders", "Reading candlestick charts", "Support and resistance"],
+    meta: ["Beginner", "Hindi"] },
+  { id: "technical", tag: "TECHNICAL", sub: "ANALYSIS", c1: "#312e81", c2: "#6366f1",
+    title: "Technical Analysis", status: "plan",
+    desc: "Chart reading, price action, trends and market structure, step by step.",
+    learn: ["Trends and market structure", "Price action and chart patterns", "Volume and key indicators", "Planning entries, exits and stops"],
+    meta: ["Intermediate", "Hindi"] },
+  { id: "risk", tag: "RISK", sub: "& PSYCHOLOGY", c1: "#7c2d12", c2: "#ea580c",
+    title: "Risk Management & Trading Psychology", status: "plan",
+    desc: "Position sizing, stop losses, protecting your capital and controlling emotions.",
+    learn: ["Position sizing and the 1% rule", "Stop losses and risk : reward", "Handling losses, fear and greed", "Keeping a trading journal"],
+    meta: ["All levels", "Hindi"] }
+];
+const CANDLES = '<svg class="bgc" viewBox="0 0 120 90" aria-hidden="true"><g fill="#fff"><rect x="6" y="52" width="12" height="26" rx="2"/><rect x="28" y="40" width="12" height="30" rx="2"/><rect x="50" y="46" width="12" height="18" rx="2"/><rect x="72" y="24" width="12" height="32" rx="2"/><rect x="94" y="8" width="12" height="30" rx="2"/></g><g stroke="#fff" stroke-width="2"><path d="M12 44v42M34 32v44M56 40v30M78 16v46M100 2v42"/></g></svg>';
+
+function courseCard(c, full) {
+  const chip = c.status === "soon" ? '<span class="chip soon">Coming soon</span>' : '<span class="chip plan">In preparation</span>';
+  const price = c.price ? `<span class="pr">${c.price}${c.old ? `<s>${c.old}</s>` : ""}</span><span class="chip">Launch price</span>` : '<span class="chip">Price to be announced</span>';
+  const btn = c.link
+    ? `<a class="btn primary sm" href="${c.link}">${full ? "View course & join waitlist" : "View course"}</a>`
+    : `<a class="btn ghost sm" href="${mail("Waitlist: " + c.title, "Hi, please let me know when the " + c.title + " course opens.\n\nName:\n")}">Notify me</a>`;
+  return `<article class="cc" id="c-${c.id}">
+    <div class="th" style="background:linear-gradient(140deg,${c.c1},${c.c2})">${CANDLES}<b>${c.tag}</b><small>${c.sub}</small></div>
+    <div class="bd"><h3>${c.title}</h3><p>${c.desc}</p>
+      ${full ? `<ul>${c.learn.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
+      <div class="meta">${chip}${c.meta.map(m => `<span class="chip">${m}</span>`).join("")}</div>
+      <div class="row">${full ? price : ""}${btn}</div></div></article>`;
+}
+
+document.querySelectorAll("[data-courses]").forEach(el => {
+  const full = el.dataset.courses === "full";
+  el.innerHTML = COURSES.map(c => courseCard(c, full)).join("");
+});
+document.querySelectorAll("[data-social]").forEach(el => {
+  el.innerHTML = SOCIAL.map(([t, l, h, u]) =>
+    `<a href="${u}" target="_blank" rel="noopener"><span class="l ${t}"><svg viewBox="0 0 24 24">${ICON[t]}</svg></span><div><b>${l}</b><small>${h}</small></div></a>`).join("");
+});
+
+// Contact form: opens the visitor's email app with the message filled in
+const cf = document.getElementById("contactForm");
+if (cf) cf.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(cf);
+  location.href = mail(f.get("topic") + ": " + (f.get("name") || "Website enquiry"),
+    f.get("message") + "\n\nName: " + f.get("name") + (f.get("phone") ? "\nPhone: " + f.get("phone") : ""));
+});
+
+// Menu, footer year
+const yr = document.getElementById("yr"); if (yr) yr.textContent = new Date().getFullYear();
+const links = document.getElementById("links");
+document.getElementById("menuBtn").onclick = () => links.classList.toggle("open");
+links.addEventListener("click", e => { if (e.target.tagName === "A") links.classList.remove("open"); });
+
+// Motion: reveal on scroll, chart draw, count-up
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".draw").forEach(p => { try { p.style.setProperty("--len", Math.ceil(p.getTotalLength())); } catch {} });
+  const sel = ".sh, .card, .cc, .syl, .course > div:first-child, .steps > div, .soc a, .about > *, .faq details, .cta, .risk, .lesson, .rules > div, .tgroup > h2, .two > *";
+  const els = [...document.querySelectorAll(sel)];
+  if (reduce || !("IntersectionObserver" in window)) return;
+  els.forEach(el => { el.classList.add("rv"); const sib = [...el.parentElement.children].filter(x => x.matches(sel)); el.style.transitionDelay = (Math.min(sib.indexOf(el), 5) * 80) + "ms"; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); setTimeout(() => e.target.style.transitionDelay = "", 1500); } }), { threshold: .1, rootMargin: "0px 0px -30px 0px" });
+  els.forEach(el => io.observe(el));
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const end = parseFloat(el.dataset.count), pre = el.dataset.pre || "", suf = el.dataset.suf || "", dec = (el.dataset.count.split(".")[1] || "").length;
+    const t0 = performance.now() + 700, dur = 1600;
+    const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / dur)), v = end * (1 - Math.pow(1 - k, 3)); el.textContent = pre + v.toFixed(dec) + suf; if (k < 1) requestAnimationFrame(step); };
+    el.textContent = pre + (0).toFixed(dec) + suf; requestAnimationFrame(step);
+  });
+})();
