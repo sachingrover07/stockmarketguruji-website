@@ -8,6 +8,8 @@
 <meta property="og:title" content="Stock Market Guru Ji | Learn to trade with discipline">
 <meta property="og:description" content="Options education, free trading tools and a learning community.">
 <meta property="og:url" content="https://stockmarketguruji.co.in/">
+<meta property="og:image" content="https://stockmarketguruji.co.in/img/guruji-badge.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://stockmarketguruji.co.in/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2545'/><rect x='7' y='17' width='4.5' height='8' rx='1.2' fill='%2322c55e'/><rect x='13.75' y='12' width='4.5' height='10' rx='1.2' fill='%2322c55e'/><rect x='20.5' y='7' width='4.5' height='9' rx='1.2' fill='%2322c55e'/></svg>">
 <title>Stock Market Guru Ji | Learn to trade with discipline</title>
@@ -118,6 +120,14 @@
 
   .about { display:grid; grid-template-columns:.8fr 1.2fr; gap:56px; align-items:center; }
   @media (max-width:860px) { .about { grid-template-columns:1fr; } }
+  .badge-wrap { position:relative; max-width:420px; margin:0 auto; }
+  .badge-wrap::before { content:""; position:absolute; inset:-14px; border-radius:50%; background:radial-gradient(circle,rgba(34,197,94,.28),transparent 68%); }
+  .badge-img { position:relative; display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:center; border-radius:50%; background:#000; box-shadow:0 24px 60px rgba(11,37,69,.28); }
+  @media (prefers-reduced-motion:no-preference) { .badge-img { transition:transform .5s ease; } .badge-wrap:hover .badge-img { transform:scale(1.03) rotate(-1deg); } }
+  .ab-h { font-size:17px; color:var(--navy); margin:26px 0 4px; }
+  .mission { margin-top:24px; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:16px 18px; color:var(--body); font-size:15.5px; }
+  .mission span { display:block; font-size:12px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--green); margin-bottom:4px; }
+  .motto { font-weight:700; color:var(--navy) !important; font-size:17px !important; margin:18px 0 0; }
   .about .img { aspect-ratio:4/3; border-radius:18px; background:linear-gradient(135deg,var(--navy),#1e40af); display:grid; place-items:center; }
   .about .img svg { width:38%; stroke:#22c55e; stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round; }
   .about p { color:var(--body); font-size:16.5px; }
@@ -233,7 +243,7 @@
 <section id="course" class="soft">
   <div class="wrap course">
     <div>
-      <div class="kicker">Online course</div>
+      <div class="kicker">Online course · <span style="color:#b45309">Coming soon</span></div>
       <h2>Options Trading Foundations</h2>
       <p style="color:var(--body);font-size:17px;margin:0">A structured, self-paced course that takes you from the basics of options to building your own rule-based trading plan.</p>
       <ul class="ticks">
@@ -243,8 +253,8 @@
         <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Private student group for doubts</li>
         <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Lifetime access, including future updates</li>
       </ul>
-      <div class="price"><b>₹499</b><s>₹999</s><span>one-time fee</span></div>
-      <a class="btn primary" href="https://course.stockmarketguruji.co.in/">View course details →</a>
+      <div class="price"><b>₹499</b><s>₹999</s><span>launch price</span></div>
+      <a class="btn primary" href="https://course.stockmarketguruji.co.in/">Join the waitlist →</a>
     </div>
     <div class="syl">
       <div class="t">Curriculum <span>8 modules · ~9 hours</span></div>
@@ -283,16 +293,21 @@
 
 <section id="about">
   <div class="wrap about">
-    <div class="img" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg></div>
+    <div class="badge-wrap"><img class="badge-img" src="img/guruji-badge.jpg" width="1536" height="1024" alt="Stock Market Guru Ji: Learn, Trade, Grow. Stock market education for a better tomorrow." loading="lazy" decoding="async"></div>
     <div>
       <div class="kicker">About us</div>
-      <h2>Trading is a skill. We teach it that way.</h2>
-      <p>Stock Market Guru Ji helps everyday investors understand the market instead of gambling on it. We explain options, chart reading and risk management in plain language, so you can make your own informed decisions rather than depending on someone else's calls.</p>
+      <h2>Trading is a skill. Learn it with clarity, discipline and confidence.</h2>
+      <p>Stock Market Guru Ji is a stock market education platform dedicated to helping beginners and traders understand the financial markets.</p>
+      <p>We simplify complex concepts like options trading, technical analysis, chart reading and risk management into practical, easy-to-understand lessons.</p>
+      <p>Our goal is not to make you dependent on trading calls. It's to help you develop the knowledge, discipline and confidence to make your own informed trading decisions.</p>
+      <h3 class="ab-h">What we believe</h3>
       <div class="vals">
-        <div><b>Clarity</b><span>Simple language, no jargon</span></div>
-        <div><b>Discipline</b><span>Rules and risk come first</span></div>
-        <div><b>Honesty</b><span>No guaranteed-profit claims</span></div>
+        <div><b>Clarity</b><span>Complex market concepts explained in simple language.</span></div>
+        <div><b>Discipline</b><span>Smart trading habits, proper rules and risk management come first.</span></div>
+        <div><b>Transparency</b><span>Honest education, realistic expectations and no guaranteed-profit claims.</span></div>
       </div>
+      <div class="mission"><span>Our mission</span>To make stock market education simple, practical and accessible so that every learner can develop a better understanding of the market.</div>
+      <p class="motto">Learn the market. Respect the risk. Trade with discipline.</p>
     </div>
   </div>
 </section>
@@ -335,7 +350,7 @@
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><a class="brand" href="#" aria-label="Stock Market Guru Ji home"><span class="lm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 9v11M12 6v12M18.4 3v10" stroke="#22c55e" stroke-width="1.4" stroke-linecap="round"/><rect x="3.9" y="12" width="3.4" height="6" rx=".9" fill="#22c55e"/><rect x="10.3" y="8.5" width="3.4" height="7.5" rx=".9" fill="#22c55e"/><rect x="16.7" y="5" width="3.4" height="6.5" rx=".9" fill="#22c55e"/></svg></span><span class="wm">STOCK MARKET <b>GURU JI</b></span></a>Stock market education for everyday traders.</div>
+      <div><a class="brand" href="#" aria-label="Stock Market Guru Ji home"><span class="lm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 9v11M12 6v12M18.4 3v10" stroke="#22c55e" stroke-width="1.4" stroke-linecap="round"/><rect x="3.9" y="12" width="3.4" height="6" rx=".9" fill="#22c55e"/><rect x="10.3" y="8.5" width="3.4" height="7.5" rx=".9" fill="#22c55e"/><rect x="16.7" y="5" width="3.4" height="6.5" rx=".9" fill="#22c55e"/></svg></span><span class="wm">STOCK MARKET <b>GURU JI</b></span></a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
       <div><h4>Learn</h4><a href="https://course.stockmarketguruji.co.in/">Course</a><a href="https://journal.stockmarketguruji.co.in/">Free tools</a><a href="#faq">FAQ</a></div>
       <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
       <div><h4>Connect</h4><a href="policies.html#contact">Contact us</a><a href="https://t.me/stockmarketguruji07">Telegram</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
