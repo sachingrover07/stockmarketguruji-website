@@ -53,7 +53,7 @@ def page(fname, title, desc, body, active):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <title>{title}</title>
 </head>
 <body>
@@ -78,7 +78,7 @@ def page(fname, title, desc, body, active):
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=7"></script>
 </body>
 </html>
 '''
@@ -489,11 +489,14 @@ contact = phead("Contact", "We'd love to hear from you", "Questions about a cour
     <form class="form card" id="contactForm">
       <h3 style="margin:0;color:var(--navy)">Send a message</h3>
       <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" placeholder="so we can reply"></label>
       <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <label>Topic<select name="topic"><option>Course question</option><option>Course waitlist</option><option>Trading tools</option><option>Business enquiry</option><option>Other</option></select></label>
       <label>Message<textarea name="message" rows="5" required></textarea></label>
       <button class="btn primary" type="submit" style="justify-content:center;cursor:pointer">Send message</button>
-      <small>This opens your email app with your message ready to send.</small>
+      <p class="cf-status" id="cfStatus" role="status"></p>
+      <small id="cfNote">This opens your email app with your message ready to send.</small>
     </form>
   </div>
 </section>'''

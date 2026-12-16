@@ -299,3 +299,5 @@ section.wealth { background:radial-gradient(1200px 500px at 85% -10%,rgba(34,197
 .price-card .btn { justify-content:center; }
 @media (max-width:860px) { .two { grid-template-columns:1fr; gap:28px; } }
 @media (max-width:1400px) { .navcta { display:none; } }
+.hp { position:absolute !important; left:-9999px !important; width:1px; height:1px; overflow:hidden; }
+.cf-status { margin:4px 0 0; font-size:15px; font-weight:600; min-height:1px; } .cf-status.ok { color:var(--green); } .cf-status.bad { color:#b91c1c; }
