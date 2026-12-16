@@ -52,7 +52,7 @@ def page(fname, title, desc, body, active):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <title>{title}</title>
 </head>
 <body>
@@ -78,7 +78,7 @@ def page(fname, title, desc, body, active):
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
 </body>
 </html>
 '''
@@ -114,6 +114,34 @@ home = f'''
     </div>
   </div>
 </header>
+
+<section class="wealth" id="sip-calculator">
+  <div class="wrap">
+    <div class="sh c"><div class="kicker">Free SIP calculators</div><h2>See how small savings can grow</h2><p>Monthly SIP, one-time lump sum or a step-up SIP that grows every year. Move the sliders and watch it change.</p></div>
+    <div class="cx" data-sipcalc>
+      <div class="cx-tabs" role="tablist"><button data-m="sip" class="on" role="tab">SIP</button><button data-m="lump" role="tab">Lump sum</button><button data-m="step" role="tab">Step-up SIP</button></div>
+      <div class="cx-grid">
+        <div>
+          <div class="cx-f" data-f="amt"><div class="cx-fl"><label for="cx-amt">Monthly investment</label><span class="cx-box">₹<input id="cx-amt" inputmode="decimal" value="5,000" aria-label="Monthly investment"><span></span></span></div><input type="range" min="500" max="100000" step="500" value="5,000" aria-label="Monthly investment"></div>
+          <div class="cx-f" data-f="step" hidden><div class="cx-fl"><label for="cx-step">Step-up every year</label><span class="cx-box"><input id="cx-step" inputmode="decimal" value="10" aria-label="Step-up every year"><span>%</span></span></div><input type="range" min="0" max="50" step="1" value="10" aria-label="Step-up every year"></div>
+          <div class="cx-f" data-f="rate"><div class="cx-fl"><label for="cx-rate">Expected return a year</label><span class="cx-box"><input id="cx-rate" inputmode="decimal" value="12" aria-label="Expected return a year"><span>%</span></span></div><input type="range" min="1" max="30" step="0.5" value="12" aria-label="Expected return a year"></div>
+          <div class="cx-f" data-f="yrs"><div class="cx-fl"><label for="cx-yrs">Time period</label><span class="cx-box"><input id="cx-yrs" inputmode="decimal" value="10" aria-label="Time period"><span> yrs</span></span></div><input type="range" min="1" max="40" step="1" value="10" aria-label="Time period"></div>
+        </div>
+        <div class="cx-res" aria-live="polite">
+          <div class="cx-top">
+            <svg class="cx-donut" viewBox="0 0 132 132" aria-hidden="true"><circle class="a" cx="66" cy="66" r="50"/><circle class="b" cx="66" cy="66" r="50" stroke-dasharray="0 400"/></svg>
+            <div class="cx-total"><small>Estimated value</small><b>₹0</b><em></em></div>
+          </div>
+          <div class="cx-stats"><div><i style="background:#1d4ed8"></i>Invested<b data-o="inv"></b></div><div><i style="background:#22c55e"></i>Est. returns<b data-o="gain"></b></div><div>Total value<b data-o="tot"></b></div></div>
+          <p class="cx-extra"></p>
+          <svg class="cx-bars" viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="Value at the end of each year"></svg>
+          <div class="cx-cap"><span>Year 1</span><span>Year 10</span></div>
+        </div>
+      </div>
+      <div class="cx-foot"><p class="cx-note">Illustration only. Returns are assumed, not promised; real market returns go up and down and can be negative. Not investment advice.</p><a class="btn primary cx-open" href="{J}#sip">Open full calculator with yearly table →</a></div>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -264,7 +292,9 @@ tools = phead("Trading Tools Center", "Free tools to plan and review every trade
         {tool("target","","Position Size Calculator","Find the right quantity so a single trade never risks more than you planned.",J+"#pos",["Enter your capital and the % you are willing to risk (for example 1%).","Enter your entry price and stop loss.","Choose the index (NIFTY, BANKNIFTY, SENSEX...) and the lot size fills in. For stocks choose Stock / other. The tool shows your quantity, lots and the loss if the stop is hit."])}
         {tool("scale","a","Risk : Reward Calculator","See your potential loss and gain, and your risk : reward ratio, before you trade.",J+"#rr",["Choose the index and number of lots (Stock / other for shares).","Enter entry, stop loss and target.","See the ratio and the rupee risk and reward. Many traders avoid trades below 1 : 1.5."])}
         {tool("chart","g","Option P&amp;L Calculator","Estimate profit or loss on an option position at a given exit premium.",J+"#opt",["Choose the index or enter the lot size.","Enter the number of lots, buy premium and exit premium.","See the P&amp;L for the whole position."])}
-        {tool("grow","","Compounding &amp; SIP Calculator","See how a lump sum and a monthly SIP grow at an annual return, with an optional yearly step-up and a year-by-year table.",J+"#sip",["Enter a lump sum, a monthly SIP, or both.","Add a yearly step-up % if your SIP will grow each year, then the annual return and years.","See total invested, final value, gain and a year-by-year table. Compare with half the return to stay realistic."])}
+        {tool("grow","","SIP Calculator","See what a fixed monthly SIP can grow to at an assumed annual return, with a year-by-year table.",J+"#sip",["Enter the monthly SIP amount.","Enter the expected annual return % and the number of years.","See total invested, estimated returns and value. Compare with half the return to stay realistic."])}
+        {tool("grow","a","Lump Sum Calculator","See how a one-time investment grows and how long it takes to double.",J+"#lump",["Enter the one-time amount.","Enter the expected annual return % and the number of years.","See the final value, gain, doubling time and a year-by-year table."])}
+        {tool("grow","g","Step-up SIP Calculator","A SIP that increases every year, for example by 10% as your income grows.",J+"#step",["Enter the monthly SIP for year 1 and the yearly step-up %.","Enter the expected annual return % and the number of years.","See the final value and how much more the step-up adds over a plain SIP."])}
       </div>
     </div>
     <div class="tgroup"><h2>Journal &amp; reports</h2><p>Review your trades and learn from your own data.</p>

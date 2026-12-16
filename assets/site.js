@@ -94,4 +94,67 @@ links.addEventListener("click", e => { if (e.target.tagName === "A") links.class
     const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / dur)), v = end * (1 - Math.pow(1 - k, 3)); el.textContent = pre + v.toFixed(dec) + suf; if (k < 1) requestAnimationFrame(step); };
     el.textContent = pre + (0).toFixed(dec) + suf; requestAnimationFrame(step);
   });
+  // ---------- Home: live SIP / lump sum / step-up SIP calculator ----------
+  document.querySelectorAll("[data-sipcalc]").forEach(root => {
+    const J = "https://journal.stockmarketguruji.co.in/";
+    const MODES = {
+      sip:  { amt: ["Monthly investment", 500, 100000, 500, 5000], link: "#sip" },
+      lump: { amt: ["One-time investment", 5000, 5000000, 5000, 100000], link: "#lump" },
+      step: { amt: ["Monthly SIP in year 1", 500, 100000, 500, 5000], link: "#step" }
+    };
+    const q = s => root.querySelector(s), F = k => q(`[data-f="${k}"]`);
+    const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+    const short = n => n >= 1e7 ? "₹" + (n / 1e7).toFixed(2) + " Cr" : n >= 1e5 ? "₹" + (n / 1e5).toFixed(2) + " L" : inr(n);
+    let mode = "sip", shown = 0, anim = 0;
+    const val = k => { const f = F(k), r = f.querySelector("input[type=range]"); let v = parseFloat(f.querySelector(".cx-box input").value.replace(/[^0-9.]/g, "")); if (isNaN(v)) v = +r.min; return Math.min(+r.max, Math.max(+r.min, v)); };
+    const paint = r => r.style.setProperty("--p", ((r.value - r.min) / (r.max - r.min) * 100) + "%");
+    const setF = (k, v) => { const f = F(k), r = f.querySelector("input[type=range]"); r.value = v; f.querySelector(".cx-box input").value = (+v).toLocaleString("en-IN"); paint(r); };
+    const grow = (lump, sip, step, rate, yrs) => {
+      const m = Math.pow(1 + rate / 100, 1 / 12) - 1, ys = []; let v = lump, inv = lump;
+      for (let i = 0; i < yrs * 12; i++) { if (i && i % 12 === 0) sip *= 1 + step / 100; v += sip; inv += sip; v *= 1 + m; if ((i + 1) % 12 === 0) ys.push({ inv, v }); }
+      return { v, inv, ys, sip };
+    };
+    const tween = to => {
+      cancelAnimationFrame(anim); const from = shown, t0 = performance.now();
+      const tick = t => { const k = Math.min(1, (t - t0) / 450); shown = from + (to - from) * (1 - Math.pow(1 - k, 3)); q(".cx-total b").textContent = inr(shown); if (k < 1) anim = requestAnimationFrame(tick); };
+      anim = requestAnimationFrame(tick);
+      clearTimeout(tween.t); tween.t = setTimeout(() => { cancelAnimationFrame(anim); shown = to; q(".cx-total b").textContent = inr(to); }, 500);
+    };
+    function calc() {
+      const M = MODES[mode], amt = val("amt"), rate = val("rate"), yrs = Math.round(val("yrs")), step = mode === "step" ? val("step") : 0;
+      const r = mode === "lump" ? grow(amt, 0, 0, rate, yrs) : grow(0, amt, step, rate, yrs), gain = r.v - r.inv;
+      tween(r.v);
+      q(".cx-total em").textContent = `${(r.v / r.inv).toFixed(2)}× of what you invest`;
+      q("[data-o=inv]").textContent = short(r.inv); q("[data-o=gain]").textContent = short(gain); q("[data-o=tot]").textContent = short(r.v);
+      const C = 2 * Math.PI * 50, share = Math.max(0, Math.min(1, gain / r.v));
+      q(".cx-donut .b").style.strokeDasharray = `${share * C} ${C}`;
+      let extra = "";
+      if (mode === "step") { const flat = grow(0, amt, 0, rate, yrs); extra = `SIP grows to ${inr(r.sip)} a month by year ${yrs}. Step-up adds <b>${short(r.v - flat.v)}</b> over a plain SIP.`; }
+      else if (mode === "lump" && rate > 0) extra = `At ${rate}% a year, money doubles in about <b>${(Math.log(2) / Math.log(1 + rate / 100)).toFixed(1)} years</b>.`;
+      else if (mode === "sip") extra = `${inr(amt)} a month for ${yrs} years = ${short(r.inv)} invested in total.`;
+      q(".cx-extra").innerHTML = extra;
+      // yearly bars: invested (blue) + growth (green)
+      const svg = q(".cx-bars"), W = 300, H = 120, n = r.ys.length, gap = n > 25 ? 1 : 3, bw = (W - gap * (n - 1)) / n, max = Math.max(...r.ys.map(y => y.v));
+      svg.innerHTML = r.ys.map((y, i) => { const x = i * (bw + gap), hv = y.v / max * (H - 4), hi = Math.min(hv, y.inv / max * (H - 4));
+        return `<rect x="${x}" y="${H - hv}" width="${bw}" height="${hv - hi}" rx="1.5" fill="#22c55e"/><rect x="${x}" y="${H - hi}" width="${bw}" height="${hi}" rx="1.5" fill="#1d4ed8"><title>Year ${i + 1}: ${inr(y.v)}</title></rect>`; }).join("");
+      q(".cx-cap span:last-child").textContent = `Year ${yrs}`;
+      q(".cx-open").href = J + M.link;
+    }
+    function setMode(m) {
+      mode = m; const a = MODES[m].amt, f = F("amt"), r = f.querySelector("input[type=range]");
+      root.querySelectorAll(".cx-tabs button").forEach(b => { b.classList.toggle("on", b.dataset.m === m); b.setAttribute("aria-selected", b.dataset.m === m); });
+      f.querySelector("label").textContent = a[0]; r.min = a[1]; r.max = a[2]; r.step = a[3]; setF("amt", a[4]);
+      F("step").hidden = m !== "step"; calc();
+    }
+    root.querySelectorAll(".cx-f").forEach(f => {
+      const r = f.querySelector("input[type=range]"), box = f.querySelector(".cx-box input");
+      r.addEventListener("input", () => { box.value = (+r.value).toLocaleString("en-IN"); paint(r); calc(); });
+      box.addEventListener("input", () => { const v = parseFloat(box.value.replace(/[^0-9.]/g, "")); if (!isNaN(v)) { r.value = v; paint(r); calc(); } });
+      box.addEventListener("blur", () => setF(f.dataset.f, val(f.dataset.f)));
+      paint(r);
+    });
+    q(".cx-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
+    setMode("sip");
+  });
+
 })();
