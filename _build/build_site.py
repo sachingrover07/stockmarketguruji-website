@@ -30,7 +30,8 @@ I = {
  "shield": '<svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>',
  "dot": '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/></svg>',
 }
-NAV = [("index.html", "Home"), ("courses.html", "Courses"), ("tools.html", "Trading Tools"), ("learn.html", "Free Learning"),
+NAV = [("index.html", "Home"), ("courses.html", "Courses"), ("sip.html", "SIP Calculator"), ("tools.html", "Trading Tools"),
+       ("journal.html", "Trading Journal"), ("learn.html", "Free Learning"),
        ("community.html", "Community"), ("index.html#about", "About"), ("contact.html", "Contact")]
 RISK = '''<section style="padding-top:20px;padding-bottom:64px"><div class="wrap"><div class="risk"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
 <div><b>Risk disclosure.</b> Stock Market Guru Ji is not registered with SEBI as an investment adviser or research analyst. All content on this website and our channels is for educational purposes only and is not a recommendation to buy, sell or hold any security. Trading in securities and derivatives involves substantial risk of loss; according to a SEBI study, about 9 out of 10 individual traders in equity F&amp;O incurred net losses. Please consult a SEBI-registered adviser before investing.</div></div></div></section>'''
@@ -52,7 +53,7 @@ def page(fname, title, desc, body, active):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 <title>{title}</title>
 </head>
 <body>
@@ -71,14 +72,14 @@ def page(fname, title, desc, body, active):
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html" aria-label="Stock Market Guru Ji home">{MARK}</a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
-      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="tools.html">Trading tools</a><a href="learn.html">Free learning</a><a href="community.html">Community</a></div>
+      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="learn.html">Free learning</a><a href="community.html">Community</a></div>
       <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
       <div><h4>Connect</h4><a href="contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>
 '''
@@ -91,31 +92,7 @@ def phead(kicker, h1, p, crumb):
 def card(icon, cls, h, p, link, label, badge=""):
     return f'<div class="card"><div class="ico {cls}">{I[icon]}</div><h3>{h}{badge}</h3><p>{p}</p><a class="more" href="{link}">{label} →</a></div>'
 
-# ---------------- HOME ----------------
-home = f'''
-<header class="hero dark" style="position:relative;overflow:hidden">
-  <span class="bgblob" style="background:#2563eb;top:-260px;right:-160px;opacity:.25"></span><span class="bgblob" style="background:#22c55e;bottom:-300px;left:-200px;animation-delay:-6s;opacity:.18"></span>
-  <div class="wrap" style="position:relative">
-    <div class="intro">
-      <span class="tag">STOCK MARKET GURU JI</span>
-      <h1>Learn. Analyze.<br>Connect. <em>Grow.</em></h1>
-      <p class="lead">Build your trading knowledge with practical courses, useful tools and a community of learners. Education first: no tips, no shortcuts.</p>
-      <div class="ctas"><a class="btn go" href="courses.html">Explore courses</a><a class="btn line" href="tools.html">Explore tools</a></div>
-      <div class="points"><span>{TICK}Beginner friendly</span><span>{TICK}Risk-first approach</span><span>{TICK}Hindi &amp; Punjabi</span></div>
-    </div>
-    <div class="panel float" aria-hidden="true">
-      <div class="ph"><b>Trading Journal</b><span>This month</span></div>
-      <div class="big"><span data-count="12.4" data-pre="+" data-suf="R">+12.4R</span></div>
-      <svg class="ch" viewBox="0 0 320 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a34a" stop-opacity=".22"/><stop offset="1" stop-color="#16a34a" stop-opacity="0"/></linearGradient></defs>
-        <path d="M0 100 L32 94 L64 98 L96 80 L128 84 L160 62 L192 68 L224 46 L256 52 L288 30 L320 22 L320 120 L0 120Z" fill="url(#gg)" class="fadein"/>
-        <path d="M0 100 L32 94 L64 98 L96 80 L128 84 L160 62 L192 68 L224 46 L256 52 L288 30 L320 22" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linejoin="round" class="draw"/><circle class="dot" cx="320" cy="22" r="4" fill="#16a34a"/><circle cx="320" cy="22" r="3.5" fill="#16a34a" class="fadein" style="animation-delay:2.4s"/></svg>
-      <div class="kpis"><div>Win rate<b>54%</b></div><div>Avg R:R<b>1 : 2.1</b></div><div>Risk / trade<b>1%</b></div></div>
-      <div class="note">Illustrative sample, not real results</div>
-    </div>
-  </div>
-</header>
-
-<section class="wealth" id="sip-calculator">
+SIPCALC = f'''<section class="wealth" id="sip-calculator">
   <div class="wrap">
     <div class="sh c"><div class="kicker">Free SIP calculators</div><h2>See how small savings can grow</h2><p>Monthly SIP, one-time lump sum or a step-up SIP that grows every year. Move the sliders and watch it change.</p></div>
     <div class="cx" data-sipcalc>
@@ -141,7 +118,33 @@ home = f'''
       <div class="cx-foot"><p class="cx-note">Illustration only. Returns are assumed, not promised; real market returns go up and down and can be negative. Not investment advice.</p><a class="btn primary cx-open" href="{J}#sip">Open full calculator with yearly table →</a></div>
     </div>
   </div>
-</section>
+</section>'''
+
+# ---------------- HOME ----------------
+home = f'''
+<header class="hero dark" style="position:relative;overflow:hidden">
+  <span class="bgblob" style="background:#2563eb;top:-260px;right:-160px;opacity:.25"></span><span class="bgblob" style="background:#22c55e;bottom:-300px;left:-200px;animation-delay:-6s;opacity:.18"></span>
+  <div class="wrap" style="position:relative">
+    <div class="intro">
+      <span class="tag">STOCK MARKET GURU JI</span>
+      <h1>Learn. Analyze.<br>Connect. <em>Grow.</em></h1>
+      <p class="lead">Build your trading knowledge with practical courses, useful tools and a community of learners. Education first: no tips, no shortcuts.</p>
+      <div class="ctas"><a class="btn go" href="courses.html">Explore courses</a><a class="btn line" href="tools.html">Explore tools</a></div>
+      <div class="points"><span>{TICK}Beginner friendly</span><span>{TICK}Risk-first approach</span><span>{TICK}Hindi &amp; Punjabi</span></div>
+    </div>
+    <div class="panel float" aria-hidden="true">
+      <div class="ph"><b>Trading Journal</b><span>This month</span></div>
+      <div class="big"><span data-count="12.4" data-pre="+" data-suf="R">+12.4R</span></div>
+      <svg class="ch" viewBox="0 0 320 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a34a" stop-opacity=".22"/><stop offset="1" stop-color="#16a34a" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 100 L32 94 L64 98 L96 80 L128 84 L160 62 L192 68 L224 46 L256 52 L288 30 L320 22 L320 120 L0 120Z" fill="url(#gg)" class="fadein"/>
+        <path d="M0 100 L32 94 L64 98 L96 80 L128 84 L160 62 L192 68 L224 46 L256 52 L288 30 L320 22" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linejoin="round" class="draw"/><circle class="dot" cx="320" cy="22" r="4" fill="#16a34a"/><circle cx="320" cy="22" r="3.5" fill="#16a34a" class="fadein" style="animation-delay:2.4s"/></svg>
+      <div class="kpis"><div>Win rate<b>54%</b></div><div>Avg R:R<b>1 : 2.1</b></div><div>Risk / trade<b>1%</b></div></div>
+      <div class="note">Illustrative sample, not real results</div>
+    </div>
+  </div>
+</header>
+
+{SIPCALC}
 
 <section>
   <div class="wrap">
@@ -165,9 +168,9 @@ home = f'''
 
 <section id="tools">
   <div class="wrap">
-    <div class="sh"><div class="kicker">Popular trading tools</div><h2>Plan every trade before you take it</h2><p>Free, no sign-up. Your data stays on your own device.</p></div>
+    <div class="sh"><div class="kicker">Popular trading tools</div><h2>Plan every trade before you take it</h2><p>Free calculators with no sign-up, and a Premium journal. Your data stays on your own device.</p></div>
     <div class="grid3">
-      {card("journal","g","Trading Journal","Log every trade and see your P&amp;L, win rate, equity curve and the mistakes that cost you the most.",J+"#add","Open the journal",'<span class="badge">FREE</span>')}
+      {card("journal","g","Trading Journal","Log every trade and see your P&amp;L, win rate, equity curve and the mistakes that cost you the most.","journal.html","See plans",'<span class="badge prem">PREMIUM · ₹49/mo</span>')}
       {card("target","","Position Size Calculator","Enter your capital and stop loss to find the right quantity, so no single trade risks more than you planned.",J+"#pos","Open the calculator",'<span class="badge">FREE</span>')}
       {card("scale","a","Risk : Reward &amp; Option P&amp;L","See exactly what you stand to gain or lose at your target and stop before you enter a trade.",J+"#rr","Open the calculator",'<span class="badge">FREE</span>')}
     </div>
@@ -277,6 +280,83 @@ courses = phead("Courses", "Courses that build real skill", "Step-by-step course
 </section>'''
 page("courses.html", "Courses | Stock Market Guru Ji", "Stock market, options, technical analysis and risk management courses in simple Hindi. Education only.", courses, "Courses")
 
+# ---------------- SIP CALCULATOR ----------------
+def faq(q, a): return f'<details><summary>{q}</summary><p>{a}</p></details>'
+sip = phead("SIP Calculator", "SIP, Lump Sum &amp; Step-up SIP calculator", "See how a monthly SIP, a one-time investment or a SIP that grows every year could add up over time. Free, no sign-up.", "SIP Calculator") + SIPCALC + f"""
+<section>
+  <div class="wrap">
+    <div class="sh"><div class="kicker">Three calculators</div><h2>Which one should I use?</h2></div>
+    <div class="grid3">
+      {card("grow","","SIP","You invest the same amount every month, for example ₹5,000. Good for building a habit from your monthly income.",J+"#sip","Full SIP calculator")}
+      {card("grow","a","Lump sum","You invest one amount once, for example ₹1,00,000, and leave it to grow. Also shows how long it takes to double.",J+"#lump","Full lump sum calculator")}
+      {card("grow","g","Step-up SIP","Your SIP goes up every year, for example by 10% as your salary rises. Usually builds much more than a fixed SIP.",J+"#step","Full step-up calculator")}
+    </div>
+  </div>
+</section>
+<section class="soft">
+  <div class="wrap" style="max-width:820px">
+    <div class="sh"><div class="kicker">Good to know</div><h2>Questions about these calculators</h2></div>
+    <div class="faq">
+      {faq("How is the value worked out?", "Each monthly SIP is added at the start of the month and grows at the monthly rate that equals your yearly return. For example, 12% a year is about 0.95% a month. Some other calculators simply divide by 12 (1% a month), so they show slightly higher numbers.")}
+      {faq("Is the return guaranteed?", "No. The return you enter is only an assumption. Real market returns change every year and can be negative. Use the result to understand the idea of compounding, not as a promise. This is not investment advice.")}
+      {faq("What return should I enter?", "That depends on where you invest. It is safer to try a lower number too, and to compare. The full calculator in our app also shows what you get at half the return.")}
+      {faq("Are taxes and charges included?", "No. Fund expenses, brokerage and taxes are not included, so the real amount you receive will be lower.")}
+    </div>
+  </div>
+</section>"""
+page("sip.html", "SIP, Lump Sum & Step-up SIP Calculator | Stock Market Guru Ji", "Free SIP, lump sum and step-up SIP calculator with sliders, chart and year-by-year growth. Illustration only, not investment advice.", sip, "SIP Calculator")
+
+# ---------------- TRADING JOURNAL (PREMIUM) ----------------
+JMAIL = "mailto:infocmstech24@gmail.com?subject=Trading%20Journal%20access%20(%E2%82%B949%2Fmonth)&body=Hi%2C%20I%20want%20Trading%20Journal%20Premium%20access.%0A%0AName%3A%20%0APlan%3A%201%20month%20(%E2%82%B949)%0A"
+journal = phead("Trading Journal · Premium", "Your trading journal, on your phone", "Log every trade and learn from your own numbers: P&amp;L, win rate, equity curve, calendar and the mistakes that cost you the most.", "Trading Journal") + f"""
+<section>
+  <div class="wrap">
+    <div class="two" style="align-items:center">
+      <div>
+        <div class="kicker">What you get</div><h2>Know what is really working</h2>
+        <ul class="ticks">
+          <li>{TICK}<span>Add a trade in seconds: symbol, quantity, entry, exit, stop loss and charges</span></li>
+          <li>{TICK}<span>Tag your setup and your mindset, and add notes</span></li>
+          <li>{TICK}<span>Reports: net P&amp;L, win rate, profit factor, average R and an equity curve</span></li>
+          <li>{TICK}<span>Monthly P&amp;L calendar, and P&amp;L by setup and by mindset</span></li>
+          <li>{TICK}<span>Works offline and installs like an app. Your trades stay on your own phone</span></li>
+          <li>{TICK}<span>Backup to a CSV file any time</span></li>
+        </ul>
+      </div>
+      <div class="card price-card">
+        <div class="kicker">Premium</div>
+        <div class="price"><b>₹49</b> <span>/ month</span></div>
+        <p>Full Trading Journal with all reports. The calculators stay free for everyone.</p>
+        <a class="btn go" href="{JMAIL}">Get access</a>
+        <a class="btn ghost" href="{J}#add" style="margin-top:10px">I have a code: open the journal</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="soft">
+  <div class="wrap">
+    <div class="sh"><div class="kicker">How it works</div><h2>Three simple steps</h2></div>
+    <div class="grid3">
+      <div class="card"><div class="ico">1</div><h3>Email us</h3><p>Tap <b>Get access</b> and send the email. We reply with the payment details.</p></div>
+      <div class="card"><div class="ico g">2</div><h3>Pay ₹49</h3><p>Pay by UPI and reply with the payment screenshot or transaction ID.</p></div>
+      <div class="card"><div class="ico a">3</div><h3>Unlock</h3><p>We send your access code. Open the journal, tap <b>Trading Journal</b>, enter the code and start.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap" style="max-width:820px">
+    <div class="sh"><div class="kicker">Questions</div><h2>Before you subscribe</h2></div>
+    <div class="faq">
+      {faq("Where are my trades stored?", "Only on your own phone or computer, in the browser. We do not see your trades. Download a backup (CSV) before you change your phone or clear your browser.")}
+      {faq("What happens after one month?", "The journal locks again until you renew. Your trades are not deleted: they stay on your phone, and you can still download them as a backup. Renew and your code works again.")}
+      {faq("Can I use one code on two devices?", "The code is for you only. Please do not share it. Each device keeps its own trades, so use one main device for your journal.")}
+      {faq("Are the calculators free?", "Yes. The position size, risk : reward, option P&amp;L and SIP calculators are free for everyone.")}
+      {faq("Does the journal tell me what to trade?", "No. It is a record-keeping and review tool only. It does not give tips or recommend any trade.")}
+    </div>
+  </div>
+</section>"""
+page("journal.html", "Trading Journal (Premium) | Stock Market Guru Ji", "A trading journal on your phone: log trades, see P&L, win rate, equity curve and a mistakes report. Premium at ₹49 a month.", journal, "Trading Journal")
+
 # ---------------- TOOLS ----------------
 def tool(icon, cls, name, desc, link, steps, chip='<span class="chip free">Free</span>'):
     ol = "".join(f"<li>{s}</li>" for s in steps)
@@ -284,7 +364,7 @@ def tool(icon, cls, name, desc, link, steps, chip='<span class="chip free">Free<
     return f'''<div class="card tool"><div class="ico {cls}">{I[icon]}</div><h3>{name}</h3><p>{desc}</p>
 <div class="acts">{chip}{btn}</div><details class="how"><summary>How to use</summary><ol>{ol}</ol></details></div>'''
 
-tools = phead("Trading Tools Center", "Free tools to plan and review every trade", "Calculators and a trading journal that work on your phone, with no sign-up. Your data stays on your own device.", "Trading Tools") + f'''
+tools = phead("Trading Tools Center", "Free calculators to plan every trade", "Position size, risk : reward and option P&amp;L calculators that work on your phone, with no sign-up.", "Trading Tools") + f'''
 <section>
   <div class="wrap">
     <div class="tgroup"><h2>Calculators</h2><p>Know your risk before you enter.</p>
@@ -292,15 +372,12 @@ tools = phead("Trading Tools Center", "Free tools to plan and review every trade
         {tool("target","","Position Size Calculator","Find the right quantity so a single trade never risks more than you planned.",J+"#pos",["Enter your capital and the % you are willing to risk (for example 1%).","Enter your entry price and stop loss.","Choose the index (NIFTY, BANKNIFTY, SENSEX...) and the lot size fills in. For stocks choose Stock / other. The tool shows your quantity, lots and the loss if the stop is hit."])}
         {tool("scale","a","Risk : Reward Calculator","See your potential loss and gain, and your risk : reward ratio, before you trade.",J+"#rr",["Choose the index and number of lots (Stock / other for shares).","Enter entry, stop loss and target.","See the ratio and the rupee risk and reward. Many traders avoid trades below 1 : 1.5."])}
         {tool("chart","g","Option P&amp;L Calculator","Estimate profit or loss on an option position at a given exit premium.",J+"#opt",["Choose the index or enter the lot size.","Enter the number of lots, buy premium and exit premium.","See the P&amp;L for the whole position."])}
-        {tool("grow","","SIP Calculator","See what a fixed monthly SIP can grow to at an assumed annual return, with a year-by-year table.",J+"#sip",["Enter the monthly SIP amount.","Enter the expected annual return % and the number of years.","See total invested, estimated returns and value. Compare with half the return to stay realistic."])}
-        {tool("grow","a","Lump Sum Calculator","See how a one-time investment grows and how long it takes to double.",J+"#lump",["Enter the one-time amount.","Enter the expected annual return % and the number of years.","See the final value, gain, doubling time and a year-by-year table."])}
-        {tool("grow","g","Step-up SIP Calculator","A SIP that increases every year, for example by 10% as your income grows.",J+"#step",["Enter the monthly SIP for year 1 and the yearly step-up %.","Enter the expected annual return % and the number of years.","See the final value and how much more the step-up adds over a plain SIP."])}
       </div>
     </div>
-    <div class="tgroup"><h2>Journal &amp; reports</h2><p>Review your trades and learn from your own data.</p>
+    <div class="tgroup"><h2>More tools</h2><p>Planning your investments, or reviewing your own trades?</p>
       <div class="grid3">
-        {tool("journal","g","Trading Journal","Record every trade with setup, mindset and notes. Works offline and can be installed on your phone.",J+"#add",["Add a trade: symbol, quantity, entry, exit and stop loss.","Note your setup and your mindset when you took it.","Export to CSV any time for a backup."])}
-        {tool("bars","","Performance Reports","Win rate, profit factor, equity curve, monthly calendar and P&amp;L by setup and mindset.",J+"#stats",["Log your trades in the journal for a few weeks.","Open Reports to see your numbers.","Read the insights to find the habits that cost you most."])}
+        {tool("grow","g","SIP, Lump Sum &amp; Step-up SIP","Three investment calculators with sliders, charts and a year-by-year table.","sip.html",["Open the SIP Calculator page.","Pick SIP, Lump sum or Step-up SIP.","Move the sliders to see how the money could grow."])}
+        {tool("journal","a","Trading Journal","Log every trade and see your P&amp;L, win rate, equity curve, calendar and mistakes report.","journal.html",["See the plan on the Trading Journal page.","Get your access code.","Unlock the journal on your phone."],'<span class="chip prem">Premium · ₹49/month</span>')}
       </div>
     </div>
     <div class="tgroup"><h2>Coming next</h2><p>We are working on more tools. They will appear here when ready.</p>
@@ -312,7 +389,7 @@ tools = phead("Trading Tools Center", "Free tools to plan and review every trade
     <p style="color:var(--muted);font-size:14px;margin:0">These tools are calculators for learning and planning only. They do not recommend any trade, and results depend on the numbers you enter.</p>
   </div>
 </section>'''
-page("tools.html", "Trading Tools Center | Stock Market Guru Ji", "Free position size, risk : reward, option P&L and compounding calculators plus a trading journal. No sign-up.", tools, "Trading Tools")
+page("tools.html", "Trading Tools Center | Stock Market Guru Ji", "Free position size, risk : reward and option P&L calculators for traders. No sign-up.", tools, "Trading Tools")
 
 # ---------------- FREE LEARNING ----------------
 def lesson(lid, n, title, sub, body):
