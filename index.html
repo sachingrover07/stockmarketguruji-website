@@ -108,7 +108,7 @@
   .steps div::before { content:"0" counter(s); display:block; font-size:14px; font-weight:700; color:var(--blue); margin-bottom:12px; }
   .steps h3 { margin:0 0 6px; font-size:17px; color:var(--navy); } .steps p { margin:0; color:var(--body); font-size:15px; }
 
-  .soc { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .soc { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
   @media (max-width:860px) { .soc { grid-template-columns:1fr 1fr; } }
   @media (max-width:520px) { .soc { grid-template-columns:1fr; } }
   .soc a { display:flex; align-items:center; gap:14px; padding:18px 20px; background:#fff; border:1px solid var(--line); border-radius:var(--r); text-decoration:none; transition:.15s; }
@@ -276,7 +276,7 @@
   <div class="wrap">
     <div class="sh c"><div class="kicker">How to start</div><h2>A simple path for new traders</h2></div>
     <div class="steps">
-      <div><h3>Join the community</h3><p>Follow our free daily learning posts on Telegram, YouTube and Instagram.</p></div>
+      <div><h3>Join the community</h3><p>Follow our free daily learning videos and posts on YouTube and Instagram.</p></div>
       <div><h3>Build your foundation</h3><p>Work through the course modules one step at a time.</p></div>
       <div><h3>Practise on paper</h3><p>Paper-trade first and record every trade in the journal.</p></div>
       <div><h3>Start small</h3><p>Go live with small capital, fixed risk and your own written rules.</p></div>
@@ -333,7 +333,7 @@
       <p>Build your foundation, protect your capital and trade with a plan.</p>
       <div class="ctas" style="justify-content:center">
         <a class="btn primary" href="https://course.stockmarketguruji.co.in/">Explore the course</a>
-        <a class="btn ghost" href="https://t.me/stockmarketguruji07" target="_blank" rel="noopener">Join us on Telegram</a>
+        <a class="btn ghost" href="https://www.youtube.com/@stockmarketguruji07" target="_blank" rel="noopener">Watch on YouTube</a>
       </div>
     </div>
   </div>
@@ -353,7 +353,7 @@
       <div><a class="brand" href="#" aria-label="Stock Market Guru Ji home"><span class="lm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 9v11M12 6v12M18.4 3v10" stroke="#22c55e" stroke-width="1.4" stroke-linecap="round"/><rect x="3.9" y="12" width="3.4" height="6" rx=".9" fill="#22c55e"/><rect x="10.3" y="8.5" width="3.4" height="7.5" rx=".9" fill="#22c55e"/><rect x="16.7" y="5" width="3.4" height="6.5" rx=".9" fill="#22c55e"/></svg></span><span class="wm">STOCK MARKET <b>GURU JI</b></span></a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
       <div><h4>Learn</h4><a href="https://course.stockmarketguruji.co.in/">Course</a><a href="https://journal.stockmarketguruji.co.in/">Free tools</a><a href="#faq">FAQ</a></div>
       <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
-      <div><h4>Connect</h4><a href="policies.html#contact">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://t.me/stockmarketguruji07">Telegram</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
+      <div><h4>Connect</h4><a href="policies.html#contact">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
@@ -362,15 +362,12 @@
 <script>
 // Social links: [type, label, handle, url]
 const SOCIAL = [
-  ["tg", "Telegram · Hindi", "@stockmarketguruji07", "https://t.me/stockmarketguruji07"],
   ["yt", "YouTube · Hindi", "@stockmarketguruji07", "https://www.youtube.com/@stockmarketguruji07"],
   ["ig", "Instagram · Hindi", "@stockmarketguruji", "https://www.instagram.com/stockmarketguruji/"],
-  ["tg", "Telegram · Punjabi", "@sptraderpunjabi", "https://t.me/sptraderpunjabi"],
   ["yt", "YouTube · Punjabi", "@sptraderpunjabi", "https://www.youtube.com/@sptraderpunjabi"],
   ["ig", "Instagram · Punjabi", "@sptraderpunjabi", "https://www.instagram.com/sptraderpunjabi/"]
 ];
 const ICON = {
-  tg: '<path d="M21.5 4.3L2.9 11.5c-1.3.5-1.2 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.7.6.8 1.1.4l2.7-2.2 4.9 3.6c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.4-1.6zM9.3 14.2l8.4-5.3c.4-.2.7-.1.4.2l-6.9 6.3-.3 3z"/>',
   yt: '<path d="M9.5 8.5v7l6-3.5z"/>',
   ig: '<path d="M12 8.2a3.8 3.8 0 100 7.6 3.8 3.8 0 000-7.6zm0 6.2a2.4 2.4 0 110-4.8 2.4 2.4 0 010 4.8zM16.1 7a.9.9 0 100 1.8.9.9 0 000-1.8zM12 4c-2.2 0-2.5 0-3.3.1C6 4.2 4.2 6 4.1 8.7 4 9.5 4 9.8 4 12s0 2.5.1 3.3c.1 2.7 1.9 4.5 4.6 4.6.8.1 1.1.1 3.3.1s2.5 0 3.3-.1c2.7-.1 4.5-1.9 4.6-4.6.1-.8.1-1.1.1-3.3s0-2.5-.1-3.3C19.8 6 18 4.2 15.3 4.1 14.5 4 14.2 4 12 4zm0 1.4c2.1 0 2.4 0 3.2.1 2 .1 3.2 1.3 3.3 3.3.1.8.1 1.1.1 3.2s0 2.4-.1 3.2c-.1 2-1.3 3.2-3.3 3.3-.8.1-1.1.1-3.2.1s-2.4 0-3.2-.1c-2-.1-3.2-1.3-3.3-3.3-.1-.8-.1-1.1-.1-3.2s0-2.4.1-3.2c.1-2 1.3-3.2 3.3-3.3.8-.1 1.1-.1 3.2-.1z"/>'
 };
