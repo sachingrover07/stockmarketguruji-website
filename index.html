@@ -1,271 +1,336 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1219">
-<meta name="description" content="Stock Market Guru Ji: Hindi mein share market aur option trading ki education, free trading tools aur Telegram community.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
-<title>Stock Market Guru Ji | Share market seekho, Hindi mein</title>
+<meta name="theme-color" content="#0b2545">
+<meta name="description" content="Stock Market Guru Ji: stock market and options education, free trading tools and an active learning community. Education only, no investment advice.">
+<meta property="og:title" content="Stock Market Guru Ji | Learn to trade with discipline">
+<meta property="og:description" content="Options education, free trading tools and a learning community.">
+<meta property="og:url" content="https://stockmarketguruji.co.in/">
+<link rel="canonical" href="https://stockmarketguruji.co.in/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2545'/><path d='M7 22l6-6 4 4 8-9' fill='none' stroke='%2322c55e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<title>Stock Market Guru Ji | Learn to trade with discipline</title>
 <style>
-  :root { --bg:#0b1219; --bg2:#0f1720; --card:#16202b; --line:#243140; --text:#e8eef4; --muted:#8b9bab;
-          --accent:#2ea6ff; --green:#2fbf71; --red:#e5534b; --gold:#f5b942; --r:16px; }
+  :root {
+    --navy:#0b2545; --navy2:#13315c; --ink:#0f172a; --body:#475569; --muted:#64748b;
+    --bg:#ffffff; --soft:#f5f7fb; --line:#e2e8f0; --blue:#1d4ed8; --green:#16a34a; --green-soft:#dcfce7; --amber:#b45309;
+    --r:14px; --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+  }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; scroll-padding-top:70px; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  html { scroll-behavior:smooth; scroll-padding-top:76px; }
+  body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; -webkit-font-smoothing:antialiased; }
   a { color:inherit; }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 18px; }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
+  svg.i { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 
-  /* Nav */
-  nav { position:sticky; top:0; z-index:20; background:#0b1219e6; backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-  nav .wrap { display:flex; align-items:center; gap:18px; height:62px; }
-  .logo { display:flex; align-items:center; gap:9px; font-weight:800; font-size:17px; text-decoration:none; }
-  .logo i { font-style:normal; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(135deg,var(--accent),var(--green)); }
-  .links { display:flex; gap:22px; margin-left:auto; font-size:15px; }
-  .links a { text-decoration:none; color:var(--muted); } .links a:hover { color:var(--text); }
-  .navcta { padding:9px 16px; border-radius:10px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; font-size:14px; }
-  #menuBtn { display:none; margin-left:auto; background:none; border:1px solid var(--line); color:var(--text); border-radius:10px; padding:7px 11px; font-size:18px; cursor:pointer; }
-  @media (max-width:820px) {
-    .links { display:none; position:absolute; top:62px; left:0; right:0; flex-direction:column; gap:0; background:var(--bg2); border-bottom:1px solid var(--line); }
-    .links.open { display:flex; } .links a { padding:14px 18px; border-top:1px solid var(--line); }
-    #menuBtn { display:block; } .navcta { display:none; }
+  nav { position:sticky; top:0; z-index:30; background:rgba(255,255,255,.92); backdrop-filter:saturate(180%) blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; align-items:center; height:68px; gap:28px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; text-decoration:none; color:var(--navy); letter-spacing:-.2px; }
+  .brand .mk { width:34px; height:34px; border-radius:9px; background:var(--navy); display:grid; place-items:center; }
+  .brand .mk svg { width:20px; height:20px; stroke:#22c55e; stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .links { display:flex; gap:26px; margin-left:auto; font-size:15px; font-weight:500; }
+  .links a { text-decoration:none; color:var(--body); } .links a:hover { color:var(--navy); }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:10px; font-weight:600; font-size:15px; text-decoration:none; border:1px solid transparent; transition:.15s; }
+  .btn.primary { background:var(--navy); color:#fff; } .btn.primary:hover { background:var(--navy2); }
+  .btn.ghost { border-color:var(--line); color:var(--navy); background:#fff; } .btn.ghost:hover { border-color:#cbd5e1; }
+  .btn.sm { padding:9px 16px; font-size:14px; }
+  #menuBtn { display:none; margin-left:auto; background:none; border:1px solid var(--line); border-radius:9px; padding:8px; cursor:pointer; color:var(--navy); }
+  @media (max-width:860px) {
+    .links { display:none; position:absolute; top:68px; left:0; right:0; flex-direction:column; gap:0; background:#fff; border-bottom:1px solid var(--line); box-shadow:var(--shadow); }
+    .links.open { display:flex; } .links a { padding:15px 24px; border-top:1px solid var(--line); }
+    #menuBtn { display:block; } nav .navcta { display:none; }
   }
 
-  /* Hero */
-  .hero { padding:70px 0 56px; background:radial-gradient(ellipse 80% 70% at 70% 0%, #173556 0%, transparent 70%); }
-  .hero .wrap { display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center; }
-  @media (max-width:820px) { .hero .wrap { grid-template-columns:1fr; } .hero { padding-top:40px; } }
-  .pill { display:inline-block; font-size:13px; padding:5px 12px; border-radius:20px; background:var(--card); border:1px solid var(--line); color:var(--muted); }
-  h1 { font-size:clamp(32px,5.5vw,52px); line-height:1.15; margin:16px 0 14px; letter-spacing:-.5px; }
-  h1 em { font-style:normal; background:linear-gradient(90deg,var(--accent),var(--green)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .hero p { color:var(--muted); font-size:18px; margin:0 0 24px; max-width:520px; }
-  .btns { display:flex; gap:12px; flex-wrap:wrap; }
-  .btn { display:inline-block; padding:13px 22px; border-radius:12px; font-weight:700; text-decoration:none; font-size:16px; border:1px solid transparent; }
-  .btn.p { background:var(--green); color:#fff; } .btn.s { background:var(--card); border-color:var(--line); }
-  .trust { display:flex; gap:22px; margin-top:28px; flex-wrap:wrap; color:var(--muted); font-size:14px; }
-  .trust b { display:block; color:var(--text); font-size:20px; }
-  .mock { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:18px; box-shadow:0 30px 60px #0008; }
-  .mock .top { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:10px; }
-  .mock svg { width:100%; height:auto; display:block; }
-  .mock .row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
-  .mock .row div { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:8px; font-size:11px; color:var(--muted); }
-  .mock .row b { display:block; color:var(--text); font-size:15px; }
+  .hero { padding:84px 0 72px; background:linear-gradient(180deg,#f3f6fc 0%,#fff 100%); border-bottom:1px solid var(--line); }
+  .hero .wrap { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; }
+  @media (max-width:860px) { .hero .wrap { grid-template-columns:1fr; gap:40px; } .hero { padding:48px 0; } }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--green); background:var(--green-soft); padding:6px 12px; border-radius:999px; }
+  h1 { font-size:clamp(34px,5vw,54px); line-height:1.08; letter-spacing:-1.4px; margin:18px 0 18px; color:var(--navy); }
+  .hero p.lead { font-size:19px; color:var(--body); margin:0 0 30px; max-width:540px; }
+  .ctas { display:flex; gap:12px; flex-wrap:wrap; }
+  .points { display:flex; gap:22px; flex-wrap:wrap; margin-top:30px; font-size:14px; color:var(--muted); }
+  .points span { display:flex; align-items:center; gap:7px; }
+  .points svg { width:18px; height:18px; stroke:var(--green); }
 
-  section { padding:64px 0; }
-  section.alt { background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .head { text-align:center; max-width:620px; margin:0 auto 34px; }
-  .head small { color:var(--accent); font-weight:700; letter-spacing:1px; text-transform:uppercase; font-size:12px; }
-  h2 { font-size:clamp(24px,4vw,34px); margin:6px 0 8px; line-height:1.2; }
-  .head p { color:var(--muted); margin:0; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px; display:flex; flex-direction:column; }
-  .card .ic { font-size:28px; width:52px; height:52px; display:grid; place-items:center; border-radius:14px; background:var(--bg); border:1px solid var(--line); margin-bottom:14px; }
-  .card h3 { margin:0 0 6px; font-size:18px; }
-  .card p { margin:0 0 16px; color:var(--muted); font-size:15px; flex:1; }
-  .card .go { font-weight:600; color:var(--accent); text-decoration:none; }
-  .tag { font-size:11px; padding:3px 9px; border-radius:20px; font-weight:700; margin-left:6px; vertical-align:middle; }
-  .tag.f { background:#2fbf7122; color:var(--green); } .tag.p { background:#f5b94222; color:var(--gold); }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 20px 50px rgba(11,37,69,.12); padding:22px; }
+  .panel .ph { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); margin-bottom:6px; }
+  .panel .ph b { color:var(--ink); font-size:15px; }
+  .panel .big { font-size:30px; font-weight:700; color:var(--green); letter-spacing:-.5px; }
+  .panel svg.ch { width:100%; height:auto; display:block; margin:10px 0 14px; }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .kpis div { background:var(--soft); border-radius:10px; padding:10px 12px; font-size:12px; color:var(--muted); }
+  .kpis b { display:block; font-size:16px; color:var(--ink); }
+  .panel .note { font-size:11px; color:var(--muted); margin-top:12px; text-align:right; }
 
-  /* Course highlight */
-  .course { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; background:linear-gradient(135deg,#16314d,#16202b); border:1px solid var(--line); border-radius:24px; padding:34px; }
-  @media (max-width:820px) { .course { grid-template-columns:1fr; padding:24px; } }
-  .course ul { padding:0; margin:14px 0 20px; list-style:none; } .course li { margin-bottom:8px; }
-  .price { font-size:15px; color:var(--muted); margin-bottom:16px; } .price b { font-size:32px; color:var(--text); } .price s { margin-left:8px; }
-  .mods { display:grid; gap:8px; }
-  .mods div { background:#0b121999; border:1px solid var(--line); border-radius:12px; padding:11px 14px; display:flex; gap:12px; font-size:15px; }
-  .mods span { color:var(--accent); font-weight:700; }
+  section { padding:88px 0; }
+  section.soft { background:var(--soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .sh { max-width:640px; margin:0 0 44px; }
+  .sh.c { text-align:center; margin-left:auto; margin-right:auto; }
+  .kicker { font-size:13px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--blue); }
+  h2 { font-size:clamp(27px,3.6vw,38px); line-height:1.15; letter-spacing:-.8px; margin:10px 0 12px; color:var(--navy); }
+  .sh p { color:var(--body); font-size:17px; margin:0; }
 
-  /* Steps */
-  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; counter-reset:s; }
-  .steps div { position:relative; padding:22px 20px 20px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); }
-  .steps div::before { counter-increment:s; content:counter(s); position:absolute; top:-14px; left:20px; width:30px; height:30px; border-radius:50%; background:var(--accent); display:grid; place-items:center; font-weight:800; font-size:14px; }
-  .steps h3 { margin:6px 0 4px; font-size:16px; } .steps p { margin:0; color:var(--muted); font-size:14px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:860px) { .grid3 { grid-template-columns:1fr; } }
+  .card { background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:28px; box-shadow:var(--shadow); display:flex; flex-direction:column; }
+  .ico { width:46px; height:46px; border-radius:11px; display:grid; place-items:center; background:#eef2ff; color:var(--blue); margin-bottom:18px; }
+  .ico.g { background:var(--green-soft); color:var(--green); } .ico.a { background:#fef3c7; color:var(--amber); }
+  .card h3 { margin:0 0 8px; font-size:19px; color:var(--navy); letter-spacing:-.2px; }
+  .card p { margin:0 0 20px; color:var(--body); font-size:15.5px; flex:1; }
+  .more { font-weight:600; color:var(--blue); text-decoration:none; font-size:15px; } .more:hover { text-decoration:underline; }
+  .badge { font-size:11px; font-weight:700; letter-spacing:.5px; color:var(--green); background:var(--green-soft); padding:3px 8px; border-radius:6px; margin-left:8px; vertical-align:2px; }
 
-  /* Community */
-  .social { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:14px; }
-  .soc { display:flex; gap:14px; align-items:center; padding:18px; border-radius:var(--r); background:var(--card); border:1px solid var(--line); text-decoration:none; }
-  .soc .ic { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; font-size:24px; flex:none; }
-  .soc b { display:block; } .soc span { color:var(--muted); font-size:14px; }
+  .course { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+  @media (max-width:860px) { .course { grid-template-columns:1fr; gap:32px; } }
+  .ticks { list-style:none; padding:0; margin:22px 0 26px; display:grid; gap:12px; }
+  .ticks li { display:flex; gap:10px; color:var(--body); }
+  .ticks svg { flex:none; width:20px; height:20px; stroke:var(--green); margin-top:3px; }
+  .price { display:flex; align-items:baseline; gap:10px; margin-bottom:22px; }
+  .price b { font-size:38px; color:var(--navy); letter-spacing:-1px; } .price s { color:var(--muted); font-size:18px; } .price span { color:var(--muted); font-size:14px; }
+  .syl { background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); overflow:hidden; }
+  .syl .t { padding:16px 22px; font-weight:600; color:var(--navy); border-bottom:1px solid var(--line); display:flex; justify-content:space-between; }
+  .syl .t span { color:var(--muted); font-weight:500; font-size:14px; }
+  .syl ol { list-style:none; margin:0; padding:0; counter-reset:m; }
+  .syl li { counter-increment:m; display:flex; gap:14px; align-items:center; padding:13px 22px; border-bottom:1px solid var(--line); font-size:15px; color:var(--ink); }
+  .syl li:last-child { border-bottom:0; }
+  .syl li::before { content:counter(m,decimal-leading-zero); font-weight:700; font-size:13px; color:var(--blue); width:24px; }
 
-  /* About */
-  .about { display:grid; grid-template-columns:200px 1fr; gap:30px; align-items:center; }
-  @media (max-width:700px) { .about { grid-template-columns:1fr; text-align:center; } .about .ph { margin:0 auto; } }
-  .ph { width:200px; height:200px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--green)); display:grid; place-items:center; font-size:70px; border:4px solid var(--line); }
-  .about p { color:var(--muted); }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; counter-reset:s; }
+  @media (max-width:960px) { .steps { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { .steps { grid-template-columns:1fr; } }
+  .steps div { counter-increment:s; padding:26px; border-radius:var(--r); background:#fff; border:1px solid var(--line); }
+  .steps div::before { content:"0" counter(s); display:block; font-size:14px; font-weight:700; color:var(--blue); margin-bottom:12px; }
+  .steps h3 { margin:0 0 6px; font-size:17px; color:var(--navy); } .steps p { margin:0; color:var(--body); font-size:15px; }
 
-  .faq { max-width:760px; margin:0 auto; }
-  .faq details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; }
-  .faq summary { cursor:pointer; font-weight:600; } .faq p { color:var(--muted); margin:10px 0 0; }
+  .soc { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  @media (max-width:860px) { .soc { grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px) { .soc { grid-template-columns:1fr; } }
+  .soc a { display:flex; align-items:center; gap:14px; padding:18px 20px; background:#fff; border:1px solid var(--line); border-radius:var(--r); text-decoration:none; transition:.15s; }
+  .soc a:hover { border-color:#cbd5e1; box-shadow:var(--shadow); }
+  .soc .l { width:44px; height:44px; border-radius:11px; display:grid; place-items:center; flex:none; }
+  .soc .tg { background:#229ed9; } .soc .yt { background:#ff0000; } .soc .ig { background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af); }
+  .soc .l svg { width:22px; height:22px; fill:#fff; stroke:none; }
+  .soc b { display:block; color:var(--navy); font-size:15.5px; } .soc small { color:var(--muted); font-size:14px; }
 
-  .warn { background:#e5534b14; border:1px solid #e5534b55; border-radius:var(--r); padding:18px 20px; color:#f2b8b4; font-size:14px; }
-  .warn b { color:#fff; }
+  .about { display:grid; grid-template-columns:.8fr 1.2fr; gap:56px; align-items:center; }
+  @media (max-width:860px) { .about { grid-template-columns:1fr; } }
+  .about .img { aspect-ratio:4/3; border-radius:18px; background:linear-gradient(135deg,var(--navy),#1e40af); display:grid; place-items:center; }
+  .about .img svg { width:38%; stroke:#22c55e; stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  .about p { color:var(--body); font-size:16.5px; }
+  .vals { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:24px; }
+  @media (max-width:560px) { .vals { grid-template-columns:1fr; } }
+  .vals div { border-left:3px solid var(--green); padding:4px 0 4px 14px; }
+  .vals b { display:block; color:var(--navy); } .vals span { color:var(--muted); font-size:14px; }
 
-  footer { border-top:1px solid var(--line); padding:44px 0 30px; background:var(--bg2); font-size:14px; color:var(--muted); }
-  footer .cols { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:24px; }
-  @media (max-width:700px) { footer .cols { grid-template-columns:1fr 1fr; } }
-  footer h4 { color:var(--text); margin:0 0 10px; font-size:14px; }
-  footer a { display:block; text-decoration:none; margin-bottom:7px; } footer a:hover { color:var(--text); }
-  footer .copy { margin-top:30px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; }
+  .faq { max-width:820px; margin:0 auto; }
+  .faq details { border-bottom:1px solid var(--line); padding:20px 0; }
+  .faq summary { cursor:pointer; font-weight:600; font-size:17px; color:var(--navy); list-style:none; display:flex; justify-content:space-between; gap:16px; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; font-size:22px; line-height:1; color:var(--muted); }
+  .faq details[open] summary::after { content:"−"; }
+  .faq p { color:var(--body); margin:12px 0 0; }
+
+  .risk { border:1px solid #fde68a; background:#fffbeb; border-radius:var(--r); padding:22px 26px; color:#78350f; font-size:14.5px; display:flex; gap:14px; }
+  .risk svg { flex:none; stroke:#b45309; margin-top:2px; }
+
+  .cta { background:var(--navy); color:#fff; border-radius:20px; padding:56px 40px; text-align:center; }
+  .cta h2 { color:#fff; } .cta p { color:#cbd5e1; font-size:17px; margin:0 0 26px; }
+  .cta .btn.primary { background:#22c55e; color:#052e16; } .cta .btn.primary:hover { background:#16a34a; color:#fff; }
+  .cta .btn.ghost { background:transparent; color:#fff; border-color:#334e7a; }
+
+  footer { background:#08192f; color:#94a3b8; padding:64px 0 30px; font-size:14.5px; }
+  footer .cols { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:32px; }
+  @media (max-width:760px) { footer .cols { grid-template-columns:1fr 1fr; } }
+  footer .brand { color:#fff; margin-bottom:14px; }
+  footer h4 { color:#fff; font-size:14px; margin:0 0 14px; font-weight:600; }
+  footer a { display:block; text-decoration:none; margin-bottom:9px; } footer a:hover { color:#fff; }
+  footer .legal { border-top:1px solid #1e3352; margin-top:44px; padding-top:22px; font-size:12.5px; line-height:1.7; }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#"><i>📈</i>Stock Market Guru Ji</a>
+    <a class="brand" href="#"><span class="mk"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/></svg></span>Stock Market Guru Ji</a>
     <div class="links" id="links">
-      <a href="#course">Course</a><a href="#tools">Free Tools</a><a href="#community">Community</a><a href="#about">Hamare baare mein</a><a href="#faq">FAQ</a>
+      <a href="#tools">Tools</a><a href="#course">Course</a><a href="#community">Community</a><a href="#about">About</a><a href="#faq">FAQ</a>
     </div>
-    <a class="navcta" href="#course">Course join karo</a>
-    <button id="menuBtn" aria-label="Menu">☰</button>
+    <a class="btn primary sm navcta" href="#course">Explore the course</a>
+    <button id="menuBtn" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="pill">🇮🇳 Hindi mein · Shuruaat se · Risk ke saath</span>
-      <h1>Share market <em>samajh kar</em> trade karna seekho</h1>
-      <p>Option trading, chart padhna, risk management aur trading psychology: aasaan Hindi mein. Saath mein free tools jo aapki har trade ka hisaab rakhein.</p>
-      <div class="btns">
-        <a class="btn p" href="#course">📘 Course dekho</a>
-        <a class="btn s" href="#tools">🧮 Free tools</a>
+      <span class="eyebrow"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>Education first. No tips, no shortcuts.</span>
+      <h1>Learn to trade the markets with discipline</h1>
+      <p class="lead">Practical education on options, price action, risk management and trading psychology, plus free tools to plan every trade and track your progress.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#course">Explore the course</a>
+        <a class="btn ghost" href="#tools">Try the free tools</a>
       </div>
-      <div class="trust">
-        <div><b data-k="members">10,000+</b>Telegram members</div>
-        <div><b>8</b>Course modules</div>
-        <div><b>100%</b>Hindi</div>
+      <div class="points">
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Beginner friendly</span>
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Risk-first approach</span>
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Hindi &amp; Punjabi community</span>
       </div>
     </div>
-    <div class="mock" aria-hidden="true">
-      <div class="top"><span>📒 Trading Journal</span><span>Is mahine</span></div>
-      <svg viewBox="0 0 300 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fbf71" stop-opacity=".35"/><stop offset="1" stop-color="#2fbf71" stop-opacity="0"/></linearGradient></defs>
-        <path d="M0 100 L30 92 L60 96 L90 78 L120 82 L150 60 L180 66 L210 44 L240 50 L270 28 L300 20 L300 120 L0 120Z" fill="url(#gg)"/>
-        <path d="M0 100 L30 92 L60 96 L90 78 L120 82 L150 60 L180 66 L210 44 L240 50 L270 28 L300 20" fill="none" stroke="#2fbf71" stroke-width="3" stroke-linejoin="round"/></svg>
-      <div class="row"><div>Win rate<b>58%</b></div><div>Risk : Reward<b>1 : 2</b></div><div>Max risk<b>1%</b></div></div>
-      <div style="font-size:11px;color:var(--muted);margin-top:8px">Sirf namoona screen</div>
+    <div class="panel" aria-hidden="true">
+      <div class="ph"><b>Trading Journal</b><span>This month</span></div>
+      <div class="big">+12.4R</div>
+      <svg class="ch" viewBox="0 0 320 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a34a" stop-opacity=".22"/><stop offset="1" stop-color="#16a34a" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 100 L32 94 L64 98 L96 80 L128 84 L160 62 L192 68 L224 46 L256 52 L288 30 L320 22 L320 120 L0 120Z" fill="url(#gg)"/>
+        <path d="M0 100 L32 94 L64 98 L96 80 L128 84 L160 62 L192 68 L224 46 L256 52 L288 30 L320 22" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      <div class="kpis"><div>Win rate<b>54%</b></div><div>Avg R:R<b>1 : 2.1</b></div><div>Risk / trade<b>1%</b></div></div>
+      <div class="note">Illustrative sample, not real results</div>
     </div>
   </div>
 </header>
 
 <section id="tools">
   <div class="wrap">
-    <div class="head"><small>Free tools</small><h2>Har trader ke kaam ke tools</h2><p>Bilkul free. Aapka data sirf aapke phone mein rehta hai.</p></div>
-    <div class="grid">
-      <div class="card"><div class="ic">📒</div><h3>Trading Journal <span class="tag f">FREE</span></h3><p>Har trade likho. P&L, win rate, equity curve aur aapki galtiyan apne aap dikhengi.</p><a class="go" data-k="journal" href="https://journal.stockmarketguruji.co.in/">Kholo →</a></div>
-      <div class="card"><div class="ic">🎯</div><h3>Position Size Calculator <span class="tag f">FREE</span></h3><p>Capital aur SL daalo, pata chalega kitne lot lene chahiye taaki ek trade mein 1–2% se zyada risk na ho.</p><a class="go" data-k="journal" href="https://journal.stockmarketguruji.co.in/">Kholo →</a></div>
-      <div class="card"><div class="ic">⚖️</div><h3>Risk : Reward & Option P&L <span class="tag f">FREE</span></h3><p>Trade lene se pehle dekho ki target aur SL par kitna faayda ya nuksaan hoga.</p><a class="go" data-k="journal" href="https://journal.stockmarketguruji.co.in/">Kholo →</a></div>
+    <div class="sh"><div class="kicker">Free tools</div><h2>Plan every trade before you take it</h2><p>Free, no sign-up. Your data stays on your own device.</p></div>
+    <div class="grid3">
+      <div class="card"><div class="ico g"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg></div><h3>Trading Journal <span class="badge">FREE</span></h3><p>Log every trade and see your P&amp;L, win rate, equity curve and the mistakes that cost you the most.</p><a class="more" href="https://journal.stockmarketguruji.co.in/">Open the journal →</a></div>
+      <div class="card"><div class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><h3>Position Size Calculator <span class="badge">FREE</span></h3><p>Enter your capital and stop loss to find the right quantity, so no single trade risks more than you planned.</p><a class="more" href="https://journal.stockmarketguruji.co.in/">Open the calculator →</a></div>
+      <div class="card"><div class="ico a"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 006 0zM17 7l-3 7a3 3 0 006 0z"/></svg></div><h3>Risk : Reward &amp; Option P&amp;L <span class="badge">FREE</span></h3><p>See exactly what you stand to gain or lose at your target and stop before you enter a trade.</p><a class="more" href="https://journal.stockmarketguruji.co.in/">Open the calculator →</a></div>
     </div>
   </div>
 </section>
 
-<section id="course" class="alt">
-  <div class="wrap">
-    <div class="course">
-      <div>
-        <span class="pill">📘 Online course</span>
-        <h2>Option Trading ki Pakki Neev</h2>
-        <ul>
-          <li>✅ Recorded Hindi video lessons</li>
-          <li>✅ PDF notes aur chart cheat sheet</li>
-          <li>✅ Har module ke baad quiz</li>
-          <li>✅ Students ka doubt group</li>
-          <li>✅ Lifetime access</li>
-        </ul>
-        <div class="price">Sirf <b>₹499</b><s>₹999</s></div>
-        <div class="btns"><a class="btn p" data-k="course" href="https://course.stockmarketguruji.co.in/">Poori jaankari aur join →</a></div>
-      </div>
-      <div class="mods">
-        <div><span>01</span>Share market aur F&O ki shuruaat</div>
-        <div><span>02</span>Call (CE) aur Put (PE)</div>
-        <div><span>03</span>Option Greeks aasaan Hindi mein</div>
-        <div><span>04</span>Chart padhna</div>
-        <div><span>05</span>Option chain aur OI</div>
-        <div><span>06</span>Risk management</div>
-        <div><span>07</span>Trading psychology</div>
-        <div><span>08</span>Apna trading plan aur journal</div>
-      </div>
+<section id="course" class="soft">
+  <div class="wrap course">
+    <div>
+      <div class="kicker">Online course</div>
+      <h2>Options Trading Foundations</h2>
+      <p style="color:var(--body);font-size:17px;margin:0">A structured, self-paced course that takes you from the basics of options to building your own rule-based trading plan.</p>
+      <ul class="ticks">
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Recorded video lessons in simple Hindi</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>PDF notes and a chart-pattern cheat sheet</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>A short quiz after every module</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Private student group for doubts</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Lifetime access, including future updates</li>
+      </ul>
+      <div class="price"><b>₹499</b><s>₹999</s><span>one-time fee</span></div>
+      <a class="btn primary" href="https://course.stockmarketguruji.co.in/">View course details →</a>
+    </div>
+    <div class="syl">
+      <div class="t">Curriculum <span>8 modules · ~9 hours</span></div>
+      <ol>
+        <li>Stock market &amp; F&amp;O fundamentals</li>
+        <li>Call and put options in depth</li>
+        <li>Option Greeks made simple</li>
+        <li>Reading price charts</li>
+        <li>Option chain &amp; open interest</li>
+        <li>Risk management</li>
+        <li>Trading psychology</li>
+        <li>Building your trading plan &amp; journal</li>
+      </ol>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="head"><small>Kaise shuru karein</small><h2>4 aasaan kadam</h2></div>
+    <div class="sh c"><div class="kicker">How to start</div><h2>A simple path for new traders</h2></div>
     <div class="steps">
-      <div><h3>Community join karo</h3><p>Telegram aur YouTube par free seekhne wali posts dekho.</p></div>
-      <div><h3>Basics pakke karo</h3><p>Course ke modules ek-ek karke poore karo.</p></div>
-      <div><h3>Paper trading</h3><p>Pehle bina paise ke practice, Journal mein sab likho.</p></div>
-      <div><h3>Chhote se shuru</h3><p>Chhote capital aur pakke SL ke saath, apne niyam se.</p></div>
+      <div><h3>Join the community</h3><p>Follow our free daily learning posts on Telegram, YouTube and Instagram.</p></div>
+      <div><h3>Build your foundation</h3><p>Work through the course modules one step at a time.</p></div>
+      <div><h3>Practise on paper</h3><p>Paper-trade first and record every trade in the journal.</p></div>
+      <div><h3>Start small</h3><p>Go live with small capital, fixed risk and your own written rules.</p></div>
     </div>
   </div>
 </section>
 
-<section id="community" class="alt">
+<section id="community" class="soft">
   <div class="wrap">
-    <div class="head"><small>Community</small><h2>Hamare saath judo</h2><p>Roz market ki padhai, charts aur concepts: free.</p></div>
-    <div class="social">
-      <a class="soc" data-k="tg1" href="https://t.me/stockmarketguruji07" target="_blank" rel="noopener"><div class="ic" style="background:#2ea6ff22">✈️</div><div><b>Telegram (Hindi)</b><span>@stockmarketguruji07</span></div></a>
-      <a class="soc" data-k="tg2" href="https://t.me/sptraderpunjabi" target="_blank" rel="noopener"><div class="ic" style="background:#2ea6ff22">✈️</div><div><b>Telegram (Punjabi)</b><span>@sptraderpunjabi</span></div></a>
-      <a class="soc" href="https://www.youtube.com/@stockmarketguruji07" target="_blank" rel="noopener"><div class="ic" style="background:#e5534b22">▶️</div><div><b>YouTube (Hindi)</b><span>@stockmarketguruji07</span></div></a>
-      <a class="soc" href="https://www.youtube.com/@sptraderpunjabi" target="_blank" rel="noopener"><div class="ic" style="background:#e5534b22">▶️</div><div><b>YouTube (Punjabi)</b><span>@sptraderpunjabi</span></div></a>
-      <a class="soc" href="https://www.instagram.com/stockmarketguruji/" target="_blank" rel="noopener"><div class="ic" style="background:#c13ab722">📸</div><div><b>Instagram (Hindi)</b><span>@stockmarketguruji</span></div></a>
-      <a class="soc" href="https://www.instagram.com/sptraderpunjabi/" target="_blank" rel="noopener"><div class="ic" style="background:#c13ab722">📸</div><div><b>Instagram (Punjabi)</b><span>@sptraderpunjabi</span></div></a>
-    </div>
+    <div class="sh c"><div class="kicker">Community</div><h2>Learn with us every day</h2><p>Free concepts, chart studies and market education in Hindi and Punjabi.</p></div>
+    <div class="soc" id="soc"></div>
   </div>
 </section>
 
 <section id="about">
   <div class="wrap about">
-    <div class="ph">📈</div>
+    <div class="img" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg></div>
     <div>
-      <small style="color:var(--accent);font-weight:700;letter-spacing:1px;font-size:12px">HAMARE BAARE MEIN</small>
-      <h2>Stock Market Guru Ji</h2>
-      <p>Hamara maqsad hai ki aam log share market ko jua nahi, ek skill ki tarah seekhein. Hum Hindi aur Punjabi mein aasaan bhasha mein concepts, chart reading aur risk management sikhate hain, taaki aap kisi ke bharose nahi, khud samajh kar faisla le sako.</p>
-      <p>Yahan aapka naam, experience aur kahani aayegi.</p>
+      <div class="kicker">About us</div>
+      <h2>Trading is a skill. We teach it that way.</h2>
+      <p>Stock Market Guru Ji helps everyday investors understand the market instead of gambling on it. We explain options, chart reading and risk management in plain language, so you can make your own informed decisions rather than depending on someone else's calls.</p>
+      <div class="vals">
+        <div><b>Clarity</b><span>Simple language, no jargon</span></div>
+        <div><b>Discipline</b><span>Rules and risk come first</span></div>
+        <div><b>Honesty</b><span>No guaranteed-profit claims</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="faq" class="alt">
+<section id="faq" class="soft">
   <div class="wrap">
-    <div class="head"><small>FAQ</small><h2>Aksar pooche jaane wale sawaal</h2></div>
+    <div class="sh c"><div class="kicker">FAQ</div><h2>Frequently asked questions</h2></div>
     <div class="faq">
-      <details><summary>Kya aap stock tips ya calls dete ho?</summary><p>Paid service mein nahi. Hamara course aur tools sirf education ke liye hain. Hum kisi stock ko kharidne ya bechne ki salah nahi dete.</p></details>
-      <details><summary>Bilkul naya hoon, kya main seekh sakta hoon?</summary><p>Haan. Course bilkul shuru se hai. Pehle free tools aur Telegram par concepts dekho, phir course.</p></details>
-      <details><summary>Free tools sach mein free hain?</summary><p>Haan. Koi login nahi, koi fee nahi. Data sirf aapke phone mein save hota hai.</p></details>
-      <details><summary>Payment ke baad course kaise milega?</summary><p>Payment ke baad 24 ghante ke andar course ka link aur group invite mil jaata hai.</p></details>
-      <details><summary>Refund milta hai?</summary><p>Haan, 7 din ke andar, niyam <a href="policies.html#refund" style="color:var(--accent)">Refund Policy</a> mein.</p></details>
+      <details><summary>Do you provide stock tips or trading calls?</summary><p>No. Our course and tools are for education only. We do not recommend buying or selling any security.</p></details>
+      <details><summary>I am a complete beginner. Is this for me?</summary><p>Yes. The course starts from the very basics. You can begin with the free tools and our community posts, then move to the course.</p></details>
+      <details><summary>Are the tools really free?</summary><p>Yes. There is no sign-up and no fee. Your data is saved only on your own device.</p></details>
+      <details><summary>What language is the course in?</summary><p>The lessons are in simple Hindi with English trading terms.</p></details>
+      <details><summary>How do I get access after paying?</summary><p>You will receive your course link and student group invite within 24 hours of payment.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Yes, within 7 days under the conditions in our <a href="policies.html#refund" style="color:var(--blue)">Refund Policy</a>.</p></details>
     </div>
   </div>
 </section>
 
-<section>
+<section style="padding-bottom:40px">
   <div class="wrap">
-    <div class="warn"><b>⚠️ Zaroori:</b> Hum SEBI registered investment adviser ya research analyst nahi hain. Is website par sab kuch sirf shiksha ke liye hai, kisi bhi security ko kharidne ya bechne ki salah nahi. Trading mein paisa doob sakta hai; SEBI ki study ke mutabik F&O mein 10 mein se lagbhag 9 retail traders ko nuksaan hota hai. Nivesh se pehle apne registered adviser se salah lein.</div>
+    <div class="cta">
+      <h2>Start learning the right way</h2>
+      <p>Build your foundation, protect your capital and trade with a plan.</p>
+      <div class="ctas" style="justify-content:center">
+        <a class="btn primary" href="https://course.stockmarketguruji.co.in/">Explore the course</a>
+        <a class="btn ghost" href="https://t.me/stockmarketguruji07" target="_blank" rel="noopener">Join us on Telegram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px;padding-bottom:64px">
+  <div class="wrap">
+    <div class="risk"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
+      <div><b>Risk disclosure.</b> Stock Market Guru Ji is not registered with SEBI as an investment adviser or research analyst. All content on this website and our channels is for educational purposes only and is not a recommendation to buy, sell or hold any security. Trading in securities and derivatives involves substantial risk of loss; according to a SEBI study, about 9 out of 10 individual traders in equity F&amp;O incurred net losses. Please consult a SEBI-registered adviser before investing.</div>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><a class="logo" href="#" style="margin-bottom:10px"><i>📈</i>Stock Market Guru Ji</a>Share market education, Hindi mein.</div>
-      <div><h4>Seekho</h4><a href="#course">Course</a><a href="#tools">Free tools</a><a href="#faq">FAQ</a></div>
-      <div><h4>Niyam</h4><a href="policies.html#terms">Terms</a><a href="policies.html#privacy">Privacy</a><a href="policies.html#refund">Refund</a><a href="policies.html#disclaimer">Disclaimer</a></div>
-      <div><h4>Sampark</h4><a href="policies.html#contact">Contact</a><a href="https://t.me/stockmarketguruji07">Telegram</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
+      <div><a class="brand" href="#"><span class="mk"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/></svg></span>Stock Market Guru Ji</a>Stock market education for everyday traders.</div>
+      <div><h4>Learn</h4><a href="https://course.stockmarketguruji.co.in/">Course</a><a href="https://journal.stockmarketguruji.co.in/">Free tools</a><a href="#faq">FAQ</a></div>
+      <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
+      <div><h4>Connect</h4><a href="policies.html#contact">Contact us</a><a href="https://t.me/stockmarketguruji07">Telegram</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
-    <div class="copy">© <span id="yr"></span> Stock Market Guru Ji · Sirf education · Koi investment advice nahi</div>
+    <div class="legal">© <span id="yr"></span> Stock Market Guru Ji. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
 
 <script>
-// ============ Yahan apne link daalo ============
-const LINKS = {
-  members: ""        // Telegram members ka sahi number, jaise "12,000+" (khaali = nahi dikhega)
+// Social links: [type, label, handle, url]
+const SOCIAL = [
+  ["tg", "Telegram · Hindi", "@stockmarketguruji07", "https://t.me/stockmarketguruji07"],
+  ["yt", "YouTube · Hindi", "@stockmarketguruji07", "https://www.youtube.com/@stockmarketguruji07"],
+  ["ig", "Instagram · Hindi", "@stockmarketguruji", "https://www.instagram.com/stockmarketguruji/"],
+  ["tg", "Telegram · Punjabi", "@sptraderpunjabi", "https://t.me/sptraderpunjabi"],
+  ["yt", "YouTube · Punjabi", "@sptraderpunjabi", "https://www.youtube.com/@sptraderpunjabi"],
+  ["ig", "Instagram · Punjabi", "@sptraderpunjabi", "https://www.instagram.com/sptraderpunjabi/"]
+];
+const ICON = {
+  tg: '<path d="M21.5 4.3L2.9 11.5c-1.3.5-1.2 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.7.6.8 1.1.4l2.7-2.2 4.9 3.6c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.4-1.6zM9.3 14.2l8.4-5.3c.4-.2.7-.1.4.2l-6.9 6.3-.3 3z"/>',
+  yt: '<path d="M9.5 8.5v7l6-3.5z"/>',
+  ig: '<path d="M12 8.2a3.8 3.8 0 100 7.6 3.8 3.8 0 000-7.6zm0 6.2a2.4 2.4 0 110-4.8 2.4 2.4 0 010 4.8zM16.1 7a.9.9 0 100 1.8.9.9 0 000-1.8zM12 4c-2.2 0-2.5 0-3.3.1C6 4.2 4.2 6 4.1 8.7 4 9.5 4 9.8 4 12s0 2.5.1 3.3c.1 2.7 1.9 4.5 4.6 4.6.8.1 1.1.1 3.3.1s2.5 0 3.3-.1c2.7-.1 4.5-1.9 4.6-4.6.1-.8.1-1.1.1-3.3s0-2.5-.1-3.3C19.8 6 18 4.2 15.3 4.1 14.5 4 14.2 4 12 4zm0 1.4c2.1 0 2.4 0 3.2.1 2 .1 3.2 1.3 3.3 3.3.1.8.1 1.1.1 3.2s0 2.4-.1 3.2c-.1 2-1.3 3.2-3.3 3.3-.8.1-1.1.1-3.2.1s-2.4 0-3.2-.1c-2-.1-3.2-1.3-3.3-3.3-.1-.8-.1-1.1-.1-3.2s0-2.4.1-3.2c.1-2 1.3-3.2 3.3-3.3.8-.1 1.1-.1 3.2-.1z"/>'
 };
-// ==============================================
-const mem = document.querySelector('[data-k="members"]');
-if (LINKS.members) mem.textContent = LINKS.members; else mem.parentElement.remove();
+document.getElementById("soc").innerHTML = SOCIAL.map(([t, l, h, u]) =>
+  `<a href="${u}" target="_blank" rel="noopener"><span class="l ${t}"><svg viewBox="0 0 24 24">${ICON[t]}</svg></span><div><b>${l}</b><small>${h}</small></div></a>`).join("");
 document.getElementById("yr").textContent = new Date().getFullYear();
 const links = document.getElementById("links");
 document.getElementById("menuBtn").onclick = () => links.classList.toggle("open");
