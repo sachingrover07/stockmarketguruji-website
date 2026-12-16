@@ -76,6 +76,19 @@ Always `git pull --rebase --autostash` before committing. Another Claude session
   If added, the site must say that we earn a commission.
 - No admin panel; edits are done through Claude or GitHub.
 
+## Contact form → Telegram
+- `assets/site.js` posts the contact form to the Cloudflare Worker `https://smg-inbox.stockmarketguruji.workers.dev` (const INBOX).
+- Worker code: `_build/telegram-inbox-worker.js` (paste into the Cloudflare editor to update). Secrets `BOT_TOKEN` (new "SMG Inbox" bot, not the channel bot) and `CHAT_ID` live only in Cloudflare.
+- Spam guards: allowed origins only, hidden honeypot field `website`, 5 messages per IP per hour, max 3 links. If the Worker fails, the form falls back to a mailto.
+
+## Journal Premium (access codes)
+- Journal is ₹49/month. Calculators stay free. Lock screen in the app; website page `journal.html`.
+- Codes are listed as SHA-256 hashes + last valid date in `trading-journal/codes.txt` (public file: no names/phones).
+- Owner makes codes at `journal.stockmarketguruji.co.in/admin.html`, then pastes the line into codes.txt on GitHub.
+- Renew = change the date on the line; switch off = delete the line. The app re-checks the list when online.
+- The owner has a lifetime code (given in chat, not stored anywhere in the repos).
+- Open: UPI ID on the journal page (owner to decide), refund rule for the journal subscription.
+
 ## Local preview
 `.claude/launch.json` in the parent folder (one level above the repos):
 post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http.server <port> --directory <folder>`.
