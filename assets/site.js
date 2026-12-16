@@ -67,7 +67,7 @@ document.querySelectorAll("[data-social]").forEach(el => {
 const cf = document.getElementById("contactForm");
 // Messages go to the owner's Telegram through a small Cloudflare Worker (the bot token stays there,
 // never in this public file). Until INBOX is set, or if it fails, the visitor's email app opens instead.
-const INBOX = "";
+const INBOX = "https://smg-inbox.stockmarketguruji.workers.dev";
 const cfMail = f => mail(f.get("topic") + ": " + (f.get("name") || "Website enquiry"),
   f.get("message") + "\n\nName: " + f.get("name") + (f.get("email") ? "\nEmail: " + f.get("email") : "") + (f.get("phone") ? "\nPhone: " + f.get("phone") : ""));
 if (cf && INBOX) { const n = document.getElementById("cfNote"); if (n) n.textContent = "Your message comes straight to our team. We usually reply within 48 hours."; }
