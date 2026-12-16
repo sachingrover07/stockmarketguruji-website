@@ -53,7 +53,7 @@ def page(fname, title, desc, body, active):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <title>{title}</title>
 </head>
 <body>
@@ -78,7 +78,7 @@ def page(fname, title, desc, body, active):
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=8"></script>
+<script src="assets/site.js?v=9"></script>
 </body>
 </html>
 '''
@@ -306,7 +306,6 @@ sip = phead("SIP Calculator", "SIP, Lump Sum &amp; Step-up SIP calculator", "See
 page("sip.html", "SIP, Lump Sum & Step-up SIP Calculator | Stock Market Guru Ji", "Free SIP, lump sum and step-up SIP calculator with sliders, chart and year-by-year growth. Illustration only, not investment advice.", sip, "SIP Calculator")
 
 # ---------------- TRADING JOURNAL (PREMIUM) ----------------
-JMAIL = "mailto:infocmstech24@gmail.com?subject=Trading%20Journal%20access%20(%E2%82%B949%2Fmonth)&body=Hi%2C%20I%20want%20Trading%20Journal%20Premium%20access.%0A%0AName%3A%20%0APlan%3A%201%20month%20(%E2%82%B949)%0A"
 journal = phead("Trading Journal · Premium", "Your trading journal, on your phone", "Log every trade and learn from your own numbers: P&amp;L, win rate, equity curve, calendar and the mistakes that cost you the most.", "Trading Journal") + f"""
 <section>
   <div class="wrap">
@@ -326,7 +325,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
         <div class="kicker">Premium</div>
         <div class="price"><b>₹49</b> <span>/ month</span></div>
         <p>Full Trading Journal with all reports. The calculators stay free for everyone.</p>
-        <a class="btn go" href="{JMAIL}">Get access</a>
+        <a class="btn go" href="#get">Get access</a>
         <a class="btn ghost" href="{J}#add" style="margin-top:10px">I have a code: open the journal</a>
       </div>
     </div>
@@ -336,10 +335,25 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
   <div class="wrap">
     <div class="sh"><div class="kicker">How it works</div><h2>Three simple steps</h2></div>
     <div class="grid3">
-      <div class="card"><div class="ico">1</div><h3>Email us</h3><p>Tap <b>Get access</b> and send the email. We reply with the payment details.</p></div>
-      <div class="card"><div class="ico g">2</div><h3>Pay ₹49</h3><p>Pay by UPI and reply with the payment screenshot or transaction ID.</p></div>
+      <div class="card"><div class="ico">1</div><h3>Request access</h3><p>Fill in the short form below. We reply on your email or WhatsApp with the payment details.</p></div>
+      <div class="card"><div class="ico g">2</div><h3>Pay ₹49</h3><p>Pay by UPI and send us the payment screenshot or the transaction (UTR) number.</p></div>
       <div class="card"><div class="ico a">3</div><h3>Unlock</h3><p>We send your access code. Open the journal, tap <b>Trading Journal</b>, enter the code and start.</p></div>
     </div>
+  </div>
+
+  <div class="wrap" id="get" style="max-width:620px;margin-top:40px;scroll-margin-top:90px">
+    <form class="form card" id="accessForm" data-inbox data-topic="Trading Journal access (₹49/month)">
+      <h3 style="margin:0;color:var(--navy)">Request Trading Journal access</h3>
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" placeholder="we send the code here"></label>
+      <label>WhatsApp / phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>Plan<select name="plan"><option>1 month · ₹49</option><option>3 months · ₹147</option><option>6 months · ₹294</option><option>12 months · ₹588</option></select></label>
+      <label>Anything else? (optional)<textarea name="message" rows="3" placeholder="For example: renewing my code"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn go" type="submit" style="justify-content:center;cursor:pointer">Request access</button>
+      <p class="cf-status" role="status"></p>
+      <small>We reply within 24 hours with the payment details. Your code is sent after payment.</small>
+    </form>
   </div>
 </section>
 <section>
@@ -486,7 +500,7 @@ contact = phead("Contact", "We'd love to hear from you", "Questions about a cour
       </div>
       <p style="color:var(--muted);font-size:14px;margin-top:24px">{I["shield"].replace('class="i"','class="i" style="width:16px;height:16px;vertical-align:-3px;stroke:var(--green)"')} We will never ask for your password, OTP or trading account access.</p>
     </div>
-    <form class="form card" id="contactForm">
+    <form class="form card" id="contactForm" data-inbox>
       <h3 style="margin:0;color:var(--navy)">Send a message</h3>
       <label>Your name<input name="name" required autocomplete="name"></label>
       <label>Your email<input name="email" type="email" autocomplete="email" placeholder="so we can reply"></label>
@@ -495,7 +509,7 @@ contact = phead("Contact", "We'd love to hear from you", "Questions about a cour
       <label>Topic<select name="topic"><option>Course question</option><option>Course waitlist</option><option>Trading tools</option><option>Business enquiry</option><option>Other</option></select></label>
       <label>Message<textarea name="message" rows="5" required></textarea></label>
       <button class="btn primary" type="submit" style="justify-content:center;cursor:pointer">Send message</button>
-      <p class="cf-status" id="cfStatus" role="status"></p>
+      <p class="cf-status" role="status"></p>
       <small id="cfNote">This opens your email app with your message ready to send.</small>
     </form>
   </div>

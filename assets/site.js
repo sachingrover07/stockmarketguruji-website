@@ -64,32 +64,40 @@ document.querySelectorAll("[data-social]").forEach(el => {
 });
 
 // Contact form: opens the visitor's email app with the message filled in
-const cf = document.getElementById("contactForm");
-// Messages go to the owner's Telegram through a small Cloudflare Worker (the bot token stays there,
-// never in this public file). Until INBOX is set, or if it fails, the visitor's email app opens instead.
+// Forms marked data-inbox (contact form, journal access request) go to the owner's Telegram through a
+// small Cloudflare Worker (the bot token stays there, never in this public file). If that fails, the
+// visitor's email app opens instead so no message is lost.
 const INBOX = "https://smg-inbox.stockmarketguruji.workers.dev";
-const cfMail = f => mail(f.get("topic") + ": " + (f.get("name") || "Website enquiry"),
-  f.get("message") + "\n\nName: " + f.get("name") + (f.get("email") ? "\nEmail: " + f.get("email") : "") + (f.get("phone") ? "\nPhone: " + f.get("phone") : ""));
-if (cf && INBOX) { const n = document.getElementById("cfNote"); if (n) n.textContent = "Your message comes straight to our team. We usually reply within 48 hours."; }
-if (cf) cf.addEventListener("submit", async e => {
-  e.preventDefault();
-  const f = new FormData(cf), st = document.getElementById("cfStatus"), btn = cf.querySelector("button[type=submit]");
-  const say = (t, ok) => { st.textContent = t; st.className = "cf-status " + (ok ? "ok" : "bad"); };
-  if (!f.get("email") && !f.get("phone")) return say("Please add your email or phone so we can reply.", false);
-  if (!INBOX) { location.href = cfMail(f); return; }
-  btn.disabled = true; say("Sending…", true);
-  try {
-    const res = await fetch(INBOX, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...Object.fromEntries(f), page: location.pathname }) });
-    const out = await res.json().catch(() => ({}));
-    if (res.ok && out.ok) { cf.reset(); say("✓ Message sent. We will reply soon.", true); }
-    else if (out.error === "slow") say("You have sent several messages. Please try again in an hour.", false);
-    else if (out.error === "email") say("Please check your email address.", false);
-    else throw new Error(out.error || res.status);
-  } catch {
-    say("Could not send right now. Opening your email app instead…", false);
-    setTimeout(() => location.href = cfMail(f), 1200);
-  } finally { btn.disabled = false; }
+const asText = (form, f) => {
+  const extra = [...f.entries()].filter(([k, v]) => v && !["name", "email", "phone", "topic", "message", "website"].includes(k));
+  return [...extra.map(([k, v]) => k[0].toUpperCase() + k.slice(1) + ": " + v), f.get("message") || ""].filter(Boolean).join("\n");
+};
+document.querySelectorAll("form[data-inbox]").forEach(form => {
+  const note = document.getElementById("cfNote");
+  if (note && form.contains(note)) note.textContent = "Your message comes straight to our team. We usually reply within 48 hours.";
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = new FormData(form), st = form.querySelector(".cf-status"), btn = form.querySelector("button[type=submit]");
+    const topic = form.dataset.topic || f.get("topic") || "Website enquiry", message = asText(form, f);
+    const say = (t, ok) => { st.textContent = t; st.className = "cf-status " + (ok ? "ok" : "bad"); };
+    const fallback = () => location.href = mail(topic + ": " + (f.get("name") || ""),
+      message + "\n\nName: " + f.get("name") + (f.get("email") ? "\nEmail: " + f.get("email") : "") + (f.get("phone") ? "\nPhone: " + f.get("phone") : ""));
+    if (!f.get("email") && !f.get("phone")) return say("Please add your email or phone so we can reply.", false);
+    btn.disabled = true; say("Sending…", true);
+    try {
+      const res = await fetch(INBOX, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: f.get("name"), email: f.get("email"), phone: f.get("phone"), website: f.get("website"),
+          topic, message: message || "(no message)", page: location.pathname }) });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) { form.reset(); say(form.dataset.topic ? "✓ Request sent. We will reply with the payment details soon." : "✓ Message sent. We will reply soon.", true); }
+      else if (out.error === "slow") say("You have sent several messages. Please try again in an hour.", false);
+      else if (out.error === "email") say("Please check your email address.", false);
+      else throw new Error(out.error || res.status);
+    } catch {
+      say("Could not send right now. Opening your email app instead…", false);
+      setTimeout(fallback, 1200);
+    } finally { btn.disabled = false; }
+  });
 });
 
 // Menu, footer year
