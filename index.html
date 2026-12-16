@@ -82,7 +82,7 @@
   .steps h3 { margin:6px 0 4px; font-size:16px; } .steps p { margin:0; color:var(--muted); font-size:14px; }
 
   /* Community */
-  .social { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .social { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:14px; }
   .soc { display:flex; gap:14px; align-items:center; padding:18px; border-radius:var(--r); background:var(--card); border:1px solid var(--line); text-decoration:none; }
   .soc .ic { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; font-size:24px; flex:none; }
   .soc b { display:block; } .soc span { color:var(--muted); font-size:14px; }
@@ -207,8 +207,10 @@
     <div class="social">
       <a class="soc" data-k="tg1" href="https://t.me/stockmarketguruji07" target="_blank" rel="noopener"><div class="ic" style="background:#2ea6ff22">✈️</div><div><b>Telegram (Hindi)</b><span>@stockmarketguruji07</span></div></a>
       <a class="soc" data-k="tg2" href="https://t.me/sptraderpunjabi" target="_blank" rel="noopener"><div class="ic" style="background:#2ea6ff22">✈️</div><div><b>Telegram (Punjabi)</b><span>@sptraderpunjabi</span></div></a>
-      <a class="soc" data-k="yt" href="#" target="_blank" rel="noopener"><div class="ic" style="background:#e5534b22">▶️</div><div><b>YouTube</b><span>Video lessons</span></div></a>
-      <a class="soc" data-k="ig" href="#" target="_blank" rel="noopener"><div class="ic" style="background:#c13ab722">📸</div><div><b>Instagram</b><span>Roz ki reels</span></div></a>
+      <a class="soc" href="https://www.youtube.com/@stockmarketguruji07" target="_blank" rel="noopener"><div class="ic" style="background:#e5534b22">▶️</div><div><b>YouTube (Hindi)</b><span>@stockmarketguruji07</span></div></a>
+      <a class="soc" href="https://www.youtube.com/@sptraderpunjabi" target="_blank" rel="noopener"><div class="ic" style="background:#e5534b22">▶️</div><div><b>YouTube (Punjabi)</b><span>@sptraderpunjabi</span></div></a>
+      <a class="soc" href="https://www.instagram.com/stockmarketguruji/" target="_blank" rel="noopener"><div class="ic" style="background:#c13ab722">📸</div><div><b>Instagram (Hindi)</b><span>@stockmarketguruji</span></div></a>
+      <a class="soc" href="https://www.instagram.com/sptraderpunjabi/" target="_blank" rel="noopener"><div class="ic" style="background:#c13ab722">📸</div><div><b>Instagram (Punjabi)</b><span>@sptraderpunjabi</span></div></a>
     </div>
   </div>
 </section>
@@ -250,7 +252,7 @@
       <div><a class="logo" href="#" style="margin-bottom:10px"><i>📈</i>Stock Market Guru Ji</a>Share market education, Hindi mein.</div>
       <div><h4>Seekho</h4><a href="#course">Course</a><a href="#tools">Free tools</a><a href="#faq">FAQ</a></div>
       <div><h4>Niyam</h4><a href="policies.html#terms">Terms</a><a href="policies.html#privacy">Privacy</a><a href="policies.html#refund">Refund</a><a href="policies.html#disclaimer">Disclaimer</a></div>
-      <div><h4>Sampark</h4><a href="policies.html#contact">Contact</a><a href="https://t.me/stockmarketguruji07">Telegram</a></div>
+      <div><h4>Sampark</h4><a href="policies.html#contact">Contact</a><a href="https://t.me/stockmarketguruji07">Telegram</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
     <div class="copy">© <span id="yr"></span> Stock Market Guru Ji · Sirf education · Koi investment advice nahi</div>
   </div>
@@ -259,12 +261,9 @@
 <script>
 // ============ Yahan apne link daalo ============
 const LINKS = {
-  yt: "",            // YouTube channel link
-  ig: "",            // Instagram profile link
   members: ""        // Telegram members ka sahi number, jaise "12,000+" (khaali = nahi dikhega)
 };
 // ==============================================
-document.querySelectorAll('[data-k="yt"],[data-k="ig"]').forEach(a => { const u = LINKS[a.dataset.k]; if (u) a.href = u; else a.style.opacity = .5; });
 const mem = document.querySelector('[data-k="members"]');
 if (LINKS.members) mem.textContent = LINKS.members; else mem.parentElement.remove();
 document.getElementById("yr").textContent = new Date().getFullYear();
