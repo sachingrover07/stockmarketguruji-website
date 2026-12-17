@@ -71,7 +71,7 @@ def page(fname, title, desc, body, active):
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html" aria-label="Stock Market Guru Ji home">{MARK}</a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
-      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="learn.html">Free learning</a><a href="community.html">Community</a></div>
+      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="community.html">Community</a></div>
       <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
       <div><h4>Connect</h4><a href="contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
@@ -175,6 +175,7 @@ home = f'''
       {card("search","g","Stock Screener","Find NSE stocks near their 52-week high, 20-day breakouts, volume spikes, RSI extremes and more. End-of-day data.",J+"#scr","Open the screener",'<span class="badge">FREE · NEW</span>')}
       {card("target","a","Pivot Points &amp; CPR","Today's support, resistance and Central Pivot Range from yesterday's prices, in one tap.",J+"#piv","Open the tool",'<span class="badge">FREE · NEW</span>')}
       {card("chart","","Fibonacci, Expected Move &amp; ATR","Retracement levels, the likely range by expiry from IV, and a volatility-based stop loss.","tools.html","See all tools",'<span class="badge">FREE · NEW</span>')}
+      {card("target","g","Market Bubble Pop","A quick 60-second game: pop the INDEX, STOCK, CE or PE bubbles and beat your best score.","game.html","Play now",'<span class="badge">FREE GAME</span>')}
     </div>
     <p style="margin:26px 0 0"><a class="btn ghost" href="tools.html">Open the Tools Center →</a></p>
   </div>
@@ -440,6 +441,7 @@ tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calcula
       <div class="grid3">
         {tool("grow","g","SIP, Lump Sum &amp; Step-up SIP","Three investment calculators with sliders, charts and a year-by-year table.","sip.html",["Open the SIP Calculator page.","Pick SIP, Lump sum or Step-up SIP.","Move the sliders to see how the money could grow."])}
         {tool("journal","a","Trading Journal","Log every trade and see your P&amp;L, win rate, equity curve, calendar and mistakes report.","journal.html",["See the plan on the Trading Journal page.","Get your access code.","Unlock the journal on your phone."],'<span class="chip prem">Premium · ₹49/month</span>')}
+        {tool("target","g","Market Bubble Pop (game)","A fun 60-second game. Pop only the INDEX, STOCK, CALL (CE) or PUT (PE) bubbles and beat your best score.","game.html",["Tap Start game.","Look at the target at the top, for example CALL (CE).","Pop only the matching bubbles. Right +10, wrong −5."],'<span class="chip free">Free game</span>')}
       </div>
     </div>
     <div class="tgroup"><h2>Screener &amp; analysis</h2><p>Study the market with end-of-day data and classic levels.</p>
@@ -567,12 +569,213 @@ contact = phead("Contact", "We'd love to hear from you", "Questions about a cour
   </div>
 </section>'''
 page("contact.html", "Contact | Stock Market Guru Ji", "Contact Stock Market Guru Ji (CMS Tech Services, Mohali) by email.", contact, "Contact")
+# ---------------- BUBBLE GAME ----------------
+GAME_CSS = """<style>
+.bg-wrap{max-width:900px;margin:0 auto}
+.bg-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bg-target{font-weight:800;font-size:18px;color:var(--navy);background:#fff;border:2px solid #22c55e;border-radius:14px;padding:8px 14px;transition:transform .2s,background .2s}
+.bg-target.flash{transform:scale(1.08);background:#dcfce7}
+.bg-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bg-stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:6px 12px;font-weight:800;color:var(--navy);font-size:16px;min-width:64px;text-align:center}
+.bg-stat small{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.bg-stage{position:relative;height:min(68vh,520px);border-radius:22px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#1e3a8a,#0b1530 70%);touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 20px 50px -20px rgba(11,21,48,.6)}
+.bub{position:absolute;left:0;top:0;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;color:#fff;cursor:pointer;line-height:1.1;padding:8px;box-sizing:border-box;will-change:transform;
+ background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.8),rgba(255,255,255,.15) 22%,var(--c) 62%);border:2px solid rgba(255,255,255,.55);box-shadow:inset -6px -8px 18px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.25);text-shadow:0 1px 3px rgba(0,0,0,.6);overflow-wrap:normal;word-break:keep-all}
+.bub.pop{animation:bpop .28s ease-out forwards;pointer-events:none}
+.bub.bad{animation:bbad .35s ease-out forwards;pointer-events:none}
+@keyframes bpop{to{opacity:0;scale:1.6;filter:blur(2px)}}
+@keyframes bbad{30%{scale:1.1;background:#ef4444}to{opacity:0;scale:.4}}
+.fx{position:absolute;font-weight:900;font-size:20px;pointer-events:none;animation:fxup .7s ease-out forwards;z-index:3}
+.fx.g{color:#4ade80}.fx.r{color:#f87171}
+@keyframes fxup{to{transform:translateY(-50px);opacity:0}}
+.bg-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,21,48,.78);backdrop-filter:blur(3px);z-index:5;padding:16px}
+.bg-over[hidden]{display:none}
+.bg-card{background:#fff;border-radius:20px;padding:22px;max-width:420px;width:100%;text-align:center;max-height:100%;overflow:auto}
+.bg-card h2{margin:0 0 6px;color:var(--navy)}.bg-card p{color:var(--muted);margin:6px 0}
+.bg-card .big{font-size:46px;font-weight:900;color:#16a34a;margin:4px 0}
+.bg-res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.bg-res div{background:#f8fafc;border-radius:12px;padding:8px;font-weight:800;color:var(--navy);font-size:18px}.bg-res small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.bg-rules{text-align:left;font-size:15px;color:#334155;margin:10px 0 14px;padding-left:20px}.bg-rules li{margin:5px 0}
+.bg-hud{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.15);z-index:2}
+.bg-hud i{display:block;height:100%;width:100%;background:#22c55e}
+@media (max-width:560px){.bg-stats .bg-stat{min-width:54px;padding:5px 8px;font-size:15px}.bg-target{font-size:16px;width:100%}
+ .bg-bar.low{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bg-bar.low .bg-stat{min-width:0;padding:5px 4px}.bg-bar.low small{font-size:9.5px}}
+.bg-mute{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;cursor:pointer;font-size:16px}
+</style>"""
+
+GAME_JS = """<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const stage = $("bgStage");
+  const IDX = ["NIFTY 50", "BANKNIFTY", "FINNIFTY", "SENSEX", "MIDCPNIFTY", "BANKEX"];
+  const STK = ["RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK", "SBIN", "ITC", "LT", "AXISBANK", "WIPRO", "MARUTI", "SUNPHARMA", "BHARTIARTL", "KOTAKBANK", "TITAN", "ASIANPAINT", "HCLTECH", "BAJFINANCE"];
+  const OPT = { "NIFTY": [24000, 27000, 50], "BANKNIFTY": [52000, 60000, 100], "SENSEX": [80000, 88000, 100], "RELIANCE": [1300, 1600, 20], "TCS": [3000, 3600, 20], "INFY": [1400, 1800, 20], "SBIN": [800, 1000, 10], "HDFCBANK": [900, 1100, 10] };
+  const CATS = [
+    { k: "idx", name: "INDEX", hint: "like NIFTY 50, SENSEX", c: "#2563eb" },
+    { k: "stk", name: "STOCKS", hint: "like RELIANCE, TCS", c: "#7c3aed" },
+    { k: "ce", name: "CALL (CE)", hint: "names ending in CE", c: "#16a34a" },
+    { k: "pe", name: "PUT (PE)", hint: "names ending in PE", c: "#dc2626" }];
+  const COLORS = ["#2563eb", "#7c3aed", "#0891b2", "#db2777", "#ea580c", "#16a34a", "#ca8a04", "#4f46e5"];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  function label(k) {
+    if (k === "idx") return pick(IDX);
+    if (k === "stk") return pick(STK);
+    const u = pick(Object.keys(OPT)), [lo, hi, st] = OPT[u];
+    const strike = Math.round((lo + Math.random() * (hi - lo)) / st) * st;
+    return u + " " + strike + " " + (k === "ce" ? "CE" : "PE");
+  }
+  const GAME = 60, SWITCH = 15;
+  let bubbles = [], running = false, t0 = 0, last = 0, spawnAcc = 0, target = null, tIdx = -1, slot = 0;
+  let ok = 0, bad = 0, miss = 0, streak = 0, bestStreak = 0, muted = localStorage.getItem("bg_mute") === "1", actx = null;
+  function beep(good) {
+    if (!good && navigator.vibrate) navigator.vibrate(60);
+    if (muted) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain(), n = actx.currentTime, up = Math.min(streak, 10) * 40;
+      o.type = good ? "sine" : "square";
+      o.frequency.setValueAtTime(good ? 520 + up : 160, n);
+      if (good) o.frequency.exponentialRampToValueAtTime(1100 + up, n + .09);
+      g.gain.setValueAtTime(good ? .16 : .07, n); g.gain.exponentialRampToValueAtTime(.001, n + (good ? .14 : .22));
+      o.connect(g); g.connect(actx.destination); o.start(n); o.stop(n + .25);
+    } catch (e) {}
+  }
+  function setTarget() {
+    let i; do { i = Math.floor(Math.random() * CATS.length); } while (i === tIdx);
+    tIdx = i; target = CATS[i];
+    $("bgTarget").innerHTML = 'Pop only: <b style="color:' + target.c + '">' + target.name + '</b> <small style="font-weight:600;color:var(--muted)">(' + target.hint + ')</small>';
+    $("bgTarget").classList.add("flash"); setTimeout(() => $("bgTarget").classList.remove("flash"), 400);
+  }
+  function spawn(level) {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const k = Math.random() < .42 ? target.k : pick(CATS.filter(c => c.k !== target.k)).k;
+    const txt = label(k), size = Math.round(Math.max(86, Math.min(120, W / 5)) + (txt.length > 12 ? 10 : 0));
+    const el = document.createElement("div");
+    el.className = "bub"; el.textContent = txt;
+    el.style.width = el.style.height = size + "px";
+    el.style.fontSize = (txt.length > 15 ? 12 : txt.indexOf(" ") < 0 && txt.length > 8 ? Math.max(11, Math.floor(size * 1.45 / txt.length)) : txt.length > 9 ? 13.5 : 15.5) + "px";
+    el.style.setProperty("--c", pick(COLORS));
+    let x = 12, tries = 0;
+    do { x = Math.random() * Math.max(0, W - size - 24) + 12; tries++; }
+    while (tries < 12 && bubbles.some(o => !o.dead && o.y > H - size * 1.2 && Math.abs(o.x - x) < (o.size + size) / 2 + 6));
+    const b = { el, k, x, y: H + 10, size, vy: (55 + Math.random() * 45) * level, ph: Math.random() * 6.28, dead: false };
+    el.style.transform = "translate(" + b.x + "px," + b.y + "px)";
+    el.addEventListener("pointerdown", e => { e.preventDefault(); hit(b); });
+    stage.appendChild(el); bubbles.push(b);
+    let fs = parseFloat(el.style.fontSize);
+    while (fs > 9 && (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight)) { fs -= .5; el.style.fontSize = fs + "px"; }
+  }
+  function fx(b, txt, cls) {
+    const f = document.createElement("div"); f.className = "fx " + cls; f.textContent = txt;
+    f.style.left = (b.x + b.size / 2 - 14) + "px"; f.style.top = (b.y + b.size / 3) + "px";
+    stage.appendChild(f); setTimeout(() => f.remove(), 700);
+  }
+  function hit(b) {
+    if (!running || b.dead) return;
+    b.dead = true;
+    if (b.k === target.k) { ok++; streak++; bestStreak = Math.max(bestStreak, streak); b.el.classList.add("pop"); fx(b, streak >= 5 ? "+10 🔥" : "+10", "g"); beep(true); }
+    else { bad++; streak = 0; b.el.classList.add("bad"); fx(b, "−5", "r"); beep(false); }
+    setTimeout(() => b.el.remove(), 380); hud();
+  }
+  function hud() {
+    $("bgOk").textContent = ok; $("bgBad").textContent = bad;
+    $("bgAcc").textContent = ok + bad ? Math.round(ok * 100 / (ok + bad)) + "%" : "–";
+    $("bgStreak").textContent = streak; $("bgPts").textContent = Math.max(0, ok * 10 - bad * 5);
+  }
+  function frame(ts) {
+    if (!running) return;
+    const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
+    const el = (ts - t0) / 1000, left = Math.max(0, GAME - el), level = 1 + el / 45;
+    $("bgTime").textContent = Math.ceil(left) + "s"; $("bgBar").style.width = (left / GAME * 100) + "%";
+    const sl = Math.floor(el / SWITCH); if (sl !== slot) { slot = sl; setTarget(); }
+    spawnAcc += dt; const every = Math.max(.42, .85 - el / 120);
+    while (spawnAcc > every) { spawnAcc -= every; spawn(level); }
+    for (const b of bubbles) {
+      if (b.dead) continue;
+      b.y -= b.vy * dt; b.ph += dt * 2;
+      b.el.style.transform = "translate(" + (b.x + Math.sin(b.ph) * 10) + "px," + b.y + "px)";
+      if (b.y < -b.size) { b.dead = true; b.el.remove(); if (b.k === target.k) miss++; }
+    }
+    bubbles = bubbles.filter(b => !b.dead);
+    if (left <= 0) return end();
+    requestAnimationFrame(frame);
+  }
+  function start() {
+    stage.querySelectorAll(".bub,.fx").forEach(e => e.remove()); bubbles = [];
+    ok = bad = miss = streak = bestStreak = 0; tIdx = -1; slot = 0; setTarget(); hud();
+    $("bgStart").hidden = true; $("bgEnd").hidden = true;
+    running = true; t0 = performance.now(); last = 0; spawnAcc = .6;
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {}
+    requestAnimationFrame(frame);
+  }
+  function end() {
+    running = false;
+    const acc = ok + bad ? Math.round(ok * 100 / (ok + bad)) : 0, score = Math.max(0, ok * 10 - bad * 5);
+    const best = +localStorage.getItem("bg_best") || 0, nb = score > best;
+    if (nb) localStorage.setItem("bg_best", score);
+    $("bgScore").textContent = score;
+    $("bgEndOk").textContent = ok; $("bgEndBad").textContent = bad; $("bgEndAcc").textContent = acc + "%";
+    $("bgEndMsg").textContent = nb ? "🏆 New best score!" : "Best score: " + best;
+    $("bgEndTip").textContent = "Longest streak: " + bestStreak + " · Missed: " + miss;
+    $("bgEnd").hidden = false; $("bgBest").textContent = Math.max(best, score);
+  }
+  $("bgBest").textContent = +localStorage.getItem("bg_best") || 0;
+  $("bgPlay").onclick = start; $("bgAgain").onclick = start;
+  const mb = $("bgMute"), mu = () => { mb.textContent = muted ? "🔇" : "🔊"; }; mu();
+  mb.onclick = () => { muted = !muted; localStorage.setItem("bg_mute", muted ? "1" : "0"); mu(); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden && running) end(); });
+})();
+</script>"""
+
+game = phead("Market Bubble Pop", "Pop the right bubbles", "A quick 60-second game to learn market words. Pop only the bubbles that match the target: INDEX, STOCKS, CALL (CE) or PUT (PE).", "Bubble Game") + f"""
+{GAME_CSS}
+<section style="padding-top:28px">
+  <div class="wrap bg-wrap">
+    <div class="bg-bar">
+      <div class="bg-target" id="bgTarget">Pop only: <b>…</b></div>
+      <div class="bg-stats">
+        <div class="bg-stat"><small>Score</small><span id="bgPts">0</span></div>
+        <div class="bg-stat"><small>Time</small><span id="bgTime">60s</span></div>
+        <div class="bg-stat"><small>Best</small><span id="bgBest">0</span></div>
+        <button class="bg-mute" id="bgMute" type="button" aria-label="Sound on or off">🔊</button>
+      </div>
+    </div>
+    <div class="bg-stage" id="bgStage">
+      <div class="bg-over" id="bgStart"><div class="bg-card">
+        <h2>🫧 Market Bubble Pop</h2>
+        <ol class="bg-rules">
+          <li>Bubbles float up with names like <b>NIFTY 50</b>, <b>RELIANCE</b>, <b>NIFTY 25800 CE</b> or <b>BANKNIFTY 56000 PE</b>.</li>
+          <li>Tap only the bubbles that match the <b>target</b> shown above. The target changes every 15 seconds.</li>
+          <li>Right pop +10, wrong pop −5. Bubbles get faster over time.</li>
+        </ol>
+        <button class="btn primary" id="bgPlay" type="button" style="justify-content:center;cursor:pointer;width:100%">▶ Start game</button>
+      </div></div>
+      <div class="bg-over" id="bgEnd" hidden><div class="bg-card">
+        <h2>Time up!</h2><p>Your score</p><div class="big" id="bgScore">0</div>
+        <div class="bg-res"><div><small>Correct</small><span id="bgEndOk">0</span></div><div><small>Wrong</small><span id="bgEndBad">0</span></div><div><small>Accuracy</small><span id="bgEndAcc">0%</span></div></div>
+        <p id="bgEndMsg" style="font-weight:800;color:var(--navy)"></p><p id="bgEndTip"></p>
+        <button class="btn primary" id="bgAgain" type="button" style="justify-content:center;cursor:pointer;width:100%;margin-top:10px">↻ Play again</button>
+      </div></div>
+      <div class="bg-hud"><i id="bgBar"></i></div>
+    </div>
+    <div class="bg-bar low" style="margin-top:12px;justify-content:center">
+      <div class="bg-stat"><small>✅ Right</small><span id="bgOk">0</span></div>
+      <div class="bg-stat"><small>❌ Wrong</small><span id="bgBad">0</span></div>
+      <div class="bg-stat"><small>🎯 Acc.</small><span id="bgAcc">–</span></div>
+      <div class="bg-stat"><small>🔥 Streak</small><span id="bgStreak">0</span></div>
+    </div>
+    <p style="color:var(--muted);font-size:14px;text-align:center;margin:18px 0 0">Just for fun and for learning market words. Names and strikes are random and are not trade ideas. <a href="learn.html">Free Learning →</a></p>
+  </div>
+</section>
+{GAME_JS}"""
+page("game.html", "Market Bubble Pop Game | Stock Market Guru Ji", "A free 60-second bubble game: pop INDEX, STOCK, CALL (CE) or PUT (PE) bubbles and learn market words.", game, "Bubble Game")
+
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------
 import datetime as _dt
 _today = _dt.date.today().isoformat()
 _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "0.9", "monthly"), ("journal.html", "0.8", "monthly"),
           ("courses.html", "0.7", "monthly"), ("learn.html", "0.7", "weekly"), ("community.html", "0.5", "monthly"),
-          ("contact.html", "0.5", "yearly"), ("policies.html", "0.3", "yearly")]
+          ("contact.html", "0.5", "yearly"), ("game.html", "0.5", "monthly"), ("policies.html", "0.3", "yearly")]
 _urls = "".join(f"  <url><loc>https://stockmarketguruji.co.in/{u}</loc><lastmod>{_today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in _pages)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + _urls + "</urlset>\n")
