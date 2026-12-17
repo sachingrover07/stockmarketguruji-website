@@ -53,7 +53,7 @@ def page(fname, title, desc, body, active):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="stylesheet" href="assets/site.css?v=13">
 <title>{title}</title>
 </head>
 <body>
@@ -78,7 +78,7 @@ def page(fname, title, desc, body, active):
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=12"></script>
+<script src="assets/site.js?v=13"></script>
 </body>
 </html>
 '''
@@ -331,7 +331,30 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
     </div>
   </div>
 </section>
-<section class="soft">
+<section class="soft" id="your-data">
+  <div class="wrap">
+    <div class="sh"><div class="kicker">Your data</div><h2>Your trades stay on your phone</h2>
+      <p>The journal saves your trades inside your own phone's browser. They are never sent to our server or to anyone else.</p></div>
+    <div class="grid3">
+      <div class="card"><div class="ico">🔒</div><h3>100% private</h3><p>Only you can see your trades. Not even we can see them.</p></div>
+      <div class="card"><div class="ico g">📶</div><h3>Works offline</h3><p>Add and check trades without internet, even in a weak network.</p></div>
+      <div class="card"><div class="ico a">⚡</div><h3>Fast and simple</h3><p>No sign-up and no password. Open the app and start logging.</p></div>
+    </div>
+    <div class="backup-box">
+      <h3>⚠️ Keep a backup of your trades</h3>
+      <p>Because your trades live only on your phone, they can be lost if you:</p>
+      <ul>
+        <li>clear your browser's data or "site data"</li>
+        <li>uninstall the app or the browser</li>
+        <li>change your phone</li>
+        <li>open the journal in a different browser (it will look empty there)</li>
+      </ul>
+      <p><b>Easy fix:</b> in the journal, tap <b>Download backup (CSV)</b> once a week. The file is saved on your phone; you can also keep a copy on Google Drive or WhatsApp yourself.</p>
+      <p><b>New phone?</b> Download a backup on the old phone, ask us to move your code, then tap <b>Restore backup</b> on the new phone. All your trades come back.</p>
+    </div>
+  </div>
+</section>
+<section>
   <div class="wrap">
     <div class="sh"><div class="kicker">How it works</div><h2>Three simple steps</h2></div>
     <div class="grid3">
