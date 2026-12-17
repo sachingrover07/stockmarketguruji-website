@@ -83,13 +83,22 @@ document.querySelectorAll("form[data-inbox]").forEach(form => {
     const fallback = () => location.href = mail(topic + ": " + (f.get("name") || ""),
       message + "\n\nName: " + f.get("name") + (f.get("email") ? "\nEmail: " + f.get("email") : "") + (f.get("phone") ? "\nPhone: " + f.get("phone") : ""));
     if (!f.get("email") && !f.get("phone")) return say("Please add your email or phone so we can reply.", false);
+    // Access requests: WhatsApp number is needed; add a tap-to-chat link for the owner.
+    let wa = "";
+    if ("wa" in form.dataset) {
+      let d = String(f.get("phone") || "").replace(/\D/g, "");
+      if (d.length === 11 && d[0] === "0") d = d.slice(1);
+      if (d.length === 10) d = "91" + d;
+      if (d.length < 11 || d.length > 15) return say("Please enter a valid WhatsApp number, for example 98765 43210.", false);
+      wa = "WhatsApp chat: https://wa.me/" + d;
+    }
     btn.disabled = true; say("Sending…", true);
     try {
       const res = await fetch(INBOX, { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: f.get("name"), email: f.get("email"), phone: f.get("phone"), website: f.get("website"),
-          topic, message: message || "(no message)", page: location.pathname }) });
+          topic, message: [message, wa].filter(Boolean).join("\n") || "(no message)", page: location.pathname }) });
       const out = await res.json().catch(() => ({}));
-      if (res.ok && out.ok) { form.reset(); say(form.dataset.topic ? "✓ Request sent. We will reply with the payment details soon." : "✓ Message sent. We will reply soon.", true); }
+      if (res.ok && out.ok) { form.reset(); say(form.dataset.topic ? "✓ Request sent. We will check your payment and send your code on WhatsApp soon." : "✓ Message sent. We will reply soon.", true); }
       else if (out.error === "slow") say("You have sent several messages. Please try again in an hour.", false);
       else if (out.error === "email") say("Please check your email address.", false);
       else throw new Error(out.error || res.status);

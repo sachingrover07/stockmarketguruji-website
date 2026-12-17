@@ -53,7 +53,7 @@ def page(fname, title, desc, body, active):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="stylesheet" href="assets/site.css?v=12">
 <title>{title}</title>
 </head>
 <body>
@@ -78,7 +78,7 @@ def page(fname, title, desc, body, active):
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=11"></script>
+<script src="assets/site.js?v=12"></script>
 </body>
 </html>
 '''
@@ -336,8 +336,8 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
     <div class="sh"><div class="kicker">How it works</div><h2>Three simple steps</h2></div>
     <div class="grid3">
       <div class="card"><div class="ico">1</div><h3>Pay ₹49</h3><p>Scan our UPI QR below with GPay, PhonePe, Paytm or any UPI app.</p></div>
-      <div class="card"><div class="ico g">2</div><h3>Send the form</h3><p>Fill in your name, email and the 12-digit UTR (transaction) number from your UPI app.</p></div>
-      <div class="card"><div class="ico a">3</div><h3>Unlock</h3><p>We check the payment and send your access code, usually within 24 hours. Enter it in the journal and start.</p></div>
+      <div class="card"><div class="ico g">2</div><h3>Send the form</h3><p>Fill in your name, WhatsApp number and the 12-digit UTR (transaction) number from your UPI app.</p></div>
+      <div class="card"><div class="ico a">3</div><h3>Unlock</h3><p>We check the payment and send your access code on WhatsApp, usually within 24 hours. Enter it in the journal and start.</p></div>
     </div>
   </div>
 
@@ -361,18 +361,18 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
     </div>
   </div>
   <div class="wrap" id="get" style="max-width:620px;margin-top:40px;scroll-margin-top:90px">
-    <form class="form card" id="accessForm" data-inbox data-topic="Trading Journal access (₹49/month)">
+    <form class="form card" id="accessForm" data-inbox data-wa data-topic="Trading Journal access (₹49/month)">
       <div class="kicker">Step 2 · Send the form</div><h3 style="margin:0;color:var(--navy)">Request your access code</h3>
       <label>Your name<input name="name" required autocomplete="name"></label>
-      <label>Your email<input name="email" type="email" autocomplete="email" placeholder="we send the code here"></label>
-      <label>WhatsApp / phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+0-9 ()-]{10,16}" placeholder="we send your code here on WhatsApp"></label>
+      <label>Your email (optional)<input name="email" type="email" autocomplete="email"></label>
       <label>UTR / transaction number<input name="utr" inputmode="numeric" maxlength="22" placeholder="12-digit number from your UPI app"></label>
       <label>Plan<select name="plan"><option>1 month · ₹49</option><option>3 months · ₹147</option><option>6 months · ₹294</option><option>12 months · ₹588</option></select></label>
       <label>Anything else? (optional)<textarea name="message" rows="3" placeholder="For example: renewing my code"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <button class="btn go" type="submit" style="justify-content:center;cursor:pointer">Send request</button>
       <p class="cf-status" role="status"></p>
-      <small>We check your payment and send your access code, usually within 24 hours. Not paid yet? You can still send the form and we will help.</small>
+      <small>We check your payment and send your access code on WhatsApp, usually within 24 hours. Not paid yet? You can still send the form and we will help.</small>
     </form>
   </div>
 </section>
