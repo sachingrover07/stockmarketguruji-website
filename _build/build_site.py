@@ -91,6 +91,164 @@ def phead(kicker, h1, p, crumb):
 def card(icon, cls, h, p, link, label, badge=""):
     return f'<div class="card"><div class="ico {cls}">{I[icon]}</div><h3>{h}{badge}</h3><p>{p}</p><a class="more" href="{link}">{label} →</a></div>'
 
+GAME_CSS = """<style>
+.bg-wrap{max-width:900px;margin:0 auto}
+.bg-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bg-target{font-weight:800;font-size:18px;color:var(--navy);background:#fff;border:2px solid #22c55e;border-radius:14px;padding:8px 14px;transition:transform .2s,background .2s}
+.bg-target.flash{transform:scale(1.08);background:#dcfce7}
+.bg-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bg-stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:6px 12px;font-weight:800;color:var(--navy);font-size:16px;min-width:64px;text-align:center}
+.bg-stat small{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.bg-stage{position:relative;height:min(68vh,520px);border-radius:22px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#1e3a8a,#0b1530 70%);touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 20px 50px -20px rgba(11,21,48,.6)}
+.bub{position:absolute;left:0;top:0;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;color:#fff;cursor:pointer;line-height:1.1;padding:8px;box-sizing:border-box;will-change:transform;
+ background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.8),rgba(255,255,255,.15) 22%,var(--c) 62%);border:2px solid rgba(255,255,255,.55);box-shadow:inset -6px -8px 18px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.25);text-shadow:0 1px 3px rgba(0,0,0,.6);overflow-wrap:normal;word-break:keep-all}
+.bub.pop{animation:bpop .28s ease-out forwards;pointer-events:none}
+.bub.bad{animation:bbad .35s ease-out forwards;pointer-events:none}
+@keyframes bpop{to{opacity:0;scale:1.6;filter:blur(2px)}}
+@keyframes bbad{30%{scale:1.1;background:#ef4444}to{opacity:0;scale:.4}}
+.fx{position:absolute;font-weight:900;font-size:20px;pointer-events:none;animation:fxup .7s ease-out forwards;z-index:3}
+.fx.g{color:#4ade80}.fx.r{color:#f87171}
+@keyframes fxup{to{transform:translateY(-50px);opacity:0}}
+.bg-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,21,48,.78);backdrop-filter:blur(3px);z-index:5;padding:16px}
+.bg-over[hidden]{display:none}
+.bg-card{background:#fff;border-radius:20px;padding:22px;max-width:420px;width:100%;text-align:center;max-height:100%;overflow:auto}
+.bg-card h2{margin:0 0 6px;color:var(--navy)}.bg-card p{color:var(--muted);margin:6px 0}
+.bg-card .big{font-size:46px;font-weight:900;color:#16a34a;margin:4px 0}
+.bg-res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.bg-res div{background:#f8fafc;border-radius:12px;padding:8px;font-weight:800;color:var(--navy);font-size:18px}.bg-res small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.bg-rules{text-align:left;font-size:15px;color:#334155;margin:10px 0 14px;padding-left:20px}.bg-rules li{margin:5px 0}
+.bg-hud{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.15);z-index:2}
+.bg-hud i{display:block;height:100%;width:100%;background:#22c55e}
+@media (max-width:560px){.bg-stats .bg-stat{min-width:54px;padding:5px 8px;font-size:15px}.bg-target{font-size:16px;width:100%}
+ .bg-bar.low{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bg-bar.low .bg-stat{min-width:0;padding:5px 4px}.bg-bar.low small{font-size:9.5px}}
+.bg-mute{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;cursor:pointer;font-size:16px}
+</style>"""
+
+GAME_JS = """<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const stage = $("bgStage");
+  const IDX = ["NIFTY 50", "BANKNIFTY", "FINNIFTY", "SENSEX", "MIDCPNIFTY", "BANKEX"];
+  const STK = ["RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK", "SBIN", "ITC", "LT", "AXISBANK", "WIPRO", "MARUTI", "SUNPHARMA", "BHARTIARTL", "KOTAKBANK", "TITAN", "ASIANPAINT", "HCLTECH", "BAJFINANCE"];
+  const OPT = { "NIFTY": [24000, 27000, 50], "BANKNIFTY": [52000, 60000, 100], "SENSEX": [80000, 88000, 100], "RELIANCE": [1300, 1600, 20], "TCS": [3000, 3600, 20], "INFY": [1400, 1800, 20], "SBIN": [800, 1000, 10], "HDFCBANK": [900, 1100, 10] };
+  const CATS = [
+    { k: "idx", name: "INDEX", hint: "like NIFTY 50, SENSEX", c: "#2563eb" },
+    { k: "stk", name: "STOCKS", hint: "like RELIANCE, TCS", c: "#7c3aed" },
+    { k: "ce", name: "CALL (CE)", hint: "names ending in CE", c: "#16a34a" },
+    { k: "pe", name: "PUT (PE)", hint: "names ending in PE", c: "#dc2626" }];
+  const COLORS = ["#2563eb", "#7c3aed", "#0891b2", "#db2777", "#ea580c", "#16a34a", "#ca8a04", "#4f46e5"];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  function label(k) {
+    if (k === "idx") return pick(IDX);
+    if (k === "stk") return pick(STK);
+    const u = pick(Object.keys(OPT)), [lo, hi, st] = OPT[u];
+    const strike = Math.round((lo + Math.random() * (hi - lo)) / st) * st;
+    return u + " " + strike + " " + (k === "ce" ? "CE" : "PE");
+  }
+  const GAME = 60, SWITCH = 15;
+  let bubbles = [], running = false, t0 = 0, last = 0, spawnAcc = 0, target = null, tIdx = -1, slot = 0;
+  let ok = 0, bad = 0, miss = 0, streak = 0, bestStreak = 0, muted = localStorage.getItem("bg_mute") === "1", actx = null;
+  function beep(good) {
+    if (!good && navigator.vibrate) navigator.vibrate(60);
+    if (muted) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = actx.createOscillator(), g = actx.createGain(), n = actx.currentTime, up = Math.min(streak, 10) * 40;
+      o.type = good ? "sine" : "square";
+      o.frequency.setValueAtTime(good ? 520 + up : 160, n);
+      if (good) o.frequency.exponentialRampToValueAtTime(1100 + up, n + .09);
+      g.gain.setValueAtTime(good ? .16 : .07, n); g.gain.exponentialRampToValueAtTime(.001, n + (good ? .14 : .22));
+      o.connect(g); g.connect(actx.destination); o.start(n); o.stop(n + .25);
+    } catch (e) {}
+  }
+  function setTarget() {
+    let i; do { i = Math.floor(Math.random() * CATS.length); } while (i === tIdx);
+    tIdx = i; target = CATS[i];
+    $("bgTarget").innerHTML = 'Pop only: <b style="color:' + target.c + '">' + target.name + '</b> <small style="font-weight:600;color:var(--muted)">(' + target.hint + ')</small>';
+    $("bgTarget").classList.add("flash"); setTimeout(() => $("bgTarget").classList.remove("flash"), 400);
+  }
+  function spawn(level) {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const k = Math.random() < .42 ? target.k : pick(CATS.filter(c => c.k !== target.k)).k;
+    const txt = label(k), size = Math.round(Math.max(86, Math.min(120, W / 5)) + (txt.length > 12 ? 10 : 0));
+    const el = document.createElement("div");
+    el.className = "bub"; el.textContent = txt;
+    el.style.width = el.style.height = size + "px";
+    el.style.fontSize = (txt.length > 15 ? 12 : txt.indexOf(" ") < 0 && txt.length > 8 ? Math.max(11, Math.floor(size * 1.45 / txt.length)) : txt.length > 9 ? 13.5 : 15.5) + "px";
+    el.style.setProperty("--c", pick(COLORS));
+    let x = 12, tries = 0;
+    do { x = Math.random() * Math.max(0, W - size - 24) + 12; tries++; }
+    while (tries < 12 && bubbles.some(o => !o.dead && o.y > H - size * 1.2 && Math.abs(o.x - x) < (o.size + size) / 2 + 6));
+    const b = { el, k, x, y: H + 10, size, vy: (55 + Math.random() * 45) * level, ph: Math.random() * 6.28, dead: false };
+    el.style.transform = "translate(" + b.x + "px," + b.y + "px)";
+    el.addEventListener("pointerdown", e => { e.preventDefault(); hit(b); });
+    stage.appendChild(el); bubbles.push(b);
+    let fs = parseFloat(el.style.fontSize);
+    while (fs > 9 && (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight)) { fs -= .5; el.style.fontSize = fs + "px"; }
+  }
+  function fx(b, txt, cls) {
+    const f = document.createElement("div"); f.className = "fx " + cls; f.textContent = txt;
+    f.style.left = (b.x + b.size / 2 - 14) + "px"; f.style.top = (b.y + b.size / 3) + "px";
+    stage.appendChild(f); setTimeout(() => f.remove(), 700);
+  }
+  function hit(b) {
+    if (!running || b.dead) return;
+    b.dead = true;
+    if (b.k === target.k) { ok++; streak++; bestStreak = Math.max(bestStreak, streak); b.el.classList.add("pop"); fx(b, streak >= 5 ? "+10 🔥" : "+10", "g"); beep(true); }
+    else { bad++; streak = 0; b.el.classList.add("bad"); fx(b, "−5", "r"); beep(false); }
+    setTimeout(() => b.el.remove(), 380); hud();
+  }
+  function hud() {
+    $("bgOk").textContent = ok; $("bgBad").textContent = bad;
+    $("bgAcc").textContent = ok + bad ? Math.round(ok * 100 / (ok + bad)) + "%" : "–";
+    $("bgStreak").textContent = streak; $("bgPts").textContent = Math.max(0, ok * 10 - bad * 5);
+  }
+  function frame(ts) {
+    if (!running) return;
+    const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
+    const el = (ts - t0) / 1000, left = Math.max(0, GAME - el), level = 1 + el / 45;
+    $("bgTime").textContent = Math.ceil(left) + "s"; $("bgBar").style.width = (left / GAME * 100) + "%";
+    const sl = Math.floor(el / SWITCH); if (sl !== slot) { slot = sl; setTarget(); }
+    spawnAcc += dt; const every = Math.max(.42, .85 - el / 120);
+    while (spawnAcc > every) { spawnAcc -= every; spawn(level); }
+    for (const b of bubbles) {
+      if (b.dead) continue;
+      b.y -= b.vy * dt; b.ph += dt * 2;
+      b.el.style.transform = "translate(" + (b.x + Math.sin(b.ph) * 10) + "px," + b.y + "px)";
+      if (b.y < -b.size) { b.dead = true; b.el.remove(); if (b.k === target.k) miss++; }
+    }
+    bubbles = bubbles.filter(b => !b.dead);
+    if (left <= 0) return end();
+    requestAnimationFrame(frame);
+  }
+  function start() {
+    stage.querySelectorAll(".bub,.fx").forEach(e => e.remove()); bubbles = [];
+    ok = bad = miss = streak = bestStreak = 0; tIdx = -1; slot = 0; setTarget(); hud();
+    $("bgStart").hidden = true; $("bgEnd").hidden = true;
+    running = true; t0 = performance.now(); last = 0; spawnAcc = .6;
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {}
+    requestAnimationFrame(frame);
+  }
+  function end() {
+    running = false;
+    const acc = ok + bad ? Math.round(ok * 100 / (ok + bad)) : 0, score = Math.max(0, ok * 10 - bad * 5);
+    const best = +localStorage.getItem("bg_best") || 0, nb = score > best;
+    if (nb) localStorage.setItem("bg_best", score);
+    $("bgScore").textContent = score;
+    $("bgEndOk").textContent = ok; $("bgEndBad").textContent = bad; $("bgEndAcc").textContent = acc + "%";
+    $("bgEndMsg").textContent = nb ? "🏆 New best score!" : "Best score: " + best;
+    $("bgEndTip").textContent = "Longest streak: " + bestStreak + " · Missed: " + miss;
+    $("bgEnd").hidden = false; $("bgBest").textContent = Math.max(best, score);
+  }
+  $("bgBest").textContent = +localStorage.getItem("bg_best") || 0;
+  $("bgPlay").onclick = start; $("bgAgain").onclick = start;
+  const mb = $("bgMute"), mu = () => { mb.textContent = muted ? "🔇" : "🔊"; }; mu();
+  mb.onclick = () => { muted = !muted; localStorage.setItem("bg_mute", muted ? "1" : "0"); mu(); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden && running) end(); });
+})();
+</script>"""
+
+
 SIPCALC = f'''<section class="wealth" id="sip-calculator">
   <div class="wrap">
     <div class="sh c"><div class="kicker">Free SIP calculators</div><h2>See how small savings can grow</h2><p>Monthly SIP, one-time lump sum or a step-up SIP that grows every year. Move the sliders and watch it change.</p></div>
@@ -121,6 +279,18 @@ SIPCALC = f'''<section class="wealth" id="sip-calculator">
 
 # ---------------- HOME ----------------
 home = f'''
+{GAME_CSS}
+<style>
+.gpanel{{padding:16px}}
+.gpanel .gfree{{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#3b2600;font-weight:800;font-size:11px;padding:3px 8px;border-radius:999px;letter-spacing:.04em}}
+.gpanel .bg-target{{font-size:15px;padding:6px 10px;margin:6px 0 8px;display:block}}
+.gpanel .gtop{{margin-bottom:8px}}.gpanel .gtop .bg-stat{{padding:4px 10px;font-size:14px;min-width:56px}}
+.gpanel .bg-stage.mini{{height:300px;border-radius:16px}}
+.gpanel .bg-card{{padding:16px}}.gpanel .bg-card h2{{font-size:19px}}.gpanel .bg-card p{{font-size:14px}}.gpanel .bg-card .big{{font-size:36px}}
+.gpanel .bg-bar.low{{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 0}}
+.gpanel .bg-bar.low .bg-stat{{min-width:0;padding:4px;font-size:14px}}.gpanel .bg-bar.low small{{font-size:9.5px}}
+.gpanel .note a{{color:var(--blue,#2563eb);font-weight:700}}
+</style>
 <header class="hero dark" style="position:relative;overflow:hidden">
   <span class="bgblob" style="background:#2563eb;top:-260px;right:-160px;opacity:.25"></span><span class="bgblob" style="background:#22c55e;bottom:-300px;left:-200px;animation-delay:-6s;opacity:.18"></span>
   <div class="wrap" style="position:relative">
@@ -131,17 +301,40 @@ home = f'''
       <div class="ctas"><a class="btn go" href="courses.html">Explore courses</a><a class="btn line" href="tools.html">Explore tools</a></div>
       <div class="points"><span>{TICK}Beginner friendly</span><span>{TICK}Risk-first approach</span><span>{TICK}Hindi &amp; Punjabi</span></div>
     </div>
-    <div class="panel float" aria-hidden="true">
-      <div class="ph"><b>Trading Journal</b><span>This month</span></div>
-      <div class="big"><span data-count="12.4" data-pre="+" data-suf="R">+12.4R</span></div>
-      <svg class="ch" viewBox="0 0 320 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a34a" stop-opacity=".22"/><stop offset="1" stop-color="#16a34a" stop-opacity="0"/></linearGradient></defs>
-        <path d="M0 100 L32 94 L64 98 L96 80 L128 84 L160 62 L192 68 L224 46 L256 52 L288 30 L320 22 L320 120 L0 120Z" fill="url(#gg)" class="fadein"/>
-        <path d="M0 100 L32 94 L64 98 L96 80 L128 84 L160 62 L192 68 L224 46 L256 52 L288 30 L320 22" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linejoin="round" class="draw"/><circle class="dot" cx="320" cy="22" r="4" fill="#16a34a"/><circle cx="320" cy="22" r="3.5" fill="#16a34a" class="fadein" style="animation-delay:2.4s"/></svg>
-      <div class="kpis"><div>Win rate<b>54%</b></div><div>Avg R:R<b>1 : 2.1</b></div><div>Risk / trade<b>1%</b></div></div>
-      <div class="note">Illustrative sample, not real results</div>
+    <div class="panel gpanel">
+      <div class="ph"><b>🎈 Market Bubble Pop</b><span class="gfree">FREE GAME</span></div>
+      <div class="bg-target" id="bgTarget">Pop only: <b>CALL (CE)</b></div>
+      <div class="bg-stats gtop">
+        <div class="bg-stat"><small>Score</small><span id="bgPts">0</span></div>
+        <div class="bg-stat"><small>Time</small><span id="bgTime">60s</span></div>
+        <div class="bg-stat"><small>Best</small><span id="bgBest">0</span></div>
+        <button class="bg-mute" id="bgMute" type="button" aria-label="Sound on or off">🔊</button>
+      </div>
+      <div class="bg-stage mini" id="bgStage">
+        <div class="bg-over" id="bgStart"><div class="bg-card">
+          <h2>Can you pop the right ones?</h2>
+          <p>Tap only the bubbles that match the target: <b>INDEX</b>, <b>STOCKS</b>, <b>CE</b> or <b>PE</b>. Right +10, wrong −5.</p>
+          <button class="btn primary" id="bgPlay" type="button" style="justify-content:center;cursor:pointer;width:100%;margin-top:8px">▶ Play now · 60 sec</button>
+        </div></div>
+        <div class="bg-over" id="bgEnd" hidden><div class="bg-card">
+          <h2>Time up!</h2><div class="big" id="bgScore">0</div>
+          <div class="bg-res"><div><small>Right</small><span id="bgEndOk">0</span></div><div><small>Wrong</small><span id="bgEndBad">0</span></div><div><small>Accuracy</small><span id="bgEndAcc">0%</span></div></div>
+          <p id="bgEndMsg" style="font-weight:800;color:var(--navy)"></p><p id="bgEndTip" style="font-size:13px"></p>
+          <button class="btn primary" id="bgAgain" type="button" style="justify-content:center;cursor:pointer;width:100%;margin-top:6px">↻ Play again</button>
+        </div></div>
+        <div class="bg-hud"><i id="bgBar"></i></div>
+      </div>
+      <div class="bg-bar low">
+        <div class="bg-stat"><small>✅ Right</small><span id="bgOk">0</span></div>
+        <div class="bg-stat"><small>❌ Wrong</small><span id="bgBad">0</span></div>
+        <div class="bg-stat"><small>🎯 Acc.</small><span id="bgAcc">–</span></div>
+        <div class="bg-stat"><small>🔥 Streak</small><span id="bgStreak">0</span></div>
+      </div>
+      <div class="note"><a href="game.html">Play full screen →</a> · Just for fun, not trade ideas</div>
     </div>
   </div>
 </header>
+{GAME_JS}
 
 {SIPCALC}
 
@@ -570,163 +763,6 @@ contact = phead("Contact", "We'd love to hear from you", "Questions about a cour
 </section>'''
 page("contact.html", "Contact | Stock Market Guru Ji", "Contact Stock Market Guru Ji (CMS Tech Services, Mohali) by email.", contact, "Contact")
 # ---------------- BUBBLE GAME ----------------
-GAME_CSS = """<style>
-.bg-wrap{max-width:900px;margin:0 auto}
-.bg-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.bg-target{font-weight:800;font-size:18px;color:var(--navy);background:#fff;border:2px solid #22c55e;border-radius:14px;padding:8px 14px;transition:transform .2s,background .2s}
-.bg-target.flash{transform:scale(1.08);background:#dcfce7}
-.bg-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.bg-stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:6px 12px;font-weight:800;color:var(--navy);font-size:16px;min-width:64px;text-align:center}
-.bg-stat small{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.bg-stage{position:relative;height:min(68vh,520px);border-radius:22px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#1e3a8a,#0b1530 70%);touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 20px 50px -20px rgba(11,21,48,.6)}
-.bub{position:absolute;left:0;top:0;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;color:#fff;cursor:pointer;line-height:1.1;padding:8px;box-sizing:border-box;will-change:transform;
- background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.8),rgba(255,255,255,.15) 22%,var(--c) 62%);border:2px solid rgba(255,255,255,.55);box-shadow:inset -6px -8px 18px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.25);text-shadow:0 1px 3px rgba(0,0,0,.6);overflow-wrap:normal;word-break:keep-all}
-.bub.pop{animation:bpop .28s ease-out forwards;pointer-events:none}
-.bub.bad{animation:bbad .35s ease-out forwards;pointer-events:none}
-@keyframes bpop{to{opacity:0;scale:1.6;filter:blur(2px)}}
-@keyframes bbad{30%{scale:1.1;background:#ef4444}to{opacity:0;scale:.4}}
-.fx{position:absolute;font-weight:900;font-size:20px;pointer-events:none;animation:fxup .7s ease-out forwards;z-index:3}
-.fx.g{color:#4ade80}.fx.r{color:#f87171}
-@keyframes fxup{to{transform:translateY(-50px);opacity:0}}
-.bg-over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,21,48,.78);backdrop-filter:blur(3px);z-index:5;padding:16px}
-.bg-over[hidden]{display:none}
-.bg-card{background:#fff;border-radius:20px;padding:22px;max-width:420px;width:100%;text-align:center;max-height:100%;overflow:auto}
-.bg-card h2{margin:0 0 6px;color:var(--navy)}.bg-card p{color:var(--muted);margin:6px 0}
-.bg-card .big{font-size:46px;font-weight:900;color:#16a34a;margin:4px 0}
-.bg-res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.bg-res div{background:#f8fafc;border-radius:12px;padding:8px;font-weight:800;color:var(--navy);font-size:18px}.bg-res small{display:block;font-size:11px;color:var(--muted);font-weight:700}
-.bg-rules{text-align:left;font-size:15px;color:#334155;margin:10px 0 14px;padding-left:20px}.bg-rules li{margin:5px 0}
-.bg-hud{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.15);z-index:2}
-.bg-hud i{display:block;height:100%;width:100%;background:#22c55e}
-@media (max-width:560px){.bg-stats .bg-stat{min-width:54px;padding:5px 8px;font-size:15px}.bg-target{font-size:16px;width:100%}
- .bg-bar.low{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bg-bar.low .bg-stat{min-width:0;padding:5px 4px}.bg-bar.low small{font-size:9.5px}}
-.bg-mute{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;cursor:pointer;font-size:16px}
-</style>"""
-
-GAME_JS = """<script>
-(() => {
-  const $ = id => document.getElementById(id);
-  const stage = $("bgStage");
-  const IDX = ["NIFTY 50", "BANKNIFTY", "FINNIFTY", "SENSEX", "MIDCPNIFTY", "BANKEX"];
-  const STK = ["RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK", "SBIN", "ITC", "LT", "AXISBANK", "WIPRO", "MARUTI", "SUNPHARMA", "BHARTIARTL", "KOTAKBANK", "TITAN", "ASIANPAINT", "HCLTECH", "BAJFINANCE"];
-  const OPT = { "NIFTY": [24000, 27000, 50], "BANKNIFTY": [52000, 60000, 100], "SENSEX": [80000, 88000, 100], "RELIANCE": [1300, 1600, 20], "TCS": [3000, 3600, 20], "INFY": [1400, 1800, 20], "SBIN": [800, 1000, 10], "HDFCBANK": [900, 1100, 10] };
-  const CATS = [
-    { k: "idx", name: "INDEX", hint: "like NIFTY 50, SENSEX", c: "#2563eb" },
-    { k: "stk", name: "STOCKS", hint: "like RELIANCE, TCS", c: "#7c3aed" },
-    { k: "ce", name: "CALL (CE)", hint: "names ending in CE", c: "#16a34a" },
-    { k: "pe", name: "PUT (PE)", hint: "names ending in PE", c: "#dc2626" }];
-  const COLORS = ["#2563eb", "#7c3aed", "#0891b2", "#db2777", "#ea580c", "#16a34a", "#ca8a04", "#4f46e5"];
-  const pick = a => a[Math.floor(Math.random() * a.length)];
-  function label(k) {
-    if (k === "idx") return pick(IDX);
-    if (k === "stk") return pick(STK);
-    const u = pick(Object.keys(OPT)), [lo, hi, st] = OPT[u];
-    const strike = Math.round((lo + Math.random() * (hi - lo)) / st) * st;
-    return u + " " + strike + " " + (k === "ce" ? "CE" : "PE");
-  }
-  const GAME = 60, SWITCH = 15;
-  let bubbles = [], running = false, t0 = 0, last = 0, spawnAcc = 0, target = null, tIdx = -1, slot = 0;
-  let ok = 0, bad = 0, miss = 0, streak = 0, bestStreak = 0, muted = localStorage.getItem("bg_mute") === "1", actx = null;
-  function beep(good) {
-    if (!good && navigator.vibrate) navigator.vibrate(60);
-    if (muted) return;
-    try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      const o = actx.createOscillator(), g = actx.createGain(), n = actx.currentTime, up = Math.min(streak, 10) * 40;
-      o.type = good ? "sine" : "square";
-      o.frequency.setValueAtTime(good ? 520 + up : 160, n);
-      if (good) o.frequency.exponentialRampToValueAtTime(1100 + up, n + .09);
-      g.gain.setValueAtTime(good ? .16 : .07, n); g.gain.exponentialRampToValueAtTime(.001, n + (good ? .14 : .22));
-      o.connect(g); g.connect(actx.destination); o.start(n); o.stop(n + .25);
-    } catch (e) {}
-  }
-  function setTarget() {
-    let i; do { i = Math.floor(Math.random() * CATS.length); } while (i === tIdx);
-    tIdx = i; target = CATS[i];
-    $("bgTarget").innerHTML = 'Pop only: <b style="color:' + target.c + '">' + target.name + '</b> <small style="font-weight:600;color:var(--muted)">(' + target.hint + ')</small>';
-    $("bgTarget").classList.add("flash"); setTimeout(() => $("bgTarget").classList.remove("flash"), 400);
-  }
-  function spawn(level) {
-    const W = stage.clientWidth, H = stage.clientHeight;
-    const k = Math.random() < .42 ? target.k : pick(CATS.filter(c => c.k !== target.k)).k;
-    const txt = label(k), size = Math.round(Math.max(86, Math.min(120, W / 5)) + (txt.length > 12 ? 10 : 0));
-    const el = document.createElement("div");
-    el.className = "bub"; el.textContent = txt;
-    el.style.width = el.style.height = size + "px";
-    el.style.fontSize = (txt.length > 15 ? 12 : txt.indexOf(" ") < 0 && txt.length > 8 ? Math.max(11, Math.floor(size * 1.45 / txt.length)) : txt.length > 9 ? 13.5 : 15.5) + "px";
-    el.style.setProperty("--c", pick(COLORS));
-    let x = 12, tries = 0;
-    do { x = Math.random() * Math.max(0, W - size - 24) + 12; tries++; }
-    while (tries < 12 && bubbles.some(o => !o.dead && o.y > H - size * 1.2 && Math.abs(o.x - x) < (o.size + size) / 2 + 6));
-    const b = { el, k, x, y: H + 10, size, vy: (55 + Math.random() * 45) * level, ph: Math.random() * 6.28, dead: false };
-    el.style.transform = "translate(" + b.x + "px," + b.y + "px)";
-    el.addEventListener("pointerdown", e => { e.preventDefault(); hit(b); });
-    stage.appendChild(el); bubbles.push(b);
-    let fs = parseFloat(el.style.fontSize);
-    while (fs > 9 && (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight)) { fs -= .5; el.style.fontSize = fs + "px"; }
-  }
-  function fx(b, txt, cls) {
-    const f = document.createElement("div"); f.className = "fx " + cls; f.textContent = txt;
-    f.style.left = (b.x + b.size / 2 - 14) + "px"; f.style.top = (b.y + b.size / 3) + "px";
-    stage.appendChild(f); setTimeout(() => f.remove(), 700);
-  }
-  function hit(b) {
-    if (!running || b.dead) return;
-    b.dead = true;
-    if (b.k === target.k) { ok++; streak++; bestStreak = Math.max(bestStreak, streak); b.el.classList.add("pop"); fx(b, streak >= 5 ? "+10 🔥" : "+10", "g"); beep(true); }
-    else { bad++; streak = 0; b.el.classList.add("bad"); fx(b, "−5", "r"); beep(false); }
-    setTimeout(() => b.el.remove(), 380); hud();
-  }
-  function hud() {
-    $("bgOk").textContent = ok; $("bgBad").textContent = bad;
-    $("bgAcc").textContent = ok + bad ? Math.round(ok * 100 / (ok + bad)) + "%" : "–";
-    $("bgStreak").textContent = streak; $("bgPts").textContent = Math.max(0, ok * 10 - bad * 5);
-  }
-  function frame(ts) {
-    if (!running) return;
-    const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
-    const el = (ts - t0) / 1000, left = Math.max(0, GAME - el), level = 1 + el / 45;
-    $("bgTime").textContent = Math.ceil(left) + "s"; $("bgBar").style.width = (left / GAME * 100) + "%";
-    const sl = Math.floor(el / SWITCH); if (sl !== slot) { slot = sl; setTarget(); }
-    spawnAcc += dt; const every = Math.max(.42, .85 - el / 120);
-    while (spawnAcc > every) { spawnAcc -= every; spawn(level); }
-    for (const b of bubbles) {
-      if (b.dead) continue;
-      b.y -= b.vy * dt; b.ph += dt * 2;
-      b.el.style.transform = "translate(" + (b.x + Math.sin(b.ph) * 10) + "px," + b.y + "px)";
-      if (b.y < -b.size) { b.dead = true; b.el.remove(); if (b.k === target.k) miss++; }
-    }
-    bubbles = bubbles.filter(b => !b.dead);
-    if (left <= 0) return end();
-    requestAnimationFrame(frame);
-  }
-  function start() {
-    stage.querySelectorAll(".bub,.fx").forEach(e => e.remove()); bubbles = [];
-    ok = bad = miss = streak = bestStreak = 0; tIdx = -1; slot = 0; setTarget(); hud();
-    $("bgStart").hidden = true; $("bgEnd").hidden = true;
-    running = true; t0 = performance.now(); last = 0; spawnAcc = .6;
-    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {}
-    requestAnimationFrame(frame);
-  }
-  function end() {
-    running = false;
-    const acc = ok + bad ? Math.round(ok * 100 / (ok + bad)) : 0, score = Math.max(0, ok * 10 - bad * 5);
-    const best = +localStorage.getItem("bg_best") || 0, nb = score > best;
-    if (nb) localStorage.setItem("bg_best", score);
-    $("bgScore").textContent = score;
-    $("bgEndOk").textContent = ok; $("bgEndBad").textContent = bad; $("bgEndAcc").textContent = acc + "%";
-    $("bgEndMsg").textContent = nb ? "🏆 New best score!" : "Best score: " + best;
-    $("bgEndTip").textContent = "Longest streak: " + bestStreak + " · Missed: " + miss;
-    $("bgEnd").hidden = false; $("bgBest").textContent = Math.max(best, score);
-  }
-  $("bgBest").textContent = +localStorage.getItem("bg_best") || 0;
-  $("bgPlay").onclick = start; $("bgAgain").onclick = start;
-  const mb = $("bgMute"), mu = () => { mb.textContent = muted ? "🔇" : "🔊"; }; mu();
-  mb.onclick = () => { muted = !muted; localStorage.setItem("bg_mute", muted ? "1" : "0"); mu(); };
-  document.addEventListener("visibilitychange", () => { if (document.hidden && running) end(); });
-})();
-</script>"""
-
 game = phead("Market Bubble Pop", "Pop the right bubbles", "A quick 60-second game to learn market words. Pop only the bubbles that match the target: INDEX, STOCKS, CALL (CE) or PUT (PE).", "Bubble Game") + f"""
 {GAME_CSS}
 <section style="padding-top:28px">
@@ -742,7 +778,7 @@ game = phead("Market Bubble Pop", "Pop the right bubbles", "A quick 60-second ga
     </div>
     <div class="bg-stage" id="bgStage">
       <div class="bg-over" id="bgStart"><div class="bg-card">
-        <h2>🫧 Market Bubble Pop</h2>
+        <h2>🎈 Market Bubble Pop</h2>
         <ol class="bg-rules">
           <li>Bubbles float up with names like <b>NIFTY 50</b>, <b>RELIANCE</b>, <b>NIFTY 25800 CE</b> or <b>BANKNIFTY 56000 PE</b>.</li>
           <li>Tap only the bubbles that match the <b>target</b> shown above. The target changes every 15 seconds.</li>
