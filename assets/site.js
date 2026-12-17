@@ -70,7 +70,7 @@ document.querySelectorAll("[data-social]").forEach(el => {
 const INBOX = "https://smg-inbox.stockmarketguruji.workers.dev";
 const asText = (form, f) => {
   const extra = [...f.entries()].filter(([k, v]) => v && !["name", "email", "phone", "topic", "message", "website"].includes(k));
-  return [...extra.map(([k, v]) => k[0].toUpperCase() + k.slice(1) + ": " + v), f.get("message") || ""].filter(Boolean).join("\n");
+  return [...extra.map(([k, v]) => (k === "utr" ? "UTR" : k[0].toUpperCase() + k.slice(1)) + ": " + v), f.get("message") || ""].filter(Boolean).join("\n");
 };
 document.querySelectorAll("form[data-inbox]").forEach(form => {
   const note = document.getElementById("cfNote");

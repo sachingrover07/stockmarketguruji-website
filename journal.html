@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://stockmarketguruji.co.in/journal.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2545'/><rect x='7' y='17' width='4.5' height='8' rx='1.2' fill='%2322c55e'/><rect x='13.75' y='12' width='4.5' height='10' rx='1.2' fill='%2322c55e'/><rect x='20.5' y='7' width='4.5' height='9' rx='1.2' fill='%2322c55e'/></svg>">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <title>Trading Journal (Premium) | Stock Market Guru Ji</title>
 </head>
 <body>
@@ -46,7 +46,7 @@
         <div class="kicker">Premium</div>
         <div class="price"><b>₹49</b> <span>/ month</span></div>
         <p>Full Trading Journal with all reports. The calculators stay free for everyone.</p>
-        <a class="btn go" href="#get">Get access</a>
+        <a class="btn go" href="#pay">Get access</a>
         <a class="btn ghost" href="https://journal.stockmarketguruji.co.in/#add" style="margin-top:10px">I have a code: open the journal</a>
       </div>
     </div>
@@ -70,24 +70,44 @@
   <div class="wrap">
     <div class="sh"><div class="kicker">How it works</div><h2>Three simple steps</h2></div>
     <div class="grid3">
-      <div class="card"><div class="ico">1</div><h3>Request access</h3><p>Fill in the short form below. We reply on your email or WhatsApp with the payment details.</p></div>
-      <div class="card"><div class="ico g">2</div><h3>Pay ₹49</h3><p>Pay by UPI and send us the payment screenshot or the transaction (UTR) number.</p></div>
-      <div class="card"><div class="ico a">3</div><h3>Unlock</h3><p>We send your access code. Open the journal, tap <b>Trading Journal</b>, enter the code and start.</p></div>
+      <div class="card"><div class="ico">1</div><h3>Pay ₹49</h3><p>Scan our UPI QR below with GPay, PhonePe, Paytm or any UPI app.</p></div>
+      <div class="card"><div class="ico g">2</div><h3>Send the form</h3><p>Fill in your name, email and the 12-digit UTR (transaction) number from your UPI app.</p></div>
+      <div class="card"><div class="ico a">3</div><h3>Unlock</h3><p>We check the payment and send your access code, usually within 24 hours. Enter it in the journal and start.</p></div>
     </div>
   </div>
 
+  <div class="wrap paygrid" id="pay">
+    <div class="card qrcard">
+      <div class="kicker">Step 1 · Pay ₹49</div>
+      <img src="img/upi-qr.jpg" width="537" height="546" alt="UPI QR code for paying Stock Market Guru Ji">
+      <div class="apps">GPay · PhonePe · Paytm · BHIM · any UPI app</div>
+      <a class="btn ghost" href="img/upi-qr.jpg" download="stockmarketguruji-upi-qr.jpg">Download QR</a>
+    </div>
+    <div class="payhow">
+      <h3>How to pay</h3>
+      <ol>
+        <li><b>On a computer:</b> scan this QR with your phone's UPI app.</li>
+        <li><b>On your phone:</b> tap <b>Download QR</b>, open your UPI app, tap <b>Scan</b> and choose the QR from your gallery.</li>
+        <li>Enter the amount for your plan (₹49 for one month) and pay.</li>
+        <li>Check that the name shown in your UPI app is ours before you pay.</li>
+        <li>Copy the <b>12-digit UTR / transaction number</b> from the payment details, then fill in the form below.</li>
+      </ol>
+      <p class="paynote">Pay only through this QR. We will never ask for your UPI PIN, OTP or card details.</p>
+    </div>
+  </div>
   <div class="wrap" id="get" style="max-width:620px;margin-top:40px;scroll-margin-top:90px">
     <form class="form card" id="accessForm" data-inbox data-topic="Trading Journal access (₹49/month)">
-      <h3 style="margin:0;color:var(--navy)">Request Trading Journal access</h3>
+      <div class="kicker">Step 2 · Send the form</div><h3 style="margin:0;color:var(--navy)">Request your access code</h3>
       <label>Your name<input name="name" required autocomplete="name"></label>
       <label>Your email<input name="email" type="email" autocomplete="email" placeholder="we send the code here"></label>
       <label>WhatsApp / phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>UTR / transaction number<input name="utr" inputmode="numeric" maxlength="22" placeholder="12-digit number from your UPI app"></label>
       <label>Plan<select name="plan"><option>1 month · ₹49</option><option>3 months · ₹147</option><option>6 months · ₹294</option><option>12 months · ₹588</option></select></label>
       <label>Anything else? (optional)<textarea name="message" rows="3" placeholder="For example: renewing my code"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <button class="btn go" type="submit" style="justify-content:center;cursor:pointer">Request access</button>
+      <button class="btn go" type="submit" style="justify-content:center;cursor:pointer">Send request</button>
       <p class="cf-status" role="status"></p>
-      <small>We reply within 24 hours with the payment details. Your code is sent after payment.</small>
+      <small>We check your payment and send your access code, usually within 24 hours. Not paid yet? You can still send the form and we will help.</small>
     </form>
   </div>
 </section>
@@ -116,6 +136,6 @@
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=9"></script>
+<script src="assets/site.js?v=10"></script>
 </body>
 </html>
