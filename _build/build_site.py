@@ -53,7 +53,7 @@ def page(fname, title, desc, body, active):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=14">
 <title>{title}</title>
 </head>
 <body>
@@ -78,7 +78,7 @@ def page(fname, title, desc, body, active):
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=13"></script>
+<script src="assets/site.js?v=14"></script>
 </body>
 </html>
 '''
@@ -326,8 +326,8 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
         <div class="kicker">Premium</div>
         <div class="price"><b>₹49</b> <span>/ month</span></div>
         <p>Full Trading Journal with all reports. The calculators stay free for everyone.</p>
-        <a class="btn go" href="#pay">Get access</a>
-        <a class="btn ghost" href="{J}#add" style="margin-top:10px">I have a code: open the journal</a>
+        <a class="btn go" href="#pay">Get access · ₹49/month</a>
+        <p class="member-link">Already a member? <a href="{J}#add">Open the journal →</a></p>
       </div>
     </div>
   </div>

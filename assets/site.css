@@ -317,3 +317,6 @@ section.wealth { background:radial-gradient(1200px 500px at 85% -10%,rgba(34,197
 .backup-box { margin-top:26px; background:#fffbeb; border:1px solid #fcd34d; border-left:6px solid var(--amber); border-radius:var(--r); padding:22px 26px; }
 .backup-box h3 { margin:0 0 8px; color:#92400e; font-size:19px; }
 .backup-box p { margin:8px 0; } .backup-box ul { margin:6px 0 10px; padding-left:22px; } .backup-box li { margin:3px 0; }
+
+.member-link { margin:12px 0 0; font-size:14.5px; color:var(--muted); text-align:center; }
+.member-link a { font-weight:700; }
