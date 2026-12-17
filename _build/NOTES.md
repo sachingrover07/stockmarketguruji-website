@@ -92,3 +92,10 @@ Always `git pull --rebase --autostash` before committing. Another Claude session
 ## Local preview
 `.claude/launch.json` in the parent folder (one level above the repos):
 post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http.server <port> --directory <folder>`.
+
+## Free stock screener + analysis tools (journal app)
+- App views: #scr (screener), #piv (pivot/CPR), #fib, #em (expected move), #atr. Free for everyone.
+- Data: `trading-journal/tools/screener_data.py` reads NSE's public end-of-day bhavcopy (sec_bhavdata_full), EQUITY_L names and NIFTY 50/500 lists.
+- GitHub Action `trading-journal/.github/workflows/screener-data.yml` runs weekdays 7:15 pm and 10 pm IST (and by hand), keeps ~260 days in `hist.json.gz` and publishes `screener.json` on the branch `screener-data` (one commit, force-replaced each run).
+- App reads https://raw.githubusercontent.com/sachingrover07/trading-journal/screener-data/screener.json
+- Shown as "end of day, not live, education only". Keep it free; NSE data is not for resale.
