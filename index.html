@@ -58,15 +58,58 @@
 .bg-mute{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;cursor:pointer;font-size:16px}
 </style>
 <style>
-.gpanel{padding:16px}
-.gpanel .gfree{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#3b2600;font-weight:800;font-size:11px;padding:3px 8px;border-radius:999px;letter-spacing:.04em}
-.gpanel .bg-target{font-size:15px;padding:6px 10px;margin:6px 0 8px;display:block}
-.gpanel .gtop{margin-bottom:8px}.gpanel .gtop .bg-stat{padding:4px 10px;font-size:14px;min-width:56px}
-.gpanel .bg-stage.mini{height:300px;border-radius:16px}
-.gpanel .bg-card{padding:16px}.gpanel .bg-card h2{font-size:19px}.gpanel .bg-card p{font-size:14px}.gpanel .bg-card .big{font-size:36px}
-.gpanel .bg-bar.low{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 0}
-.gpanel .bg-bar.low .bg-stat{min-width:0;padding:4px;font-size:14px}.gpanel .bg-bar.low small{font-size:9.5px}
-.gpanel .note a{color:var(--blue,#2563eb);font-weight:700}
+.gpanel{position:relative;padding:18px;border:0;border-radius:24px;color:#e2e8f0;
+ background:linear-gradient(160deg,#13275c 0%,#0b1530 55%,#0a1a3a 100%);box-shadow:0 30px 70px -25px rgba(37,99,235,.65),0 0 0 1px rgba(255,255,255,.08) inset;isolation:isolate}
+.gpanel::before{content:"";position:absolute;inset:-2px;border-radius:26px;z-index:-1;
+ background:conic-gradient(from var(--ga,0deg),#22c55e,#3b82f6,#a855f7,#f59e0b,#22c55e);animation:gspin 6s linear infinite;filter:blur(1px);opacity:.9}
+.gpanel::after{content:"";position:absolute;inset:0;border-radius:24px;z-index:-1;background:linear-gradient(160deg,#13275c 0%,#0b1530 55%,#0a1a3a 100%)}
+@property --ga{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes gspin{to{--ga:360deg}}
+.gpanel .ph{margin-bottom:10px}
+.gpanel .ph b{color:#fff;font-size:17px;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.gpanel .ph b i{font-style:normal;font-size:22px;display:inline-block;animation:gbob 1.6s ease-in-out infinite}
+@keyframes gbob{50%{transform:translateY(-4px) rotate(-8deg)}}
+.gpanel .gfree{background:linear-gradient(110deg,#fde68a 20%,#fff7d6 40%,#f59e0b 60%);background-size:250% 100%;animation:gshine 2.5s linear infinite;
+ color:#3b2600;font-weight:900;font-size:11px;padding:4px 10px;border-radius:999px;letter-spacing:.06em;box-shadow:0 0 18px rgba(245,158,11,.55)}
+@keyframes gshine{to{background-position:-150% 0}}
+.gpanel .bg-target{display:block;font-size:15px;padding:8px 12px;margin:0 0 10px;color:#fff;background:rgba(34,197,94,.12);border:1.5px solid rgba(74,222,128,.7);box-shadow:0 0 18px rgba(34,197,94,.35)}
+.gpanel .bg-target small{color:#a7f3d0 !important}
+.gpanel .bg-target b{filter:brightness(1.7) saturate(1.2)}
+.gpanel .bg-card p,.gpanel .bg-card h2{text-shadow:0 2px 10px rgba(11,21,48,.9)}
+.gpanel .bg-target.flash{background:rgba(34,197,94,.35)}
+.gpanel .gtop{margin-bottom:10px;gap:6px}
+.gpanel .bg-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff}
+.gpanel .bg-stat small{color:#94a3b8}
+.gpanel .gtop .bg-stat{padding:4px 10px;font-size:15px;min-width:58px}
+.gpanel .bg-mute{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:#fff}
+.gpanel .bg-stage.mini{height:310px;border-radius:18px;background:radial-gradient(circle at 50% 110%,#1d4ed8 0%,#0b1530 60%),#0b1530;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -40px 60px -30px rgba(59,130,246,.5)}
+.gpanel .bg-over{background:radial-gradient(circle at 50% 40%,rgba(11,21,48,.35),rgba(11,21,48,.85));backdrop-filter:none}
+.gpanel .bg-card{background:transparent;padding:10px;color:#fff;position:relative;z-index:2}
+.gpanel .bg-card h2{color:#fff;font-size:24px;line-height:1.15;margin-bottom:6px}
+.gpanel .bg-card h2 span{background:linear-gradient(90deg,#4ade80,#60a5fa,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gpanel .bg-card p{color:#cbd5e1;font-size:14px}
+.gpanel .gplay{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:14px 18px;border:0;border-radius:14px;cursor:pointer;
+ font:inherit;font-size:17px;font-weight:900;letter-spacing:.04em;color:#052e16;background:linear-gradient(135deg,#4ade80,#22c55e);box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:gpulse 1.8s infinite}
+.gpanel .gplay:hover{filter:brightness(1.08);transform:translateY(-1px)}
+@keyframes gpulse{70%{box-shadow:0 0 0 16px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.gpanel .gmeta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gpanel .gmeta span{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e2e8f0}
+.gpanel .gmeta .p{color:#4ade80}.gpanel .gmeta .m{color:#f87171}
+.gdemo{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.gdemo b{position:absolute;bottom:-90px;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11.5px;font-weight:800;color:#fff;line-height:1.1;padding:6px;box-sizing:border-box;
+ background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.8),rgba(255,255,255,.15) 22%,var(--c) 62%);border:2px solid rgba(255,255,255,.5);opacity:.55;animation:gfloat 9s linear infinite;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+@keyframes gfloat{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-220px) translateX(12px)}100%{transform:translateY(-440px) translateX(0)}}
+.gpanel .bg-card .big{color:#4ade80;font-size:44px;text-shadow:0 0 24px rgba(74,222,128,.6)}
+.gpanel .bg-res div{background:rgba(255,255,255,.08);color:#fff}.gpanel .bg-res small{color:#94a3b8}
+.gpanel #bgEndMsg{color:#fde68a !important}.gpanel #bgEndTip{color:#94a3b8}
+.gpanel .bg-bar.low{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 0}
+.gpanel .bg-bar.low .bg-stat{min-width:0;padding:5px 4px;font-size:15px}.gpanel .bg-bar.low small{font-size:9.5px}
+.gpanel .note{color:#94a3b8;text-align:center;margin-top:10px}
+.gpanel .note a{color:#60a5fa;font-weight:800}
+.gsticker{position:absolute;top:-14px;left:-14px;z-index:6;background:#ef4444;color:#fff;font-weight:900;font-size:12px;padding:6px 10px;border-radius:12px;transform:rotate(-8deg);box-shadow:0 8px 20px rgba(239,68,68,.5);animation:gwig 2.4s ease-in-out infinite}
+@keyframes gwig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-2deg) scale(1.06)}}
+@media (max-width:860px){.gsticker{left:8px}}
+@media (prefers-reduced-motion:reduce){.gpanel::before,.gdemo b,.gplay,.gsticker,.gfree,.ph b i{animation:none}}
 </style>
 <header class="hero dark" style="position:relative;overflow:hidden">
   <span class="bgblob" style="background:#2563eb;top:-260px;right:-160px;opacity:.25"></span><span class="bgblob" style="background:#22c55e;bottom:-300px;left:-200px;animation-delay:-6s;opacity:.18"></span>
@@ -79,7 +122,8 @@
       <div class="points"><span><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Beginner friendly</span><span><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Risk-first approach</span><span><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Hindi &amp; Punjabi</span></div>
     </div>
     <div class="panel gpanel">
-      <div class="ph"><b>🎈 Market Bubble Pop</b><span class="gfree">FREE GAME</span></div>
+      <span class="gsticker">🔥 Try it!</span>
+      <div class="ph"><b><i>🎈</i> Market Bubble Pop</b><span class="gfree">NEW · FREE</span></div>
       <div class="bg-target" id="bgTarget">Pop only: <b>CALL (CE)</b></div>
       <div class="bg-stats gtop">
         <div class="bg-stat"><small>Score</small><span id="bgPts">0</span></div>
@@ -88,11 +132,15 @@
         <button class="bg-mute" id="bgMute" type="button" aria-label="Sound on or off">🔊</button>
       </div>
       <div class="bg-stage mini" id="bgStage">
-        <div class="bg-over" id="bgStart"><div class="bg-card">
-          <h2>Can you pop the right ones?</h2>
-          <p>Tap only the bubbles that match the target: <b>INDEX</b>, <b>STOCKS</b>, <b>CE</b> or <b>PE</b>. Right +10, wrong −5.</p>
-          <button class="btn primary" id="bgPlay" type="button" style="justify-content:center;cursor:pointer;width:100%;margin-top:8px">▶ Play now · 60 sec</button>
-        </div></div>
+        <div class="bg-over" id="bgStart">
+          <div class="gdemo" aria-hidden="true"><b style="left:4%;--c:#2563eb;animation-delay:0s">NIFTY 50</b><b style="left:26%;--c:#16a34a;animation-delay:-3s">NIFTY 25800 CE</b><b style="left:50%;--c:#7c3aed;animation-delay:-6s">RELIANCE</b><b style="left:72%;--c:#dc2626;animation-delay:-1.5s">BANKNIFTY 56000 PE</b><b style="left:38%;--c:#ea580c;animation-delay:-4.5s">SENSEX</b><b style="left:84%;--c:#0891b2;animation-delay:-7.5s">TCS</b></div>
+          <div class="bg-card">
+            <h2>Can you pop the <span>right bubbles?</span></h2>
+            <p>Pop only <b>INDEX</b>, <b>STOCKS</b>, <b>CE</b> or <b>PE</b>, whichever the target says.</p>
+            <button class="gplay" id="bgPlay" type="button">▶ PLAY NOW</button>
+            <div class="gmeta"><span>⏱ 60 sec</span><span class="p">Right +10</span><span class="m">Wrong −5</span></div>
+          </div>
+        </div>
         <div class="bg-over" id="bgEnd" hidden><div class="bg-card">
           <h2>Time up!</h2><div class="big" id="bgScore">0</div>
           <div class="bg-res"><div><small>Right</small><span id="bgEndOk">0</span></div><div><small>Wrong</small><span id="bgEndBad">0</span></div><div><small>Accuracy</small><span id="bgEndAcc">0%</span></div></div>
@@ -107,7 +155,7 @@
         <div class="bg-stat"><small>🎯 Acc.</small><span id="bgAcc">–</span></div>
         <div class="bg-stat"><small>🔥 Streak</small><span id="bgStreak">0</span></div>
       </div>
-      <div class="note"><a href="game.html">Play full screen →</a> · Just for fun, not trade ideas</div>
+      <div class="note"><a href="game.html">⛶ Play full screen</a> · Just for fun, not trade ideas</div>
     </div>
   </div>
 </header>
@@ -192,7 +240,7 @@
   }
   function frame(ts) {
     if (!running) return;
-    const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
+    const dt = Math.min(.25, (ts - (last || ts)) / 1000); last = ts;
     const el = (ts - t0) / 1000, left = Math.max(0, GAME - el), level = 1 + el / 45;
     $("bgTime").textContent = Math.ceil(left) + "s"; $("bgBar").style.width = (left / GAME * 100) + "%";
     const sl = Math.floor(el / SWITCH); if (sl !== slot) { slot = sl; setTarget(); }

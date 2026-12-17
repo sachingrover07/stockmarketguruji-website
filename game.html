@@ -177,7 +177,7 @@
   }
   function frame(ts) {
     if (!running) return;
-    const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
+    const dt = Math.min(.25, (ts - (last || ts)) / 1000); last = ts;
     const el = (ts - t0) / 1000, left = Math.max(0, GAME - el), level = 1 + el / 45;
     $("bgTime").textContent = Math.ceil(left) + "s"; $("bgBar").style.width = (left / GAME * 100) + "%";
     const sl = Math.floor(el / SWITCH); if (sl !== slot) { slot = sl; setTarget(); }
