@@ -82,12 +82,12 @@ Always `git pull --rebase --autostash` before committing. Another Claude session
 - Spam guards: allowed origins only, hidden honeypot field `website`, 5 messages per IP per hour, max 3 links. If the Worker fails, the form falls back to a mailto.
 
 ## Journal Premium (access codes)
-- Journal is ₹49/month. Calculators stay free. Lock screen in the app; website page `journal.html`.
-- Codes are listed as SHA-256 hashes + last valid date in `trading-journal/codes.txt` (public file: no names/phones).
-- Owner makes codes at `journal.stockmarketguruji.co.in/admin.html`, then pastes the line into codes.txt on GitHub.
-- Renew = change the date on the line; switch off = delete the line. The app re-checks the list when online.
-- The owner has a lifetime code (given in chat, not stored anywhere in the repos).
-- Open: UPI ID on the journal page (owner to decide), refund rule for the journal subscription.
+- Journal is ₹49/month. Calculators stay free. Lock screen in the app; website page `journal.html` (UPI QR + request form with WhatsApp number and UTR → Telegram).
+- Codes live in Cloudflare KV (binding `CODES`) on the Worker. The app calls `POST /check {code, device}`; the first phone is linked to the code.
+- Owner manages codes by messaging the SMG Inbox bot: /code 1 [note], /renew CODE 1, /off CODE, /reset CODE, /info CODE, /list, /add CODE life.
+- Bot webhook is connected by opening `https://smg-inbox.stockmarketguruji.workers.dev/setup` (safe to repeat).
+- The old codes.txt + admin.html system is retired (admin.html now only shows the commands).
+- Open: refund rule for the journal subscription.
 
 ## Local preview
 `.claude/launch.json` in the parent folder (one level above the repos):
