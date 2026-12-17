@@ -318,6 +318,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
           <li>{TICK}<span>Reports: net P&amp;L, win rate, profit factor, average R and an equity curve</span></li>
           <li>{TICK}<span>Monthly P&amp;L calendar, and P&amp;L by setup and by mindset</span></li>
           <li>{TICK}<span>Works offline and installs like an app. Your trades stay on your own phone</span></li>
+          <li>{TICK}<span>Optional PIN lock, so nobody else can open your journal</span></li>
           <li>{TICK}<span>Backup to a CSV file any time</span></li>
         </ul>
       </div>
@@ -338,7 +339,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
     <div class="grid3">
       <div class="card"><div class="ico">🔒</div><h3>100% private</h3><p>Only you can see your trades. Not even we can see them.</p></div>
       <div class="card"><div class="ico g">📶</div><h3>Works offline</h3><p>Add and check trades without internet, even in a weak network.</p></div>
-      <div class="card"><div class="ico a">⚡</div><h3>Fast and simple</h3><p>No sign-up and no password. Open the app and start logging.</p></div>
+      <div class="card"><div class="ico a">⚡</div><h3>Fast and simple</h3><p>No sign-up and no password to remember. Add an optional PIN lock if you like.</p></div>
     </div>
     <div class="backup-box">
       <h3>⚠️ Keep a backup of your trades</h3>
@@ -407,6 +408,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
       {faq("What happens after one month?", "The journal locks again until you renew. Your trades are not deleted: they stay on your phone, and you can still download them as a backup. Renew and your code works again.")}
       {faq("Can I use one code on two devices?", "The code is for you only. Please do not share it. Each device keeps its own trades, so use one main device for your journal.")}
       {faq("Are the calculators free?", "Yes. The position size, risk : reward, option P&amp;L and SIP calculators are free for everyone.")}
+      {faq("Can I lock the journal with a PIN?", "Yes. In the journal, open Backup &amp; settings and set a 4 to 6 digit PIN. The journal then asks for it every time you open it. Forgot your PIN? Tap Forgot PIN and enter your access code to remove it; your trades stay safe. The free calculators never need a PIN.")}
       {faq("Can I get a refund?", "No. Payments for Trading Journal Premium are non-refundable, so please read the features above before you pay. Your access simply ends on its last date unless you renew; nothing renews automatically. If your code does not work because of a problem on our side, contact us and we will fix it. See our <a href=\"policies.html#refund\">Refund Policy</a>.")}
     {faq("Does the journal tell me what to trade?", "No. It is a record-keeping and review tool only. It does not give tips or recommend any trade.")}
     </div>
