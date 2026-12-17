@@ -372,7 +372,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <button class="btn go" type="submit" style="justify-content:center;cursor:pointer">Send request</button>
       <p class="cf-status" role="status"></p>
-      <small>We check your payment and send your access code on WhatsApp, usually within 24 hours. Not paid yet? You can still send the form and we will help.</small>
+      <small>We check your payment and send your access code on WhatsApp, usually within 24 hours. Payments are non-refundable (<a href="policies.html#refund">Refund Policy</a>). Not paid yet? You can still send the form and we will help.</small>
     </form>
   </div>
 </section>
@@ -384,7 +384,8 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
       {faq("What happens after one month?", "The journal locks again until you renew. Your trades are not deleted: they stay on your phone, and you can still download them as a backup. Renew and your code works again.")}
       {faq("Can I use one code on two devices?", "The code is for you only. Please do not share it. Each device keeps its own trades, so use one main device for your journal.")}
       {faq("Are the calculators free?", "Yes. The position size, risk : reward, option P&amp;L and SIP calculators are free for everyone.")}
-      {faq("Does the journal tell me what to trade?", "No. It is a record-keeping and review tool only. It does not give tips or recommend any trade.")}
+      {faq("Can I get a refund?", "No. Payments for Trading Journal Premium are non-refundable, so please read the features above before you pay. Your access simply ends on its last date unless you renew; nothing renews automatically. If your code does not work because of a problem on our side, contact us and we will fix it. See our <a href=\"policies.html#refund\">Refund Policy</a>.")}
+    {faq("Does the journal tell me what to trade?", "No. It is a record-keeping and review tool only. It does not give tips or recommend any trade.")}
     </div>
   </div>
 </section>"""
