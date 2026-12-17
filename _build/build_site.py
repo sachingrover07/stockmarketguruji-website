@@ -53,7 +53,7 @@ def page(fname, title, desc, body, active):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 <title>{title}</title>
 </head>
 <body>
@@ -78,7 +78,7 @@ def page(fname, title, desc, body, active):
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=10"></script>
+<script src="assets/site.js?v=11"></script>
 </body>
 </html>
 '''
@@ -345,7 +345,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
     <div class="card qrcard">
       <div class="kicker">Step 1 · Pay ₹49</div>
       <img src="img/upi-qr.jpg" width="537" height="546" alt="UPI QR code for paying Stock Market Guru Ji">
-      <div class="apps">GPay · PhonePe · Paytm · BHIM · any UPI app</div>
+      <div class="apps" aria-label="Pay with any UPI app"><img src="img/pay/gpay.svg" alt="Google Pay"><img src="img/pay/phonepe.svg" alt="PhonePe"><img src="img/pay/paytm.svg" alt="Paytm"><img src="img/pay/upi.svg" alt="UPI"></div><div class="apps-sub">and any other UPI app</div>
       <a class="btn ghost" href="img/upi-qr.jpg" download="stockmarketguruji-upi-qr.jpg">Download QR</a>
     </div>
     <div class="payhow">
