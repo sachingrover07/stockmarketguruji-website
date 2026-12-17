@@ -416,6 +416,7 @@ home = f'''
       {card("search","g","Stock Screener","Find NSE stocks near their 52-week high, 20-day breakouts, volume spikes, RSI extremes and more. End-of-day data.",J+"#scr","Open the screener",'<span class="badge">FREE · NEW</span>')}
       {card("target","a","Pivot Points &amp; CPR","Today's support, resistance and Central Pivot Range from yesterday's prices, in one tap.",J+"#piv","Open the tool",'<span class="badge">FREE · NEW</span>')}
       {card("chart","","Fibonacci, Expected Move &amp; ATR","Retracement levels, the likely range by expiry from IV, and a volatility-based stop loss.","tools.html","See all tools",'<span class="badge">FREE · NEW</span>')}
+      {card("chart","g","Put Call Ratio (PCR)","NIFTY and BANKNIFTY PCR with a trend chart, open interest by strike and max pain, plus a PCR calculator. End-of-day data.",J+"#pcr","Open the PCR tool",'<span class="badge">FREE · NEW</span>')}
       {card("target","g","Market Bubble Pop","A quick 60-second game: pop the INDEX, STOCK, CE or PE bubbles and beat your best score.","game.html","Play now",'<span class="badge">FREE GAME</span>')}
     </div>
     <p style="margin:26px 0 0"><a class="btn ghost" href="tools.html">Open the Tools Center →</a></p>
@@ -692,9 +693,10 @@ tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calcula
         {tool("chart","","Fibonacci Levels","Retracement (23.6% to 78.6%) and extension levels for any swing.",J+"#fib",["Enter the swing high and swing low.","Pick an up move or a down move.","See the levels; 50% and 61.8% are the most watched."])}
         {tool("grow","g","Expected Move","The likely range of a stock or index by expiry, from implied volatility (IV).",J+"#em",["Enter the price, IV % and days to expiry.","Add the strike step to round the levels (50 for NIFTY).","See the 1 SD (about 68%) and 2 SD (about 95%) range."])}
         {tool("scale","a","ATR Stop Loss","A volatility-based stop loss and quantity using the Average True Range.",J+"#atr",["Type a stock name to fill the price and ATR, or enter them yourself.","Choose the ATR multiple (1.5 is common) and your risk %.","See the stop loss, a 1 : 2 target and the quantity."])}
+        {tool("chart","g","Put Call Ratio (PCR)","NIFTY, BANKNIFTY, FINNIFTY and MIDCPNIFTY PCR with a trend chart, open interest by strike and max pain. Plus a PCR calculator for any option chain.",J+"#pcr",["Pick the index to see its end-of-day PCR and what it usually means.","Check the PCR trend and the strikes with the highest put and call OI.","Or open the calculator and enter total put OI and call OI yourself."])}
       </div>
     </div>
-    <p style="color:var(--muted);font-size:14px;margin:0">These tools are for learning and planning only. They do not recommend any trade. Calculator results depend on the numbers you enter. Screener data is end of day from NSE's public daily files, not live, and can be delayed or contain errors.</p>
+    <p style="color:var(--muted);font-size:14px;margin:0">These tools are for learning and planning only. They do not recommend any trade. Calculator results depend on the numbers you enter. Screener and PCR data is end of day from NSE's public daily files, not live, and can be delayed or contain errors.</p>
   </div>
 </section>'''
 page("tools.html", "Trading Tools Center | Stock Market Guru Ji", "Free position size, risk : reward and option P&L calculators for traders. No sign-up.", tools, "Trading Tools")
