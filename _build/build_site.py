@@ -167,11 +167,14 @@ home = f'''
 
 <section id="tools">
   <div class="wrap">
-    <div class="sh"><div class="kicker">Popular trading tools</div><h2>Plan every trade before you take it</h2><p>Free calculators with no sign-up, and a Premium journal. Your data stays on your own device.</p></div>
+    <div class="sh"><div class="kicker">Popular trading tools</div><h2>Plan every trade before you take it</h2><p>Free calculators, a stock screener and analysis tools with no sign-up, and a Premium journal.</p></div>
     <div class="grid3">
       {card("journal","g","Trading Journal","Log every trade and see your P&amp;L, win rate, equity curve and the mistakes that cost you the most.","journal.html","See plans",'<span class="badge prem">PREMIUM · ₹49/mo</span>')}
       {card("target","","Position Size Calculator","Enter your capital and stop loss to find the right quantity, so no single trade risks more than you planned.",J+"#pos","Open the calculator",'<span class="badge">FREE</span>')}
       {card("scale","a","Risk : Reward &amp; Option P&amp;L","See exactly what you stand to gain or lose at your target and stop before you enter a trade.",J+"#rr","Open the calculator",'<span class="badge">FREE</span>')}
+      {card("search","g","Stock Screener","Find NSE stocks near their 52-week high, 20-day breakouts, volume spikes, RSI extremes and more. End-of-day data.",J+"#scr","Open the screener",'<span class="badge">FREE · NEW</span>')}
+      {card("target","a","Pivot Points &amp; CPR","Today's support, resistance and Central Pivot Range from yesterday's prices, in one tap.",J+"#piv","Open the tool",'<span class="badge">FREE · NEW</span>')}
+      {card("chart","","Fibonacci, Expected Move &amp; ATR","Retracement levels, the likely range by expiry from IV, and a volatility-based stop loss.","tools.html","See all tools",'<span class="badge">FREE · NEW</span>')}
     </div>
     <p style="margin:26px 0 0"><a class="btn ghost" href="tools.html">Open the Tools Center →</a></p>
   </div>
@@ -423,7 +426,7 @@ def tool(icon, cls, name, desc, link, steps, chip='<span class="chip free">Free<
     return f'''<div class="card tool"><div class="ico {cls}">{I[icon]}</div><h3>{name}</h3><p>{desc}</p>
 <div class="acts">{chip}{btn}</div><details class="how"><summary>How to use</summary><ol>{ol}</ol></details></div>'''
 
-tools = phead("Trading Tools Center", "Free calculators to plan every trade", "Position size, risk : reward and option P&amp;L calculators that work on your phone, with no sign-up.", "Trading Tools") + f'''
+tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calculators, a free stock screener, pivot points, Fibonacci, expected move and ATR stop loss. They work on your phone, with no sign-up.", "Trading Tools") + f'''
 <section>
   <div class="wrap">
     <div class="tgroup"><h2>Calculators</h2><p>Know your risk before you enter.</p>
@@ -439,13 +442,16 @@ tools = phead("Trading Tools Center", "Free calculators to plan every trade", "P
         {tool("journal","a","Trading Journal","Log every trade and see your P&amp;L, win rate, equity curve, calendar and mistakes report.","journal.html",["See the plan on the Trading Journal page.","Get your access code.","Unlock the journal on your phone."],'<span class="chip prem">Premium · ₹49/month</span>')}
       </div>
     </div>
-    <div class="tgroup"><h2>Coming next</h2><p>We are working on more tools. They will appear here when ready.</p>
+    <div class="tgroup"><h2>Screener &amp; analysis</h2><p>Study the market with end-of-day data and classic levels.</p>
       <div class="grid3">
-        {tool("search","","Stock Screeners","Filter stocks by simple technical conditions for study and practice.","",["Planned. Not available yet."],'<span class="chip plan">Coming soon</span>')}
-        {tool("chart","a","Analysis Tools","Utilities to study charts, ranges and volatility.","",["Planned. Not available yet."],'<span class="chip plan">Coming soon</span>')}
+        {tool("search","g","Stock Screener","Filter NSE stocks: near 52-week high, 20-day breakouts, volume spikes, RSI, 200 DMA and more. End-of-day data, updated every weekday evening.",J+"#scr",["Pick NIFTY 50, NIFTY 500 or all NSE stocks.","Tap ready-made scans such as 'Near 52-week high' or 'Volume 2x average'.","Tap a stock to see its 52-week range, DMAs, ATR and delivery %."])}
+        {tool("target","a","Pivot Points &amp; CPR","Today's support, resistance and Central Pivot Range from yesterday's high, low and close. Classic, Fibonacci and Camarilla.",J+"#piv",["Type a stock name to fill yesterday's prices, or enter them yourself.","Pick the method.","See R1–R3, S1–S3 and the CPR, with a note on CPR width."])}
+        {tool("chart","","Fibonacci Levels","Retracement (23.6% to 78.6%) and extension levels for any swing.",J+"#fib",["Enter the swing high and swing low.","Pick an up move or a down move.","See the levels; 50% and 61.8% are the most watched."])}
+        {tool("grow","g","Expected Move","The likely range of a stock or index by expiry, from implied volatility (IV).",J+"#em",["Enter the price, IV % and days to expiry.","Add the strike step to round the levels (50 for NIFTY).","See the 1 SD (about 68%) and 2 SD (about 95%) range."])}
+        {tool("scale","a","ATR Stop Loss","A volatility-based stop loss and quantity using the Average True Range.",J+"#atr",["Type a stock name to fill the price and ATR, or enter them yourself.","Choose the ATR multiple (1.5 is common) and your risk %.","See the stop loss, a 1 : 2 target and the quantity."])}
       </div>
     </div>
-    <p style="color:var(--muted);font-size:14px;margin:0">These tools are calculators for learning and planning only. They do not recommend any trade, and results depend on the numbers you enter.</p>
+    <p style="color:var(--muted);font-size:14px;margin:0">These tools are for learning and planning only. They do not recommend any trade. Calculator results depend on the numbers you enter. Screener data is end of day from NSE's public daily files, not live, and can be delayed or contain errors.</p>
   </div>
 </section>'''
 page("tools.html", "Trading Tools Center | Stock Market Guru Ji", "Free position size, risk : reward and option P&L calculators for traders. No sign-up.", tools, "Trading Tools")
