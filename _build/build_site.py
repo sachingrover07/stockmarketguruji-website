@@ -53,7 +53,7 @@ def page(fname, title, desc, body, active):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="assets/site.css?v=14">
+<link rel="stylesheet" href="assets/site.css?v=15">
 <title>{title}</title>
 </head>
 <body>
@@ -78,7 +78,7 @@ def page(fname, title, desc, body, active):
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=14"></script>
+<script src="assets/site.js?v=15"></script>
 </body>
 </html>
 '''
