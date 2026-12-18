@@ -53,9 +53,8 @@ s0.parentNode.insertBefore(s1,s0);
 </script>
 <!--End of Tawk.to Script-->'''
 
-# Visitor counts: Cloudflare Web Analytics (no cookies). Paste the token from the Cloudflare dashboard here.
-CF_TOKEN = ""
-CF_BEACON = (f"<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{\"token\": \"{CF_TOKEN}\"}}'></script>" if CF_TOKEN else "")
+# Visitor counts: Cloudflare Web Analytics (no cookies). Snippet from the Cloudflare dashboard; the token is public.
+CF_BEACON = '''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6bc8cdb4bda94f87891571186d7daf40"}'></script><!-- End Cloudflare Web Analytics -->'''
 
 def page(fname, title, desc, body, active):
     links = "".join(f'<a href="{h}"{" class=\"on\" aria-current=\"page\"" if t == active else ""}>{t}</a>' for h, t in NAV)
