@@ -1,13 +1,14 @@
 // Stock Market Guru Ji: shared site script (menu, data, motion)
 const EMAIL = "infocmstech24@gmail.com";
+const HI_PAGE = document.documentElement.lang === "hi", T = (en, hi) => HI_PAGE ? hi : en;
 const mail = (subject, body) => "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + (body ? "&body=" + encodeURIComponent(body) : "");
 
 // Social links: [type, label, handle, url]
 const SOCIAL = [
-  ["yt", "YouTube · Hindi", "@stockmarketguruji07", "https://www.youtube.com/@stockmarketguruji07"],
-  ["ig", "Instagram · Hindi", "@stockmarketguruji", "https://www.instagram.com/stockmarketguruji/"],
-  ["yt", "YouTube · Punjabi", "@sptraderpunjabi", "https://www.youtube.com/@sptraderpunjabi"],
-  ["ig", "Instagram · Punjabi", "@sptraderpunjabi", "https://www.instagram.com/sptraderpunjabi/"]
+  ["yt", T("YouTube · Hindi", "YouTube · हिंदी"), "@stockmarketguruji07", "https://www.youtube.com/@stockmarketguruji07"],
+  ["ig", T("Instagram · Hindi", "Instagram · हिंदी"), "@stockmarketguruji", "https://www.instagram.com/stockmarketguruji/"],
+  ["yt", T("YouTube · Punjabi", "YouTube · पंजाबी"), "@sptraderpunjabi", "https://www.youtube.com/@sptraderpunjabi"],
+  ["ig", T("Instagram · Punjabi", "Instagram · पंजाबी"), "@sptraderpunjabi", "https://www.instagram.com/sptraderpunjabi/"]
 ];
 const ICON = {
   yt: '<path d="M9.5 8.5v7l6-3.5z"/>',
@@ -21,30 +22,40 @@ const COURSES = [
     title: "Options Trading Foundations", status: "soon", price: "₹499",
     desc: "Calls, puts, strike prices, the option chain, open interest and how to build a rule-based plan.",
     learn: ["Call and put options in depth", "Option Greeks made simple", "Option chain and open interest", "Risk management and your trading plan"],
-    meta: ["8 modules", "Hindi"], link: "https://course.stockmarketguruji.co.in/" },
+    meta: ["8 modules", "Hindi"], link: "https://course.stockmarketguruji.co.in/",
+    hi: { desc: "Call, put, strike price, option chain, open interest और नियमों पर आधारित प्लान कैसे बनाएँ।",
+      learn: ["Call और put ऑप्शन गहराई से", "Option Greeks आसान भाषा में", "Option chain और open interest", "रिस्क मैनेजमेंट और आपका ट्रेडिंग प्लान"], meta: ["8 मॉड्यूल", "हिंदी"] } },
   { id: "beginner", tag: "BEGINNER", sub: "STOCK MARKET BASICS", c1: "#14532d", c2: "#16a34a",
     title: "Stock Market for Beginners", status: "plan",
     desc: "How the market works, order types, reading candlesticks, support and resistance.",
     learn: ["How NSE, BSE, brokers and demat accounts work", "Market, limit and stop-loss orders", "Reading candlestick charts", "Support and resistance"],
-    meta: ["Beginner", "Hindi"] },
+    meta: ["Beginner", "Hindi"],
+    hi: { desc: "मार्केट कैसे काम करता है, ऑर्डर के प्रकार, कैंडलस्टिक पढ़ना, support और resistance।",
+      learn: ["NSE, BSE, ब्रोकर और Demat अकाउंट कैसे काम करते हैं", "Market, limit और stop-loss ऑर्डर", "कैंडलस्टिक चार्ट पढ़ना", "Support और resistance"], meta: ["शुरुआती", "हिंदी"] } },
   { id: "technical", tag: "TECHNICAL", sub: "ANALYSIS", c1: "#312e81", c2: "#6366f1",
     title: "Technical Analysis", status: "plan",
     desc: "Chart reading, price action, trends and market structure, step by step.",
     learn: ["Trends and market structure", "Price action and chart patterns", "Volume and key indicators", "Planning entries, exits and stops"],
-    meta: ["Intermediate", "Hindi"] },
+    meta: ["Intermediate", "Hindi"],
+    hi: { desc: "चार्ट पढ़ना, price action, ट्रेंड और मार्केट स्ट्रक्चर, कदम-दर-कदम।",
+      learn: ["ट्रेंड और मार्केट स्ट्रक्चर", "Price action और चार्ट पैटर्न", "Volume और मुख्य इंडिकेटर", "Entry, exit और stop की प्लानिंग"], meta: ["मध्यम स्तर", "हिंदी"] } },
   { id: "risk", tag: "RISK", sub: "& PSYCHOLOGY", c1: "#7c2d12", c2: "#ea580c",
     title: "Risk Management & Trading Psychology", status: "plan",
     desc: "Position sizing, stop losses, protecting your capital and controlling emotions.",
     learn: ["Position sizing and the 1% rule", "Stop losses and risk : reward", "Handling losses, fear and greed", "Keeping a trading journal"],
-    meta: ["All levels", "Hindi"] }
+    meta: ["All levels", "Hindi"],
+    hi: { desc: "Position sizing, stop loss, अपनी पूँजी की सुरक्षा और भावनाओं पर काबू।",
+      learn: ["Position sizing और 1% नियम", "Stop loss और risk : reward", "नुकसान, डर और लालच से निपटना", "ट्रेडिंग जर्नल रखना"], meta: ["सभी स्तर", "हिंदी"] } }
 ];
 const CANDLES = '<svg class="bgc" viewBox="0 0 120 90" aria-hidden="true"><g fill="#fff"><rect x="6" y="52" width="12" height="26" rx="2"/><rect x="28" y="40" width="12" height="30" rx="2"/><rect x="50" y="46" width="12" height="18" rx="2"/><rect x="72" y="24" width="12" height="32" rx="2"/><rect x="94" y="8" width="12" height="30" rx="2"/></g><g stroke="#fff" stroke-width="2"><path d="M12 44v42M34 32v44M56 40v30M78 16v46M100 2v42"/></g></svg>';
 
 function courseCard(c, full) {
-  const chip = c.status === "soon" ? '<span class="chip soon">Launching first · waitlist open</span>' : '<span class="chip plan">Planned · date not set</span>';
-  const price = c.price ? `<span class="pr">${c.price}</span><span class="chip">Planned launch price</span>` : '<span class="chip">Price to be announced</span>';
-  const wl = `<a class="btn ${c.link ? "ghost" : "primary"} sm" href="courses.html?c=${c.id}#waitlist" data-wl="${c.id}">Join waitlist</a>`;
-  const btn = c.link ? `<a class="btn primary sm" href="${c.link}">View course</a>${full ? wl : ""}` : wl;
+  const X = HI_PAGE && c.hi ? Object.assign({}, c, c.hi) : c;
+  const chip = c.status === "soon" ? `<span class="chip soon">${T("Launching first · waitlist open", "सबसे पहले · वेटलिस्ट खुली")}</span>` : `<span class="chip plan">${T("Planned · date not set", "योजना में · तारीख़ तय नहीं")}</span>`;
+  const price = c.price ? `<span class="pr">${c.price}</span><span class="chip">${T("Planned launch price", "प्रस्तावित लॉन्च कीमत")}</span>` : `<span class="chip">${T("Price to be announced", "कीमत बाद में बताएँगे")}</span>`;
+  const wl = `<a class="btn ${c.link ? "ghost" : "primary"} sm" href="courses.html?c=${c.id}#waitlist" data-wl="${c.id}">${T("Join waitlist", "वेटलिस्ट में जुड़ें")}</a>`;
+  const btn = c.link ? `<a class="btn primary sm" href="${c.link}">${T("View course", "कोर्स देखें")}</a>${full ? wl : ""}` : wl;
+  c = X;
   return `<article class="cc" id="c-${c.id}">
     <div class="th" style="background:linear-gradient(140deg,${c.c1},${c.c2})">${CANDLES}<b>${c.tag}</b><small>${c.sub}</small></div>
     <div class="bd"><h3>${c.title}</h3><p>${c.desc}</p>
@@ -61,7 +72,7 @@ document.querySelectorAll("[data-courses]").forEach(el => {
 const wlForm = document.getElementById("wlForm");
 if (wlForm) {
   const sel = wlForm.querySelector("select[name=course]");
-  sel.innerHTML = COURSES.map(c => `<option value="${c.title}">${c.title}</option>`).join("") + '<option value="Any course">Any course</option>';
+  sel.innerHTML = COURSES.map(c => `<option value="${c.title}">${c.title}</option>`).join("") + `<option value="Any course">${T("Any course", "कोई भी कोर्स")}</option>`;
   const pick = id => { const c = COURSES.find(x => x.id === id); if (c) sel.value = c.title; };
   pick(new URLSearchParams(location.search).get("c"));
   document.addEventListener("click", e => {
@@ -86,7 +97,7 @@ const asText = (form, f) => {
 };
 document.querySelectorAll("form[data-inbox]").forEach(form => {
   const note = document.getElementById("cfNote");
-  if (note && form.contains(note)) note.textContent = "Your message comes straight to our team. We usually reply within 48 hours.";
+  if (note && form.contains(note)) note.textContent = T("Your message comes straight to our team. We usually reply within 48 hours.", "आपका मैसेज सीधे हमारी टीम तक पहुँचता है। हम आमतौर पर 48 घंटे में जवाब देते हैं।");
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const f = new FormData(form), st = form.querySelector(".cf-status"), btn = form.querySelector("button[type=submit]");
@@ -94,29 +105,29 @@ document.querySelectorAll("form[data-inbox]").forEach(form => {
     const say = (t, ok) => { st.textContent = t; st.className = "cf-status " + (ok ? "ok" : "bad"); };
     const fallback = () => location.href = mail(topic + ": " + (f.get("name") || ""),
       message + "\n\nName: " + f.get("name") + (f.get("email") ? "\nEmail: " + f.get("email") : "") + (f.get("phone") ? "\nPhone: " + f.get("phone") : ""));
-    if (!f.get("email") && !f.get("phone")) return say("Please add your email or phone so we can reply.", false);
+    if (!f.get("email") && !f.get("phone")) return say(T("Please add your email or phone so we can reply.", "कृपया अपना ईमेल या फ़ोन नंबर डालें, ताकि हम जवाब दे सकें।"), false);
     // Access requests: WhatsApp number is needed; add a tap-to-chat link for the owner.
     let wa = "";
     if ("wa" in form.dataset) {
       let d = String(f.get("phone") || "").replace(/\D/g, "");
       if (d.length === 11 && d[0] === "0") d = d.slice(1);
       if (d.length === 10) d = "91" + d;
-      if (d.length < 11 || d.length > 15) return say("Please enter a valid WhatsApp number, for example 98765 43210.", false);
+      if (d.length < 11 || d.length > 15) return say(T("Please enter a valid WhatsApp number, for example 98765 43210.", "कृपया सही WhatsApp नंबर डालें, जैसे 98765 43210।"), false);
       wa = "WhatsApp chat: https://wa.me/" + d;
     }
-    btn.disabled = true; say("Sending…", true);
+    btn.disabled = true; say(T("Sending…", "भेज रहे हैं…"), true);
     try {
       const res = await fetch(INBOX, { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: f.get("name"), email: f.get("email"), phone: f.get("phone"), website: f.get("website"),
           topic, message: [message, wa].filter(Boolean).join("\n") || "(no message)", page: location.pathname }) });
       const out = await res.json().catch(() => ({}));
       if (res.ok && out.ok) { const keep = form.querySelector("select[name=course]")?.value; form.reset(); if (keep) form.querySelector("select[name=course]").value = keep;
-        say(form.dataset.ok || (form.dataset.topic ? "✓ Request sent. We will check your payment and send your code on WhatsApp soon." : "✓ Message sent. We will reply soon."), true); }
-      else if (out.error === "slow") say("You have sent several messages. Please try again in an hour.", false);
-      else if (out.error === "email") say("Please check your email address.", false);
+        say(form.dataset.ok || (form.dataset.topic ? T("✓ Request sent. We will check your payment and send your code on WhatsApp soon.", "✓ रिक्वेस्ट भेज दी गई। हम पेमेंट चेक करके जल्द ही WhatsApp पर आपका कोड भेजेंगे।") : T("✓ Message sent. We will reply soon.", "✓ मैसेज भेज दिया गया। हम जल्द जवाब देंगे।")), true); }
+      else if (out.error === "slow") say(T("You have sent several messages. Please try again in an hour.", "आपने कई मैसेज भेजे हैं। कृपया एक घंटे बाद फिर कोशिश करें।"), false);
+      else if (out.error === "email") say(T("Please check your email address.", "कृपया अपना ईमेल पता जाँचें।"), false);
       else throw new Error(out.error || res.status);
     } catch {
-      say("Could not send right now. Opening your email app instead…", false);
+      say(T("Could not send right now. Opening your email app instead…", "अभी भेज नहीं पाए। आपका ईमेल ऐप खोल रहे हैं…"), false);
       setTimeout(fallback, 1200);
     } finally { btn.disabled = false; }
   });

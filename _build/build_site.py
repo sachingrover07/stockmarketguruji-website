@@ -36,7 +36,8 @@ NAV = [("index.html", "Home"), ("courses.html", "Courses"), ("sip.html", "SIP Ca
        ("journal.html", "Trading Journal"), ("learn.html", "Free Learning"),
        ("community.html", "Community"), ("index.html#about", "About"), ("contact.html", "Contact")]
 # Pages that also exist in Hindi under /hi/. The EN | हिंदी button switches between the two.
-HI_PAGES = {"index.html", "tools.html", "holidays.html", "brokerage.html"}
+HI_PAGES = {"index.html", "tools.html", "holidays.html", "brokerage.html", "courses.html", "sip.html", "journal.html",
+            "learn.html", "community.html", "contact.html", "game.html", "policies.html"}
 NAV_HI = {"Home": "होम", "Courses": "कोर्स", "SIP Calculator": "SIP कैलकुलेटर", "Trading Tools": "ट्रेडिंग टूल्स", "Trading Journal": "ट्रेडिंग जर्नल",
           "Free Learning": "फ्री लर्निंग", "Community": "कम्युनिटी", "About": "हमारे बारे में", "Contact": "संपर्क"}
 def hil(h):
@@ -81,9 +82,9 @@ FOOT_HI = f'''<footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="./" aria-label="Stock Market Guru Ji home">{MARK}</a>सीखें · ट्रेड करें · आगे बढ़ें<br>बेहतर कल के लिए शेयर मार्केट की शिक्षा।</div>
-      <div><h4>सीखें</h4><a href="../courses.html">कोर्स</a><a href="../sip.html">SIP कैलकुलेटर</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="../journal.html">ट्रेडिंग जर्नल</a><a href="../game.html">बबल गेम</a><a href="../learn.html">फ्री लर्निंग</a><a href="../community.html">कम्युनिटी</a></div>
-      <div><h4>कानूनी</h4><a href="../policies.html#terms">उपयोग की शर्तें</a><a href="../policies.html#privacy">प्राइवेसी पॉलिसी</a><a href="../policies.html#refund">रिफंड पॉलिसी</a><a href="../policies.html#disclaimer">डिस्क्लेमर</a></div>
-      <div><h4>जुड़ें</h4><a href="../contact.html">संपर्क करें</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
+      <div><h4>सीखें</h4><a href="courses.html">कोर्स</a><a href="sip.html">SIP कैलकुलेटर</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="journal.html">ट्रेडिंग जर्नल</a><a href="game.html">बबल गेम</a><a href="learn.html">फ्री लर्निंग</a><a href="community.html">कम्युनिटी</a></div>
+      <div><h4>कानूनी</h4><a href="policies.html#terms">उपयोग की शर्तें</a><a href="policies.html#privacy">प्राइवेसी पॉलिसी</a><a href="policies.html#refund">रिफंड पॉलिसी</a><a href="policies.html#disclaimer">डिस्क्लेमर</a></div>
+      <div><h4>जुड़ें</h4><a href="contact.html">संपर्क करें</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, CMS Tech Services, मोहाली का ब्रांड। सर्वाधिकार सुरक्षित। सिर्फ़ शिक्षा के लिए। निवेश की सलाह नहीं।</div>
   </div>
@@ -132,7 +133,7 @@ def page(fname, title, desc, body, active, lang="en"):
 {body}
 {RISK_HI if hi else RISK}
 {foot}
-<script src="{P}assets/site.js?v=19"></script>
+<script src="{P}assets/site.js?v=20"></script>
 {TAWK}
 {CF_BEACON}
 </body>
@@ -1355,7 +1356,8 @@ page("brokerage.html", "Brokerage Calculator: STT, GST & All Charges (Intraday, 
      "Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.", brokerage_body, "Trading Tools")
 
 # ---------------- HINDI PAGES ----------------
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hi.py"), encoding="utf-8").read())
+for _f in ("hi.py", "hi2.py"):
+    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), encoding="utf-8").read())
 
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------
 import datetime as _dt
@@ -1364,7 +1366,9 @@ _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "
           ("courses.html", "0.7", "monthly"), ("learn.html", "0.7", "weekly"), ("community.html", "0.5", "monthly"),
           ("contact.html", "0.5", "yearly"), ("game.html", "0.5", "monthly"), ("holidays.html", "0.8", "weekly"), ("brokerage.html", "0.8", "monthly"),
           ("policies.html", "0.3", "yearly"),
-          ("hi/", "0.9", "weekly"), ("hi/tools.html", "0.8", "weekly"), ("hi/holidays.html", "0.8", "weekly"), ("hi/brokerage.html", "0.8", "monthly")]
+          ("hi/", "0.9", "weekly"), ("hi/tools.html", "0.8", "weekly"), ("hi/holidays.html", "0.8", "weekly"), ("hi/brokerage.html", "0.8", "monthly"),
+          ("hi/courses.html", "0.6", "monthly"), ("hi/sip.html", "0.8", "monthly"), ("hi/journal.html", "0.7", "monthly"), ("hi/learn.html", "0.8", "weekly"),
+          ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly")]
 _urls = "".join(f"  <url><loc>https://stockmarketguruji.co.in/{u}</loc><lastmod>{_today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in _pages)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + _urls + "</urlset>\n")

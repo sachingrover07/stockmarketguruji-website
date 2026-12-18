@@ -44,7 +44,7 @@ home_hi = _home_style + f'''
       <span class="tag">STOCK MARKET GURU JI</span>
       <h1>सीखें. समझें.<br>जुड़ें. <em>आगे बढ़ें.</em></h1>
       <p class="lead">आसान कोर्स, काम के टूल्स और सीखने वालों की कम्युनिटी के साथ शेयर मार्केट की समझ बनाइए। पहले शिक्षा: कोई टिप्स नहीं, कोई शॉर्टकट नहीं।</p>
-      <div class="ctas"><a class="btn go" href="../learn.html">नए हैं? फ्री लेसन से शुरू करें</a><a class="btn line" href="tools.html">टूल्स देखें</a></div>
+      <div class="ctas"><a class="btn go" href="learn.html">नए हैं? फ्री लेसन से शुरू करें</a><a class="btn line" href="tools.html">टूल्स देखें</a></div>
       <div class="points"><span>{TICK}नए लोगों के लिए आसान</span><span>{TICK}पहले रिस्क, फिर ट्रेड</span><span>{TICK}हिंदी और पंजाबी</span></div>
     </div>
     <div class="panel gpanel">
@@ -81,7 +81,7 @@ home_hi = _home_style + f'''
         <div class="bg-stat"><small>🎯 सटीक</small><span id="bgAcc">–</span></div>
         <div class="bg-stat"><small>🔥 स्ट्रीक</small><span id="bgStreak">0</span></div>
       </div>
-      <div class="note"><a href="../game.html">⛶ फुल स्क्रीन में खेलें</a> · सिर्फ़ मज़े के लिए, ट्रेड का आइडिया नहीं</div>
+      <div class="note"><a href="game.html">⛶ फुल स्क्रीन में खेलें</a> · सिर्फ़ मज़े के लिए, ट्रेड का आइडिया नहीं</div>
     </div>
   </div>
 </header>
@@ -91,9 +91,9 @@ home_hi = _home_style + f'''
   <div class="wrap">
     <div class="sh c"><div class="kicker">मार्केट में नए हैं?</div><h2>यहाँ से शुरू करें, एक-एक कदम</h2><p>इस पेज की हर चीज़ अभी ज़रूरी नहीं। बस ये तीन कदम क्रम से करें।</p></div>
     <div class="grid3">
-      <a class="card sh-step first" href="../learn.html"><div class="ico">1</div><h3>फ्री लेसन पढ़ें</h3><p>मार्केट कैसे चलता है, कैंडलस्टिक, ऑप्शन और रिस्क पर छोटे लेसन। फ्री, कोई साइन-अप नहीं।</p><span class="go-l">पहला लेसन शुरू करें →</span></a>
+      <a class="card sh-step first" href="learn.html"><div class="ico">1</div><h3>फ्री लेसन पढ़ें</h3><p>मार्केट कैसे चलता है, कैंडलस्टिक, ऑप्शन और रिस्क पर छोटे लेसन। फ्री, कोई साइन-अप नहीं।</p><span class="go-l">पहला लेसन शुरू करें →</span></a>
       <a class="card sh-step" href="tools.html"><div class="ico g">2</div><h3>फ्री टूल्स से अभ्यास करें</h3><p>Position size और risk : reward कैलकुलेटर से असली पैसा लगाने से पहले कागज़ पर ट्रेड प्लान करें।</p><span class="go-l">टूल्स खोलें →</span></a>
-      <a class="card sh-step" href="../courses.html"><div class="ico a">3</div><h3>बाद में और गहराई से</h3><p>जब बेसिक आसान लगने लगे, तो एक पूरे कोर्स के लिए वेटलिस्ट में नाम लिखवाएँ।</p><span class="go-l">कोर्स देखें →</span></a>
+      <a class="card sh-step" href="courses.html"><div class="ico a">3</div><h3>बाद में और गहराई से</h3><p>जब बेसिक आसान लगने लगे, तो एक पूरे कोर्स के लिए वेटलिस्ट में नाम लिखवाएँ।</p><span class="go-l">कोर्स देखें →</span></a>
     </div>
   </div>
 </section>
@@ -104,10 +104,10 @@ home_hi = _home_style + f'''
   <div class="wrap">
     <div class="sh c"><div class="kicker">सीखने के लिए सब कुछ</div><h2>मार्केट सीखने के लिए जो चाहिए, सब एक जगह</h2><p>फ्री में शुरू करें, कदम-दर-कदम सीखें और साथ सीखने वालों के साथ आगे बढ़ें।</p></div>
     <div class="eco">
-      <a href="../courses.html"><div class="card"><div class="ico">{I["cap"]}</div><h3>कोर्स</h3><p>बेसिक से लेकर ऑप्शन और रिस्क मैनेजमेंट तक, क्रम से लेसन।</p><span class="go-l">स्किल सीखें →</span></div></a>
+      <a href="courses.html"><div class="card"><div class="ico">{I["cap"]}</div><h3>कोर्स</h3><p>बेसिक से लेकर ऑप्शन और रिस्क मैनेजमेंट तक, क्रम से लेसन।</p><span class="go-l">स्किल सीखें →</span></div></a>
       <a href="tools.html"><div class="card"><div class="ico g">{I["tool"]}</div><h3>ट्रेडिंग टूल्स</h3><p>हर ट्रेड से पहले प्लान करने के लिए फ्री कैलकुलेटर और जर्नल।</p><span class="go-l">ट्रेड प्लान करें →</span></div></a>
-      <a href="../learn.html"><div class="card"><div class="ico a">{I["book"]}</div><h3>फ्री लर्निंग</h3><p>हर ट्रेडर को पता होनी चाहिए, ऐसी बातों पर छोटे और आसान लेसन।</p><span class="go-l">पढ़ना शुरू करें →</span></div></a>
-      <a href="../community.html"><div class="card"><div class="ico">{I["users"]}</div><h3>कम्युनिटी</h3><p>हिंदी और पंजाबी में रोज़ सीखने वाले वीडियो और पोस्ट।</p><span class="go-l">जुड़ें →</span></div></a>
+      <a href="learn.html"><div class="card"><div class="ico a">{I["book"]}</div><h3>फ्री लर्निंग</h3><p>हर ट्रेडर को पता होनी चाहिए, ऐसी बातों पर छोटे और आसान लेसन।</p><span class="go-l">पढ़ना शुरू करें →</span></div></a>
+      <a href="community.html"><div class="card"><div class="ico">{I["users"]}</div><h3>कम्युनिटी</h3><p>हिंदी और पंजाबी में रोज़ सीखने वाले वीडियो और पोस्ट।</p><span class="go-l">जुड़ें →</span></div></a>
     </div>
   </div>
 </section>
@@ -115,7 +115,7 @@ home_hi = _home_style + f'''
 <section class="soft">
   <div class="wrap">
     <div class="sh"><div class="kicker">कोर्स</div><h2>क्रम से, सही तरीके से सीखें</h2><p>अभी कोई कोर्स बिक्री पर नहीं है। पहला कोर्स (Options Trading Foundations) जल्द खुलेगा; तारीख़ अभी तय नहीं। फ्री वेटलिस्ट में नाम लिखवाएँ, तारीख़ और कीमत सबसे पहले आपको बताएँगे।</p></div>
-    <p style="margin:0"><a class="btn primary" href="../courses.html#waitlist">वेटलिस्ट में नाम लिखवाएँ</a> <a class="btn ghost" href="../courses.html">सभी कोर्स देखें →</a></p>
+    <p style="margin:0"><a class="btn primary" href="courses.html#waitlist">वेटलिस्ट में नाम लिखवाएँ</a> <a class="btn ghost" href="courses.html">सभी कोर्स देखें →</a></p>
   </div>
 </section>
 
@@ -139,7 +139,7 @@ home_hi = _home_style + f'''
 
 <section class="soft">
   <div class="wrap">
-    <div class="sh"><div class="kicker">फ्री लर्निंग</div><h2>नए लेसन</h2><p>कुछ ही मिनट में पढ़े जा सकने वाले छोटे लेसन (अभी अंग्रेज़ी में)।</p></div>
+    <div class="sh"><div class="kicker">फ्री लर्निंग</div><h2>नए लेसन</h2><p>कुछ ही मिनट में पढ़े जा सकने वाले छोटे लेसन।</p></div>
     <div class="grid3">
       {card_hi("cap","","Call और Put ऑप्शन, आसान भाषा में","ऑप्शन असल में क्या है, प्रीमियम कौन देता है और रिस्क कहाँ है।","learn.html#l-options","लेसन पढ़ें")}
       {card_hi("target","g","Position sizing: 1% नियम","Quantity कैसे तय करें, ताकि एक खराब ट्रेड आपका अकाउंट न बिगाड़े।","learn.html#l-sizing","लेसन पढ़ें")}
@@ -197,7 +197,7 @@ home_hi = _home_style + f'''
       ("क्या टूल्स सच में फ्री हैं?", "हाँ। कोई साइन-अप नहीं, कोई फ़ीस नहीं। आपका डेटा सिर्फ़ आपके अपने डिवाइस पर रहता है।"),
       ("कोर्स कब शुरू होंगे?", "Options Trading Foundations सबसे पहले खुलेगा। तारीख़ अभी तय नहीं है। कोर्स पेज पर फ्री वेटलिस्ट में नाम लिखवाएँ; एनरोलमेंट खुलने से पहले हम तारीख़ और फ़ाइनल कीमत बताएँगे।"),
       ("लेसन किस भाषा में हैं?", "आसान हिंदी, साथ में ट्रेडिंग के अंग्रेज़ी शब्द। हम पंजाबी में भी कंटेंट शेयर करते हैं।"),
-      ("क्या रिफंड मिल सकता है?", 'Trading Journal Premium (₹49, UPI से) नॉन-रिफंडेबल है। कोर्स खुलने के बाद, हमारी <a href="../policies.html#refund" style="color:var(--blue)">Refund Policy</a> की शर्तों के अनुसार 7 दिन में रिफंड हो सकता है।'),
+      ("क्या रिफंड मिल सकता है?", 'Trading Journal Premium (₹49, UPI से) नॉन-रिफंडेबल है। कोर्स खुलने के बाद, हमारी <a href="policies.html#refund" style="color:var(--blue)">Refund Policy</a> की शर्तों के अनुसार 7 दिन में रिफंड हो सकता है।'),
     ])}
   </div>
 </section>
@@ -206,7 +206,7 @@ home_hi = _home_style + f'''
   <div class="wrap"><div class="cta">
     <h2>सही तरीके से सीखना शुरू करें</h2>
     <p>नींव मज़बूत करें, अपनी पूँजी बचाएँ और प्लान के साथ ट्रेड करें।</p>
-    <div class="ctas" style="justify-content:center"><a class="btn primary" href="../learn.html">फ्री लेसन शुरू करें</a><a class="btn ghost" href="../courses.html">कोर्स देखें</a></div>
+    <div class="ctas" style="justify-content:center"><a class="btn primary" href="learn.html">फ्री लेसन शुरू करें</a><a class="btn ghost" href="courses.html">कोर्स देखें</a></div>
   </div></div>
 </section>'''
 page("index.html", "Stock Market Guru Ji | शेयर मार्केट सीखें हिंदी में – Share market kaise sikhe",
@@ -245,7 +245,7 @@ tools_hi = phead("ट्रेडिंग टूल्स सेंटर", "�
         {tool_hi("chart","g","Put Call Ratio (PCR)","NIFTY, BANKNIFTY, FINNIFTY और MIDCPNIFTY का PCR, ट्रेंड चार्ट, स्ट्राइक के हिसाब से OI और max pain। साथ में किसी भी option chain के लिए PCR कैलकुलेटर।",J+"#pcr",["इंडेक्स चुनें और उसका end-of-day PCR और उसका आम मतलब देखें।","PCR ट्रेंड और सबसे ज़्यादा put व call OI वाली स्ट्राइक देखें।","या कैलकुलेटर खोलकर कुल put OI और call OI खुद डालें।"])}
       </div>
     </div>
-    <p style="color:var(--muted);font-size:14px;margin:0">ये टूल्स सिर्फ़ सीखने और प्लानिंग के लिए हैं। ये किसी ट्रेड की सलाह नहीं देते। कैलकुलेटर का नतीजा आपके डाले गए नंबरों पर निर्भर है। स्क्रीनर और PCR का डेटा NSE की सार्वजनिक daily files से end of day है, लाइव नहीं, और इसमें देरी या गलती हो सकती है। टूल्स के अंदर के बटन अंग्रेज़ी में हैं।</p>
+    <p style="color:var(--muted);font-size:14px;margin:0">ये टूल्स सिर्फ़ सीखने और प्लानिंग के लिए हैं। ये किसी ट्रेड की सलाह नहीं देते। कैलकुलेटर का नतीजा आपके डाले गए नंबरों पर निर्भर है। स्क्रीनर और PCR का डेटा NSE की सार्वजनिक daily files से end of day है, लाइव नहीं, और इसमें देरी या गलती हो सकती है। कुछ टूल्स (जैसे स्क्रीनर और जर्नल ऐप) अभी अंग्रेज़ी में हैं।</p>
   </div>
 </section>'''
 page("tools.html", "ट्रेडिंग टूल्स और कैलकुलेटर हिंदी में – Trading calculator, position size | Stock Market Guru Ji",
