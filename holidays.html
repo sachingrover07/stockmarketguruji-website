@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-alt="hi/holidays.html">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,8 +11,11 @@
 <meta property="og:image" content="https://stockmarketguruji.co.in/img/guruji-badge.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://stockmarketguruji.co.in/holidays.html">
+<link rel="alternate" hreflang="en" href="https://stockmarketguruji.co.in/holidays.html">
+<link rel="alternate" hreflang="hi" href="https://stockmarketguruji.co.in/hi/holidays.html">
+<link rel="alternate" hreflang="x-default" href="https://stockmarketguruji.co.in/holidays.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2545'/><rect x='7' y='17' width='4.5' height='8' rx='1.2' fill='%2322c55e'/><rect x='13.75' y='12' width='4.5' height='10' rx='1.2' fill='%2322c55e'/><rect x='20.5' y='7' width='4.5' height='9' rx='1.2' fill='%2322c55e'/></svg>">
-<link rel="stylesheet" href="assets/site.css?v=18">
+<link rel="stylesheet" href="assets/site.css?v=19">
 <title>Stock Market Holidays & F&O Expiry Calendar (NSE, BSE) | Stock Market Guru Ji</title>
 </head>
 <body>
@@ -21,6 +24,7 @@
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Stock Market Guru Ji home"><span class="lm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 9v11M12 6v12M18.4 3v10" stroke="#22c55e" stroke-width="1.4" stroke-linecap="round"/><rect x="3.9" y="12" width="3.4" height="6" rx=".9" fill="#22c55e"/><rect x="10.3" y="8.5" width="3.4" height="7.5" rx=".9" fill="#22c55e"/><rect x="16.7" y="5" width="3.4" height="6.5" rx=".9" fill="#22c55e"/></svg></span><span class="wm">STOCK MARKET <b>GURU JI</b></span></a>
     <div class="links" id="links"><a href="index.html">Home</a><a href="courses.html">Courses</a><a href="sip.html">SIP Calculator</a><a href="tools.html" class="on" aria-current="page">Trading Tools</a><a href="journal.html">Trading Journal</a><a href="learn.html">Free Learning</a><a href="community.html">Community</a><a href="index.html#about">About</a><a href="contact.html">Contact</a></div>
+    <a class="langbtn" href="hi/holidays.html" hreflang="hi" lang="hi" data-lang="hi" aria-label="हिंदी में पढ़ें">हिंदी</a>
     <button id="menuBtn" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
@@ -77,31 +81,35 @@
     "2026-12-25": "Christmas",
     "2027-01-26": "Republic Day"
   };
+  const HOL_HI = { "Christmas": "क्रिसमस", "Republic Day": "गणतंत्र दिवस" };
   const FINAL_UNTIL = "2026-12-31";   // holidays after this date are not final yet (2027 list not published)
+  const HI = document.documentElement.lang === "hi", LOC = HI ? "hi-IN" : "en-IN", hname = k => HI ? (HOL_HI[HOL[k]] || HOL[k]) : HOL[k];
   const pad = n => String(n).padStart(2, "0"), key = d => d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
   const D = (y, m, d) => new Date(Date.UTC(y, m, d));
   const add = (d, n) => D(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + n);
-  const nice = (d, o) => d.toLocaleDateString("en-IN", Object.assign({ timeZone: "UTC", day: "numeric", month: "short" }, o || {}));
-  const wd = d => d.toLocaleDateString("en-IN", { timeZone: "UTC", weekday: "long" });
+  const nice = (d, o) => d.toLocaleDateString(LOC, Object.assign({ timeZone: "UTC", day: "numeric", month: "short" }, o || {}));
+  const wd = d => d.toLocaleDateString(LOC, { timeZone: "UTC", weekday: "long" });
+  const wds = d => d.toLocaleDateString(LOC, { timeZone: "UTC", weekday: "short" });
   const trading = d => d.getUTCDay() > 0 && d.getUTCDay() < 6 && !HOL[key(d)];
   const back = d => { while (!trading(d)) d = add(d, -1); return d; };
   const nextTrading = d => { d = add(d, 1); while (!trading(d)) d = add(d, 1); return d; };
   // "now" in IST
   const ist = new Date(Date.now() + 5.5 * 3600e3), today = D(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()), mins = ist.getUTCHours() * 60 + ist.getUTCMinutes();
   const T = key(today), $ = id => document.getElementById(id);
-  // market status
+  const nxt = () => wd(nextTrading(today)) + ", " + nice(nextTrading(today), { year: "numeric" });
   let head, sub, cls;
-  if (!trading(today)) { head = "Market closed today"; sub = (HOL[T] ? HOL[T] + " holiday" : "Weekend") + ". Next trading day: " + wd(nextTrading(today)) + ", " + nice(nextTrading(today), { year: "numeric" }) + "."; cls = "shut"; }
-  else if (mins < 540) { head = "Market opens today at 9:15 AM"; sub = "Pre-open session 9:00 to 9:15 AM IST. Trading 9:15 AM to 3:30 PM."; cls = "pre"; }
-  else if (mins < 555) { head = "Pre-open session is on"; sub = "Normal trading starts at 9:15 AM IST."; cls = "pre"; }
-  else if (mins < 930) { head = "Market is open now"; sub = "Trading hours today: 9:15 AM to 3:30 PM IST."; cls = "open"; }
-  else { head = "Market closed for the day"; sub = "It closed at 3:30 PM IST. Next trading day: " + wd(nextTrading(today)) + ", " + nice(nextTrading(today), { year: "numeric" }) + "."; cls = "shut"; }
+  if (!trading(today)) { head = HI ? "आज मार्केट बंद है" : "Market closed today";
+    sub = HI ? (HOL[T] ? hname(T) + " की छुट्टी" : "वीकेंड") + "। अगला ट्रेडिंग दिन: " + nxt() + "।" : (HOL[T] ? HOL[T] + " holiday" : "Weekend") + ". Next trading day: " + nxt() + "."; cls = "shut"; }
+  else if (mins < 540) { head = HI ? "आज मार्केट 9:15 AM पर खुलेगा" : "Market opens today at 9:15 AM"; sub = HI ? "प्री-ओपन 9:00 से 9:15 AM IST। ट्रेडिंग 9:15 AM से 3:30 PM।" : "Pre-open session 9:00 to 9:15 AM IST. Trading 9:15 AM to 3:30 PM."; cls = "pre"; }
+  else if (mins < 555) { head = HI ? "प्री-ओपन सेशन चल रहा है" : "Pre-open session is on"; sub = HI ? "सामान्य ट्रेडिंग 9:15 AM IST से शुरू होगी।" : "Normal trading starts at 9:15 AM IST."; cls = "pre"; }
+  else if (mins < 930) { head = HI ? "मार्केट अभी खुला है" : "Market is open now"; sub = HI ? "आज ट्रेडिंग का समय: 9:15 AM से 3:30 PM IST।" : "Trading hours today: 9:15 AM to 3:30 PM IST."; cls = "open"; }
+  else { head = HI ? "आज का मार्केट बंद हो गया" : "Market closed for the day"; sub = HI ? "3:30 PM IST पर बंद हुआ। अगला ट्रेडिंग दिन: " + nxt() + "।" : "It closed at 3:30 PM IST. Next trading day: " + nxt() + "."; cls = "shut"; }
   $("mkDot").className = "mk-dot " + cls; $("mkHead").textContent = head; $("mkSub").textContent = sub;
   // expiries for 13 months from this month
   const days = (y, m, dow) => { const out = []; for (let d = D(y, m, 1); d.getUTCMonth() === m; d = add(d, 1)) if (d.getUTCDay() === dow) out.push(d); return out; };
   const done = d => key(d) < T || (key(d) === T && mins >= 930);
   const cell = list => list.map(([d, o]) => { const sh = key(d) !== key(o), c = done(d) ? "past" : sh ? "sh" : "";
-    return '<span class="' + c + '"' + (sh ? ' title="Moved from ' + wd(o) + ' ' + nice(o) + ' (holiday)"' : "") + ">" + nice(d) + (sh ? "*" : "") + "</span>"; }).join(", ");
+    return '<span class="' + c + '"' + (sh ? ' title="' + (HI ? wd(o) + " " + nice(o) + " से खिसकी (छुट्टी)" : "Moved from " + wd(o) + " " + nice(o) + " (holiday)") + '"' : "") + ">" + nice(d) + (sh ? "*" : "") + "</span>"; }).join(", ");
   const rows = [], upcoming = { nw: null, nm: null, sw: null, bm: null };
   const first = (k, d) => { if (!upcoming[k] && !done(d)) upcoming[k] = d; };
   for (let i = 0; i < 13; i++) {
@@ -109,20 +117,23 @@
     const tue = days(y, m, 2).map(o => [back(o), o]), thu = days(y, m, 4).map(o => [back(o), o]);
     const lt = tue[tue.length - 1], lh = thu[thu.length - 1];
     tue.forEach(([d]) => first("nw", d)); thu.forEach(([d]) => first("sw", d)); first("nm", lt[0]); first("bm", lh[0]);
-    rows.push("<tr><td class='m'>" + D(y, m, 1).toLocaleDateString("en-IN", { timeZone: "UTC", month: "short", year: "numeric" }) + "</td><td>" + cell(tue) + "</td><td>" + cell([lt]) + "</td><td>" + cell(thu) + "</td><td>" + cell([lh]) + "</td></tr>");
+    rows.push("<tr><td class='m'>" + D(y, m, 1).toLocaleDateString(LOC, { timeZone: "UTC", month: "short", year: "numeric" }) + "</td><td>" + cell(tue) + "</td><td>" + cell([lt]) + "</td><td>" + cell(thu) + "</td><td>" + cell([lh]) + "</td></tr>");
   }
   $("exTbl").innerHTML = rows.join("");
-  const left = d => { const n = Math.round((d - today) / 864e5); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : "in " + n + " days"; };
-  $("exCards").innerHTML = [["NIFTY weekly", upcoming.nw], ["NSE monthly", upcoming.nm], ["SENSEX weekly", upcoming.sw], ["BSE monthly", upcoming.bm]]
-    .map(([t, d]) => '<div class="ex-card"><small>Next ' + t + ' expiry</small><b>' + wd(d).slice(0, 3) + ", " + nice(d, { year: "numeric" }) + '</b><span class="' + (Math.round((d - today) / 864e5) > 2 ? "far" : "") + '">' + left(d) + "</span></div>").join("");
+  const left = d => { const n = Math.round((d - today) / 864e5); return n === 0 ? (HI ? "आज" : "Today") : n === 1 ? (HI ? "कल" : "Tomorrow") : (HI ? n + " दिन में" : "in " + n + " days"); };
+  const L = HI ? [["अगली NIFTY वीकली एक्सपायरी", upcoming.nw], ["अगली NSE मंथली एक्सपायरी", upcoming.nm], ["अगली SENSEX वीकली एक्सपायरी", upcoming.sw], ["अगली BSE मंथली एक्सपायरी", upcoming.bm]]
+               : [["Next NIFTY weekly expiry", upcoming.nw], ["Next NSE monthly expiry", upcoming.nm], ["Next SENSEX weekly expiry", upcoming.sw], ["Next BSE monthly expiry", upcoming.bm]];
+  $("exCards").innerHTML = L.map(([t, d]) => '<div class="ex-card"><small>' + t + '</small><b>' + wds(d) + ", " + nice(d, { year: "numeric" }) + '</b><span class="' + (Math.round((d - today) / 864e5) > 2 ? "far" : "") + '">' + left(d) + "</span></div>").join("");
   // holiday table
   const hs = Object.keys(HOL).sort().filter(k => k >= T);
   $("holTbl").innerHTML = hs.length ? hs.map(k => { const d = D(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10));
-    return "<tr><td class='m'>" + nice(d, { year: "numeric" }) + "</td><td>" + wd(d) + "</td><td>" + HOL[k] + "</td></tr>"; }).join("") : "<tr><td colspan='3'>No upcoming holidays in our list yet.</td></tr>";
-  const lastYear = FINAL_UNTIL.slice(0, 4), nextYear = +lastYear + 1;
+    return "<tr><td class='m'>" + nice(d, { year: "numeric" }) + "</td><td>" + wd(d) + "</td><td>" + hname(k) + "</td></tr>"; }).join("")
+    : "<tr><td colspan='3'>" + (HI ? "अभी हमारी लिस्ट में कोई आने वाली छुट्टी नहीं है।" : "No upcoming holidays in our list yet.") + "</td></tr>";
+  const nextYear = +FINAL_UNTIL.slice(0, 4) + 1;
   $("calNote").innerHTML = T <= FINAL_UNTIL || Object.keys(HOL).some(k => k > FINAL_UNTIL)
-    ? "<b>Note on " + nextYear + ":</b> NSE and BSE have not published the official " + nextYear + " holiday list yet (it usually comes out in mid to late December). Expiry dates for " + nextYear + " follow the weekday rules and may move to an earlier day once the list is out. Republic Day (26 Jan) is shown because the market is closed on it every year. We will update this page as soon as the official list is published."
-    : "Holiday-adjusted dates follow the official exchange holiday list.";
+    ? (HI ? "<b>" + nextYear + " के बारे में:</b> NSE और BSE ने अभी " + nextYear + " की आधिकारिक छुट्टियों की लिस्ट जारी नहीं की है (यह आमतौर पर दिसंबर के बीच या आख़िर में आती है)। " + nextYear + " की एक्सपायरी तारीख़ें हफ़्ते के दिन के नियम से दिखाई गई हैं; लिस्ट आने पर कुछ तारीख़ें पहले के दिन पर खिसक सकती हैं। 26 जनवरी (गणतंत्र दिवस) दिखाया गया है क्योंकि उस दिन मार्केट हर साल बंद रहता है। आधिकारिक लिस्ट आते ही हम यह पेज अपडेट करेंगे।"
+          : "<b>Note on " + nextYear + ":</b> NSE and BSE have not published the official " + nextYear + " holiday list yet (it usually comes out in mid to late December). Expiry dates for " + nextYear + " follow the weekday rules and may move to an earlier day once the list is out. Republic Day (26 Jan) is shown because the market is closed on it every year. We will update this page as soon as the official list is published.")
+    : (HI ? "छुट्टी के हिसाब से बदली तारीख़ें एक्सचेंज की आधिकारिक लिस्ट पर आधारित हैं।" : "Holiday-adjusted dates follow the official exchange holiday list.");
 })();
 </script>
 <section style="padding-top:20px;padding-bottom:64px"><div class="wrap"><div class="risk"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
@@ -138,7 +149,7 @@
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=18"></script>
+<script src="assets/site.js?v=19"></script>
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();

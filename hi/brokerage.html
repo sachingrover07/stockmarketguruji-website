@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="hi" data-alt="../brokerage.html">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1b33">
+<meta name="description" content="फ्री ब्रोकरेज कैलकुलेटर: intraday, delivery, futures और options पर ब्रोकरेज, STT, एक्सचेंज चार्ज, GST, स्टांप ड्यूटी, शुद्ध मुनाफ़ा और ब्रेक-ईवन। 2026 के STT रेट।">
+<meta property="og:title" content="ब्रोकरेज कैलकुलेटर हिंदी में – Brokerage kaise calculate kare, STT, GST सभी चार्ज | Stock Market Guru Ji">
+<meta property="og:description" content="फ्री ब्रोकरेज कैलकुलेटर: intraday, delivery, futures और options पर ब्रोकरेज, STT, एक्सचेंज चार्ज, GST, स्टांप ड्यूटी, शुद्ध मुनाफ़ा और ब्रेक-ईवन। 2026 के STT रेट।">
+<meta property="og:url" content="https://stockmarketguruji.co.in/hi/brokerage.html">
+<meta property="og:image" content="https://stockmarketguruji.co.in/img/guruji-badge.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://stockmarketguruji.co.in/hi/brokerage.html">
+<link rel="alternate" hreflang="en" href="https://stockmarketguruji.co.in/brokerage.html">
+<link rel="alternate" hreflang="hi" href="https://stockmarketguruji.co.in/hi/brokerage.html">
+<link rel="alternate" hreflang="x-default" href="https://stockmarketguruji.co.in/brokerage.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2545'/><rect x='7' y='17' width='4.5' height='8' rx='1.2' fill='%2322c55e'/><rect x='13.75' y='12' width='4.5' height='10' rx='1.2' fill='%2322c55e'/><rect x='20.5' y='7' width='4.5' height='9' rx='1.2' fill='%2322c55e'/></svg>">
+<link rel="stylesheet" href="../assets/site.css?v=19">
+<title>ब्रोकरेज कैलकुलेटर हिंदी में – Brokerage kaise calculate kare, STT, GST सभी चार्ज | Stock Market Guru Ji</title>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Stock Market Guru Ji home"><span class="lm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 9v11M12 6v12M18.4 3v10" stroke="#22c55e" stroke-width="1.4" stroke-linecap="round"/><rect x="3.9" y="12" width="3.4" height="6" rx=".9" fill="#22c55e"/><rect x="10.3" y="8.5" width="3.4" height="7.5" rx=".9" fill="#22c55e"/><rect x="16.7" y="5" width="3.4" height="6.5" rx=".9" fill="#22c55e"/></svg></span><span class="wm">STOCK MARKET <b>GURU JI</b></span></a>
+    <div class="links" id="links"><a href="index.html">होम</a><a href="../courses.html">कोर्स</a><a href="../sip.html">SIP कैलकुलेटर</a><a href="tools.html" class="on" aria-current="page">ट्रेडिंग टूल्स</a><a href="../journal.html">ट्रेडिंग जर्नल</a><a href="../learn.html">फ्री लर्निंग</a><a href="../community.html">कम्युनिटी</a><a href="index.html#about">हमारे बारे में</a><a href="../contact.html">संपर्क</a></div>
+    <a class="langbtn" href="../brokerage.html" hreflang="en" lang="en" data-lang="en" aria-label="Read this page in English">EN</a>
+    <button id="menuBtn" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+<header class="phead"><span class="bgblob" style="background:#22c55e;bottom:-300px;left:-200px;opacity:.18"></span><div class="wrap intro" style="position:relative">
+  <div class="crumbs"><a href="./">होम</a> / ब्रोकरेज कैलकुलेटर</div><div class="kicker">ब्रोकरेज कैलकुलेटर</div><h1>ब्रोकरेज और चार्ज कैलकुलेटर</h1><p>ट्रेड पर लगने वाला हर चार्ज देखें: ब्रोकरेज, STT, एक्सचेंज फ़ीस, GST और स्टांप ड्यूटी, और सारे खर्च के बाद असल में आपके पास क्या बचता है।</p></div></header><style>
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.bk{grid-template-columns:1fr}}
+.bk .card{padding:20px}
+.bk-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#eef2f7;padding:5px;border-radius:14px;margin-bottom:16px}
+.bk-seg button{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:10px;padding:9px 4px;background:transparent;color:var(--navy);cursor:pointer}
+.bk-seg button.on{background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.12);color:#16a34a}
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.bk label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.bk input,.bk select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
+.bk input:focus,.bk select:focus{outline:none;border-color:#22c55e}
+.bk-hint{font-size:12.5px;color:var(--muted);margin:-6px 0 12px}
+.bk-net{border-radius:16px;padding:16px;text-align:center;margin-bottom:14px;background:#f0fdf4;border:1.5px solid #86efac}
+.bk-net.neg{background:#fef2f2;border-color:#fca5a5}
+.bk-net small{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.bk-net b{display:block;font-size:34px;color:#15803d;margin:2px 0}.bk-net.neg b{color:#b91c1c}
+.bk-net span{font-size:13.5px;color:var(--muted)}
+.bk-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.bk-tbl td{padding:8px 4px;border-bottom:1px dashed var(--line)}.bk-tbl td:last-child{text-align:right;font-weight:700;color:var(--navy);white-space:nowrap}
+.bk-tbl tr.tot td{border-bottom:0;border-top:2px solid var(--navy);font-weight:800;font-size:15.5px}
+.bk-tbl small{color:var(--muted)}
+.bk [hidden]{display:none !important}
+.bk-be{margin-top:12px;font-size:14px;background:#eff6ff;border-radius:12px;padding:10px 12px;color:#1e3a8a}
+</style>
+<section>
+  <div class="wrap bk">
+    <div class="card">
+      <div class="bk-seg" id="bkSeg" role="tablist"><button data-s="intra" class="on">Intraday</button><button data-s="deliv">Delivery</button><button data-s="fut">Futures</button><button data-s="opt">Options</button></div>
+      <div class="bk-row" id="bkLotRow" hidden>
+        <div><label for="bkIdx">इंडेक्स / lot size</label><select id="bkIdx"><option value="65">NIFTY · 65</option><option value="30">BANKNIFTY · 30</option><option value="60">FINNIFTY · 60</option><option value="120">MIDCPNIFTY · 120</option><option value="20">SENSEX · 20</option><option value="30">BANKEX · 30</option><option value="0">Stock / अन्य</option></select></div>
+        <div><label for="bkLots">Lots</label><input id="bkLots" inputmode="numeric" value="1"></div>
+      </div>
+      <div class="bk-row">
+        <div><label for="bkBuy" id="bkBuyL">खरीद भाव ₹</label><input id="bkBuy" inputmode="decimal" value="1000"></div>
+        <div><label for="bkSell" id="bkSellL">बिक्री भाव ₹</label><input id="bkSell" inputmode="decimal" value="1010"></div>
+      </div>
+      <div class="bk-row">
+        <div><label for="bkQty">Quantity</label><input id="bkQty" inputmode="numeric" value="100"></div>
+        <div><label for="bkBm">आपकी ब्रोकरेज</label><select id="bkBm"><option value="flat">हर ऑर्डर पर तय ₹</option><option value="pct">वैल्यू का % (अधिकतम सीमा के साथ)</option><option value="zero">ज़ीरो ब्रोकरेज</option></select></div>
+      </div>
+      <div class="bk-row" id="bkBrow">
+        <div id="bkFlatBox"><label for="bkFlat">₹ हर ऑर्डर</label><input id="bkFlat" inputmode="decimal" value="20"></div>
+        <div id="bkPctBox" hidden><label for="bkPct">ऑर्डर वैल्यू का %</label><input id="bkPct" inputmode="decimal" value="0.03"></div>
+        <div id="bkCapBox" hidden><label for="bkCap">हर ऑर्डर पर अधिकतम ₹</label><input id="bkCap" inputmode="decimal" value="20"></div>
+      </div>
+      <div id="bkDpBox" hidden><label for="bkDp">बेचने पर DP चार्ज ₹ (हर स्टॉक, हर दिन)</label><input id="bkDp" inputmode="decimal" value="0">
+        <p class="bk-hint" style="margin-top:6px">जब आप Demat से शेयर बेचते हैं, तो ब्रोकर और डिपॉज़िटरी यह लेते हैं। अक्सर ₹13 से ₹20 + GST। अपने ब्रोकर की चार्ज लिस्ट देखें।</p></div>
+      <p class="bk-hint" id="bkSegHint"></p>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="bk-net" id="bkNet"><small>सारे चार्ज के बाद शुद्ध मुनाफ़ा</small><b>₹0</b><span></span></div>
+      <table class="bk-tbl"><tbody id="bkTbl"></tbody></table>
+      <div class="bk-be" id="bkBe"></div>
+    </div>
+  </div>
+  <div class="wrap" style="max-width:860px;margin-top:30px">
+    <div class="faq"><details><summary>कौन-कौन से चार्ज जोड़े गए हैं? (brokerage kaise calculate kare)</summary><p>ब्रोकरेज (आपके ब्रोकर का रेट), Securities Transaction Tax (STT), एक्सचेंज ट्रांज़ैक्शन चार्ज (NSE रेट, investor protection fund चार्ज सहित), SEBI टर्नओवर फ़ीस (₹10 प्रति करोड़), खरीद पर स्टांप ड्यूटी, ब्रोकरेज + एक्सचेंज + SEBI चार्ज पर 18% GST, और delivery में बेचने पर DP चार्ज (अगर आप डालें)।</p></details><details><summary>यह कैलकुलेटर कौन-से रेट इस्तेमाल करता है?</summary><p>STT: intraday बिक्री पर 0.025%; delivery खरीद और बिक्री पर 0.1%; futures बिक्री पर 0.05%; options बिक्री प्रीमियम पर 0.15% (futures और options के रेट 1 अप्रैल 2026 से)। NSE एक्सचेंज चार्ज: equity 0.00307%, futures 0.00183%, options प्रीमियम का 0.03553%। खरीद पर स्टांप ड्यूटी: delivery 0.015%, intraday 0.003%, futures 0.002%, options 0.003%। रेट दिसंबर 2026 के अनुसार।</p></details><details><summary>मेरे contract note में थोड़ा फ़र्क क्यों है?</summary><p>ब्रोकर कुछ चार्ज राउंड करते हैं, कुछ अपनी छोटी फ़ीस जोड़ते हैं, और BSE (SENSEX, BANKEX) के एक्सचेंज चार्ज NSE से थोड़े अलग होते हैं। आपके ब्रोकर का contract note ही अंतिम माना जाता है।</p></details><details><summary>'ब्रेक-ईवन पॉइंट' का क्या मतलब है?</summary><p>सारे चार्ज निकालने के लिए भाव को आपके पक्ष में कितना चलना ज़रूरी है। इससे कम चाल पर, जीता हुआ ट्रेड भी नुकसान दे सकता है।</p></details></div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:18px">सिर्फ़ सीखने और प्लानिंग के लिए। चार्ज प्रकाशित रेट पर आधारित अनुमान हैं, जो बदल सकते हैं। निवेश की सलाह नहीं।</p>
+  </div>
+</section>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), HI = document.documentElement.lang === "hi";
+  // rates in % (as of Dec 2026). stt: [buy, sell]; ex: exchange charge on turnover; stamp: on buy value.
+  const R = {
+    intra: { stt: [0, 0.025], ex: 0.00307, stamp: 0.003 },
+    deliv: { stt: [0.1, 0.1], ex: 0.00307, stamp: 0.015 },
+    fut:   { stt: [0, 0.05], ex: 0.00183, stamp: 0.002 },
+    opt:   { stt: [0, 0.15], ex: 0.03553, stamp: 0.003 }
+  };
+  const HINT = HI ? {
+    intra: "एक ही दिन में खरीदा और बेचा। STT बेचने पर 0.025%।",
+    deliv: "शेयर रात भर या ज़्यादा दिन Demat में रखे। STT खरीद और बिक्री दोनों पर 0.1%।",
+    fut: "Futures का भाव डालें। STT बेचने पर 0.05% (1 अप्रैल 2026 से)।",
+    opt: "ऑप्शन का प्रीमियम डालें (strike नहीं)। STT बेचने वाले प्रीमियम पर 0.15% (1 अप्रैल 2026 से)।"
+  } : {
+    intra: "Bought and sold on the same day. STT 0.025% on the sell side.",
+    deliv: "Shares held in your demat overnight or longer. STT 0.1% on both buy and sell.",
+    fut: "Enter the futures prices. STT 0.05% on the sell side (from 1 April 2026).",
+    opt: "Enter the option premium (not the strike). STT 0.15% of the sell premium (from 1 April 2026)."
+  };
+  const W = HI ? { loss: "सारे चार्ज के बाद शुद्ध नुकसान", gain: "सारे चार्ज के बाद शुद्ध मुनाफ़ा", gross: "कुल ", minus: " − चार्ज ", turn: "टर्नओवर", brk: "ब्रोकरेज", exch: "एक्सचेंज ट्रांज़ैक्शन चार्ज",
+      sebi: "SEBI फ़ीस", stamp: "स्टांप ड्यूटी", buyside: "खरीद पर", dp: "DP चार्ज", gstin: "GST सहित", total: "कुल चार्ज",
+      be: q => "ब्रेक-ईवन के लिए ज़रूरी पॉइंट: <b>" + q + "</b> प्रति शेयर/यूनिट।", share: p => " चार्ज आपके कुल मुनाफ़े का <b>" + p + "</b> ले लेते हैं।", noq: "Quantity डालें।",
+      buy: "खरीद भाव ₹", sell: "बिक्री भाव ₹", buyP: "खरीद प्रीमियम ₹", sellP: "बिक्री प्रीमियम ₹" }
+    : { loss: "Net loss after all charges", gain: "Net profit after all charges", gross: "Gross ", minus: " − charges ", turn: "Turnover", brk: "Brokerage", exch: "Exchange transaction charges",
+      sebi: "SEBI fee", stamp: "Stamp duty", buyside: "buy side", dp: "DP charge", gstin: "incl. GST", total: "Total charges",
+      be: q => "Points to break even: <b>" + q + "</b> per share/unit.", share: p => " Charges take <b>" + p + "</b> of your gross profit.", noq: "Enter a quantity.",
+      buy: "Buy price ₹", sell: "Sell price ₹", buyP: "Buy premium ₹", sellP: "Sell premium ₹" };
+  let seg = "intra";
+  const num = id => { const v = parseFloat(String($(id).value).replace(/,/g, "")); return isNaN(v) ? 0 : v; };
+  const rs = n => (n < 0 ? "−₹" : "₹") + Math.abs(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function lotsToQty() { const lot = +$("bkIdx").value; if (lot > 0) $("bkQty").value = lot * Math.max(0, Math.round(num("bkLots"))); }
+  function calc() {
+    const r = R[seg], buy = num("bkBuy"), sell = num("bkSell"), qty = num("bkQty");
+    const bv = buy * qty, sv = sell * qty, turn = bv + sv, bm = $("bkBm").value;
+    const brk1 = v => bm === "zero" || v <= 0 ? 0 : bm === "flat" ? num("bkFlat") : Math.min(v * num("bkPct") / 100, num("bkCap") || Infinity);
+    const brokerage = brk1(bv) + brk1(sv);
+    const stt = bv * r.stt[0] / 100 + sv * r.stt[1] / 100;
+    const exch = turn * r.ex / 100, sebi = turn * 10 / 1e7, stamp = bv * r.stamp / 100;
+    const gst = 0.18 * (brokerage + exch + sebi);
+    const dp = seg === "deliv" && sv > 0 ? num("bkDp") * 1.18 : 0;
+    const total = brokerage + stt + exch + sebi + stamp + gst + dp, gross = sv - bv, net = gross - total;
+    $("bkNet").className = "bk-net" + (net < 0 ? " neg" : "");
+    $("bkNet").querySelector("small").textContent = net < 0 ? W.loss : W.gain;
+    $("bkNet").querySelector("b").textContent = rs(net);
+    $("bkNet").querySelector("span").textContent = W.gross + rs(gross) + W.minus + rs(total);
+    const row = (t, v, n) => "<tr><td>" + t + (n ? " <small>" + n + "</small>" : "") + "</td><td>" + rs(v) + "</td></tr>";
+    $("bkTbl").innerHTML = row(W.turn, turn) + row(W.brk, brokerage) + row("STT", stt) + row(W.exch, exch, "NSE") +
+      row(W.sebi, sebi) + row(W.stamp, stamp, W.buyside) + row("GST", gst, "18%") + (seg === "deliv" ? row(W.dp, dp, W.gstin) : "") +
+      '<tr class="tot"><td>' + W.total + "</td><td>" + rs(total) + "</td></tr>";
+    $("bkBe").innerHTML = qty > 0 ? W.be((total / qty).toFixed(2)) + W.share(gross > 0 ? Math.round(total * 100 / gross) + "%" : "—") : W.noq;
+  }
+  function setSeg(s) {
+    seg = s; document.querySelectorAll("#bkSeg button").forEach(b => b.classList.toggle("on", b.dataset.s === s));
+    const fo = s === "fut" || s === "opt";
+    $("bkLotRow").hidden = !fo; $("bkDpBox").hidden = s !== "deliv"; $("bkSegHint").textContent = HINT[s];
+    $("bkBuyL").textContent = s === "opt" ? W.buyP : W.buy; $("bkSellL").textContent = s === "opt" ? W.sellP : W.sell;
+    if (s === "opt") { $("bkBuy").value = 100; $("bkSell").value = 120; }
+    else if (s === "fut") { $("bkBuy").value = 26000; $("bkSell").value = 26050; }
+    else { $("bkBuy").value = 1000; $("bkSell").value = 1010; $("bkQty").value = 100; }
+    if (fo) lotsToQty();
+    calc();
+  }
+  function setBm() { const m = $("bkBm").value; $("bkFlatBox").hidden = m !== "flat"; $("bkPctBox").hidden = m !== "pct"; $("bkCapBox").hidden = m !== "pct"; $("bkBrow").hidden = m === "zero"; calc(); }
+  $("bkSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setSeg(b.dataset.s); });
+  $("bkIdx").addEventListener("change", () => { lotsToQty(); calc(); }); $("bkLots").addEventListener("input", () => { lotsToQty(); calc(); });
+  $("bkQty").addEventListener("input", () => { $("bkIdx").value = "0"; calc(); });
+  $("bkBm").addEventListener("change", setBm);
+  ["bkBuy", "bkSell", "bkFlat", "bkPct", "bkCap", "bkDp"].forEach(id => $(id).addEventListener("input", calc));
+  setSeg("intra");
+})();
+</script>
+<section style="padding-top:20px;padding-bottom:64px"><div class="wrap"><div class="risk"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
+<div><b>जोखिम की सूचना।</b> Stock Market Guru Ji, SEBI में investment adviser या research analyst के रूप में रजिस्टर्ड नहीं है। इस वेबसाइट और हमारे चैनलों का सारा कंटेंट सिर्फ़ शिक्षा के लिए है। यह किसी भी शेयर को खरीदने, बेचने या रखने की सलाह नहीं है। शेयर और डेरिवेटिव (F&amp;O) ट्रेडिंग में नुकसान का बड़ा जोखिम है; SEBI की एक स्टडी के अनुसार, equity F&amp;O में लगभग 10 में से 9 ट्रेडर्स को नुकसान हुआ। निवेश से पहले किसी SEBI-रजिस्टर्ड सलाहकार से सलाह लें।</div></div></div></section>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="./" aria-label="Stock Market Guru Ji home"><span class="lm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 9v11M12 6v12M18.4 3v10" stroke="#22c55e" stroke-width="1.4" stroke-linecap="round"/><rect x="3.9" y="12" width="3.4" height="6" rx=".9" fill="#22c55e"/><rect x="10.3" y="8.5" width="3.4" height="7.5" rx=".9" fill="#22c55e"/><rect x="16.7" y="5" width="3.4" height="6.5" rx=".9" fill="#22c55e"/></svg></span><span class="wm">STOCK MARKET <b>GURU JI</b></span></a>सीखें · ट्रेड करें · आगे बढ़ें<br>बेहतर कल के लिए शेयर मार्केट की शिक्षा।</div>
+      <div><h4>सीखें</h4><a href="../courses.html">कोर्स</a><a href="../sip.html">SIP कैलकुलेटर</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="../journal.html">ट्रेडिंग जर्नल</a><a href="../game.html">बबल गेम</a><a href="../learn.html">फ्री लर्निंग</a><a href="../community.html">कम्युनिटी</a></div>
+      <div><h4>कानूनी</h4><a href="../policies.html#terms">उपयोग की शर्तें</a><a href="../policies.html#privacy">प्राइवेसी पॉलिसी</a><a href="../policies.html#refund">रिफंड पॉलिसी</a><a href="../policies.html#disclaimer">डिस्क्लेमर</a></div>
+      <div><h4>जुड़ें</h4><a href="../contact.html">संपर्क करें</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
+    </div>
+    <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, CMS Tech Services, मोहाली का ब्रांड। सर्वाधिकार सुरक्षित। सिर्फ़ शिक्षा के लिए। निवेश की सलाह नहीं।</div>
+  </div>
+</footer>
+<script src="../assets/site.js?v=19"></script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b24f06fd064714409ee2600/1ka44md5p';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6bc8cdb4bda94f87891571186d7daf40"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

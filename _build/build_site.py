@@ -35,6 +35,16 @@ I = {
 NAV = [("index.html", "Home"), ("courses.html", "Courses"), ("sip.html", "SIP Calculator"), ("tools.html", "Trading Tools"),
        ("journal.html", "Trading Journal"), ("learn.html", "Free Learning"),
        ("community.html", "Community"), ("index.html#about", "About"), ("contact.html", "Contact")]
+# Pages that also exist in Hindi under /hi/. The EN | हिंदी button switches between the two.
+HI_PAGES = {"index.html", "tools.html", "holidays.html", "brokerage.html"}
+NAV_HI = {"Home": "होम", "Courses": "कोर्स", "SIP Calculator": "SIP कैलकुलेटर", "Trading Tools": "ट्रेडिंग टूल्स", "Trading Journal": "ट्रेडिंग जर्नल",
+          "Free Learning": "फ्री लर्निंग", "Community": "कम्युनिटी", "About": "हमारे बारे में", "Contact": "संपर्क"}
+def hil(h):
+    """A link written for an English page, as seen from a page in /hi/."""
+    if h.startswith(("http", "mailto:", "#", "../", "data:", "tel:")): return h
+    return h if h.split("#")[0].split("?")[0] in HI_PAGES else "../" + h
+RISK_HI = '''<section style="padding-top:20px;padding-bottom:64px"><div class="wrap"><div class="risk"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
+<div><b>जोखिम की सूचना।</b> Stock Market Guru Ji, SEBI में investment adviser या research analyst के रूप में रजिस्टर्ड नहीं है। इस वेबसाइट और हमारे चैनलों का सारा कंटेंट सिर्फ़ शिक्षा के लिए है। यह किसी भी शेयर को खरीदने, बेचने या रखने की सलाह नहीं है। शेयर और डेरिवेटिव (F&amp;O) ट्रेडिंग में नुकसान का बड़ा जोखिम है; SEBI की एक स्टडी के अनुसार, equity F&amp;O में लगभग 10 में से 9 ट्रेडर्स को नुकसान हुआ। निवेश से पहले किसी SEBI-रजिस्टर्ड सलाहकार से सलाह लें।</div></div></div></section>'''
 RISK = '''<section style="padding-top:20px;padding-bottom:64px"><div class="wrap"><div class="risk"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
 <div><b>Risk disclosure.</b> Stock Market Guru Ji is not registered with SEBI as an investment adviser or research analyst. All content on this website and our channels is for educational purposes only and is not a recommendation to buy, sell or hold any security. Trading in securities and derivatives involves substantial risk of loss; according to a SEBI study, about 9 out of 10 individual traders in equity F&amp;O incurred net losses. Please consult a SEBI-registered adviser before investing.</div></div></div></section>'''
 
@@ -56,11 +66,44 @@ s0.parentNode.insertBefore(s1,s0);
 # Visitor counts: Cloudflare Web Analytics (no cookies). Snippet from the Cloudflare dashboard; the token is public.
 CF_BEACON = '''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6bc8cdb4bda94f87891571186d7daf40"}'></script><!-- End Cloudflare Web Analytics -->'''
 
-def page(fname, title, desc, body, active):
-    links = "".join(f'<a href="{h}"{" class=\"on\" aria-current=\"page\"" if t == active else ""}>{t}</a>' for h, t in NAV)
-    canon = "https://stockmarketguruji.co.in/" + ("" if fname == "index.html" else fname)
+FOOT_EN = f'''<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="index.html" aria-label="Stock Market Guru Ji home">{MARK}</a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
+      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="community.html">Community</a></div>
+      <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
+      <div><h4>Connect</h4><a href="contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
+    </div>
+    <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
+  </div>
+</footer>'''
+FOOT_HI = f'''<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="./" aria-label="Stock Market Guru Ji home">{MARK}</a>सीखें · ट्रेड करें · आगे बढ़ें<br>बेहतर कल के लिए शेयर मार्केट की शिक्षा।</div>
+      <div><h4>सीखें</h4><a href="../courses.html">कोर्स</a><a href="../sip.html">SIP कैलकुलेटर</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="../journal.html">ट्रेडिंग जर्नल</a><a href="../game.html">बबल गेम</a><a href="../learn.html">फ्री लर्निंग</a><a href="../community.html">कम्युनिटी</a></div>
+      <div><h4>कानूनी</h4><a href="../policies.html#terms">उपयोग की शर्तें</a><a href="../policies.html#privacy">प्राइवेसी पॉलिसी</a><a href="../policies.html#refund">रिफंड पॉलिसी</a><a href="../policies.html#disclaimer">डिस्क्लेमर</a></div>
+      <div><h4>जुड़ें</h4><a href="../contact.html">संपर्क करें</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
+    </div>
+    <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, CMS Tech Services, मोहाली का ब्रांड। सर्वाधिकार सुरक्षित। सिर्फ़ शिक्षा के लिए। निवेश की सलाह नहीं।</div>
+  </div>
+</footer>'''
+
+def page(fname, title, desc, body, active, lang="en"):
+    hi = lang == "hi"; P = "../" if hi else ""; L = hil if hi else (lambda h: h)
+    links = "".join(f'<a href="{L(h)}"{" class=\"on\" aria-current=\"page\"" if t == active else ""}>{NAV_HI[t] if hi else t}</a>' for h, t in NAV)
+    SITE = "https://stockmarketguruji.co.in/"; slug = "" if fname == "index.html" else fname
+    canon = SITE + ("hi/" if hi else "") + slug
+    both = fname in HI_PAGES
+    alt = (("../" + slug) or "../") if hi else (("hi/" + slug) if both else None)
+    if hi and not slug: alt = "../"
+    alt_attr = f' data-alt="{alt}"' if both else ""
+    hreflang = (f'<link rel="alternate" hreflang="en" href="{SITE}{slug}">\n<link rel="alternate" hreflang="hi" href="{SITE}hi/{slug}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{slug}">\n') if both else ""
+    lbtn = (f'<a class="langbtn" href="{alt}" hreflang="en" lang="en" data-lang="en" aria-label="Read this page in English">EN</a>' if hi
+            else f'<a class="langbtn" href="{alt or "hi/"}" hreflang="hi" lang="hi" data-lang="hi" aria-label="हिंदी में पढ़ें">हिंदी</a>')
+    foot = FOOT_HI if hi else FOOT_EN
     html = f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}"{alt_attr}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -72,43 +115,35 @@ def page(fname, title, desc, body, active):
 <meta property="og:image" content="https://stockmarketguruji.co.in/img/guruji-badge.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
-<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="assets/site.css?v=18">
+{hreflang}<link rel="icon" href="{ICO}">
+<link rel="stylesheet" href="{P}assets/site.css?v=19">
 <title>{title}</title>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Stock Market Guru Ji home">{MARK}</a>
+    <a class="brand" href="{"./" if hi else "index.html"}" aria-label="Stock Market Guru Ji home">{MARK}</a>
     <div class="links" id="links">{links}</div>
+    {lbtn}
     <button id="menuBtn" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
 {body}
-{RISK}
-<footer>
-  <div class="wrap">
-    <div class="cols">
-      <div><a class="brand" href="index.html" aria-label="Stock Market Guru Ji home">{MARK}</a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
-      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="community.html">Community</a></div>
-      <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
-      <div><h4>Connect</h4><a href="contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
-    </div>
-    <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
-  </div>
-</footer>
-<script src="assets/site.js?v=18"></script>
+{RISK_HI if hi else RISK}
+{foot}
+<script src="{P}assets/site.js?v=19"></script>
 {TAWK}
 {CF_BEACON}
 </body>
 </html>
 '''
-    open(os.path.join(OUT, fname), "w", encoding="utf-8", newline="\n").write(html)
+    if hi: os.makedirs(os.path.join(OUT, "hi"), exist_ok=True)
+    open(os.path.join(OUT, "hi", fname) if hi else os.path.join(OUT, fname), "w", encoding="utf-8", newline="\n").write(html)
 
-def phead(kicker, h1, p, crumb):
+def phead(kicker, h1, p, crumb, hi=False):
     return f'''<header class="phead"><span class="bgblob" style="background:#22c55e;bottom:-300px;left:-200px;opacity:.18"></span><div class="wrap intro" style="position:relative">
-  <div class="crumbs"><a href="index.html">Home</a> / {crumb}</div><div class="kicker">{kicker}</div><h1>{h1}</h1><p>{p}</p></div></header>'''
+  <div class="crumbs"><a href="{"./" if hi else "index.html"}">{"होम" if hi else "Home"}</a> / {crumb}</div><div class="kicker">{kicker}</div><h1>{h1}</h1><p>{p}</p></div></header>'''
 
 def card(icon, cls, h, p, link, label, badge=""):
     return f'<div class="card"><div class="ico {cls}">{I[icon]}</div><h3>{h}{badge}</h3><p>{p}</p><a class="more" href="{link}">{label} →</a></div>'
@@ -176,15 +211,15 @@ GAME_CSS = """<style>
 GAME_JS = """<script>
 (() => {
   const $ = id => document.getElementById(id);
-  const stage = $("bgStage");
+  const stage = $("bgStage"), HI = document.documentElement.lang === "hi";
   const IDX = ["NIFTY 50", "BANKNIFTY", "FINNIFTY", "SENSEX", "MIDCPNIFTY", "BANKEX"];
   const STK = ["RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK", "SBIN", "ITC", "LT", "AXISBANK", "WIPRO", "MARUTI", "SUNPHARMA", "BHARTIARTL", "KOTAKBANK", "TITAN", "ASIANPAINT", "HCLTECH", "BAJFINANCE"];
   const OPT = { "NIFTY": [24000, 27000, 50], "BANKNIFTY": [52000, 60000, 100], "SENSEX": [80000, 88000, 100], "RELIANCE": [1300, 1600, 20], "TCS": [3000, 3600, 20], "INFY": [1400, 1800, 20], "SBIN": [800, 1000, 10], "HDFCBANK": [900, 1100, 10] };
   const CATS = [
-    { k: "idx", name: "INDEX", hint: "like NIFTY 50, SENSEX", c: "#2563eb" },
-    { k: "stk", name: "STOCKS", hint: "like RELIANCE, TCS", c: "#7c3aed" },
-    { k: "ce", name: "CALL (CE)", hint: "names ending in CE", c: "#16a34a" },
-    { k: "pe", name: "PUT (PE)", hint: "names ending in PE", c: "#dc2626" }];
+    { k: "idx", name: "INDEX", hint: HI ? "जैसे NIFTY 50, SENSEX" : "like NIFTY 50, SENSEX", c: "#2563eb" },
+    { k: "stk", name: "STOCKS", hint: HI ? "जैसे RELIANCE, TCS" : "like RELIANCE, TCS", c: "#7c3aed" },
+    { k: "ce", name: "CALL (CE)", hint: HI ? "नाम के आख़िर में CE" : "names ending in CE", c: "#16a34a" },
+    { k: "pe", name: "PUT (PE)", hint: HI ? "नाम के आख़िर में PE" : "names ending in PE", c: "#dc2626" }];
   const COLORS = ["#2563eb", "#7c3aed", "#0891b2", "#db2777", "#ea580c", "#16a34a", "#ca8a04", "#4f46e5"];
   const pick = a => a[Math.floor(Math.random() * a.length)];
   function label(k) {
@@ -213,7 +248,7 @@ GAME_JS = """<script>
   function setTarget() {
     let i; do { i = Math.floor(Math.random() * CATS.length); } while (i === tIdx);
     tIdx = i; target = CATS[i];
-    $("bgTarget").innerHTML = 'Pop only: <b style="color:' + target.c + '">' + target.name + '</b> <small style="font-weight:600;color:var(--muted)">(' + target.hint + ')</small>';
+    $("bgTarget").innerHTML = (HI ? 'सिर्फ़ ये फोड़ें: ' : 'Pop only: ') + '<b style="color:' + target.c + '">' + target.name + '</b> <small style="font-weight:600;color:var(--muted)">(' + target.hint + ')</small>';
     $("bgTarget").classList.add("flash"); setTimeout(() => $("bgTarget").classList.remove("flash"), 400);
   }
   function spawn(level) {
@@ -301,10 +336,32 @@ GAME_JS = """<script>
     ["Risk : reward of 1 : 2 means…", ["Risk ₹1 to aim for ₹2", "Risk ₹2 to aim for ₹1", "No risk at all"], "You aim to make twice what you risk."],
     ["Lot size is used when trading…", ["Futures and options", "Fixed deposits", "Gold coins"], "F&O contracts are traded in fixed lots set by the exchange."]
   ];
+  const QUIZ_HI = [
+    ["NIFTY 50 में कितनी कंपनियाँ होती हैं?", ["50", "100", "30"], "नाम से ही पता चलता है: NSE की 50 बड़ी कंपनियाँ।"],
+    ["SENSEX किस एक्सचेंज का मुख्य इंडेक्स है?", ["BSE", "NSE", "MCX"], "SENSEX, BSE की 30 बड़ी कंपनियों को ट्रैक करता है।"],
+    ["ऑप्शन के नाम में CE का मतलब क्या है?", ["Call ऑप्शन", "Put ऑप्शन", "Cash entry"], "CE = Call (European)। PE = Put।"],
+    ["ऑप्शन के नाम में PE का मतलब क्या है?", ["Put ऑप्शन", "Profit earned", "Call ऑप्शन"], "PE = Put (European) ऑप्शन।"],
+    ["भाव ऊपर जाए, तो आमतौर पर कौन-सा ऑप्शन बढ़ता है?", ["Call (CE)", "Put (PE)", "कोई नहीं"], "भाव बढ़ने पर Call ऑप्शन का भाव बढ़ता है।"],
+    ["Stop loss किस लिए होता है?", ["नुकसान सीमित रखने के लिए", "मुनाफ़ा दोगुना करने के लिए", "और शेयर खरीदने के लिए"], "यह आपकी तय कीमत पर ट्रेड बंद कर देता है, ताकि नुकसान छोटा रहे।"],
+    ["NSE में ट्रेडिंग का सामान्य समय क्या है?", ["सुबह 9:15 से दोपहर 3:30", "सुबह 10 से शाम 5", "24 घंटे"], "इक्विटी मार्केट सोमवार से शुक्रवार, 9:15 AM से 3:30 PM खुलता है।"],
+    ["Bull market का मतलब है कि भाव ज़्यादातर…", ["बढ़ रहे हैं", "गिर रहे हैं", "एक जगह रुके हैं"], "Bull = ऊपर (बैल सींग ऊपर मारता है)। Bear = नीचे।"],
+    ["Bear market का मतलब है कि भाव ज़्यादातर…", ["गिर रहे हैं", "बढ़ रहे हैं", "तय हैं"], "Bear = नीचे (भालू पंजा नीचे मारता है)।"],
+    ["भारत में शेयर मार्केट को कौन रेगुलेट करता है?", ["SEBI", "RBI", "NSE"], "SEBI मार्केट का रेगुलेटर है। RBI बैंकों को रेगुलेट करता है।"],
+    ["भारत में शेयर रखने के लिए आपको क्या चाहिए?", ["Demat अकाउंट", "पासपोर्ट", "क्रेडिट कार्ड"], "शेयर इलेक्ट्रॉनिक रूप में Demat अकाउंट में रहते हैं।"],
+    ["RELIANCE क्या है?", ["एक स्टॉक", "एक इंडेक्स", "एक ऑप्शन"], "Reliance Industries एक कंपनी है, यानी एक स्टॉक।"],
+    ["BANKNIFTY क्या है?", ["एक इंडेक्स", "एक स्टॉक", "एक बैंक अकाउंट"], "Bank Nifty बड़े बैंक शेयरों का इंडेक्स है।"],
+    ["IPO का मतलब है कि कंपनी…", ["पहली बार जनता को शेयर बेच रही है", "अपना बिज़नेस बंद कर रही है", "डिविडेंड दे रही है"], "IPO = Initial Public Offering।"],
+    ["Dividend क्या है?", ["मुनाफ़े का हिस्सा जो शेयरधारकों को मिलता है", "एक ट्रेडिंग फ़ीस", "एक तरह का लोन"], "कंपनियाँ मुनाफ़े का कुछ हिस्सा शेयरधारकों को डिविडेंड के रूप में दे सकती हैं।"],
+    ["Diversification का मतलब है…", ["पैसा कई जगह बाँटकर लगाना", "सारा पैसा एक शेयर में लगाना", "रोज़ ट्रेड करना"], "सारे अंडे एक ही टोकरी में न रखें।"],
+    ["SIP का पूरा नाम क्या है?", ["Systematic Investment Plan", "Stock Index Price", "Share In Profit"], "SIP में तय रकम हर महीने (या तय अंतराल पर) निवेश होती है।"],
+    ["हरी (green) कैंडल का मतलब है कि भाव…", ["खुलने से ऊपर बंद हुआ", "खुलने से नीचे बंद हुआ", "मार्केट बंद था"], "Green = close, open से ऊपर। Red = close, open से नीचे।"],
+    ["Risk : reward 1 : 2 का मतलब है…", ["₹1 का रिस्क, ₹2 का लक्ष्य", "₹2 का रिस्क, ₹1 का लक्ष्य", "कोई रिस्क नहीं"], "जितना रिस्क, उसका दोगुना कमाने का लक्ष्य।"],
+    ["Lot size किसकी ट्रेडिंग में इस्तेमाल होता है?", ["Futures और options", "Fixed deposit", "सोने के सिक्के"], "F&O कॉन्ट्रैक्ट एक्सचेंज के तय लॉट में ट्रेड होते हैं।"]
+  ];
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   let quizBox = null;
   function wow(card) {
-    const w = document.createElement("div"); w.className = "bq-wow"; w.textContent = pick(["WOW! 🎉", "Super! 🔥", "Correct! 🚀", "Shabaash! 🎯", "Bullseye! 🐂"]);
+    const w = document.createElement("div"); w.className = "bq-wow"; w.textContent = pick(HI ? ["वाह! 🎉", "शाबाश! 🎯", "बिल्कुल सही! 🚀", "कमाल! 🔥", "सुपर! 🐂"] : ["WOW! 🎉", "Super! 🔥", "Correct! 🚀", "Shabaash! 🎯", "Bullseye! 🐂"]);
     card.appendChild(w); setTimeout(() => w.remove(), 1000);
     for (let i = 0; i < 14; i++) {
       const c = document.createElement("span"); c.className = "bq-conf"; c.textContent = pick(["🎉", "✨", "🟢", "📈", "⭐", "💚"]);
@@ -325,14 +382,14 @@ GAME_JS = """<script>
       quizBox = document.createElement("div"); quizBox.className = "bg-over"; quizBox.id = "bgQuiz"; quizBox.hidden = true;
       quizBox.innerHTML = '<div class="bg-card bq"></div>'; stage.appendChild(quizBox);
     }
-    const card = quizBox.firstChild, qs = shuf(QUIZ).slice(0, 3);
+    const card = quizBox.firstChild, qs = shuf(HI ? QUIZ_HI : QUIZ).slice(0, 3);
     let i = 0, right = 0, gone = false;
     const finish = () => { if (gone) return; gone = true; quizBox.hidden = true; done(right); };
     const show = () => {
       if (i >= qs.length) return finish();
       const [q, opts, why] = qs[i];
-      card.innerHTML = '<div class="bq-top"><span>🧠 Bonus quiz · +20 each</span><span>' + (i + 1) + ' / ' + qs.length + '</span></div>' +
-        '<div class="bq-q"></div><div class="bq-opts"></div><p class="bq-why"></p><button class="bq-skip" type="button">Skip quiz</button>';
+      card.innerHTML = '<div class="bq-top"><span>' + (HI ? "🧠 बोनस क्विज़ · हर सही पर +20" : "🧠 Bonus quiz · +20 each") + '</span><span>' + (i + 1) + ' / ' + qs.length + '</span></div>' +
+        '<div class="bq-q"></div><div class="bq-opts"></div><p class="bq-why"></p><button class="bq-skip" type="button">' + (HI ? "क्विज़ छोड़ें" : "Skip quiz") + '</button>';
       card.querySelector(".bq-q").textContent = q;
       card.querySelector(".bq-skip").onclick = finish;
       const box = card.querySelector(".bq-opts");
@@ -342,7 +399,7 @@ GAME_JS = """<script>
           box.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === opts[0]) x.classList.add("ok"); });
           const good = o === opts[0];
           if (good) { right++; wow(card); } else { b.classList.add("no"); beep(false); }
-          card.querySelector(".bq-why").textContent = (good ? "✅ " : "❌ Answer: " + opts[0] + ". ") + why;
+          card.querySelector(".bq-why").textContent = (good ? "✅ " : (HI ? "❌ सही जवाब: " : "❌ Answer: ") + opts[0] + ". ") + why;
           i++; setTimeout(show, good ? 1500 : 2600);
         };
         box.appendChild(b);
@@ -361,8 +418,8 @@ GAME_JS = """<script>
     if (nb) localStorage.setItem("bg_best", score);
     $("bgScore").textContent = score;
     $("bgEndOk").textContent = ok; $("bgEndBad").textContent = bad; $("bgEndAcc").textContent = acc + "%";
-    $("bgEndMsg").textContent = nb ? "🏆 New best score!" : "Best score: " + best;
-    $("bgEndTip").innerHTML = '<span class="bq-bonus">🧠 Quiz ' + qRight + ' / 3 · +' + bonus + '</span> Longest streak: ' + bestStreak + " · Missed: " + miss;
+    $("bgEndMsg").textContent = nb ? (HI ? "🏆 नया बेस्ट स्कोर!" : "🏆 New best score!") : (HI ? "बेस्ट स्कोर: " : "Best score: ") + best;
+    $("bgEndTip").innerHTML = '<span class="bq-bonus">🧠 ' + (HI ? "क्विज़ " : "Quiz ") + qRight + ' / 3 · +' + bonus + '</span> ' + (HI ? "सबसे लंबी स्ट्रीक: " : "Longest streak: ") + bestStreak + (HI ? " · छूटे: " : " · Missed: ") + miss;
     $("bgEnd").hidden = false; $("bgBest").textContent = Math.max(best, score);
   }
   $("bgBest").textContent = +localStorage.getItem("bg_best") || 0;
@@ -847,11 +904,11 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
 page("journal.html", "Trading Journal (Premium) | Stock Market Guru Ji", "A trading journal on your phone: log trades, see P&L, win rate, equity curve and a mistakes report. Premium at ₹49 a month.", journal, "Trading Journal")
 
 # ---------------- TOOLS ----------------
-def tool(icon, cls, name, desc, link, steps, chip='<span class="chip free">Free</span>'):
+def tool(icon, cls, name, desc, link, steps, chip='<span class="chip free">Free</span>', hi=False):
     ol = "".join(f"<li>{s}</li>" for s in steps)
-    btn = f'<a class="btn primary sm" href="{link}">Open tool</a>' if link else ""
+    btn = f'<a class="btn primary sm" href="{link}">{"टूल खोलें" if hi else "Open tool"}</a>' if link else ""
     return f'''<div class="card tool"><div class="ico {cls}">{I[icon]}</div><h3>{name}</h3><p>{desc}</p>
-<div class="acts">{chip}{btn}</div><details class="how"><summary>How to use</summary><ol>{ol}</ol></details></div>'''
+<div class="acts">{chip}{btn}</div><details class="how"><summary>{"कैसे इस्तेमाल करें" if hi else "How to use"}</summary><ol>{ol}</ol></details></div>'''
 
 tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calculators, a free stock screener, pivot points, Fibonacci, expected move and ATR stop loss. They work on your phone, with no sign-up.", "Trading Tools") + f'''
 <section>
@@ -1096,31 +1153,35 @@ holidays_body = phead("Market Calendar", "Stock market holidays &amp; F&amp;O ex
     "2026-12-25": "Christmas",
     "2027-01-26": "Republic Day"
   };
+  const HOL_HI = { "Christmas": "क्रिसमस", "Republic Day": "गणतंत्र दिवस" };
   const FINAL_UNTIL = "2026-12-31";   // holidays after this date are not final yet (2027 list not published)
+  const HI = document.documentElement.lang === "hi", LOC = HI ? "hi-IN" : "en-IN", hname = k => HI ? (HOL_HI[HOL[k]] || HOL[k]) : HOL[k];
   const pad = n => String(n).padStart(2, "0"), key = d => d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
   const D = (y, m, d) => new Date(Date.UTC(y, m, d));
   const add = (d, n) => D(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + n);
-  const nice = (d, o) => d.toLocaleDateString("en-IN", Object.assign({ timeZone: "UTC", day: "numeric", month: "short" }, o || {}));
-  const wd = d => d.toLocaleDateString("en-IN", { timeZone: "UTC", weekday: "long" });
+  const nice = (d, o) => d.toLocaleDateString(LOC, Object.assign({ timeZone: "UTC", day: "numeric", month: "short" }, o || {}));
+  const wd = d => d.toLocaleDateString(LOC, { timeZone: "UTC", weekday: "long" });
+  const wds = d => d.toLocaleDateString(LOC, { timeZone: "UTC", weekday: "short" });
   const trading = d => d.getUTCDay() > 0 && d.getUTCDay() < 6 && !HOL[key(d)];
   const back = d => { while (!trading(d)) d = add(d, -1); return d; };
   const nextTrading = d => { d = add(d, 1); while (!trading(d)) d = add(d, 1); return d; };
   // "now" in IST
   const ist = new Date(Date.now() + 5.5 * 3600e3), today = D(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()), mins = ist.getUTCHours() * 60 + ist.getUTCMinutes();
   const T = key(today), $ = id => document.getElementById(id);
-  // market status
+  const nxt = () => wd(nextTrading(today)) + ", " + nice(nextTrading(today), { year: "numeric" });
   let head, sub, cls;
-  if (!trading(today)) { head = "Market closed today"; sub = (HOL[T] ? HOL[T] + " holiday" : "Weekend") + ". Next trading day: " + wd(nextTrading(today)) + ", " + nice(nextTrading(today), { year: "numeric" }) + "."; cls = "shut"; }
-  else if (mins < 540) { head = "Market opens today at 9:15 AM"; sub = "Pre-open session 9:00 to 9:15 AM IST. Trading 9:15 AM to 3:30 PM."; cls = "pre"; }
-  else if (mins < 555) { head = "Pre-open session is on"; sub = "Normal trading starts at 9:15 AM IST."; cls = "pre"; }
-  else if (mins < 930) { head = "Market is open now"; sub = "Trading hours today: 9:15 AM to 3:30 PM IST."; cls = "open"; }
-  else { head = "Market closed for the day"; sub = "It closed at 3:30 PM IST. Next trading day: " + wd(nextTrading(today)) + ", " + nice(nextTrading(today), { year: "numeric" }) + "."; cls = "shut"; }
+  if (!trading(today)) { head = HI ? "आज मार्केट बंद है" : "Market closed today";
+    sub = HI ? (HOL[T] ? hname(T) + " की छुट्टी" : "वीकेंड") + "। अगला ट्रेडिंग दिन: " + nxt() + "।" : (HOL[T] ? HOL[T] + " holiday" : "Weekend") + ". Next trading day: " + nxt() + "."; cls = "shut"; }
+  else if (mins < 540) { head = HI ? "आज मार्केट 9:15 AM पर खुलेगा" : "Market opens today at 9:15 AM"; sub = HI ? "प्री-ओपन 9:00 से 9:15 AM IST। ट्रेडिंग 9:15 AM से 3:30 PM।" : "Pre-open session 9:00 to 9:15 AM IST. Trading 9:15 AM to 3:30 PM."; cls = "pre"; }
+  else if (mins < 555) { head = HI ? "प्री-ओपन सेशन चल रहा है" : "Pre-open session is on"; sub = HI ? "सामान्य ट्रेडिंग 9:15 AM IST से शुरू होगी।" : "Normal trading starts at 9:15 AM IST."; cls = "pre"; }
+  else if (mins < 930) { head = HI ? "मार्केट अभी खुला है" : "Market is open now"; sub = HI ? "आज ट्रेडिंग का समय: 9:15 AM से 3:30 PM IST।" : "Trading hours today: 9:15 AM to 3:30 PM IST."; cls = "open"; }
+  else { head = HI ? "आज का मार्केट बंद हो गया" : "Market closed for the day"; sub = HI ? "3:30 PM IST पर बंद हुआ। अगला ट्रेडिंग दिन: " + nxt() + "।" : "It closed at 3:30 PM IST. Next trading day: " + nxt() + "."; cls = "shut"; }
   $("mkDot").className = "mk-dot " + cls; $("mkHead").textContent = head; $("mkSub").textContent = sub;
   // expiries for 13 months from this month
   const days = (y, m, dow) => { const out = []; for (let d = D(y, m, 1); d.getUTCMonth() === m; d = add(d, 1)) if (d.getUTCDay() === dow) out.push(d); return out; };
   const done = d => key(d) < T || (key(d) === T && mins >= 930);
   const cell = list => list.map(([d, o]) => { const sh = key(d) !== key(o), c = done(d) ? "past" : sh ? "sh" : "";
-    return '<span class="' + c + '"' + (sh ? ' title="Moved from ' + wd(o) + ' ' + nice(o) + ' (holiday)"' : "") + ">" + nice(d) + (sh ? "*" : "") + "</span>"; }).join(", ");
+    return '<span class="' + c + '"' + (sh ? ' title="' + (HI ? wd(o) + " " + nice(o) + " से खिसकी (छुट्टी)" : "Moved from " + wd(o) + " " + nice(o) + " (holiday)") + '"' : "") + ">" + nice(d) + (sh ? "*" : "") + "</span>"; }).join(", ");
   const rows = [], upcoming = { nw: null, nm: null, sw: null, bm: null };
   const first = (k, d) => { if (!upcoming[k] && !done(d)) upcoming[k] = d; };
   for (let i = 0; i < 13; i++) {
@@ -1128,20 +1189,23 @@ holidays_body = phead("Market Calendar", "Stock market holidays &amp; F&amp;O ex
     const tue = days(y, m, 2).map(o => [back(o), o]), thu = days(y, m, 4).map(o => [back(o), o]);
     const lt = tue[tue.length - 1], lh = thu[thu.length - 1];
     tue.forEach(([d]) => first("nw", d)); thu.forEach(([d]) => first("sw", d)); first("nm", lt[0]); first("bm", lh[0]);
-    rows.push("<tr><td class='m'>" + D(y, m, 1).toLocaleDateString("en-IN", { timeZone: "UTC", month: "short", year: "numeric" }) + "</td><td>" + cell(tue) + "</td><td>" + cell([lt]) + "</td><td>" + cell(thu) + "</td><td>" + cell([lh]) + "</td></tr>");
+    rows.push("<tr><td class='m'>" + D(y, m, 1).toLocaleDateString(LOC, { timeZone: "UTC", month: "short", year: "numeric" }) + "</td><td>" + cell(tue) + "</td><td>" + cell([lt]) + "</td><td>" + cell(thu) + "</td><td>" + cell([lh]) + "</td></tr>");
   }
   $("exTbl").innerHTML = rows.join("");
-  const left = d => { const n = Math.round((d - today) / 864e5); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : "in " + n + " days"; };
-  $("exCards").innerHTML = [["NIFTY weekly", upcoming.nw], ["NSE monthly", upcoming.nm], ["SENSEX weekly", upcoming.sw], ["BSE monthly", upcoming.bm]]
-    .map(([t, d]) => '<div class="ex-card"><small>Next ' + t + ' expiry</small><b>' + wd(d).slice(0, 3) + ", " + nice(d, { year: "numeric" }) + '</b><span class="' + (Math.round((d - today) / 864e5) > 2 ? "far" : "") + '">' + left(d) + "</span></div>").join("");
+  const left = d => { const n = Math.round((d - today) / 864e5); return n === 0 ? (HI ? "आज" : "Today") : n === 1 ? (HI ? "कल" : "Tomorrow") : (HI ? n + " दिन में" : "in " + n + " days"); };
+  const L = HI ? [["अगली NIFTY वीकली एक्सपायरी", upcoming.nw], ["अगली NSE मंथली एक्सपायरी", upcoming.nm], ["अगली SENSEX वीकली एक्सपायरी", upcoming.sw], ["अगली BSE मंथली एक्सपायरी", upcoming.bm]]
+               : [["Next NIFTY weekly expiry", upcoming.nw], ["Next NSE monthly expiry", upcoming.nm], ["Next SENSEX weekly expiry", upcoming.sw], ["Next BSE monthly expiry", upcoming.bm]];
+  $("exCards").innerHTML = L.map(([t, d]) => '<div class="ex-card"><small>' + t + '</small><b>' + wds(d) + ", " + nice(d, { year: "numeric" }) + '</b><span class="' + (Math.round((d - today) / 864e5) > 2 ? "far" : "") + '">' + left(d) + "</span></div>").join("");
   // holiday table
   const hs = Object.keys(HOL).sort().filter(k => k >= T);
   $("holTbl").innerHTML = hs.length ? hs.map(k => { const d = D(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10));
-    return "<tr><td class='m'>" + nice(d, { year: "numeric" }) + "</td><td>" + wd(d) + "</td><td>" + HOL[k] + "</td></tr>"; }).join("") : "<tr><td colspan='3'>No upcoming holidays in our list yet.</td></tr>";
-  const lastYear = FINAL_UNTIL.slice(0, 4), nextYear = +lastYear + 1;
+    return "<tr><td class='m'>" + nice(d, { year: "numeric" }) + "</td><td>" + wd(d) + "</td><td>" + hname(k) + "</td></tr>"; }).join("")
+    : "<tr><td colspan='3'>" + (HI ? "अभी हमारी लिस्ट में कोई आने वाली छुट्टी नहीं है।" : "No upcoming holidays in our list yet.") + "</td></tr>";
+  const nextYear = +FINAL_UNTIL.slice(0, 4) + 1;
   $("calNote").innerHTML = T <= FINAL_UNTIL || Object.keys(HOL).some(k => k > FINAL_UNTIL)
-    ? "<b>Note on " + nextYear + ":</b> NSE and BSE have not published the official " + nextYear + " holiday list yet (it usually comes out in mid to late December). Expiry dates for " + nextYear + " follow the weekday rules and may move to an earlier day once the list is out. Republic Day (26 Jan) is shown because the market is closed on it every year. We will update this page as soon as the official list is published."
-    : "Holiday-adjusted dates follow the official exchange holiday list.";
+    ? (HI ? "<b>" + nextYear + " के बारे में:</b> NSE और BSE ने अभी " + nextYear + " की आधिकारिक छुट्टियों की लिस्ट जारी नहीं की है (यह आमतौर पर दिसंबर के बीच या आख़िर में आती है)। " + nextYear + " की एक्सपायरी तारीख़ें हफ़्ते के दिन के नियम से दिखाई गई हैं; लिस्ट आने पर कुछ तारीख़ें पहले के दिन पर खिसक सकती हैं। 26 जनवरी (गणतंत्र दिवस) दिखाया गया है क्योंकि उस दिन मार्केट हर साल बंद रहता है। आधिकारिक लिस्ट आते ही हम यह पेज अपडेट करेंगे।"
+          : "<b>Note on " + nextYear + ":</b> NSE and BSE have not published the official " + nextYear + " holiday list yet (it usually comes out in mid to late December). Expiry dates for " + nextYear + " follow the weekday rules and may move to an earlier day once the list is out. Republic Day (26 Jan) is shown because the market is closed on it every year. We will update this page as soon as the official list is published.")
+    : (HI ? "छुट्टी के हिसाब से बदली तारीख़ें एक्सचेंज की आधिकारिक लिस्ट पर आधारित हैं।" : "Holiday-adjusted dates follow the official exchange holiday list.");
 })();
 </script>"""
 page("holidays.html", "Stock Market Holidays & F&O Expiry Calendar (NSE, BSE) | Stock Market Guru Ji",
@@ -1216,20 +1280,33 @@ brokerage_body = phead("Brokerage Calculator", "Brokerage &amp; charges calculat
 </section>
 <script>
 (() => {
-  const $ = id => document.getElementById(id);
+  const $ = id => document.getElementById(id), HI = document.documentElement.lang === "hi";
   // rates in % (as of Dec 2026). stt: [buy, sell]; ex: exchange charge on turnover; stamp: on buy value.
   const R = {
-    intra: { stt: [0, 0.025], ex: 0.00307, stamp: 0.003, name: "Equity intraday" },
-    deliv: { stt: [0.1, 0.1], ex: 0.00307, stamp: 0.015, name: "Equity delivery" },
-    fut:   { stt: [0, 0.05], ex: 0.00183, stamp: 0.002, name: "Futures" },
-    opt:   { stt: [0, 0.15], ex: 0.03553, stamp: 0.003, name: "Options" }
+    intra: { stt: [0, 0.025], ex: 0.00307, stamp: 0.003 },
+    deliv: { stt: [0.1, 0.1], ex: 0.00307, stamp: 0.015 },
+    fut:   { stt: [0, 0.05], ex: 0.00183, stamp: 0.002 },
+    opt:   { stt: [0, 0.15], ex: 0.03553, stamp: 0.003 }
   };
-  const HINT = {
+  const HINT = HI ? {
+    intra: "एक ही दिन में खरीदा और बेचा। STT बेचने पर 0.025%।",
+    deliv: "शेयर रात भर या ज़्यादा दिन Demat में रखे। STT खरीद और बिक्री दोनों पर 0.1%।",
+    fut: "Futures का भाव डालें। STT बेचने पर 0.05% (1 अप्रैल 2026 से)।",
+    opt: "ऑप्शन का प्रीमियम डालें (strike नहीं)। STT बेचने वाले प्रीमियम पर 0.15% (1 अप्रैल 2026 से)।"
+  } : {
     intra: "Bought and sold on the same day. STT 0.025% on the sell side.",
     deliv: "Shares held in your demat overnight or longer. STT 0.1% on both buy and sell.",
     fut: "Enter the futures prices. STT 0.05% on the sell side (from 1 April 2026).",
     opt: "Enter the option premium (not the strike). STT 0.15% of the sell premium (from 1 April 2026)."
   };
+  const W = HI ? { loss: "सारे चार्ज के बाद शुद्ध नुकसान", gain: "सारे चार्ज के बाद शुद्ध मुनाफ़ा", gross: "कुल ", minus: " − चार्ज ", turn: "टर्नओवर", brk: "ब्रोकरेज", exch: "एक्सचेंज ट्रांज़ैक्शन चार्ज",
+      sebi: "SEBI फ़ीस", stamp: "स्टांप ड्यूटी", buyside: "खरीद पर", dp: "DP चार्ज", gstin: "GST सहित", total: "कुल चार्ज",
+      be: q => "ब्रेक-ईवन के लिए ज़रूरी पॉइंट: <b>" + q + "</b> प्रति शेयर/यूनिट।", share: p => " चार्ज आपके कुल मुनाफ़े का <b>" + p + "</b> ले लेते हैं।", noq: "Quantity डालें।",
+      buy: "खरीद भाव ₹", sell: "बिक्री भाव ₹", buyP: "खरीद प्रीमियम ₹", sellP: "बिक्री प्रीमियम ₹" }
+    : { loss: "Net loss after all charges", gain: "Net profit after all charges", gross: "Gross ", minus: " − charges ", turn: "Turnover", brk: "Brokerage", exch: "Exchange transaction charges",
+      sebi: "SEBI fee", stamp: "Stamp duty", buyside: "buy side", dp: "DP charge", gstin: "incl. GST", total: "Total charges",
+      be: q => "Points to break even: <b>" + q + "</b> per share/unit.", share: p => " Charges take <b>" + p + "</b> of your gross profit.", noq: "Enter a quantity.",
+      buy: "Buy price ₹", sell: "Sell price ₹", buyP: "Buy premium ₹", sellP: "Sell premium ₹" };
   let seg = "intra";
   const num = id => { const v = parseFloat(String($(id).value).replace(/,/g, "")); return isNaN(v) ? 0 : v; };
   const rs = n => (n < 0 ? "−₹" : "₹") + Math.abs(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1245,21 +1322,20 @@ brokerage_body = phead("Brokerage Calculator", "Brokerage &amp; charges calculat
     const dp = seg === "deliv" && sv > 0 ? num("bkDp") * 1.18 : 0;
     const total = brokerage + stt + exch + sebi + stamp + gst + dp, gross = sv - bv, net = gross - total;
     $("bkNet").className = "bk-net" + (net < 0 ? " neg" : "");
-    $("bkNet").querySelector("small").textContent = net < 0 ? "Net loss after all charges" : "Net profit after all charges";
+    $("bkNet").querySelector("small").textContent = net < 0 ? W.loss : W.gain;
     $("bkNet").querySelector("b").textContent = rs(net);
-    $("bkNet").querySelector("span").textContent = "Gross " + rs(gross) + " − charges " + rs(total);
+    $("bkNet").querySelector("span").textContent = W.gross + rs(gross) + W.minus + rs(total);
     const row = (t, v, n) => "<tr><td>" + t + (n ? " <small>" + n + "</small>" : "") + "</td><td>" + rs(v) + "</td></tr>";
-    $("bkTbl").innerHTML = row("Turnover", turn) + row("Brokerage", brokerage) + row("STT", stt) + row("Exchange transaction charges", exch, "NSE") +
-      row("SEBI fee", sebi) + row("Stamp duty", stamp, "buy side") + row("GST", gst, "18%") + (seg === "deliv" ? row("DP charge", dp, "incl. GST") : "") +
-      '<tr class="tot"><td>Total charges</td><td>' + rs(total) + "</td></tr>";
-    $("bkBe").innerHTML = qty > 0 ? "Points to break even: <b>" + (total / qty).toFixed(2) + "</b> per share/unit. Charges take <b>" +
-      (gross > 0 ? Math.round(total * 100 / gross) + "%" : "—") + "</b> of your gross profit." : "Enter a quantity.";
+    $("bkTbl").innerHTML = row(W.turn, turn) + row(W.brk, brokerage) + row("STT", stt) + row(W.exch, exch, "NSE") +
+      row(W.sebi, sebi) + row(W.stamp, stamp, W.buyside) + row("GST", gst, "18%") + (seg === "deliv" ? row(W.dp, dp, W.gstin) : "") +
+      '<tr class="tot"><td>' + W.total + "</td><td>" + rs(total) + "</td></tr>";
+    $("bkBe").innerHTML = qty > 0 ? W.be((total / qty).toFixed(2)) + W.share(gross > 0 ? Math.round(total * 100 / gross) + "%" : "—") : W.noq;
   }
   function setSeg(s) {
     seg = s; document.querySelectorAll("#bkSeg button").forEach(b => b.classList.toggle("on", b.dataset.s === s));
     const fo = s === "fut" || s === "opt";
     $("bkLotRow").hidden = !fo; $("bkDpBox").hidden = s !== "deliv"; $("bkSegHint").textContent = HINT[s];
-    $("bkBuyL").textContent = s === "opt" ? "Buy premium ₹" : "Buy price ₹"; $("bkSellL").textContent = s === "opt" ? "Sell premium ₹" : "Sell price ₹";
+    $("bkBuyL").textContent = s === "opt" ? W.buyP : W.buy; $("bkSellL").textContent = s === "opt" ? W.sellP : W.sell;
     if (s === "opt") { $("bkBuy").value = 100; $("bkSell").value = 120; }
     else if (s === "fut") { $("bkBuy").value = 26000; $("bkSell").value = 26050; }
     else { $("bkBuy").value = 1000; $("bkSell").value = 1010; $("bkQty").value = 100; }
@@ -1278,13 +1354,17 @@ brokerage_body = phead("Brokerage Calculator", "Brokerage &amp; charges calculat
 page("brokerage.html", "Brokerage Calculator: STT, GST & All Charges (Intraday, Delivery, F&O) | Stock Market Guru Ji",
      "Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.", brokerage_body, "Trading Tools")
 
+# ---------------- HINDI PAGES ----------------
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hi.py"), encoding="utf-8").read())
+
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------
 import datetime as _dt
 _today = _dt.date.today().isoformat()
 _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "0.9", "monthly"), ("journal.html", "0.8", "monthly"),
           ("courses.html", "0.7", "monthly"), ("learn.html", "0.7", "weekly"), ("community.html", "0.5", "monthly"),
           ("contact.html", "0.5", "yearly"), ("game.html", "0.5", "monthly"), ("holidays.html", "0.8", "weekly"), ("brokerage.html", "0.8", "monthly"),
-          ("policies.html", "0.3", "yearly")]
+          ("policies.html", "0.3", "yearly"),
+          ("hi/", "0.9", "weekly"), ("hi/tools.html", "0.8", "weekly"), ("hi/holidays.html", "0.8", "weekly"), ("hi/brokerage.html", "0.8", "monthly")]
 _urls = "".join(f"  <url><loc>https://stockmarketguruji.co.in/{u}</loc><lastmod>{_today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in _pages)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + _urls + "</urlset>\n")

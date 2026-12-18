@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-alt="hi/">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,8 +11,11 @@
 <meta property="og:image" content="https://stockmarketguruji.co.in/img/guruji-badge.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://stockmarketguruji.co.in/">
+<link rel="alternate" hreflang="en" href="https://stockmarketguruji.co.in/">
+<link rel="alternate" hreflang="hi" href="https://stockmarketguruji.co.in/hi/">
+<link rel="alternate" hreflang="x-default" href="https://stockmarketguruji.co.in/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2545'/><rect x='7' y='17' width='4.5' height='8' rx='1.2' fill='%2322c55e'/><rect x='13.75' y='12' width='4.5' height='10' rx='1.2' fill='%2322c55e'/><rect x='20.5' y='7' width='4.5' height='9' rx='1.2' fill='%2322c55e'/></svg>">
-<link rel="stylesheet" href="assets/site.css?v=18">
+<link rel="stylesheet" href="assets/site.css?v=19">
 <title>Stock Market Guru Ji | Learn. Analyze. Connect. Grow.</title>
 </head>
 <body>
@@ -21,6 +24,7 @@
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Stock Market Guru Ji home"><span class="lm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 9v11M12 6v12M18.4 3v10" stroke="#22c55e" stroke-width="1.4" stroke-linecap="round"/><rect x="3.9" y="12" width="3.4" height="6" rx=".9" fill="#22c55e"/><rect x="10.3" y="8.5" width="3.4" height="7.5" rx=".9" fill="#22c55e"/><rect x="16.7" y="5" width="3.4" height="6.5" rx=".9" fill="#22c55e"/></svg></span><span class="wm">STOCK MARKET <b>GURU JI</b></span></a>
     <div class="links" id="links"><a href="index.html" class="on" aria-current="page">Home</a><a href="courses.html">Courses</a><a href="sip.html">SIP Calculator</a><a href="tools.html">Trading Tools</a><a href="journal.html">Trading Journal</a><a href="learn.html">Free Learning</a><a href="community.html">Community</a><a href="index.html#about">About</a><a href="contact.html">Contact</a></div>
+    <a class="langbtn" href="hi/" hreflang="hi" lang="hi" data-lang="hi" aria-label="हिंदी में पढ़ें">हिंदी</a>
     <button id="menuBtn" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
@@ -189,15 +193,15 @@
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const stage = $("bgStage");
+  const stage = $("bgStage"), HI = document.documentElement.lang === "hi";
   const IDX = ["NIFTY 50", "BANKNIFTY", "FINNIFTY", "SENSEX", "MIDCPNIFTY", "BANKEX"];
   const STK = ["RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK", "SBIN", "ITC", "LT", "AXISBANK", "WIPRO", "MARUTI", "SUNPHARMA", "BHARTIARTL", "KOTAKBANK", "TITAN", "ASIANPAINT", "HCLTECH", "BAJFINANCE"];
   const OPT = { "NIFTY": [24000, 27000, 50], "BANKNIFTY": [52000, 60000, 100], "SENSEX": [80000, 88000, 100], "RELIANCE": [1300, 1600, 20], "TCS": [3000, 3600, 20], "INFY": [1400, 1800, 20], "SBIN": [800, 1000, 10], "HDFCBANK": [900, 1100, 10] };
   const CATS = [
-    { k: "idx", name: "INDEX", hint: "like NIFTY 50, SENSEX", c: "#2563eb" },
-    { k: "stk", name: "STOCKS", hint: "like RELIANCE, TCS", c: "#7c3aed" },
-    { k: "ce", name: "CALL (CE)", hint: "names ending in CE", c: "#16a34a" },
-    { k: "pe", name: "PUT (PE)", hint: "names ending in PE", c: "#dc2626" }];
+    { k: "idx", name: "INDEX", hint: HI ? "जैसे NIFTY 50, SENSEX" : "like NIFTY 50, SENSEX", c: "#2563eb" },
+    { k: "stk", name: "STOCKS", hint: HI ? "जैसे RELIANCE, TCS" : "like RELIANCE, TCS", c: "#7c3aed" },
+    { k: "ce", name: "CALL (CE)", hint: HI ? "नाम के आख़िर में CE" : "names ending in CE", c: "#16a34a" },
+    { k: "pe", name: "PUT (PE)", hint: HI ? "नाम के आख़िर में PE" : "names ending in PE", c: "#dc2626" }];
   const COLORS = ["#2563eb", "#7c3aed", "#0891b2", "#db2777", "#ea580c", "#16a34a", "#ca8a04", "#4f46e5"];
   const pick = a => a[Math.floor(Math.random() * a.length)];
   function label(k) {
@@ -226,7 +230,7 @@
   function setTarget() {
     let i; do { i = Math.floor(Math.random() * CATS.length); } while (i === tIdx);
     tIdx = i; target = CATS[i];
-    $("bgTarget").innerHTML = 'Pop only: <b style="color:' + target.c + '">' + target.name + '</b> <small style="font-weight:600;color:var(--muted)">(' + target.hint + ')</small>';
+    $("bgTarget").innerHTML = (HI ? 'सिर्फ़ ये फोड़ें: ' : 'Pop only: ') + '<b style="color:' + target.c + '">' + target.name + '</b> <small style="font-weight:600;color:var(--muted)">(' + target.hint + ')</small>';
     $("bgTarget").classList.add("flash"); setTimeout(() => $("bgTarget").classList.remove("flash"), 400);
   }
   function spawn(level) {
@@ -314,10 +318,32 @@
     ["Risk : reward of 1 : 2 means…", ["Risk ₹1 to aim for ₹2", "Risk ₹2 to aim for ₹1", "No risk at all"], "You aim to make twice what you risk."],
     ["Lot size is used when trading…", ["Futures and options", "Fixed deposits", "Gold coins"], "F&O contracts are traded in fixed lots set by the exchange."]
   ];
+  const QUIZ_HI = [
+    ["NIFTY 50 में कितनी कंपनियाँ होती हैं?", ["50", "100", "30"], "नाम से ही पता चलता है: NSE की 50 बड़ी कंपनियाँ।"],
+    ["SENSEX किस एक्सचेंज का मुख्य इंडेक्स है?", ["BSE", "NSE", "MCX"], "SENSEX, BSE की 30 बड़ी कंपनियों को ट्रैक करता है।"],
+    ["ऑप्शन के नाम में CE का मतलब क्या है?", ["Call ऑप्शन", "Put ऑप्शन", "Cash entry"], "CE = Call (European)। PE = Put।"],
+    ["ऑप्शन के नाम में PE का मतलब क्या है?", ["Put ऑप्शन", "Profit earned", "Call ऑप्शन"], "PE = Put (European) ऑप्शन।"],
+    ["भाव ऊपर जाए, तो आमतौर पर कौन-सा ऑप्शन बढ़ता है?", ["Call (CE)", "Put (PE)", "कोई नहीं"], "भाव बढ़ने पर Call ऑप्शन का भाव बढ़ता है।"],
+    ["Stop loss किस लिए होता है?", ["नुकसान सीमित रखने के लिए", "मुनाफ़ा दोगुना करने के लिए", "और शेयर खरीदने के लिए"], "यह आपकी तय कीमत पर ट्रेड बंद कर देता है, ताकि नुकसान छोटा रहे।"],
+    ["NSE में ट्रेडिंग का सामान्य समय क्या है?", ["सुबह 9:15 से दोपहर 3:30", "सुबह 10 से शाम 5", "24 घंटे"], "इक्विटी मार्केट सोमवार से शुक्रवार, 9:15 AM से 3:30 PM खुलता है।"],
+    ["Bull market का मतलब है कि भाव ज़्यादातर…", ["बढ़ रहे हैं", "गिर रहे हैं", "एक जगह रुके हैं"], "Bull = ऊपर (बैल सींग ऊपर मारता है)। Bear = नीचे।"],
+    ["Bear market का मतलब है कि भाव ज़्यादातर…", ["गिर रहे हैं", "बढ़ रहे हैं", "तय हैं"], "Bear = नीचे (भालू पंजा नीचे मारता है)।"],
+    ["भारत में शेयर मार्केट को कौन रेगुलेट करता है?", ["SEBI", "RBI", "NSE"], "SEBI मार्केट का रेगुलेटर है। RBI बैंकों को रेगुलेट करता है।"],
+    ["भारत में शेयर रखने के लिए आपको क्या चाहिए?", ["Demat अकाउंट", "पासपोर्ट", "क्रेडिट कार्ड"], "शेयर इलेक्ट्रॉनिक रूप में Demat अकाउंट में रहते हैं।"],
+    ["RELIANCE क्या है?", ["एक स्टॉक", "एक इंडेक्स", "एक ऑप्शन"], "Reliance Industries एक कंपनी है, यानी एक स्टॉक।"],
+    ["BANKNIFTY क्या है?", ["एक इंडेक्स", "एक स्टॉक", "एक बैंक अकाउंट"], "Bank Nifty बड़े बैंक शेयरों का इंडेक्स है।"],
+    ["IPO का मतलब है कि कंपनी…", ["पहली बार जनता को शेयर बेच रही है", "अपना बिज़नेस बंद कर रही है", "डिविडेंड दे रही है"], "IPO = Initial Public Offering।"],
+    ["Dividend क्या है?", ["मुनाफ़े का हिस्सा जो शेयरधारकों को मिलता है", "एक ट्रेडिंग फ़ीस", "एक तरह का लोन"], "कंपनियाँ मुनाफ़े का कुछ हिस्सा शेयरधारकों को डिविडेंड के रूप में दे सकती हैं।"],
+    ["Diversification का मतलब है…", ["पैसा कई जगह बाँटकर लगाना", "सारा पैसा एक शेयर में लगाना", "रोज़ ट्रेड करना"], "सारे अंडे एक ही टोकरी में न रखें।"],
+    ["SIP का पूरा नाम क्या है?", ["Systematic Investment Plan", "Stock Index Price", "Share In Profit"], "SIP में तय रकम हर महीने (या तय अंतराल पर) निवेश होती है।"],
+    ["हरी (green) कैंडल का मतलब है कि भाव…", ["खुलने से ऊपर बंद हुआ", "खुलने से नीचे बंद हुआ", "मार्केट बंद था"], "Green = close, open से ऊपर। Red = close, open से नीचे।"],
+    ["Risk : reward 1 : 2 का मतलब है…", ["₹1 का रिस्क, ₹2 का लक्ष्य", "₹2 का रिस्क, ₹1 का लक्ष्य", "कोई रिस्क नहीं"], "जितना रिस्क, उसका दोगुना कमाने का लक्ष्य।"],
+    ["Lot size किसकी ट्रेडिंग में इस्तेमाल होता है?", ["Futures और options", "Fixed deposit", "सोने के सिक्के"], "F&O कॉन्ट्रैक्ट एक्सचेंज के तय लॉट में ट्रेड होते हैं।"]
+  ];
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   let quizBox = null;
   function wow(card) {
-    const w = document.createElement("div"); w.className = "bq-wow"; w.textContent = pick(["WOW! 🎉", "Super! 🔥", "Correct! 🚀", "Shabaash! 🎯", "Bullseye! 🐂"]);
+    const w = document.createElement("div"); w.className = "bq-wow"; w.textContent = pick(HI ? ["वाह! 🎉", "शाबाश! 🎯", "बिल्कुल सही! 🚀", "कमाल! 🔥", "सुपर! 🐂"] : ["WOW! 🎉", "Super! 🔥", "Correct! 🚀", "Shabaash! 🎯", "Bullseye! 🐂"]);
     card.appendChild(w); setTimeout(() => w.remove(), 1000);
     for (let i = 0; i < 14; i++) {
       const c = document.createElement("span"); c.className = "bq-conf"; c.textContent = pick(["🎉", "✨", "🟢", "📈", "⭐", "💚"]);
@@ -338,14 +364,14 @@
       quizBox = document.createElement("div"); quizBox.className = "bg-over"; quizBox.id = "bgQuiz"; quizBox.hidden = true;
       quizBox.innerHTML = '<div class="bg-card bq"></div>'; stage.appendChild(quizBox);
     }
-    const card = quizBox.firstChild, qs = shuf(QUIZ).slice(0, 3);
+    const card = quizBox.firstChild, qs = shuf(HI ? QUIZ_HI : QUIZ).slice(0, 3);
     let i = 0, right = 0, gone = false;
     const finish = () => { if (gone) return; gone = true; quizBox.hidden = true; done(right); };
     const show = () => {
       if (i >= qs.length) return finish();
       const [q, opts, why] = qs[i];
-      card.innerHTML = '<div class="bq-top"><span>🧠 Bonus quiz · +20 each</span><span>' + (i + 1) + ' / ' + qs.length + '</span></div>' +
-        '<div class="bq-q"></div><div class="bq-opts"></div><p class="bq-why"></p><button class="bq-skip" type="button">Skip quiz</button>';
+      card.innerHTML = '<div class="bq-top"><span>' + (HI ? "🧠 बोनस क्विज़ · हर सही पर +20" : "🧠 Bonus quiz · +20 each") + '</span><span>' + (i + 1) + ' / ' + qs.length + '</span></div>' +
+        '<div class="bq-q"></div><div class="bq-opts"></div><p class="bq-why"></p><button class="bq-skip" type="button">' + (HI ? "क्विज़ छोड़ें" : "Skip quiz") + '</button>';
       card.querySelector(".bq-q").textContent = q;
       card.querySelector(".bq-skip").onclick = finish;
       const box = card.querySelector(".bq-opts");
@@ -355,7 +381,7 @@
           box.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === opts[0]) x.classList.add("ok"); });
           const good = o === opts[0];
           if (good) { right++; wow(card); } else { b.classList.add("no"); beep(false); }
-          card.querySelector(".bq-why").textContent = (good ? "✅ " : "❌ Answer: " + opts[0] + ". ") + why;
+          card.querySelector(".bq-why").textContent = (good ? "✅ " : (HI ? "❌ सही जवाब: " : "❌ Answer: ") + opts[0] + ". ") + why;
           i++; setTimeout(show, good ? 1500 : 2600);
         };
         box.appendChild(b);
@@ -374,8 +400,8 @@
     if (nb) localStorage.setItem("bg_best", score);
     $("bgScore").textContent = score;
     $("bgEndOk").textContent = ok; $("bgEndBad").textContent = bad; $("bgEndAcc").textContent = acc + "%";
-    $("bgEndMsg").textContent = nb ? "🏆 New best score!" : "Best score: " + best;
-    $("bgEndTip").innerHTML = '<span class="bq-bonus">🧠 Quiz ' + qRight + ' / 3 · +' + bonus + '</span> Longest streak: ' + bestStreak + " · Missed: " + miss;
+    $("bgEndMsg").textContent = nb ? (HI ? "🏆 नया बेस्ट स्कोर!" : "🏆 New best score!") : (HI ? "बेस्ट स्कोर: " : "Best score: ") + best;
+    $("bgEndTip").innerHTML = '<span class="bq-bonus">🧠 ' + (HI ? "क्विज़ " : "Quiz ") + qRight + ' / 3 · +' + bonus + '</span> ' + (HI ? "सबसे लंबी स्ट्रीक: " : "Longest streak: ") + bestStreak + (HI ? " · छूटे: " : " · Missed: ") + miss;
     $("bgEnd").hidden = false; $("bgBest").textContent = Math.max(best, score);
   }
   $("bgBest").textContent = +localStorage.getItem("bg_best") || 0;
@@ -549,7 +575,7 @@
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=18"></script>
+<script src="assets/site.js?v=19"></script>
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();

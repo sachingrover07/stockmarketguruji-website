@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-alt="hi/brokerage.html">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,8 +11,11 @@
 <meta property="og:image" content="https://stockmarketguruji.co.in/img/guruji-badge.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://stockmarketguruji.co.in/brokerage.html">
+<link rel="alternate" hreflang="en" href="https://stockmarketguruji.co.in/brokerage.html">
+<link rel="alternate" hreflang="hi" href="https://stockmarketguruji.co.in/hi/brokerage.html">
+<link rel="alternate" hreflang="x-default" href="https://stockmarketguruji.co.in/brokerage.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2545'/><rect x='7' y='17' width='4.5' height='8' rx='1.2' fill='%2322c55e'/><rect x='13.75' y='12' width='4.5' height='10' rx='1.2' fill='%2322c55e'/><rect x='20.5' y='7' width='4.5' height='9' rx='1.2' fill='%2322c55e'/></svg>">
-<link rel="stylesheet" href="assets/site.css?v=18">
+<link rel="stylesheet" href="assets/site.css?v=19">
 <title>Brokerage Calculator: STT, GST & All Charges (Intraday, Delivery, F&O) | Stock Market Guru Ji</title>
 </head>
 <body>
@@ -21,6 +24,7 @@
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Stock Market Guru Ji home"><span class="lm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 9v11M12 6v12M18.4 3v10" stroke="#22c55e" stroke-width="1.4" stroke-linecap="round"/><rect x="3.9" y="12" width="3.4" height="6" rx=".9" fill="#22c55e"/><rect x="10.3" y="8.5" width="3.4" height="7.5" rx=".9" fill="#22c55e"/><rect x="16.7" y="5" width="3.4" height="6.5" rx=".9" fill="#22c55e"/></svg></span><span class="wm">STOCK MARKET <b>GURU JI</b></span></a>
     <div class="links" id="links"><a href="index.html">Home</a><a href="courses.html">Courses</a><a href="sip.html">SIP Calculator</a><a href="tools.html" class="on" aria-current="page">Trading Tools</a><a href="journal.html">Trading Journal</a><a href="learn.html">Free Learning</a><a href="community.html">Community</a><a href="index.html#about">About</a><a href="contact.html">Contact</a></div>
+    <a class="langbtn" href="hi/brokerage.html" hreflang="hi" lang="hi" data-lang="hi" aria-label="हिंदी में पढ़ें">हिंदी</a>
     <button id="menuBtn" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </nav>
@@ -92,20 +96,33 @@
 </section>
 <script>
 (() => {
-  const $ = id => document.getElementById(id);
+  const $ = id => document.getElementById(id), HI = document.documentElement.lang === "hi";
   // rates in % (as of Dec 2026). stt: [buy, sell]; ex: exchange charge on turnover; stamp: on buy value.
   const R = {
-    intra: { stt: [0, 0.025], ex: 0.00307, stamp: 0.003, name: "Equity intraday" },
-    deliv: { stt: [0.1, 0.1], ex: 0.00307, stamp: 0.015, name: "Equity delivery" },
-    fut:   { stt: [0, 0.05], ex: 0.00183, stamp: 0.002, name: "Futures" },
-    opt:   { stt: [0, 0.15], ex: 0.03553, stamp: 0.003, name: "Options" }
+    intra: { stt: [0, 0.025], ex: 0.00307, stamp: 0.003 },
+    deliv: { stt: [0.1, 0.1], ex: 0.00307, stamp: 0.015 },
+    fut:   { stt: [0, 0.05], ex: 0.00183, stamp: 0.002 },
+    opt:   { stt: [0, 0.15], ex: 0.03553, stamp: 0.003 }
   };
-  const HINT = {
+  const HINT = HI ? {
+    intra: "एक ही दिन में खरीदा और बेचा। STT बेचने पर 0.025%।",
+    deliv: "शेयर रात भर या ज़्यादा दिन Demat में रखे। STT खरीद और बिक्री दोनों पर 0.1%।",
+    fut: "Futures का भाव डालें। STT बेचने पर 0.05% (1 अप्रैल 2026 से)।",
+    opt: "ऑप्शन का प्रीमियम डालें (strike नहीं)। STT बेचने वाले प्रीमियम पर 0.15% (1 अप्रैल 2026 से)।"
+  } : {
     intra: "Bought and sold on the same day. STT 0.025% on the sell side.",
     deliv: "Shares held in your demat overnight or longer. STT 0.1% on both buy and sell.",
     fut: "Enter the futures prices. STT 0.05% on the sell side (from 1 April 2026).",
     opt: "Enter the option premium (not the strike). STT 0.15% of the sell premium (from 1 April 2026)."
   };
+  const W = HI ? { loss: "सारे चार्ज के बाद शुद्ध नुकसान", gain: "सारे चार्ज के बाद शुद्ध मुनाफ़ा", gross: "कुल ", minus: " − चार्ज ", turn: "टर्नओवर", brk: "ब्रोकरेज", exch: "एक्सचेंज ट्रांज़ैक्शन चार्ज",
+      sebi: "SEBI फ़ीस", stamp: "स्टांप ड्यूटी", buyside: "खरीद पर", dp: "DP चार्ज", gstin: "GST सहित", total: "कुल चार्ज",
+      be: q => "ब्रेक-ईवन के लिए ज़रूरी पॉइंट: <b>" + q + "</b> प्रति शेयर/यूनिट।", share: p => " चार्ज आपके कुल मुनाफ़े का <b>" + p + "</b> ले लेते हैं।", noq: "Quantity डालें।",
+      buy: "खरीद भाव ₹", sell: "बिक्री भाव ₹", buyP: "खरीद प्रीमियम ₹", sellP: "बिक्री प्रीमियम ₹" }
+    : { loss: "Net loss after all charges", gain: "Net profit after all charges", gross: "Gross ", minus: " − charges ", turn: "Turnover", brk: "Brokerage", exch: "Exchange transaction charges",
+      sebi: "SEBI fee", stamp: "Stamp duty", buyside: "buy side", dp: "DP charge", gstin: "incl. GST", total: "Total charges",
+      be: q => "Points to break even: <b>" + q + "</b> per share/unit.", share: p => " Charges take <b>" + p + "</b> of your gross profit.", noq: "Enter a quantity.",
+      buy: "Buy price ₹", sell: "Sell price ₹", buyP: "Buy premium ₹", sellP: "Sell premium ₹" };
   let seg = "intra";
   const num = id => { const v = parseFloat(String($(id).value).replace(/,/g, "")); return isNaN(v) ? 0 : v; };
   const rs = n => (n < 0 ? "−₹" : "₹") + Math.abs(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -121,21 +138,20 @@
     const dp = seg === "deliv" && sv > 0 ? num("bkDp") * 1.18 : 0;
     const total = brokerage + stt + exch + sebi + stamp + gst + dp, gross = sv - bv, net = gross - total;
     $("bkNet").className = "bk-net" + (net < 0 ? " neg" : "");
-    $("bkNet").querySelector("small").textContent = net < 0 ? "Net loss after all charges" : "Net profit after all charges";
+    $("bkNet").querySelector("small").textContent = net < 0 ? W.loss : W.gain;
     $("bkNet").querySelector("b").textContent = rs(net);
-    $("bkNet").querySelector("span").textContent = "Gross " + rs(gross) + " − charges " + rs(total);
+    $("bkNet").querySelector("span").textContent = W.gross + rs(gross) + W.minus + rs(total);
     const row = (t, v, n) => "<tr><td>" + t + (n ? " <small>" + n + "</small>" : "") + "</td><td>" + rs(v) + "</td></tr>";
-    $("bkTbl").innerHTML = row("Turnover", turn) + row("Brokerage", brokerage) + row("STT", stt) + row("Exchange transaction charges", exch, "NSE") +
-      row("SEBI fee", sebi) + row("Stamp duty", stamp, "buy side") + row("GST", gst, "18%") + (seg === "deliv" ? row("DP charge", dp, "incl. GST") : "") +
-      '<tr class="tot"><td>Total charges</td><td>' + rs(total) + "</td></tr>";
-    $("bkBe").innerHTML = qty > 0 ? "Points to break even: <b>" + (total / qty).toFixed(2) + "</b> per share/unit. Charges take <b>" +
-      (gross > 0 ? Math.round(total * 100 / gross) + "%" : "—") + "</b> of your gross profit." : "Enter a quantity.";
+    $("bkTbl").innerHTML = row(W.turn, turn) + row(W.brk, brokerage) + row("STT", stt) + row(W.exch, exch, "NSE") +
+      row(W.sebi, sebi) + row(W.stamp, stamp, W.buyside) + row("GST", gst, "18%") + (seg === "deliv" ? row(W.dp, dp, W.gstin) : "") +
+      '<tr class="tot"><td>' + W.total + "</td><td>" + rs(total) + "</td></tr>";
+    $("bkBe").innerHTML = qty > 0 ? W.be((total / qty).toFixed(2)) + W.share(gross > 0 ? Math.round(total * 100 / gross) + "%" : "—") : W.noq;
   }
   function setSeg(s) {
     seg = s; document.querySelectorAll("#bkSeg button").forEach(b => b.classList.toggle("on", b.dataset.s === s));
     const fo = s === "fut" || s === "opt";
     $("bkLotRow").hidden = !fo; $("bkDpBox").hidden = s !== "deliv"; $("bkSegHint").textContent = HINT[s];
-    $("bkBuyL").textContent = s === "opt" ? "Buy premium ₹" : "Buy price ₹"; $("bkSellL").textContent = s === "opt" ? "Sell premium ₹" : "Sell price ₹";
+    $("bkBuyL").textContent = s === "opt" ? W.buyP : W.buy; $("bkSellL").textContent = s === "opt" ? W.sellP : W.sell;
     if (s === "opt") { $("bkBuy").value = 100; $("bkSell").value = 120; }
     else if (s === "fut") { $("bkBuy").value = 26000; $("bkSell").value = 26050; }
     else { $("bkBuy").value = 1000; $("bkSell").value = 1010; $("bkQty").value = 100; }
@@ -164,7 +180,7 @@
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=18"></script>
+<script src="assets/site.js?v=19"></script>
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();

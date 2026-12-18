@@ -348,3 +348,9 @@ section.wealth { background:radial-gradient(1200px 500px at 85% -10%,rgba(34,197
 .beforepay dd { margin:0; }
 .beforepay .bp-links { margin:12px 0 0; font-size:14px; }
 @media (max-width:600px) { .beforepay dl > div { grid-template-columns:1fr; gap:2px; } }
+
+/* EN | हिंदी switch in the top bar */
+.langbtn { flex:none; text-decoration:none; font-weight:800; font-size:13.5px; color:#15803d; border:1.5px solid #86efac; background:#f0fdf4; border-radius:999px; padding:6px 13px; line-height:1; margin-left:-12px; }
+.langbtn:hover { background:#dcfce7; }
+@media (max-width:1240px) { .langbtn { margin-left:auto; } #menuBtn { margin-left:0; } }
+html[lang="hi"] body { line-height:1.7; }

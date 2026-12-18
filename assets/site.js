@@ -124,6 +124,10 @@ document.querySelectorAll("form[data-inbox]").forEach(form => {
 
 // Menu, footer year
 const yr = document.getElementById("yr"); if (yr) yr.textContent = new Date().getFullYear();
+// Language choice (EN | हिंदी). Only a visitor who picked Hindi is moved; search engines see each page as it is.
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest(".langbtn"); if (a) try { localStorage.setItem("smg_lang", a.dataset.lang); } catch (_) {} });
+(() => { const h = document.documentElement, alt = h.dataset.alt; let pref = null; try { pref = localStorage.getItem("smg_lang"); } catch (_) {}
+  if (alt && h.lang === "en" && pref === "hi") location.replace(alt + location.search + location.hash); })();
 const links = document.getElementById("links");
 document.getElementById("menuBtn").onclick = () => links.classList.toggle("open");
 links.addEventListener("click", e => { if (e.target.tagName === "A") links.classList.remove("open"); });
@@ -147,10 +151,11 @@ links.addEventListener("click", e => { if (e.target.tagName === "A") links.class
   // ---------- Home: live SIP / lump sum / step-up SIP calculator ----------
   document.querySelectorAll("[data-sipcalc]").forEach(root => {
     const J = "https://journal.stockmarketguruji.co.in/";
+    const HI = document.documentElement.lang === "hi";
     const MODES = {
-      sip:  { amt: ["Monthly investment", 500, 100000, 500, 5000], link: "#sip" },
-      lump: { amt: ["One-time investment", 5000, 5000000, 5000, 100000], link: "#lump" },
-      step: { amt: ["Monthly SIP in year 1", 500, 100000, 500, 5000], link: "#step" }
+      sip:  { amt: [HI ? "हर महीने निवेश" : "Monthly investment", 500, 100000, 500, 5000], link: "#sip" },
+      lump: { amt: [HI ? "एक बार में निवेश" : "One-time investment", 5000, 5000000, 5000, 100000], link: "#lump" },
+      step: { amt: [HI ? "पहले साल की मासिक SIP" : "Monthly SIP in year 1", 500, 100000, 500, 5000], link: "#step" }
     };
     const q = s => root.querySelector(s), F = k => q(`[data-f="${k}"]`);
     const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
@@ -180,20 +185,20 @@ links.addEventListener("click", e => { if (e.target.tagName === "A") links.class
       const M = MODES[mode], amt = val("amt"), rate = val("rate"), yrs = Math.round(val("yrs")), step = mode === "step" ? val("step") : 0;
       const r = mode === "lump" ? grow(amt, 0, 0, rate, yrs) : grow(0, amt, step, rate, yrs), gain = r.v - r.inv;
       tween(r.v);
-      q(".cx-total em").textContent = `${(r.v / r.inv).toFixed(2)}× of what you invest`;
+      q(".cx-total em").textContent = HI ? `आपके निवेश का ${(r.v / r.inv).toFixed(2)}×` : `${(r.v / r.inv).toFixed(2)}× of what you invest`;
       q("[data-o=inv]").textContent = short(r.inv); q("[data-o=gain]").textContent = short(gain); q("[data-o=tot]").textContent = short(r.v);
       const C = 2 * Math.PI * 50, share = Math.max(0, Math.min(1, gain / r.v));
       q(".cx-donut .b").style.strokeDasharray = `${share * C} ${C}`;
       let extra = "";
-      if (mode === "step") { const flat = grow(0, amt, 0, rate, yrs); extra = `SIP grows to ${inr(r.sip)} a month by year ${yrs}. Step-up adds <b>${short(r.v - flat.v)}</b> over a plain SIP.`; }
-      else if (mode === "lump" && rate > 0) extra = `At ${rate}% a year, money doubles in about <b>${(Math.log(2) / Math.log(1 + rate / 100)).toFixed(1)} years</b>.`;
-      else if (mode === "sip") extra = `${inr(amt)} a month for ${yrs} years = ${short(r.inv)} invested in total.`;
+      if (mode === "step") { const flat = grow(0, amt, 0, rate, yrs); extra = HI ? `साल ${yrs} तक SIP बढ़कर ${inr(r.sip)} महीना हो जाती है। Step-up सामान्य SIP से <b>${short(r.v - flat.v)}</b> ज़्यादा जोड़ता है।` : `SIP grows to ${inr(r.sip)} a month by year ${yrs}. Step-up adds <b>${short(r.v - flat.v)}</b> over a plain SIP.`; }
+      else if (mode === "lump" && rate > 0) { const dbl = (Math.log(2) / Math.log(1 + rate / 100)).toFixed(1); extra = HI ? `${rate}% सालाना पर पैसा लगभग <b>${dbl} साल</b> में दोगुना होता है।` : `At ${rate}% a year, money doubles in about <b>${dbl} years</b>.`; }
+      else if (mode === "sip") extra = HI ? `${inr(amt)} महीना, ${yrs} साल तक = कुल ${short(r.inv)} का निवेश।` : `${inr(amt)} a month for ${yrs} years = ${short(r.inv)} invested in total.`;
       q(".cx-extra").innerHTML = extra;
       // yearly bars: invested (blue) + growth (green)
       const svg = q(".cx-bars"), W = 300, H = 120, n = r.ys.length, gap = n > 25 ? 1 : 3, bw = (W - gap * (n - 1)) / n, max = Math.max(...r.ys.map(y => y.v));
       svg.innerHTML = r.ys.map((y, i) => { const x = i * (bw + gap), hv = y.v / max * (H - 4), hi = Math.min(hv, y.inv / max * (H - 4));
-        return `<rect x="${x}" y="${H - hv}" width="${bw}" height="${hv - hi}" rx="1.5" fill="#22c55e"/><rect x="${x}" y="${H - hi}" width="${bw}" height="${hi}" rx="1.5" fill="#1d4ed8"><title>Year ${i + 1}: ${inr(y.v)}</title></rect>`; }).join("");
-      q(".cx-cap span:last-child").textContent = `Year ${yrs}`;
+        return `<rect x="${x}" y="${H - hv}" width="${bw}" height="${hv - hi}" rx="1.5" fill="#22c55e"/><rect x="${x}" y="${H - hi}" width="${bw}" height="${hi}" rx="1.5" fill="#1d4ed8"><title>${HI ? "साल" : "Year"} ${i + 1}: ${inr(y.v)}</title></rect>`; }).join("");
+      q(".cx-cap span:last-child").textContent = `${HI ? "साल" : "Year"} ${yrs}`;
       q(".cx-open").href = J + M.link;
     }
     function setMode(m) {
