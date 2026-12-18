@@ -43,9 +43,8 @@ const CANDLES = '<svg class="bgc" viewBox="0 0 120 90" aria-hidden="true"><g fil
 function courseCard(c, full) {
   const chip = c.status === "soon" ? '<span class="chip soon">Launching first · waitlist open</span>' : '<span class="chip plan">Planned · date not set</span>';
   const price = c.price ? `<span class="pr">${c.price}</span><span class="chip">Planned launch price</span>` : '<span class="chip">Price to be announced</span>';
-  const btn = c.link
-    ? `<a class="btn primary sm" href="${c.link}">${full ? "View course & join waitlist" : "View course"}</a>`
-    : `<a class="btn ghost sm" href="${mail("Waitlist: " + c.title, "Hi, please let me know when the " + c.title + " course opens.\n\nName:\n")}">Notify me by email</a>`;
+  const wl = `<a class="btn ${c.link ? "ghost" : "primary"} sm" href="courses.html?c=${c.id}#waitlist" data-wl="${c.id}">Join waitlist</a>`;
+  const btn = c.link ? `<a class="btn primary sm" href="${c.link}">View course</a>${full ? wl : ""}` : wl;
   return `<article class="cc" id="c-${c.id}">
     <div class="th" style="background:linear-gradient(140deg,${c.c1},${c.c2})">${CANDLES}<b>${c.tag}</b><small>${c.sub}</small></div>
     <div class="bd"><h3>${c.title}</h3><p>${c.desc}</p>
@@ -58,6 +57,19 @@ document.querySelectorAll("[data-courses]").forEach(el => {
   const full = el.dataset.courses === "full";
   el.innerHTML = COURSES.map(c => courseCard(c, full)).join("");
 });
+// Waitlist form (courses page): pick the course from ?c=… or from the button tapped on this page
+const wlForm = document.getElementById("wlForm");
+if (wlForm) {
+  const sel = wlForm.querySelector("select[name=course]");
+  sel.innerHTML = COURSES.map(c => `<option value="${c.title}">${c.title}</option>`).join("") + '<option value="Any course">Any course</option>';
+  const pick = id => { const c = COURSES.find(x => x.id === id); if (c) sel.value = c.title; };
+  pick(new URLSearchParams(location.search).get("c"));
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-wl]"); if (!a) return;
+    e.preventDefault(); pick(a.dataset.wl);
+    document.getElementById("waitlist").scrollIntoView({ behavior: "smooth" }); wlForm.querySelector("input[name=name]").focus({ preventScroll: true });
+  });
+}
 document.querySelectorAll("[data-social]").forEach(el => {
   el.innerHTML = SOCIAL.map(([t, l, h, u]) =>
     `<a href="${u}" target="_blank" rel="noopener"><span class="l ${t}"><svg viewBox="0 0 24 24">${ICON[t]}</svg></span><div><b>${l}</b><small>${h}</small></div></a>`).join("");
@@ -98,7 +110,8 @@ document.querySelectorAll("form[data-inbox]").forEach(form => {
         body: JSON.stringify({ name: f.get("name"), email: f.get("email"), phone: f.get("phone"), website: f.get("website"),
           topic, message: [message, wa].filter(Boolean).join("\n") || "(no message)", page: location.pathname }) });
       const out = await res.json().catch(() => ({}));
-      if (res.ok && out.ok) { form.reset(); say(form.dataset.topic ? "✓ Request sent. We will check your payment and send your code on WhatsApp soon." : "✓ Message sent. We will reply soon.", true); }
+      if (res.ok && out.ok) { const keep = form.querySelector("select[name=course]")?.value; form.reset(); if (keep) form.querySelector("select[name=course]").value = keep;
+        say(form.dataset.ok || (form.dataset.topic ? "✓ Request sent. We will check your payment and send your code on WhatsApp soon." : "✓ Message sent. We will reply soon."), true); }
       else if (out.error === "slow") say("You have sent several messages. Please try again in an hour.", false);
       else if (out.error === "email") say("Please check your email address.", false);
       else throw new Error(out.error || res.status);

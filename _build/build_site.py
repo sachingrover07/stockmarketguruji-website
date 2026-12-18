@@ -78,7 +78,7 @@ def page(fname, title, desc, body, active):
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=17"></script>
+<script src="assets/site.js?v=18"></script>
 </body>
 </html>
 '''
@@ -411,7 +411,7 @@ home = f'''
 
 <section class="soft">
   <div class="wrap">
-    <div class="sh"><div class="kicker">Featured courses</div><h2>Learn in a structured way</h2><p>No course is on sale yet. The first one opens soon: join the free waitlist and we will email you the date and price first.</p></div>
+    <div class="sh"><div class="kicker">Featured courses</div><h2>Learn in a structured way</h2><p>No course is on sale yet. The first one opens soon: join the free waitlist and we will tell you the date and price first.</p></div>
     <div class="courses" data-courses="short"></div>
     <p style="margin:26px 0 0"><a class="btn ghost" href="courses.html">See all courses →</a></p>
   </div>
@@ -492,7 +492,7 @@ home = f'''
       <details><summary>Do you provide stock tips or trading calls?</summary><p>No. Our courses, lessons and tools are for education only. We do not recommend buying or selling any security.</p></details>
       <details><summary>I am a complete beginner. Is this for me?</summary><p>Yes. Start with the free lessons and tools, then move to a course when you are ready.</p></details>
       <details><summary>Are the tools really free?</summary><p>Yes. There is no sign-up and no fee. Your data is saved only on your own device.</p></details>
-      <details><summary>When will the courses launch?</summary><p>Options Trading Foundations opens first. The date is not fixed yet. Join the free waitlist on the course page and we will email you the date and the final price before enrollment opens.</p></details>
+      <details><summary>When will the courses launch?</summary><p>Options Trading Foundations opens first. The date is not fixed yet. Join the free waitlist on the courses page and we will tell you the date and the final price before enrollment opens.</p></details>
       <details><summary>What language are the lessons in?</summary><p>Simple Hindi with English trading terms. We also share learning content in Punjabi.</p></details>
       <details><summary>Can I get a refund?</summary><p>Trading Journal Premium (₹49 by UPI) is non-refundable. For courses, once they open, refunds are possible within 7 days under the conditions in our <a href="policies.html#refund" style="color:var(--blue)">Refund Policy</a>.</p></details>
     </div>
@@ -518,8 +518,8 @@ courses = phead("Courses", "Courses that build real skill", "Step-by-step course
       <h2>No course is on sale yet</h2>
       <p><b>Options Trading Foundations</b> opens first. Its launch date is <b>not fixed yet</b>; the waitlist hears it first. The other three courses come after it.</p>
       <ol class="lsteps">
-        <li><b>Join the waitlist.</b> Tap the button on a course below and send us the short email it opens. It is free.</li>
-        <li><b>We email you</b> the launch date, the final price and what the course includes, before enrollment opens.</li>
+        <li><b>Join the waitlist.</b> Tap <b>Join waitlist</b> on a course below and fill in the short form. It is free.</li>
+        <li><b>We contact you</b> with the launch date, the final price and what the course includes, before enrollment opens.</li>
         <li><b>You decide then.</b> We take no payment now, and joining the waitlist does not commit you to buy.</li>
       </ol>
     </div>
@@ -530,7 +530,23 @@ courses = phead("Courses", "Courses that build real skill", "Step-by-step course
     <div class="courses" data-courses="full"></div>
   </div>
 </section>
-<section class="soft">
+<section class="soft" id="waitlist" style="scroll-margin-top:80px">
+  <div class="wrap" style="max-width:620px">
+    <form class="form card" id="wlForm" data-inbox data-topic="Course waitlist" data-ok="✓ You are on the waitlist. We will tell you the launch date and price before enrollment opens.">
+      <div class="kicker">Free waitlist</div><h3 style="margin:0;color:var(--navy)">Join the course waitlist</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px">Tell us which course you want. We will contact you with the launch date and price before enrollment opens. No payment now.</p>
+      <label>Course<select name="course"></select></label>
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[+0-9 ()-]{10,16}" placeholder="optional if you give an email"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" placeholder="optional if you give a WhatsApp number"></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn go" type="submit" style="justify-content:center;cursor:pointer">Join the waitlist</button>
+      <p class="cf-status" role="status"></p>
+      <small>We use these details only to tell you about this course launch (<a href="policies.html#privacy">Privacy Policy</a>). Joining is free and does not commit you to buy.</small>
+    </form>
+  </div>
+</section>
+<section>
   <div class="wrap">
     <div class="sh c"><div class="kicker">Every course includes</div><h2>Built for learning, not for tips</h2></div>
     <div class="grid3">
@@ -543,7 +559,7 @@ courses = phead("Courses", "Courses that build real skill", "Step-by-step course
 <section>
   <div class="wrap faq">
     <div class="sh c"><div class="kicker">Questions</div><h2>About our courses</h2></div>
-    <details><summary>When will the courses open?</summary><p>Options Trading Foundations opens first. Its date is not fixed yet, so we do not show one. Join the waitlist and we will email you the date and the final price before enrollment opens. The other courses follow after it.</p></details>
+    <details><summary>When will the courses open?</summary><p>Options Trading Foundations opens first. Its date is not fixed yet, so we do not show one. Join the waitlist and we will tell you the date and the final price before enrollment opens. The other courses follow after it.</p></details>
     <details><summary>Do I pay anything now?</summary><p>No. Joining the waitlist is free and we take no payment until a course opens.</p></details>
     <details><summary>Do I need any experience?</summary><p>No. Stock Market for Beginners starts from zero. The options course explains the basics before moving on.</p></details>
     <details><summary>Will you tell me which stocks to buy?</summary><p>No. We teach concepts, risk management and how to build your own plan. We do not give buy or sell recommendations.</p></details>
