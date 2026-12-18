@@ -611,6 +611,7 @@ home = f'''
       {card("target","a","Pivot Points &amp; CPR","Today's support, resistance and Central Pivot Range from yesterday's prices, in one tap.",J+"#piv","Open the tool",'<span class="badge">FREE · NEW</span>')}
       {card("chart","","Fibonacci, Expected Move &amp; ATR","Retracement levels, the likely range by expiry from IV, and a volatility-based stop loss.","tools.html","See all tools",'<span class="badge">FREE · NEW</span>')}
       {card("chart","g","Put Call Ratio (PCR)","NIFTY and BANKNIFTY PCR with a trend chart, open interest by strike and max pain, plus a PCR calculator. End-of-day data.",J+"#pcr","Open the PCR tool",'<span class="badge">FREE · NEW</span>')}
+      {card("scale","g","IV &amp; Greeks Calculator","Find an option's implied volatility from its premium, plus delta, theta, vega and what happens if IV rises or falls.","iv-calculator.html","Open the calculator",'<span class="badge">FREE · NEW</span>')}
       {card("rupee","","Brokerage &amp; Charges","Brokerage, STT, exchange fee, GST and stamp duty on any trade, and your real net profit after costs.","brokerage.html","Open the calculator",'<span class="badge">FREE · NEW</span>')}
       {card("chart","","Daily Market Recap","How NIFTY and BANKNIFTY closed today, top gainers and losers, market breadth and PCR. Updated every weekday evening.","market-recap.html","See today's recap",'<span class="badge">FREE · NEW</span>')}
       {card("book","g","Glossary A–Z","OI, IV, theta, circuit, STT and more than 100 other market words, explained simply.","glossary.html","Open the glossary",'<span class="badge">FREE · NEW</span>')}
@@ -922,6 +923,7 @@ tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calcula
         {tool("target","","Position Size Calculator","Find the right quantity so a single trade never risks more than you planned.",J+"#pos",["Enter your capital and the % you are willing to risk (for example 1%).","Enter your entry price and stop loss.","Choose the index (NIFTY, BANKNIFTY, SENSEX...) and the lot size fills in. For stocks choose Stock / other. The tool shows your quantity, lots and the loss if the stop is hit."])}
         {tool("scale","a","Risk : Reward Calculator","See your potential loss and gain, and your risk : reward ratio, before you trade.",J+"#rr",["Choose the index and number of lots (Stock / other for shares).","Enter entry, stop loss and target.","See the ratio and the rupee risk and reward. Many traders avoid trades below 1 : 1.5."])}
         {tool("chart","g","Option P&amp;L Calculator","Estimate profit or loss on an option position at a given exit premium.",J+"#opt",["Choose the index or enter the lot size.","Enter the number of lots, buy premium and exit premium.","See the P&amp;L for the whole position."])}
+        {tool("scale","g","IV &amp; Greeks Calculator","Find the implied volatility (IV) of any option from its premium, with delta, gamma, theta, vega and an IV change table.","iv-calculator.html",["Pick CALL or PUT and the index (the lot size fills in).","Enter spot, strike, premium and days to expiry.","See the IV, the Greeks per lot and the premium if IV moves ±2 or ±5."],'<span class="chip free">Free · New</span>')}
         {tool("rupee","","Brokerage &amp; Charges Calculator","See every charge on a trade (brokerage, STT, exchange fee, GST, stamp duty) and your real net profit.","brokerage.html",["Pick intraday, delivery, futures or options.","Enter buy price, sell price and quantity (or lots).","See each charge, the total, your net P&amp;L and the points needed to break even."],'<span class="chip free">Free · New</span>')}
       </div>
     </div>
@@ -1363,7 +1365,7 @@ page("brokerage.html", "Brokerage Calculator: STT, GST & All Charges (Intraday, 
      "Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.", brokerage_body, "Trading Tools")
 
 # ---------------- HINDI PAGES ----------------
-for _f in ("hi.py", "hi2.py", "extra.py"):
+for _f in ("hi.py", "hi2.py", "extra.py", "iv.py"):
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), encoding="utf-8").read())
 
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------
@@ -1376,7 +1378,8 @@ _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "
           ("hi/", "0.9", "weekly"), ("hi/tools.html", "0.8", "weekly"), ("hi/holidays.html", "0.8", "weekly"), ("hi/brokerage.html", "0.8", "monthly"),
           ("hi/courses.html", "0.6", "monthly"), ("hi/sip.html", "0.8", "monthly"), ("hi/journal.html", "0.7", "monthly"), ("hi/learn.html", "0.8", "weekly"),
           ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly"),
-          ("market-recap.html", "0.9", "daily"), ("hi/market-recap.html", "0.8", "daily"), ("glossary.html", "0.8", "monthly"), ("hi/glossary.html", "0.8", "monthly")]
+          ("market-recap.html", "0.9", "daily"), ("hi/market-recap.html", "0.8", "daily"), ("glossary.html", "0.8", "monthly"), ("hi/glossary.html", "0.8", "monthly"),
+          ("iv-calculator.html", "0.8", "monthly"), ("hi/iv-calculator.html", "0.8", "monthly")]
 _urls = "".join(f"  <url><loc>https://stockmarketguruji.co.in/{u}</loc><lastmod>{_today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in _pages)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + _urls + "</urlset>\n")
