@@ -29,6 +29,8 @@ I = {
  "clock": '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
  "shield": '<svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>',
  "dot": '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/></svg>',
+ "cal": '<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+ "rupee": '<svg class="i" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg>',
 }
 NAV = [("index.html", "Home"), ("courses.html", "Courses"), ("sip.html", "SIP Calculator"), ("tools.html", "Trading Tools"),
        ("journal.html", "Trading Journal"), ("learn.html", "Free Learning"),
@@ -51,6 +53,10 @@ s0.parentNode.insertBefore(s1,s0);
 </script>
 <!--End of Tawk.to Script-->'''
 
+# Visitor counts: Cloudflare Web Analytics (no cookies). Paste the token from the Cloudflare dashboard here.
+CF_TOKEN = ""
+CF_BEACON = (f"<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{\"token\": \"{CF_TOKEN}\"}}'></script>" if CF_TOKEN else "")
+
 def page(fname, title, desc, body, active):
     links = "".join(f'<a href="{h}"{" class=\"on\" aria-current=\"page\"" if t == active else ""}>{t}</a>' for h, t in NAV)
     canon = "https://stockmarketguruji.co.in/" + ("" if fname == "index.html" else fname)
@@ -68,7 +74,7 @@ def page(fname, title, desc, body, active):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="assets/site.css?v=17">
+<link rel="stylesheet" href="assets/site.css?v=18">
 <title>{title}</title>
 </head>
 <body>
@@ -95,6 +101,7 @@ def page(fname, title, desc, body, active):
 </footer>
 <script src="assets/site.js?v=18"></script>
 {TAWK}
+{CF_BEACON}
 </body>
 </html>
 '''
@@ -547,6 +554,8 @@ home = f'''
       {card("target","a","Pivot Points &amp; CPR","Today's support, resistance and Central Pivot Range from yesterday's prices, in one tap.",J+"#piv","Open the tool",'<span class="badge">FREE · NEW</span>')}
       {card("chart","","Fibonacci, Expected Move &amp; ATR","Retracement levels, the likely range by expiry from IV, and a volatility-based stop loss.","tools.html","See all tools",'<span class="badge">FREE · NEW</span>')}
       {card("chart","g","Put Call Ratio (PCR)","NIFTY and BANKNIFTY PCR with a trend chart, open interest by strike and max pain, plus a PCR calculator. End-of-day data.",J+"#pcr","Open the PCR tool",'<span class="badge">FREE · NEW</span>')}
+      {card("rupee","","Brokerage &amp; Charges","Brokerage, STT, exchange fee, GST and stamp duty on any trade, and your real net profit after costs.","brokerage.html","Open the calculator",'<span class="badge">FREE · NEW</span>')}
+      {card("cal","a","Holidays &amp; Expiry Calendar","Is the market open today? NSE holidays and the next NIFTY, SENSEX and monthly expiry dates.","holidays.html","See the calendar",'<span class="badge">FREE · NEW</span>')}
       {card("target","g","Market Bubble Pop","A quick 60-second game: pop the INDEX, STOCK, CE or PE bubbles and beat your best score.","game.html","Play now",'<span class="badge">FREE GAME</span>')}
     </div>
     <p style="margin:26px 0 0"><a class="btn ghost" href="tools.html">Open the Tools Center →</a></p>
@@ -853,10 +862,12 @@ tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calcula
         {tool("target","","Position Size Calculator","Find the right quantity so a single trade never risks more than you planned.",J+"#pos",["Enter your capital and the % you are willing to risk (for example 1%).","Enter your entry price and stop loss.","Choose the index (NIFTY, BANKNIFTY, SENSEX...) and the lot size fills in. For stocks choose Stock / other. The tool shows your quantity, lots and the loss if the stop is hit."])}
         {tool("scale","a","Risk : Reward Calculator","See your potential loss and gain, and your risk : reward ratio, before you trade.",J+"#rr",["Choose the index and number of lots (Stock / other for shares).","Enter entry, stop loss and target.","See the ratio and the rupee risk and reward. Many traders avoid trades below 1 : 1.5."])}
         {tool("chart","g","Option P&amp;L Calculator","Estimate profit or loss on an option position at a given exit premium.",J+"#opt",["Choose the index or enter the lot size.","Enter the number of lots, buy premium and exit premium.","See the P&amp;L for the whole position."])}
+        {tool("rupee","","Brokerage &amp; Charges Calculator","See every charge on a trade (brokerage, STT, exchange fee, GST, stamp duty) and your real net profit.","brokerage.html",["Pick intraday, delivery, futures or options.","Enter buy price, sell price and quantity (or lots).","See each charge, the total, your net P&amp;L and the points needed to break even."],'<span class="chip free">Free · New</span>')}
       </div>
     </div>
     <div class="tgroup"><h2>More tools</h2><p>Planning your investments, or reviewing your own trades?</p>
       <div class="grid3">
+        {tool("cal","a","Market Holidays &amp; Expiry Calendar","Is the market open today? Upcoming NSE holidays and every NIFTY, SENSEX and monthly F&amp;O expiry date.","holidays.html",["See if the market is open today and the next trading day.","Check the next weekly and monthly expiry.","Scroll the month-by-month expiry table."],'<span class="chip free">Free · New</span>')}
         {tool("grow","g","SIP, Lump Sum &amp; Step-up SIP","Three investment calculators with sliders, charts and a year-by-year table.","sip.html",["Open the SIP Calculator page.","Pick SIP, Lump sum or Step-up SIP.","Move the sliders to see how the money could grow."])}
         {tool("journal","a","Trading Journal","Log every trade and see your P&amp;L, win rate, equity curve, calendar and mistakes report.","journal.html",["See the plan on the Trading Journal page.","Get your access code.","Unlock the journal on your phone."],'<span class="chip prem">Premium · ₹49/month</span>')}
         {tool("target","g","Market Bubble Pop (game)","A fun 60-second game. Pop only the INDEX, STOCK, CALL (CE) or PUT (PE) bubbles and beat your best score.","game.html",["Tap Start game.","Look at the target at the top, for example CALL (CE).","Pop only the matching bubbles. Right +10, wrong −5."],'<span class="chip free">Free game</span>')}
@@ -1032,12 +1043,249 @@ game = phead("Market Bubble Pop", "Pop the right bubbles", "A quick 60-second ga
 {GAME_JS}"""
 page("game.html", "Market Bubble Pop Game | Stock Market Guru Ji", "A free 60-second bubble game: pop INDEX, STOCK, CALL (CE) or PUT (PE) bubbles and learn market words.", game, "Bubble Game")
 
+# ---------------- HOLIDAYS & EXPIRY CALENDAR ----------------
+HOL_CSS = """<style>
+.mk-now{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.mk-dot{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:0 0 0 6px rgba(0,0,0,.05)}
+.mk-dot.open{background:#22c55e;box-shadow:0 0 0 6px rgba(34,197,94,.18)}.mk-dot.shut{background:#ef4444;box-shadow:0 0 0 6px rgba(239,68,68,.15)}.mk-dot.pre{background:#f59e0b;box-shadow:0 0 0 6px rgba(245,158,11,.18)}
+.mk-now h2{margin:0;font-size:clamp(20px,2.6vw,28px);color:var(--navy)}.mk-now p{margin:4px 0 0;color:var(--muted)}
+.ex-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.ex-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.ex-card small{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ex-card b{display:block;font-size:20px;color:var(--navy);margin:4px 0 2px}.ex-card span{font-size:13px;color:#16a34a;font-weight:700}
+.ex-card span.far{color:var(--muted)}
+.cal-tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14.5px}
+.cal-tbl th,.cal-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cal-tbl th{background:#0b1b33;color:#fff;font-size:13px;font-weight:700}
+.cal-tbl td.m{font-weight:800;color:var(--navy);white-space:nowrap}
+.cal-tbl .sh{color:#b45309;font-weight:700}.cal-tbl .past{color:#94a3b8;text-decoration:line-through}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.hol-note{border:1.5px solid #fcd34d;background:#fffbeb;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14.5px}
+</style>"""
+holidays_body = phead("Market Calendar", "Stock market holidays &amp; F&amp;O expiry calendar", "Is the market open today? Upcoming NSE and BSE holidays, and every NIFTY, SENSEX and monthly F&amp;O expiry date, in one place.", "Holidays &amp; Expiry") + HOL_CSS + """
+<section>
+  <div class="wrap">
+    <div class="card"><div class="mk-now"><i class="mk-dot" id="mkDot"></i><div><h2 id="mkHead">Checking…</h2><p id="mkSub"></p></div></div></div>
+    <div class="ex-cards" id="exCards"></div>
+  </div>
+</section>
+<section class="soft">
+  <div class="wrap">
+    <div class="sh"><div class="kicker">Expiry calendar</div><h2>F&amp;O expiry dates, month by month</h2>
+      <p>NSE contracts expire on <b>Tuesday</b> and BSE contracts on <b>Thursday</b>. If that day is a holiday, the expiry moves to the trading day before it (shown in <span style="color:#b45309;font-weight:700">orange</span>).</p></div>
+    <div class="tblwrap"><table class="cal-tbl"><thead><tr><th>Month</th><th>NIFTY weekly (Tue)</th><th>NSE monthly (last Tue)<br><small style="font-weight:500">BANKNIFTY, FINNIFTY, MIDCPNIFTY, stocks</small></th><th>SENSEX weekly (Thu)</th><th>BSE monthly (last Thu)<br><small style="font-weight:500">BANKEX</small></th></tr></thead><tbody id="exTbl"></tbody></table></div>
+    <div class="hol-note" id="calNote"></div>
+  </div>
+</section>
+<section>
+  <div class="wrap" style="max-width:820px">
+    <div class="sh"><div class="kicker">Trading holidays</div><h2>Upcoming market holidays</h2><p>Weekday holidays when NSE and BSE are closed for equity and F&amp;O. Saturdays and Sundays are always closed.</p></div>
+    <div class="tblwrap"><table class="cal-tbl"><thead><tr><th>Date</th><th>Day</th><th>Holiday</th></tr></thead><tbody id="holTbl"></tbody></table></div>
+    <div class="faq" style="margin-top:26px">
+      <details><summary>What are the stock market timings?</summary><p>Equity and F&amp;O trade from 9:15 AM to 3:30 PM IST, Monday to Friday. The pre-open session runs from 9:00 AM to 9:15 AM.</p></details>
+      <details><summary>What happens to expiry if it falls on a holiday?</summary><p>The contract expires on the previous trading day. For example, if a Tuesday is a holiday, NIFTY expires on the Monday before it.</p></details>
+      <details><summary>Which indices have weekly expiry?</summary><p>Only NIFTY 50 on NSE (every Tuesday) and SENSEX on BSE (every Thursday). BANKNIFTY, FINNIFTY, MIDCPNIFTY, BANKEX and stock F&amp;O expire once a month.</p></details>
+      <details><summary>What is Muhurat trading?</summary><p>A special one-hour session on Diwali (Laxmi Pujan). The exchange announces its exact time a few days before.</p></details>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:18px">For information only. Dates follow the current exchange rules and holiday lists; exchanges can change them. Always confirm with the official NSE and BSE circulars before you trade.</p>
+  </div>
+</section>
+<script>
+(() => {
+  // NSE/BSE weekday trading holidays (equity & F&O). Add the official list for a new year as soon as it is out.
+  const HOL = {
+    "2026-12-25": "Christmas",
+    "2027-01-26": "Republic Day"
+  };
+  const FINAL_UNTIL = "2026-12-31";   // holidays after this date are not final yet (2027 list not published)
+  const pad = n => String(n).padStart(2, "0"), key = d => d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+  const D = (y, m, d) => new Date(Date.UTC(y, m, d));
+  const add = (d, n) => D(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + n);
+  const nice = (d, o) => d.toLocaleDateString("en-IN", Object.assign({ timeZone: "UTC", day: "numeric", month: "short" }, o || {}));
+  const wd = d => d.toLocaleDateString("en-IN", { timeZone: "UTC", weekday: "long" });
+  const trading = d => d.getUTCDay() > 0 && d.getUTCDay() < 6 && !HOL[key(d)];
+  const back = d => { while (!trading(d)) d = add(d, -1); return d; };
+  const nextTrading = d => { d = add(d, 1); while (!trading(d)) d = add(d, 1); return d; };
+  // "now" in IST
+  const ist = new Date(Date.now() + 5.5 * 3600e3), today = D(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()), mins = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  const T = key(today), $ = id => document.getElementById(id);
+  // market status
+  let head, sub, cls;
+  if (!trading(today)) { head = "Market closed today"; sub = (HOL[T] ? HOL[T] + " holiday" : "Weekend") + ". Next trading day: " + wd(nextTrading(today)) + ", " + nice(nextTrading(today), { year: "numeric" }) + "."; cls = "shut"; }
+  else if (mins < 540) { head = "Market opens today at 9:15 AM"; sub = "Pre-open session 9:00 to 9:15 AM IST. Trading 9:15 AM to 3:30 PM."; cls = "pre"; }
+  else if (mins < 555) { head = "Pre-open session is on"; sub = "Normal trading starts at 9:15 AM IST."; cls = "pre"; }
+  else if (mins < 930) { head = "Market is open now"; sub = "Trading hours today: 9:15 AM to 3:30 PM IST."; cls = "open"; }
+  else { head = "Market closed for the day"; sub = "It closed at 3:30 PM IST. Next trading day: " + wd(nextTrading(today)) + ", " + nice(nextTrading(today), { year: "numeric" }) + "."; cls = "shut"; }
+  $("mkDot").className = "mk-dot " + cls; $("mkHead").textContent = head; $("mkSub").textContent = sub;
+  // expiries for 13 months from this month
+  const days = (y, m, dow) => { const out = []; for (let d = D(y, m, 1); d.getUTCMonth() === m; d = add(d, 1)) if (d.getUTCDay() === dow) out.push(d); return out; };
+  const done = d => key(d) < T || (key(d) === T && mins >= 930);
+  const cell = list => list.map(([d, o]) => { const sh = key(d) !== key(o), c = done(d) ? "past" : sh ? "sh" : "";
+    return '<span class="' + c + '"' + (sh ? ' title="Moved from ' + wd(o) + ' ' + nice(o) + ' (holiday)"' : "") + ">" + nice(d) + (sh ? "*" : "") + "</span>"; }).join(", ");
+  const rows = [], upcoming = { nw: null, nm: null, sw: null, bm: null };
+  const first = (k, d) => { if (!upcoming[k] && !done(d)) upcoming[k] = d; };
+  for (let i = 0; i < 13; i++) {
+    const y = today.getUTCFullYear() + Math.floor((today.getUTCMonth() + i) / 12), m = (today.getUTCMonth() + i) % 12;
+    const tue = days(y, m, 2).map(o => [back(o), o]), thu = days(y, m, 4).map(o => [back(o), o]);
+    const lt = tue[tue.length - 1], lh = thu[thu.length - 1];
+    tue.forEach(([d]) => first("nw", d)); thu.forEach(([d]) => first("sw", d)); first("nm", lt[0]); first("bm", lh[0]);
+    rows.push("<tr><td class='m'>" + D(y, m, 1).toLocaleDateString("en-IN", { timeZone: "UTC", month: "short", year: "numeric" }) + "</td><td>" + cell(tue) + "</td><td>" + cell([lt]) + "</td><td>" + cell(thu) + "</td><td>" + cell([lh]) + "</td></tr>");
+  }
+  $("exTbl").innerHTML = rows.join("");
+  const left = d => { const n = Math.round((d - today) / 864e5); return n === 0 ? "Today" : n === 1 ? "Tomorrow" : "in " + n + " days"; };
+  $("exCards").innerHTML = [["NIFTY weekly", upcoming.nw], ["NSE monthly", upcoming.nm], ["SENSEX weekly", upcoming.sw], ["BSE monthly", upcoming.bm]]
+    .map(([t, d]) => '<div class="ex-card"><small>Next ' + t + ' expiry</small><b>' + wd(d).slice(0, 3) + ", " + nice(d, { year: "numeric" }) + '</b><span class="' + (Math.round((d - today) / 864e5) > 2 ? "far" : "") + '">' + left(d) + "</span></div>").join("");
+  // holiday table
+  const hs = Object.keys(HOL).sort().filter(k => k >= T);
+  $("holTbl").innerHTML = hs.length ? hs.map(k => { const d = D(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10));
+    return "<tr><td class='m'>" + nice(d, { year: "numeric" }) + "</td><td>" + wd(d) + "</td><td>" + HOL[k] + "</td></tr>"; }).join("") : "<tr><td colspan='3'>No upcoming holidays in our list yet.</td></tr>";
+  const lastYear = FINAL_UNTIL.slice(0, 4), nextYear = +lastYear + 1;
+  $("calNote").innerHTML = T <= FINAL_UNTIL || Object.keys(HOL).some(k => k > FINAL_UNTIL)
+    ? "<b>Note on " + nextYear + ":</b> NSE and BSE have not published the official " + nextYear + " holiday list yet (it usually comes out in mid to late December). Expiry dates for " + nextYear + " follow the weekday rules and may move to an earlier day once the list is out. Republic Day (26 Jan) is shown because the market is closed on it every year. We will update this page as soon as the official list is published."
+    : "Holiday-adjusted dates follow the official exchange holiday list.";
+})();
+</script>"""
+page("holidays.html", "Stock Market Holidays & F&O Expiry Calendar (NSE, BSE) | Stock Market Guru Ji",
+     "Is the stock market open today? Upcoming NSE and BSE trading holidays and every NIFTY weekly, SENSEX weekly and monthly F&O expiry date. Free and updated.", holidays_body, "Trading Tools")
+
+# ---------------- BROKERAGE & CHARGES CALCULATOR ----------------
+BRK_CSS = """<style>
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.bk{grid-template-columns:1fr}}
+.bk .card{padding:20px}
+.bk-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#eef2f7;padding:5px;border-radius:14px;margin-bottom:16px}
+.bk-seg button{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:10px;padding:9px 4px;background:transparent;color:var(--navy);cursor:pointer}
+.bk-seg button.on{background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.12);color:#16a34a}
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.bk label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.bk input,.bk select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
+.bk input:focus,.bk select:focus{outline:none;border-color:#22c55e}
+.bk-hint{font-size:12.5px;color:var(--muted);margin:-6px 0 12px}
+.bk-net{border-radius:16px;padding:16px;text-align:center;margin-bottom:14px;background:#f0fdf4;border:1.5px solid #86efac}
+.bk-net.neg{background:#fef2f2;border-color:#fca5a5}
+.bk-net small{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.bk-net b{display:block;font-size:34px;color:#15803d;margin:2px 0}.bk-net.neg b{color:#b91c1c}
+.bk-net span{font-size:13.5px;color:var(--muted)}
+.bk-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.bk-tbl td{padding:8px 4px;border-bottom:1px dashed var(--line)}.bk-tbl td:last-child{text-align:right;font-weight:700;color:var(--navy);white-space:nowrap}
+.bk-tbl tr.tot td{border-bottom:0;border-top:2px solid var(--navy);font-weight:800;font-size:15.5px}
+.bk-tbl small{color:var(--muted)}
+.bk [hidden]{display:none !important}
+.bk-be{margin-top:12px;font-size:14px;background:#eff6ff;border-radius:12px;padding:10px 12px;color:#1e3a8a}
+</style>"""
+brokerage_body = phead("Brokerage Calculator", "Brokerage &amp; charges calculator", "See every charge on a trade, from brokerage and STT to exchange fees, GST and stamp duty, and what you really keep after costs.", "Brokerage Calculator") + BRK_CSS + """
+<section>
+  <div class="wrap bk">
+    <div class="card">
+      <div class="bk-seg" id="bkSeg" role="tablist"><button data-s="intra" class="on">Intraday</button><button data-s="deliv">Delivery</button><button data-s="fut">Futures</button><button data-s="opt">Options</button></div>
+      <div class="bk-row" id="bkLotRow" hidden>
+        <div><label for="bkIdx">Index / lot size</label><select id="bkIdx"><option value="65">NIFTY · 65</option><option value="30">BANKNIFTY · 30</option><option value="60">FINNIFTY · 60</option><option value="120">MIDCPNIFTY · 120</option><option value="20">SENSEX · 20</option><option value="30">BANKEX · 30</option><option value="0">Stock / other</option></select></div>
+        <div><label for="bkLots">Lots</label><input id="bkLots" inputmode="numeric" value="1"></div>
+      </div>
+      <div class="bk-row">
+        <div><label for="bkBuy" id="bkBuyL">Buy price ₹</label><input id="bkBuy" inputmode="decimal" value="1000"></div>
+        <div><label for="bkSell" id="bkSellL">Sell price ₹</label><input id="bkSell" inputmode="decimal" value="1010"></div>
+      </div>
+      <div class="bk-row">
+        <div><label for="bkQty">Quantity</label><input id="bkQty" inputmode="numeric" value="100"></div>
+        <div><label for="bkBm">Your brokerage</label><select id="bkBm"><option value="flat">Flat ₹ per order</option><option value="pct">% of value (with a max)</option><option value="zero">Zero brokerage</option></select></div>
+      </div>
+      <div class="bk-row" id="bkBrow">
+        <div id="bkFlatBox"><label for="bkFlat">₹ per order</label><input id="bkFlat" inputmode="decimal" value="20"></div>
+        <div id="bkPctBox" hidden><label for="bkPct">% of order value</label><input id="bkPct" inputmode="decimal" value="0.03"></div>
+        <div id="bkCapBox" hidden><label for="bkCap">Max ₹ per order</label><input id="bkCap" inputmode="decimal" value="20"></div>
+      </div>
+      <div id="bkDpBox" hidden><label for="bkDp">DP charge on sell ₹ (per stock, per day)</label><input id="bkDp" inputmode="decimal" value="0">
+        <p class="bk-hint" style="margin-top:6px">Charged by your broker and depository when you sell shares from your demat. Often ₹13 to ₹20 + GST. Check your broker's charge list.</p></div>
+      <p class="bk-hint" id="bkSegHint"></p>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="bk-net" id="bkNet"><small>Net profit after all charges</small><b>₹0</b><span></span></div>
+      <table class="bk-tbl"><tbody id="bkTbl"></tbody></table>
+      <div class="bk-be" id="bkBe"></div>
+    </div>
+  </div>
+  <div class="wrap" style="max-width:860px;margin-top:30px">
+    <div class="faq">
+      <details><summary>Which charges are included?</summary><p>Brokerage (your broker's rate), Securities Transaction Tax (STT), exchange transaction charges (NSE rates, including the investor protection fund charge), SEBI turnover fee (₹10 per crore), stamp duty on the buy side, 18% GST on brokerage, exchange and SEBI charges, and the DP charge on delivery sells if you enter it.</p></details>
+      <details><summary>What rates does this calculator use?</summary><p>STT: intraday 0.025% on sell; delivery 0.1% on buy and sell; futures 0.05% on sell; options 0.15% of premium on sell (futures and options rates from 1 April 2026). NSE exchange charges: equity 0.00307%, futures 0.00183%, options 0.03553% of premium. Stamp duty on buy: delivery 0.015%, intraday 0.003%, futures 0.002%, options 0.003%. Rates as of December 2026.</p></details>
+      <details><summary>Why is my contract note slightly different?</summary><p>Brokers round some charges, some add small fees of their own, and BSE (SENSEX, BANKEX) exchange charges differ a little from NSE. Your broker's contract note is always the final word.</p></details>
+      <details><summary>What does "points to break even" mean?</summary><p>How much the price has to move in your favour just to cover all the charges. Below that, a winning trade can still lose money.</p></details>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:18px">For learning and planning only. Charges are estimates based on published rates, which can change. Not investment advice.</p>
+  </div>
+</section>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // rates in % (as of Dec 2026). stt: [buy, sell]; ex: exchange charge on turnover; stamp: on buy value.
+  const R = {
+    intra: { stt: [0, 0.025], ex: 0.00307, stamp: 0.003, name: "Equity intraday" },
+    deliv: { stt: [0.1, 0.1], ex: 0.00307, stamp: 0.015, name: "Equity delivery" },
+    fut:   { stt: [0, 0.05], ex: 0.00183, stamp: 0.002, name: "Futures" },
+    opt:   { stt: [0, 0.15], ex: 0.03553, stamp: 0.003, name: "Options" }
+  };
+  const HINT = {
+    intra: "Bought and sold on the same day. STT 0.025% on the sell side.",
+    deliv: "Shares held in your demat overnight or longer. STT 0.1% on both buy and sell.",
+    fut: "Enter the futures prices. STT 0.05% on the sell side (from 1 April 2026).",
+    opt: "Enter the option premium (not the strike). STT 0.15% of the sell premium (from 1 April 2026)."
+  };
+  let seg = "intra";
+  const num = id => { const v = parseFloat(String($(id).value).replace(/,/g, "")); return isNaN(v) ? 0 : v; };
+  const rs = n => (n < 0 ? "−₹" : "₹") + Math.abs(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function lotsToQty() { const lot = +$("bkIdx").value; if (lot > 0) $("bkQty").value = lot * Math.max(0, Math.round(num("bkLots"))); }
+  function calc() {
+    const r = R[seg], buy = num("bkBuy"), sell = num("bkSell"), qty = num("bkQty");
+    const bv = buy * qty, sv = sell * qty, turn = bv + sv, bm = $("bkBm").value;
+    const brk1 = v => bm === "zero" || v <= 0 ? 0 : bm === "flat" ? num("bkFlat") : Math.min(v * num("bkPct") / 100, num("bkCap") || Infinity);
+    const brokerage = brk1(bv) + brk1(sv);
+    const stt = bv * r.stt[0] / 100 + sv * r.stt[1] / 100;
+    const exch = turn * r.ex / 100, sebi = turn * 10 / 1e7, stamp = bv * r.stamp / 100;
+    const gst = 0.18 * (brokerage + exch + sebi);
+    const dp = seg === "deliv" && sv > 0 ? num("bkDp") * 1.18 : 0;
+    const total = brokerage + stt + exch + sebi + stamp + gst + dp, gross = sv - bv, net = gross - total;
+    $("bkNet").className = "bk-net" + (net < 0 ? " neg" : "");
+    $("bkNet").querySelector("small").textContent = net < 0 ? "Net loss after all charges" : "Net profit after all charges";
+    $("bkNet").querySelector("b").textContent = rs(net);
+    $("bkNet").querySelector("span").textContent = "Gross " + rs(gross) + " − charges " + rs(total);
+    const row = (t, v, n) => "<tr><td>" + t + (n ? " <small>" + n + "</small>" : "") + "</td><td>" + rs(v) + "</td></tr>";
+    $("bkTbl").innerHTML = row("Turnover", turn) + row("Brokerage", brokerage) + row("STT", stt) + row("Exchange transaction charges", exch, "NSE") +
+      row("SEBI fee", sebi) + row("Stamp duty", stamp, "buy side") + row("GST", gst, "18%") + (seg === "deliv" ? row("DP charge", dp, "incl. GST") : "") +
+      '<tr class="tot"><td>Total charges</td><td>' + rs(total) + "</td></tr>";
+    $("bkBe").innerHTML = qty > 0 ? "Points to break even: <b>" + (total / qty).toFixed(2) + "</b> per share/unit. Charges take <b>" +
+      (gross > 0 ? Math.round(total * 100 / gross) + "%" : "—") + "</b> of your gross profit." : "Enter a quantity.";
+  }
+  function setSeg(s) {
+    seg = s; document.querySelectorAll("#bkSeg button").forEach(b => b.classList.toggle("on", b.dataset.s === s));
+    const fo = s === "fut" || s === "opt";
+    $("bkLotRow").hidden = !fo; $("bkDpBox").hidden = s !== "deliv"; $("bkSegHint").textContent = HINT[s];
+    $("bkBuyL").textContent = s === "opt" ? "Buy premium ₹" : "Buy price ₹"; $("bkSellL").textContent = s === "opt" ? "Sell premium ₹" : "Sell price ₹";
+    if (s === "opt") { $("bkBuy").value = 100; $("bkSell").value = 120; }
+    else if (s === "fut") { $("bkBuy").value = 26000; $("bkSell").value = 26050; }
+    else { $("bkBuy").value = 1000; $("bkSell").value = 1010; $("bkQty").value = 100; }
+    if (fo) lotsToQty();
+    calc();
+  }
+  function setBm() { const m = $("bkBm").value; $("bkFlatBox").hidden = m !== "flat"; $("bkPctBox").hidden = m !== "pct"; $("bkCapBox").hidden = m !== "pct"; $("bkBrow").hidden = m === "zero"; calc(); }
+  $("bkSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setSeg(b.dataset.s); });
+  $("bkIdx").addEventListener("change", () => { lotsToQty(); calc(); }); $("bkLots").addEventListener("input", () => { lotsToQty(); calc(); });
+  $("bkQty").addEventListener("input", () => { $("bkIdx").value = "0"; calc(); });
+  $("bkBm").addEventListener("change", setBm);
+  ["bkBuy", "bkSell", "bkFlat", "bkPct", "bkCap", "bkDp"].forEach(id => $(id).addEventListener("input", calc));
+  setSeg("intra");
+})();
+</script>"""
+page("brokerage.html", "Brokerage Calculator: STT, GST & All Charges (Intraday, Delivery, F&O) | Stock Market Guru Ji",
+     "Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.", brokerage_body, "Trading Tools")
+
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------
 import datetime as _dt
 _today = _dt.date.today().isoformat()
 _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "0.9", "monthly"), ("journal.html", "0.8", "monthly"),
           ("courses.html", "0.7", "monthly"), ("learn.html", "0.7", "weekly"), ("community.html", "0.5", "monthly"),
-          ("contact.html", "0.5", "yearly"), ("game.html", "0.5", "monthly"), ("policies.html", "0.3", "yearly")]
+          ("contact.html", "0.5", "yearly"), ("game.html", "0.5", "monthly"), ("holidays.html", "0.8", "weekly"), ("brokerage.html", "0.8", "monthly"),
+          ("policies.html", "0.3", "yearly")]
 _urls = "".join(f"  <url><loc>https://stockmarketguruji.co.in/{u}</loc><lastmod>{_today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in _pages)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + _urls + "</urlset>\n")

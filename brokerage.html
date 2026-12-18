@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1b33">
+<meta name="description" content="Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.">
+<meta property="og:title" content="Brokerage Calculator: STT, GST & All Charges (Intraday, Delivery, F&O) | Stock Market Guru Ji">
+<meta property="og:description" content="Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.">
+<meta property="og:url" content="https://stockmarketguruji.co.in/brokerage.html">
+<meta property="og:image" content="https://stockmarketguruji.co.in/img/guruji-badge.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://stockmarketguruji.co.in/brokerage.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2545'/><rect x='7' y='17' width='4.5' height='8' rx='1.2' fill='%2322c55e'/><rect x='13.75' y='12' width='4.5' height='10' rx='1.2' fill='%2322c55e'/><rect x='20.5' y='7' width='4.5' height='9' rx='1.2' fill='%2322c55e'/></svg>">
+<link rel="stylesheet" href="assets/site.css?v=18">
+<title>Brokerage Calculator: STT, GST & All Charges (Intraday, Delivery, F&O) | Stock Market Guru Ji</title>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Stock Market Guru Ji home"><span class="lm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 9v11M12 6v12M18.4 3v10" stroke="#22c55e" stroke-width="1.4" stroke-linecap="round"/><rect x="3.9" y="12" width="3.4" height="6" rx=".9" fill="#22c55e"/><rect x="10.3" y="8.5" width="3.4" height="7.5" rx=".9" fill="#22c55e"/><rect x="16.7" y="5" width="3.4" height="6.5" rx=".9" fill="#22c55e"/></svg></span><span class="wm">STOCK MARKET <b>GURU JI</b></span></a>
+    <div class="links" id="links"><a href="index.html">Home</a><a href="courses.html">Courses</a><a href="sip.html">SIP Calculator</a><a href="tools.html" class="on" aria-current="page">Trading Tools</a><a href="journal.html">Trading Journal</a><a href="learn.html">Free Learning</a><a href="community.html">Community</a><a href="index.html#about">About</a><a href="contact.html">Contact</a></div>
+    <button id="menuBtn" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+<header class="phead"><span class="bgblob" style="background:#22c55e;bottom:-300px;left:-200px;opacity:.18"></span><div class="wrap intro" style="position:relative">
+  <div class="crumbs"><a href="index.html">Home</a> / Brokerage Calculator</div><div class="kicker">Brokerage Calculator</div><h1>Brokerage &amp; charges calculator</h1><p>See every charge on a trade, from brokerage and STT to exchange fees, GST and stamp duty, and what you really keep after costs.</p></div></header><style>
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.bk{grid-template-columns:1fr}}
+.bk .card{padding:20px}
+.bk-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#eef2f7;padding:5px;border-radius:14px;margin-bottom:16px}
+.bk-seg button{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:10px;padding:9px 4px;background:transparent;color:var(--navy);cursor:pointer}
+.bk-seg button.on{background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.12);color:#16a34a}
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.bk label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.bk input,.bk select{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--navy)}
+.bk input:focus,.bk select:focus{outline:none;border-color:#22c55e}
+.bk-hint{font-size:12.5px;color:var(--muted);margin:-6px 0 12px}
+.bk-net{border-radius:16px;padding:16px;text-align:center;margin-bottom:14px;background:#f0fdf4;border:1.5px solid #86efac}
+.bk-net.neg{background:#fef2f2;border-color:#fca5a5}
+.bk-net small{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.bk-net b{display:block;font-size:34px;color:#15803d;margin:2px 0}.bk-net.neg b{color:#b91c1c}
+.bk-net span{font-size:13.5px;color:var(--muted)}
+.bk-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.bk-tbl td{padding:8px 4px;border-bottom:1px dashed var(--line)}.bk-tbl td:last-child{text-align:right;font-weight:700;color:var(--navy);white-space:nowrap}
+.bk-tbl tr.tot td{border-bottom:0;border-top:2px solid var(--navy);font-weight:800;font-size:15.5px}
+.bk-tbl small{color:var(--muted)}
+.bk [hidden]{display:none !important}
+.bk-be{margin-top:12px;font-size:14px;background:#eff6ff;border-radius:12px;padding:10px 12px;color:#1e3a8a}
+</style>
+<section>
+  <div class="wrap bk">
+    <div class="card">
+      <div class="bk-seg" id="bkSeg" role="tablist"><button data-s="intra" class="on">Intraday</button><button data-s="deliv">Delivery</button><button data-s="fut">Futures</button><button data-s="opt">Options</button></div>
+      <div class="bk-row" id="bkLotRow" hidden>
+        <div><label for="bkIdx">Index / lot size</label><select id="bkIdx"><option value="65">NIFTY · 65</option><option value="30">BANKNIFTY · 30</option><option value="60">FINNIFTY · 60</option><option value="120">MIDCPNIFTY · 120</option><option value="20">SENSEX · 20</option><option value="30">BANKEX · 30</option><option value="0">Stock / other</option></select></div>
+        <div><label for="bkLots">Lots</label><input id="bkLots" inputmode="numeric" value="1"></div>
+      </div>
+      <div class="bk-row">
+        <div><label for="bkBuy" id="bkBuyL">Buy price ₹</label><input id="bkBuy" inputmode="decimal" value="1000"></div>
+        <div><label for="bkSell" id="bkSellL">Sell price ₹</label><input id="bkSell" inputmode="decimal" value="1010"></div>
+      </div>
+      <div class="bk-row">
+        <div><label for="bkQty">Quantity</label><input id="bkQty" inputmode="numeric" value="100"></div>
+        <div><label for="bkBm">Your brokerage</label><select id="bkBm"><option value="flat">Flat ₹ per order</option><option value="pct">% of value (with a max)</option><option value="zero">Zero brokerage</option></select></div>
+      </div>
+      <div class="bk-row" id="bkBrow">
+        <div id="bkFlatBox"><label for="bkFlat">₹ per order</label><input id="bkFlat" inputmode="decimal" value="20"></div>
+        <div id="bkPctBox" hidden><label for="bkPct">% of order value</label><input id="bkPct" inputmode="decimal" value="0.03"></div>
+        <div id="bkCapBox" hidden><label for="bkCap">Max ₹ per order</label><input id="bkCap" inputmode="decimal" value="20"></div>
+      </div>
+      <div id="bkDpBox" hidden><label for="bkDp">DP charge on sell ₹ (per stock, per day)</label><input id="bkDp" inputmode="decimal" value="0">
+        <p class="bk-hint" style="margin-top:6px">Charged by your broker and depository when you sell shares from your demat. Often ₹13 to ₹20 + GST. Check your broker's charge list.</p></div>
+      <p class="bk-hint" id="bkSegHint"></p>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="bk-net" id="bkNet"><small>Net profit after all charges</small><b>₹0</b><span></span></div>
+      <table class="bk-tbl"><tbody id="bkTbl"></tbody></table>
+      <div class="bk-be" id="bkBe"></div>
+    </div>
+  </div>
+  <div class="wrap" style="max-width:860px;margin-top:30px">
+    <div class="faq">
+      <details><summary>Which charges are included?</summary><p>Brokerage (your broker's rate), Securities Transaction Tax (STT), exchange transaction charges (NSE rates, including the investor protection fund charge), SEBI turnover fee (₹10 per crore), stamp duty on the buy side, 18% GST on brokerage, exchange and SEBI charges, and the DP charge on delivery sells if you enter it.</p></details>
+      <details><summary>What rates does this calculator use?</summary><p>STT: intraday 0.025% on sell; delivery 0.1% on buy and sell; futures 0.05% on sell; options 0.15% of premium on sell (futures and options rates from 1 April 2026). NSE exchange charges: equity 0.00307%, futures 0.00183%, options 0.03553% of premium. Stamp duty on buy: delivery 0.015%, intraday 0.003%, futures 0.002%, options 0.003%. Rates as of December 2026.</p></details>
+      <details><summary>Why is my contract note slightly different?</summary><p>Brokers round some charges, some add small fees of their own, and BSE (SENSEX, BANKEX) exchange charges differ a little from NSE. Your broker's contract note is always the final word.</p></details>
+      <details><summary>What does "points to break even" mean?</summary><p>How much the price has to move in your favour just to cover all the charges. Below that, a winning trade can still lose money.</p></details>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:18px">For learning and planning only. Charges are estimates based on published rates, which can change. Not investment advice.</p>
+  </div>
+</section>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // rates in % (as of Dec 2026). stt: [buy, sell]; ex: exchange charge on turnover; stamp: on buy value.
+  const R = {
+    intra: { stt: [0, 0.025], ex: 0.00307, stamp: 0.003, name: "Equity intraday" },
+    deliv: { stt: [0.1, 0.1], ex: 0.00307, stamp: 0.015, name: "Equity delivery" },
+    fut:   { stt: [0, 0.05], ex: 0.00183, stamp: 0.002, name: "Futures" },
+    opt:   { stt: [0, 0.15], ex: 0.03553, stamp: 0.003, name: "Options" }
+  };
+  const HINT = {
+    intra: "Bought and sold on the same day. STT 0.025% on the sell side.",
+    deliv: "Shares held in your demat overnight or longer. STT 0.1% on both buy and sell.",
+    fut: "Enter the futures prices. STT 0.05% on the sell side (from 1 April 2026).",
+    opt: "Enter the option premium (not the strike). STT 0.15% of the sell premium (from 1 April 2026)."
+  };
+  let seg = "intra";
+  const num = id => { const v = parseFloat(String($(id).value).replace(/,/g, "")); return isNaN(v) ? 0 : v; };
+  const rs = n => (n < 0 ? "−₹" : "₹") + Math.abs(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function lotsToQty() { const lot = +$("bkIdx").value; if (lot > 0) $("bkQty").value = lot * Math.max(0, Math.round(num("bkLots"))); }
+  function calc() {
+    const r = R[seg], buy = num("bkBuy"), sell = num("bkSell"), qty = num("bkQty");
+    const bv = buy * qty, sv = sell * qty, turn = bv + sv, bm = $("bkBm").value;
+    const brk1 = v => bm === "zero" || v <= 0 ? 0 : bm === "flat" ? num("bkFlat") : Math.min(v * num("bkPct") / 100, num("bkCap") || Infinity);
+    const brokerage = brk1(bv) + brk1(sv);
+    const stt = bv * r.stt[0] / 100 + sv * r.stt[1] / 100;
+    const exch = turn * r.ex / 100, sebi = turn * 10 / 1e7, stamp = bv * r.stamp / 100;
+    const gst = 0.18 * (brokerage + exch + sebi);
+    const dp = seg === "deliv" && sv > 0 ? num("bkDp") * 1.18 : 0;
+    const total = brokerage + stt + exch + sebi + stamp + gst + dp, gross = sv - bv, net = gross - total;
+    $("bkNet").className = "bk-net" + (net < 0 ? " neg" : "");
+    $("bkNet").querySelector("small").textContent = net < 0 ? "Net loss after all charges" : "Net profit after all charges";
+    $("bkNet").querySelector("b").textContent = rs(net);
+    $("bkNet").querySelector("span").textContent = "Gross " + rs(gross) + " − charges " + rs(total);
+    const row = (t, v, n) => "<tr><td>" + t + (n ? " <small>" + n + "</small>" : "") + "</td><td>" + rs(v) + "</td></tr>";
+    $("bkTbl").innerHTML = row("Turnover", turn) + row("Brokerage", brokerage) + row("STT", stt) + row("Exchange transaction charges", exch, "NSE") +
+      row("SEBI fee", sebi) + row("Stamp duty", stamp, "buy side") + row("GST", gst, "18%") + (seg === "deliv" ? row("DP charge", dp, "incl. GST") : "") +
+      '<tr class="tot"><td>Total charges</td><td>' + rs(total) + "</td></tr>";
+    $("bkBe").innerHTML = qty > 0 ? "Points to break even: <b>" + (total / qty).toFixed(2) + "</b> per share/unit. Charges take <b>" +
+      (gross > 0 ? Math.round(total * 100 / gross) + "%" : "—") + "</b> of your gross profit." : "Enter a quantity.";
+  }
+  function setSeg(s) {
+    seg = s; document.querySelectorAll("#bkSeg button").forEach(b => b.classList.toggle("on", b.dataset.s === s));
+    const fo = s === "fut" || s === "opt";
+    $("bkLotRow").hidden = !fo; $("bkDpBox").hidden = s !== "deliv"; $("bkSegHint").textContent = HINT[s];
+    $("bkBuyL").textContent = s === "opt" ? "Buy premium ₹" : "Buy price ₹"; $("bkSellL").textContent = s === "opt" ? "Sell premium ₹" : "Sell price ₹";
+    if (s === "opt") { $("bkBuy").value = 100; $("bkSell").value = 120; }
+    else if (s === "fut") { $("bkBuy").value = 26000; $("bkSell").value = 26050; }
+    else { $("bkBuy").value = 1000; $("bkSell").value = 1010; $("bkQty").value = 100; }
+    if (fo) lotsToQty();
+    calc();
+  }
+  function setBm() { const m = $("bkBm").value; $("bkFlatBox").hidden = m !== "flat"; $("bkPctBox").hidden = m !== "pct"; $("bkCapBox").hidden = m !== "pct"; $("bkBrow").hidden = m === "zero"; calc(); }
+  $("bkSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setSeg(b.dataset.s); });
+  $("bkIdx").addEventListener("change", () => { lotsToQty(); calc(); }); $("bkLots").addEventListener("input", () => { lotsToQty(); calc(); });
+  $("bkQty").addEventListener("input", () => { $("bkIdx").value = "0"; calc(); });
+  $("bkBm").addEventListener("change", setBm);
+  ["bkBuy", "bkSell", "bkFlat", "bkPct", "bkCap", "bkDp"].forEach(id => $(id).addEventListener("input", calc));
+  setSeg("intra");
+})();
+</script>
+<section style="padding-top:20px;padding-bottom:64px"><div class="wrap"><div class="risk"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
+<div><b>Risk disclosure.</b> Stock Market Guru Ji is not registered with SEBI as an investment adviser or research analyst. All content on this website and our channels is for educational purposes only and is not a recommendation to buy, sell or hold any security. Trading in securities and derivatives involves substantial risk of loss; according to a SEBI study, about 9 out of 10 individual traders in equity F&amp;O incurred net losses. Please consult a SEBI-registered adviser before investing.</div></div></div></section>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="index.html" aria-label="Stock Market Guru Ji home"><span class="lm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 9v11M12 6v12M18.4 3v10" stroke="#22c55e" stroke-width="1.4" stroke-linecap="round"/><rect x="3.9" y="12" width="3.4" height="6" rx=".9" fill="#22c55e"/><rect x="10.3" y="8.5" width="3.4" height="7.5" rx=".9" fill="#22c55e"/><rect x="16.7" y="5" width="3.4" height="6.5" rx=".9" fill="#22c55e"/></svg></span><span class="wm">STOCK MARKET <b>GURU JI</b></span></a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
+      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="community.html">Community</a></div>
+      <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
+      <div><h4>Connect</h4><a href="contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
+    </div>
+    <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
+  </div>
+</footer>
+<script src="assets/site.js?v=18"></script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b24f06fd064714409ee2600/1ka44md5p';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+
+</body>
+</html>
