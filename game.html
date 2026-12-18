@@ -57,6 +57,33 @@
 @media (max-width:560px){.bg-stats .bg-stat{min-width:54px;padding:5px 8px;font-size:15px}.bg-target{font-size:16px;width:100%}
  .bg-bar.low{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bg-bar.low .bg-stat{min-width:0;padding:5px 4px}.bg-bar.low small{font-size:9.5px}}
 .bg-mute{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px;cursor:pointer;font-size:16px}
+.bq{position:relative}
+.bq-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#16a34a;margin-bottom:6px}
+.bq-top span:last-child{color:var(--muted)}
+.bq-q{font-size:18px;font-weight:800;color:var(--navy);margin:2px 0 10px;line-height:1.3}
+.bq-opts{display:grid;gap:7px}
+.bq-opt{font:inherit;font-weight:700;font-size:15px;text-align:left;padding:9px 12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;color:var(--navy);cursor:pointer;transition:transform .12s,background .2s}
+.bq-opt:hover:not(:disabled){transform:translateY(-1px);border-color:#22c55e}
+.bq-opt:disabled{cursor:default}
+.bq-opt.ok{background:#16a34a;border-color:#16a34a;color:#fff;animation:bqok .45s ease-out}
+.bq-opt.no{background:#dc2626;border-color:#dc2626;color:#fff;animation:bqno .4s}
+@keyframes bqok{40%{transform:scale(1.06)}}
+@keyframes bqno{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.bq-why{min-height:20px;font-size:13.5px;margin:8px 0 0 !important;color:var(--muted)}
+.bq-wow{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:34px;font-weight:900;color:#16a34a;white-space:nowrap;pointer-events:none;z-index:4;text-shadow:0 2px 0 #fff,0 0 18px rgba(34,197,94,.7);animation:bqwow 1s ease-out forwards}
+@keyframes bqwow{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}60%{transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+.bq-conf{position:absolute;left:50%;top:40%;font-size:20px;pointer-events:none;z-index:3;animation:bqconf .9s ease-out forwards}
+@keyframes bqconf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.bq-skip{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;margin-top:8px}
+.bq-bonus{display:inline-block;margin:2px 0 4px;padding:4px 10px;border-radius:999px;background:#dcfce7;color:#15803d;font-weight:800;font-size:13px}
+.gpanel .bq-q{color:#fff;font-size:16px;margin-bottom:8px}
+.gpanel .bq-opt{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;font-size:13.5px;padding:7px 10px}
+.gpanel .bq-opt.ok{background:#16a34a;border-color:#4ade80}.gpanel .bq-opt.no{background:#dc2626;border-color:#f87171}
+.gpanel .bq-why{color:#cbd5e1 !important;font-size:12.5px}.gpanel .bq-top{color:#4ade80}.gpanel .bq-top span:last-child{color:#94a3b8}
+.gpanel .bq-wow{color:#4ade80;text-shadow:0 0 20px rgba(74,222,128,.8)}.gpanel .bq-skip{color:#94a3b8}
+.gpanel .bq-bonus{background:rgba(74,222,128,.15);color:#86efac}
+.gpanel #bgQuiz{padding:8px}.gpanel #bgQuiz .bg-card{padding:6px 8px}.gpanel .bq-top{margin-bottom:3px}.gpanel .bq-opts{gap:5px}.gpanel .bq-why{margin:5px 0 0 !important;min-height:0}.gpanel .bq-skip{margin-top:2px}
+.gpanel #bgEnd{padding:8px}.gpanel #bgEnd .bg-card{padding:4px 8px}.gpanel #bgEnd h2{font-size:18px;margin:0}.gpanel #bgEnd .big{font-size:34px;margin:0;line-height:1.1}.gpanel #bgEnd .bg-res{margin:6px 0}.gpanel #bgEnd .bg-res div{padding:4px;font-size:15px}.gpanel #bgEnd p{margin:3px 0 !important;font-size:12.5px}.gpanel #bgEnd .bq-bonus{margin:0 4px 0 0;padding:2px 8px;font-size:12px}.gpanel #bgAgain{margin-top:4px !important;padding:9px}
 </style>
 <section style="padding-top:28px">
   <div class="wrap bg-wrap">
@@ -201,15 +228,91 @@
     try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {}
     requestAnimationFrame(frame);
   }
+  // ---- Bonus quiz after the game: 3 easy questions, +20 each ----
+  const QUIZ = [
+    ["How many companies are in the NIFTY 50?", ["50", "100", "30"], "As the name says: the 50 large companies on NSE."],
+    ["SENSEX is the main index of which exchange?", ["BSE", "NSE", "MCX"], "SENSEX tracks 30 large companies on the BSE."],
+    ["What does CE mean in an option name?", ["Call option", "Put option", "Cash entry"], "CE = Call (European). PE = Put."],
+    ["What does PE mean in an option name?", ["Put option", "Profit earned", "Call option"], "PE = Put (European) option."],
+    ["If the price goes up, which option usually gains?", ["Call (CE)", "Put (PE)", "Neither"], "A call gains when the price rises."],
+    ["What is a stop loss for?", ["To limit your loss", "To double your profit", "To buy more shares"], "It closes the trade at a price you choose, so the loss stays small."],
+    ["Normal NSE market hours are…", ["9:15 AM to 3:30 PM", "10 AM to 5 PM", "Open 24 hours"], "The equity market is open 9:15 AM to 3:30 PM, Monday to Friday."],
+    ["A bull market means prices are mostly…", ["Rising", "Falling", "Not moving"], "Bull = up (a bull attacks upward). Bear = down."],
+    ["A bear market means prices are mostly…", ["Falling", "Rising", "Fixed"], "Bear = down (a bear swipes downward)."],
+    ["Who regulates the stock market in India?", ["SEBI", "RBI", "NSE"], "SEBI is the market regulator. RBI regulates banks."],
+    ["To hold shares in India you need a…", ["Demat account", "Passport", "Credit card"], "Shares are kept in electronic form in a Demat account."],
+    ["RELIANCE is a…", ["Stock", "Index", "Option"], "Reliance Industries is a single company: a stock."],
+    ["BANKNIFTY is a…", ["Index", "Stock", "Bank account"], "Bank Nifty is an index of large bank stocks."],
+    ["An IPO is when a company…", ["Sells shares to the public for the first time", "Closes its business", "Pays a dividend"], "IPO = Initial Public Offering."],
+    ["A dividend is…", ["Part of profit paid to shareholders", "A trading fee", "A type of loan"], "Companies may share some profit with shareholders as dividend."],
+    ["Diversification means…", ["Spreading money over many investments", "Putting all money in one stock", "Trading every day"], "Do not keep all your eggs in one basket."],
+    ["SIP stands for…", ["Systematic Investment Plan", "Stock Index Price", "Share In Profit"], "A SIP invests a fixed amount at regular intervals."],
+    ["A green candle means the price closed…", ["Higher than it opened", "Lower than it opened", "Market was shut"], "Green = close above open. Red = close below open."],
+    ["Risk : reward of 1 : 2 means…", ["Risk ₹1 to aim for ₹2", "Risk ₹2 to aim for ₹1", "No risk at all"], "You aim to make twice what you risk."],
+    ["Lot size is used when trading…", ["Futures and options", "Fixed deposits", "Gold coins"], "F&O contracts are traded in fixed lots set by the exchange."]
+  ];
+  const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  let quizBox = null;
+  function wow(card) {
+    const w = document.createElement("div"); w.className = "bq-wow"; w.textContent = pick(["WOW! 🎉", "Super! 🔥", "Correct! 🚀", "Shabaash! 🎯", "Bullseye! 🐂"]);
+    card.appendChild(w); setTimeout(() => w.remove(), 1000);
+    for (let i = 0; i < 14; i++) {
+      const c = document.createElement("span"); c.className = "bq-conf"; c.textContent = pick(["🎉", "✨", "🟢", "📈", "⭐", "💚"]);
+      const a = Math.random() * 6.28, d = 70 + Math.random() * 90;
+      c.style.setProperty("--dx", Math.cos(a) * d + "px"); c.style.setProperty("--dy", Math.sin(a) * d - 30 + "px"); c.style.setProperty("--r", (Math.random() * 360 - 180) + "deg");
+      card.appendChild(c); setTimeout(() => c.remove(), 950);
+    }
+    if (navigator.vibrate) navigator.vibrate([30, 40, 30]);
+    if (!muted) try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      [660, 880, 1320].forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(), n = actx.currentTime + i * .09;
+        o.type = "triangle"; o.frequency.setValueAtTime(f, n); g.gain.setValueAtTime(.15, n); g.gain.exponentialRampToValueAtTime(.001, n + .18);
+        o.connect(g); g.connect(actx.destination); o.start(n); o.stop(n + .2); });
+    } catch (e) {}
+  }
+  function quiz(done) {
+    if (!quizBox) {
+      quizBox = document.createElement("div"); quizBox.className = "bg-over"; quizBox.id = "bgQuiz"; quizBox.hidden = true;
+      quizBox.innerHTML = '<div class="bg-card bq"></div>'; stage.appendChild(quizBox);
+    }
+    const card = quizBox.firstChild, qs = shuf(QUIZ).slice(0, 3);
+    let i = 0, right = 0, gone = false;
+    const finish = () => { if (gone) return; gone = true; quizBox.hidden = true; done(right); };
+    const show = () => {
+      if (i >= qs.length) return finish();
+      const [q, opts, why] = qs[i];
+      card.innerHTML = '<div class="bq-top"><span>🧠 Bonus quiz · +20 each</span><span>' + (i + 1) + ' / ' + qs.length + '</span></div>' +
+        '<div class="bq-q"></div><div class="bq-opts"></div><p class="bq-why"></p><button class="bq-skip" type="button">Skip quiz</button>';
+      card.querySelector(".bq-q").textContent = q;
+      card.querySelector(".bq-skip").onclick = finish;
+      const box = card.querySelector(".bq-opts");
+      shuf(opts).forEach(o => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "bq-opt"; b.textContent = o;
+        b.onclick = () => {
+          box.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.textContent === opts[0]) x.classList.add("ok"); });
+          const good = o === opts[0];
+          if (good) { right++; wow(card); } else { b.classList.add("no"); beep(false); }
+          card.querySelector(".bq-why").textContent = (good ? "✅ " : "❌ Answer: " + opts[0] + ". ") + why;
+          i++; setTimeout(show, good ? 1500 : 2600);
+        };
+        box.appendChild(b);
+      });
+    };
+    quizBox.hidden = false; show();
+  }
   function end() {
     running = false;
-    const acc = ok + bad ? Math.round(ok * 100 / (ok + bad)) : 0, score = Math.max(0, ok * 10 - bad * 5);
+    stage.querySelectorAll(".bub,.fx").forEach(e => e.remove()); bubbles = [];
+    quiz(right => result(right));
+  }
+  function result(qRight) {
+    const acc = ok + bad ? Math.round(ok * 100 / (ok + bad)) : 0, bonus = qRight * 20, score = Math.max(0, ok * 10 - bad * 5) + bonus;
     const best = +localStorage.getItem("bg_best") || 0, nb = score > best;
     if (nb) localStorage.setItem("bg_best", score);
     $("bgScore").textContent = score;
     $("bgEndOk").textContent = ok; $("bgEndBad").textContent = bad; $("bgEndAcc").textContent = acc + "%";
     $("bgEndMsg").textContent = nb ? "🏆 New best score!" : "Best score: " + best;
-    $("bgEndTip").textContent = "Longest streak: " + bestStreak + " · Missed: " + miss;
+    $("bgEndTip").innerHTML = '<span class="bq-bonus">🧠 Quiz ' + qRight + ' / 3 · +' + bonus + '</span> Longest streak: ' + bestStreak + " · Missed: " + miss;
     $("bgEnd").hidden = false; $("bgBest").textContent = Math.max(best, score);
   }
   $("bgBest").textContent = +localStorage.getItem("bg_best") || 0;
