@@ -245,6 +245,7 @@ lessons_hi = "".join(cat + '<div class="lessons">' + "".join(ls) + "</div>" for 
 learn_hi = phead("फ्री लर्निंग", "बेसिक सीखें, फ्री में", "हर ट्रेडर को जो बातें पता होनी चाहिए, उन पर छोटे और आसान लेसन। पढ़ने के लिए किसी लेसन पर टैप करें।", "फ्री लर्निंग", hi=True) + f'''
 <section style="padding-top:40px">
   <div class="wrap">
+    <p style="margin:0 0 18px"><a class="btn ghost" href="glossary.html">📖 शेयर मार्केट शब्दकोश A–Z (100+ शब्द) →</a></p>
     {lessons_hi}
   </div>
 </section>
@@ -262,6 +263,7 @@ community_hi = phead("Guru Ji कम्युनिटी", "साथ सीख
 <section>
   <div class="wrap">
     <div class="sh"><div class="kicker">फ्री कम्युनिटी</div><h2>रोज़ सीखने के लिए हमें फ़ॉलो करें</h2><p>मार्केट कॉन्सेप्ट, चार्ट स्टडी और रिस्क मैनेजमेंट पर नए वीडियो और पोस्ट।</p></div>
+    <div class="vids" data-videos></div>
     <div class="soc" data-social></div>
   </div>
 </section>

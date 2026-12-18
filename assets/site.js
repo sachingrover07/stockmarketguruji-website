@@ -86,6 +86,21 @@ document.querySelectorAll("[data-social]").forEach(el => {
     `<a href="${u}" target="_blank" rel="noopener"><span class="l ${t}"><svg viewBox="0 0 24 24">${ICON[t]}</svg></span><div><b>${l}</b><small>${h}</small></div></a>`).join("");
 });
 
+// Latest YouTube videos (list refreshed every 4 hours by a GitHub Action in the trading-journal repo)
+document.querySelectorAll("[data-videos]").forEach(async el => {
+  try {
+    const r = await fetch("https://raw.githubusercontent.com/sachingrover07/trading-journal/videos-data/videos.json?t=" + Math.floor(Date.now() / 1800000));
+    const d = await r.json(), CH = { hi: T("Hindi", "हिंदी"), pa: T("Punjabi", "पंजाबी") };
+    const all = d.channels.flatMap(c => c.videos.map(v => Object.assign({ ch: c.ch }, v)));
+    const pick = all.filter(v => v.ch === "hi").slice(0, 3).concat(all.filter(v => v.ch === "pa").slice(0, 1));
+    if (!pick.length) return;
+    const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    const when = s => new Date(s + "T00:00:00Z").toLocaleDateString(HI_PAGE ? "hi-IN" : "en-IN", { timeZone: "UTC", day: "numeric", month: "short" });
+    el.innerHTML = `<h3 class="vids-h">▶ ${T("Latest videos", "नए वीडियो")}</h3><div class="vids-g">` + pick.map(v =>
+      `<a href="https://www.youtube.com/${v.short ? "shorts/" : "watch?v="}${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><span class="vt"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><i>${v.short ? "Shorts" : "▶"}</i></span><b>${esc(v.title)}</b><small>${CH[v.ch]} · ${when(v.date)}</small></a>`).join("") + "</div>";
+  } catch (_) { /* no list yet: the channel links below still show */ }
+});
+
 // Contact form: opens the visitor's email app with the message filled in
 // Forms marked data-inbox (contact form, journal access request) go to the owner's Telegram through a
 // small Cloudflare Worker (the bot token stays there, never in this public file). If that fails, the

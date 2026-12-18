@@ -71,7 +71,7 @@ FOOT_EN = f'''<footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html" aria-label="Stock Market Guru Ji home">{MARK}</a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
-      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="community.html">Community</a></div>
+      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="glossary.html">Glossary A–Z</a><a href="market-recap.html">Daily market recap</a><a href="community.html">Community</a></div>
       <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
       <div><h4>Connect</h4><a href="contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
@@ -82,7 +82,7 @@ FOOT_HI = f'''<footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="./" aria-label="Stock Market Guru Ji home">{MARK}</a>सीखें · ट्रेड करें · आगे बढ़ें<br>बेहतर कल के लिए शेयर मार्केट की शिक्षा।</div>
-      <div><h4>सीखें</h4><a href="courses.html">कोर्स</a><a href="sip.html">SIP कैलकुलेटर</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="journal.html">ट्रेडिंग जर्नल</a><a href="game.html">बबल गेम</a><a href="learn.html">फ्री लर्निंग</a><a href="community.html">कम्युनिटी</a></div>
+      <div><h4>सीखें</h4><a href="courses.html">कोर्स</a><a href="sip.html">SIP कैलकुलेटर</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="journal.html">ट्रेडिंग जर्नल</a><a href="game.html">बबल गेम</a><a href="learn.html">फ्री लर्निंग</a><a href="glossary.html">शब्दकोश A–Z</a><a href="market-recap.html">डेली मार्केट रिकैप</a><a href="community.html">कम्युनिटी</a></div>
       <div><h4>कानूनी</h4><a href="policies.html#terms">उपयोग की शर्तें</a><a href="policies.html#privacy">प्राइवेसी पॉलिसी</a><a href="policies.html#refund">रिफंड पॉलिसी</a><a href="policies.html#disclaimer">डिस्क्लेमर</a></div>
       <div><h4>जुड़ें</h4><a href="contact.html">संपर्क करें</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
@@ -117,7 +117,7 @@ def page(fname, title, desc, body, active, lang="en"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=19">
+<link rel="stylesheet" href="{P}assets/site.css?v=20">
 <title>{title}</title>
 </head>
 <body>
@@ -133,7 +133,7 @@ def page(fname, title, desc, body, active, lang="en"):
 {body}
 {RISK_HI if hi else RISK}
 {foot}
-<script src="{P}assets/site.js?v=20"></script>
+<script src="{P}assets/site.js?v=21"></script>
 {TAWK}
 {CF_BEACON}
 </body>
@@ -612,6 +612,8 @@ home = f'''
       {card("chart","","Fibonacci, Expected Move &amp; ATR","Retracement levels, the likely range by expiry from IV, and a volatility-based stop loss.","tools.html","See all tools",'<span class="badge">FREE · NEW</span>')}
       {card("chart","g","Put Call Ratio (PCR)","NIFTY and BANKNIFTY PCR with a trend chart, open interest by strike and max pain, plus a PCR calculator. End-of-day data.",J+"#pcr","Open the PCR tool",'<span class="badge">FREE · NEW</span>')}
       {card("rupee","","Brokerage &amp; Charges","Brokerage, STT, exchange fee, GST and stamp duty on any trade, and your real net profit after costs.","brokerage.html","Open the calculator",'<span class="badge">FREE · NEW</span>')}
+      {card("chart","","Daily Market Recap","How NIFTY and BANKNIFTY closed today, top gainers and losers, market breadth and PCR. Updated every weekday evening.","market-recap.html","See today's recap",'<span class="badge">FREE · NEW</span>')}
+      {card("book","g","Glossary A–Z","OI, IV, theta, circuit, STT and more than 100 other market words, explained simply.","glossary.html","Open the glossary",'<span class="badge">FREE · NEW</span>')}
       {card("cal","a","Holidays &amp; Expiry Calendar","Is the market open today? NSE holidays and the next NIFTY, SENSEX and monthly expiry dates.","holidays.html","See the calendar",'<span class="badge">FREE · NEW</span>')}
       {card("target","g","Market Bubble Pop","A quick 60-second game: pop the INDEX, STOCK, CE or PE bubbles and beat your best score.","game.html","Play now",'<span class="badge">FREE GAME</span>')}
     </div>
@@ -645,6 +647,7 @@ home = f'''
 <section id="community" class="soft">
   <div class="wrap">
     <div class="sh c"><div class="kicker">Join our trading community</div><h2>Learn with us every day</h2><p>Free concepts, chart studies and market education in Hindi and Punjabi.</p></div>
+    <div class="vids" data-videos></div>
     <div class="soc" data-social></div>
   </div>
 </section>
@@ -924,6 +927,8 @@ tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calcula
     </div>
     <div class="tgroup"><h2>More tools</h2><p>Planning your investments, or reviewing your own trades?</p>
       <div class="grid3">
+        {tool("chart","","Daily Market Recap","How the market closed today: NIFTY and BANKNIFTY, top NIFTY 50 gainers and losers, market breadth, 52-week highs and lows, and PCR.","market-recap.html",["Open the page after 7:30 PM IST on a weekday.","See the index closes and the top movers.","Check breadth and PCR to understand the day."],'<span class="chip free">Free · New</span>')}
+        {tool("book","g","Glossary A–Z","More than 100 stock market and option words explained in simple English, with Hindi meanings.","glossary.html",["Type a word in the search box, or tap a letter.","Read the meaning in English and Hindi.","Share the link to a single word with a friend."],'<span class="chip free">Free · New</span>')}
         {tool("cal","a","Market Holidays &amp; Expiry Calendar","Is the market open today? Upcoming NSE holidays and every NIFTY, SENSEX and monthly F&amp;O expiry date.","holidays.html",["See if the market is open today and the next trading day.","Check the next weekly and monthly expiry.","Scroll the month-by-month expiry table."],'<span class="chip free">Free · New</span>')}
         {tool("grow","g","SIP, Lump Sum &amp; Step-up SIP","Three investment calculators with sliders, charts and a year-by-year table.","sip.html",["Open the SIP Calculator page.","Pick SIP, Lump sum or Step-up SIP.","Move the sliders to see how the money could grow."])}
         {tool("journal","a","Trading Journal","Log every trade and see your P&amp;L, win rate, equity curve, calendar and mistakes report.","journal.html",["See the plan on the Trading Journal page.","Get your access code.","Unlock the journal on your phone."],'<span class="chip prem">Premium · ₹49/month</span>')}
@@ -978,6 +983,7 @@ lessons_html = "".join(cat + '<div class="lessons">' + "".join(ls) + "</div>" fo
 learn = phead("Free Learning", "Learn the basics, free", "Short, simple lessons on the concepts every trader should know. Tap a lesson to read it.", "Free Learning") + f'''
 <section style="padding-top:40px">
   <div class="wrap">
+    <p style="margin:0 0 18px"><a class="btn ghost" href="glossary.html">📖 Stock market glossary A–Z (100+ words) →</a></p>
     {lessons_html}
   </div>
 </section>
@@ -994,6 +1000,7 @@ community = phead("Guru Ji Community", "Learn together. Discuss openly. Grow res
 <section>
   <div class="wrap">
     <div class="sh"><div class="kicker">Free community</div><h2>Follow us for daily learning</h2><p>New videos and posts on market concepts, chart studies and risk management.</p></div>
+    <div class="vids" data-videos></div>
     <div class="soc" data-social></div>
   </div>
 </section>
@@ -1356,7 +1363,7 @@ page("brokerage.html", "Brokerage Calculator: STT, GST & All Charges (Intraday, 
      "Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.", brokerage_body, "Trading Tools")
 
 # ---------------- HINDI PAGES ----------------
-for _f in ("hi.py", "hi2.py"):
+for _f in ("hi.py", "hi2.py", "extra.py"):
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), encoding="utf-8").read())
 
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------
@@ -1368,7 +1375,8 @@ _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "
           ("policies.html", "0.3", "yearly"),
           ("hi/", "0.9", "weekly"), ("hi/tools.html", "0.8", "weekly"), ("hi/holidays.html", "0.8", "weekly"), ("hi/brokerage.html", "0.8", "monthly"),
           ("hi/courses.html", "0.6", "monthly"), ("hi/sip.html", "0.8", "monthly"), ("hi/journal.html", "0.7", "monthly"), ("hi/learn.html", "0.8", "weekly"),
-          ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly")]
+          ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly"),
+          ("market-recap.html", "0.9", "daily"), ("hi/market-recap.html", "0.8", "daily"), ("glossary.html", "0.8", "monthly"), ("hi/glossary.html", "0.8", "monthly")]
 _urls = "".join(f"  <url><loc>https://stockmarketguruji.co.in/{u}</loc><lastmod>{_today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in _pages)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + _urls + "</urlset>\n")

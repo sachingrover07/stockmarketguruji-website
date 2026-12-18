@@ -130,6 +130,8 @@ home_hi = _home_style + f'''
       {card_hi("target","a","Pivot Points और CPR","कल के भाव से आज के support, resistance और Central Pivot Range, एक टैप में।",J+"#piv","टूल खोलें",'<span class="badge">फ्री · नया</span>')}
       {card_hi("chart","g","Put Call Ratio (PCR)","NIFTY और BANKNIFTY का PCR, ट्रेंड चार्ट, स्ट्राइक के हिसाब से OI और max pain। End-of-day डेटा।",J+"#pcr","PCR टूल खोलें",'<span class="badge">फ्री · नया</span>')}
       {card_hi("rupee","","ब्रोकरेज और चार्ज","किसी भी ट्रेड पर ब्रोकरेज, STT, एक्सचेंज फ़ीस, GST, स्टांप ड्यूटी और सारे चार्ज के बाद असली मुनाफ़ा।","brokerage.html","कैलकुलेटर खोलें",'<span class="badge">फ्री · नया</span>')}
+      {card_hi("chart","","डेली मार्केट रिकैप","आज NIFTY और BANKNIFTY कैसे बंद हुए, टॉप गेनर और लूज़र, मार्केट ब्रेड्थ और PCR। हर कार्यदिवस की शाम अपडेट।","market-recap.html","आज का रिकैप देखें",'<span class="badge">फ्री · नया</span>')}
+      {card_hi("book","g","शब्दकोश A–Z","OI, IV, theta, circuit, STT और 100 से ज़्यादा मार्केट शब्द आसान भाषा में।","glossary.html","शब्दकोश खोलें",'<span class="badge">फ्री · नया</span>')}
       {card_hi("cal","a","छुट्टियाँ और एक्सपायरी कैलेंडर","क्या आज मार्केट खुला है? NSE की छुट्टियाँ और अगली NIFTY, SENSEX और मंथली एक्सपायरी।","holidays.html","कैलेंडर देखें",'<span class="badge">फ्री · नया</span>')}
       {card_hi("target","g","Market Bubble Pop","60 सेकंड का गेम: INDEX, STOCK, CE या PE वाले बबल फोड़ें और अपना बेस्ट स्कोर तोड़ें।","game.html","अभी खेलें",'<span class="badge">फ्री गेम</span>')}
     </div>
@@ -163,6 +165,7 @@ home_hi = _home_style + f'''
 <section id="community" class="soft">
   <div class="wrap">
     <div class="sh c"><div class="kicker">हमारी कम्युनिटी से जुड़ें</div><h2>हर दिन हमारे साथ सीखें</h2><p>हिंदी और पंजाबी में फ्री कॉन्सेप्ट, चार्ट स्टडी और मार्केट की शिक्षा।</p></div>
+    <div class="vids" data-videos></div>
     <div class="soc" data-social></div>
   </div>
 </section>
@@ -229,6 +232,8 @@ tools_hi = phead("ट्रेडिंग टूल्स सेंटर", "�
     </div>
     <div class="tgroup"><h2>और टूल्स</h2><p>निवेश की प्लानिंग कर रहे हैं, या अपने ट्रेड का हिसाब देख रहे हैं?</p>
       <div class="grid3">
+        {tool_hi("chart","","डेली मार्केट रिकैप","आज मार्केट कैसे बंद हुआ: NIFTY और BANKNIFTY, NIFTY 50 के टॉप गेनर और लूज़र, मार्केट ब्रेड्थ, 52-week high/low और PCR।","market-recap.html",["कार्यदिवस पर 7:30 PM IST के बाद पेज खोलें।","इंडेक्स का close और सबसे ज़्यादा चलने वाले स्टॉक देखें।","दिन समझने के लिए ब्रेड्थ और PCR देखें।"],'<span class="chip free">फ्री · नया</span>')}
+        {tool_hi("book","g","शब्दकोश A–Z","शेयर मार्केट और ऑप्शन के 100 से ज़्यादा शब्द आसान हिंदी में, साथ में अंग्रेज़ी मतलब।","glossary.html",["सर्च बॉक्स में शब्द लिखें, या कोई अक्षर दबाएँ।","हिंदी और अंग्रेज़ी में मतलब पढ़ें।","किसी एक शब्द का लिंक दोस्त को भेजें।"],'<span class="chip free">फ्री · नया</span>')}
         {tool_hi("cal","a","मार्केट छुट्टियाँ और एक्सपायरी कैलेंडर","क्या आज मार्केट खुला है? NSE की आने वाली छुट्टियाँ और हर NIFTY, SENSEX और मंथली F&amp;O एक्सपायरी।","holidays.html",["देखें कि आज मार्केट खुला है या नहीं, और अगला ट्रेडिंग दिन।","अगली वीकली और मंथली एक्सपायरी देखें।","महीने-दर-महीने एक्सपायरी टेबल देखें।"],'<span class="chip free">फ्री · नया</span>')}
         {tool_hi("grow","g","SIP, Lump Sum और Step-up SIP","स्लाइडर, चार्ट और साल-दर-साल टेबल वाले तीन निवेश कैलकुलेटर।","sip.html",["SIP Calculator पेज खोलें।","SIP, Lump sum या Step-up SIP चुनें।","स्लाइडर खिसकाकर देखें कि पैसा कैसे बढ़ सकता है।"])}
         {tool_hi("journal","a","ट्रेडिंग जर्नल","हर ट्रेड लिखें और अपना P&amp;L, win rate, equity curve, कैलेंडर और गलतियों की रिपोर्ट देखें।","journal.html",["Trading Journal पेज पर प्लान देखें।","अपना access code लें।","फ़ोन पर जर्नल अनलॉक करें।"],'<span class="chip prem">Premium · ₹49/महीना</span>')}
