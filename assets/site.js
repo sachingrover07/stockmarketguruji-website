@@ -151,8 +151,14 @@ links.addEventListener("click", e => { if (e.target.tagName === "A") links.class
       for (let i = 0; i < yrs * 12; i++) { if (i && i % 12 === 0) sip *= 1 + step / 100; v += sip; inv += sip; v *= 1 + m; if ((i + 1) % 12 === 0) ys.push({ inv, v }); }
       return { v, inv, ys, sip };
     };
+    // Big number: first view and hidden tab / reduced motion show the final value at once.
+    // Only a change the visitor makes gets a short count, and it always ends on the exact value.
+    let ready = false;
     const tween = to => {
-      cancelAnimationFrame(anim); const from = shown, t0 = performance.now();
+      cancelAnimationFrame(anim); clearTimeout(tween.t);
+      const big = q(".cx-total b");
+      if (!ready || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) { shown = to; big.textContent = inr(to); return; }
+      const from = shown, t0 = performance.now();
       const tick = t => { const k = Math.min(1, (t - t0) / 450); shown = from + (to - from) * (1 - Math.pow(1 - k, 3)); q(".cx-total b").textContent = inr(shown); if (k < 1) anim = requestAnimationFrame(tick); };
       anim = requestAnimationFrame(tick);
       clearTimeout(tween.t); tween.t = setTimeout(() => { cancelAnimationFrame(anim); shown = to; q(".cx-total b").textContent = inr(to); }, 500);
@@ -191,7 +197,7 @@ links.addEventListener("click", e => { if (e.target.tagName === "A") links.class
       paint(r);
     });
     q(".cx-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
-    setMode("sip");
+    setMode("sip"); ready = true;
   });
 
 })();
