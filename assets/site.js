@@ -18,7 +18,7 @@ const ICON = {
 // price/old: leave empty until the price is decided.
 const COURSES = [
   { id: "options", tag: "OPTIONS", sub: "FOUNDATIONS", c1: "#0b2545", c2: "#1d4ed8",
-    title: "Options Trading Foundations", status: "soon", price: "₹499", old: "₹999",
+    title: "Options Trading Foundations", status: "soon", price: "₹499",
     desc: "Calls, puts, strike prices, the option chain, open interest and how to build a rule-based plan.",
     learn: ["Call and put options in depth", "Option Greeks made simple", "Option chain and open interest", "Risk management and your trading plan"],
     meta: ["8 modules", "Hindi"], link: "https://course.stockmarketguruji.co.in/" },
@@ -41,11 +41,11 @@ const COURSES = [
 const CANDLES = '<svg class="bgc" viewBox="0 0 120 90" aria-hidden="true"><g fill="#fff"><rect x="6" y="52" width="12" height="26" rx="2"/><rect x="28" y="40" width="12" height="30" rx="2"/><rect x="50" y="46" width="12" height="18" rx="2"/><rect x="72" y="24" width="12" height="32" rx="2"/><rect x="94" y="8" width="12" height="30" rx="2"/></g><g stroke="#fff" stroke-width="2"><path d="M12 44v42M34 32v44M56 40v30M78 16v46M100 2v42"/></g></svg>';
 
 function courseCard(c, full) {
-  const chip = c.status === "soon" ? '<span class="chip soon">Coming soon</span>' : '<span class="chip plan">In preparation</span>';
-  const price = c.price ? `<span class="pr">${c.price}${c.old ? `<s>${c.old}</s>` : ""}</span><span class="chip">Launch price</span>` : '<span class="chip">Price to be announced</span>';
+  const chip = c.status === "soon" ? '<span class="chip soon">Launching first · waitlist open</span>' : '<span class="chip plan">Planned · date not set</span>';
+  const price = c.price ? `<span class="pr">${c.price}</span><span class="chip">Planned launch price</span>` : '<span class="chip">Price to be announced</span>';
   const btn = c.link
     ? `<a class="btn primary sm" href="${c.link}">${full ? "View course & join waitlist" : "View course"}</a>`
-    : `<a class="btn ghost sm" href="${mail("Waitlist: " + c.title, "Hi, please let me know when the " + c.title + " course opens.\n\nName:\n")}">Notify me</a>`;
+    : `<a class="btn ghost sm" href="${mail("Waitlist: " + c.title, "Hi, please let me know when the " + c.title + " course opens.\n\nName:\n")}">Notify me by email</a>`;
   return `<article class="cc" id="c-${c.id}">
     <div class="th" style="background:linear-gradient(140deg,${c.c1},${c.c2})">${CANDLES}<b>${c.tag}</b><small>${c.sub}</small></div>
     <div class="bd"><h3>${c.title}</h3><p>${c.desc}</p>

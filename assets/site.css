@@ -326,3 +326,25 @@ section.wealth { background:radial-gradient(1200px 500px at 85% -10%,rgba(34,197
 .badge.prem::before, .chip.prem::before { content:"★ "; }
 /* Premium badge in a card title: own line, never split */
 .card h3 .badge.prem { display:table; margin:10px 0 0; white-space:nowrap; vertical-align:0; padding:5px 11px; border-radius:999px; font-size:11.5px; }
+
+/* Courses: launch status box */
+.launchbox { border:1.5px solid #bfdbfe; background:linear-gradient(160deg,#eff6ff,#fff); }
+.launchbox h2 { margin:6px 0 8px; font-size:clamp(20px,2.4vw,26px); color:var(--navy); }
+.launchbox p { margin:0 0 10px; }
+.lsteps { margin:6px 0 0; padding-left:20px; display:grid; gap:8px; }
+/* Home: start-here path */
+.starthere { padding-top:56px; padding-bottom:24px; }
+.starthere .sh-step { display:block; color:inherit; text-decoration:none; transition:transform .2s, box-shadow .2s; }
+.starthere .sh-step:hover { transform:translateY(-3px); box-shadow:0 14px 30px -18px rgba(15,23,42,.35); }
+.starthere .sh-step.first { border:2px solid #22c55e; box-shadow:0 12px 30px -18px rgba(34,197,94,.7); }
+.starthere .sh-step .go-l { display:inline-block; margin-top:6px; font-weight:700; color:var(--blue); }
+/* Journal: read before you pay */
+.beforepay { border:1.5px solid #fcd34d; background:#fffbeb; }
+.beforepay h3 { margin:4px 0 12px; color:var(--navy); }
+.beforepay dl { margin:0; display:grid; gap:10px; }
+.beforepay dl > div { display:grid; grid-template-columns:150px 1fr; gap:12px; padding-bottom:10px; border-bottom:1px dashed #fde68a; }
+.beforepay dl > div:last-child { border-bottom:0; padding-bottom:0; }
+.beforepay dt { font-weight:800; color:var(--navy); }
+.beforepay dd { margin:0; }
+.beforepay .bp-links { margin:12px 0 0; font-size:14px; }
+@media (max-width:600px) { .beforepay dl > div { grid-template-columns:1fr; gap:2px; } }

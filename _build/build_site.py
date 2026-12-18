@@ -53,7 +53,7 @@ def page(fname, title, desc, body, active):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="assets/site.css?v=16">
+<link rel="stylesheet" href="assets/site.css?v=17">
 <title>{title}</title>
 </head>
 <body>
@@ -78,7 +78,7 @@ def page(fname, title, desc, body, active):
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
 </footer>
-<script src="assets/site.js?v=16"></script>
+<script src="assets/site.js?v=17"></script>
 </body>
 </html>
 '''
@@ -341,7 +341,7 @@ home = f'''
       <span class="tag">STOCK MARKET GURU JI</span>
       <h1>Learn. Analyze.<br>Connect. <em>Grow.</em></h1>
       <p class="lead">Build your trading knowledge with practical courses, useful tools and a community of learners. Education first: no tips, no shortcuts.</p>
-      <div class="ctas"><a class="btn go" href="courses.html">Explore courses</a><a class="btn line" href="tools.html">Explore tools</a></div>
+      <div class="ctas"><a class="btn go" href="learn.html">New here? Start free lessons</a><a class="btn line" href="tools.html">Explore tools</a></div>
       <div class="points"><span>{TICK}Beginner friendly</span><span>{TICK}Risk-first approach</span><span>{TICK}Hindi &amp; Punjabi</span></div>
     </div>
     <div class="panel gpanel">
@@ -384,6 +384,17 @@ home = f'''
 </header>
 {GAME_JS}
 
+<section class="starthere">
+  <div class="wrap">
+    <div class="sh c"><div class="kicker">New to the market?</div><h2>Start here, one step at a time</h2><p>You do not need everything on this page. Follow these three steps in order.</p></div>
+    <div class="grid3">
+      <a class="card sh-step first" href="learn.html"><div class="ico">1</div><h3>Read the free lessons</h3><p>Short lessons on how the market works, candlesticks, options and risk. Free, no sign-up.</p><span class="go-l">Start lesson 1 →</span></a>
+      <a class="card sh-step" href="tools.html"><div class="ico g">2</div><h3>Practise with free tools</h3><p>Use the position size and risk : reward calculators to plan a trade on paper before risking money.</p><span class="go-l">Open the tools →</span></a>
+      <a class="card sh-step" href="courses.html"><div class="ico a">3</div><h3>Go deeper later</h3><p>When the basics feel easy, join the waitlist for a structured course.</p><span class="go-l">See courses →</span></a>
+    </div>
+  </div>
+</section>
+
 {SIPCALC}
 
 <section>
@@ -400,7 +411,7 @@ home = f'''
 
 <section class="soft">
   <div class="wrap">
-    <div class="sh"><div class="kicker">Featured courses</div><h2>Learn in a structured way</h2><p>Our first course is launching soon. Join the waitlist to hear first.</p></div>
+    <div class="sh"><div class="kicker">Featured courses</div><h2>Learn in a structured way</h2><p>No course is on sale yet. The first one opens soon: join the free waitlist and we will email you the date and price first.</p></div>
     <div class="courses" data-courses="short"></div>
     <p style="margin:26px 0 0"><a class="btn ghost" href="courses.html">See all courses →</a></p>
   </div>
@@ -481,9 +492,9 @@ home = f'''
       <details><summary>Do you provide stock tips or trading calls?</summary><p>No. Our courses, lessons and tools are for education only. We do not recommend buying or selling any security.</p></details>
       <details><summary>I am a complete beginner. Is this for me?</summary><p>Yes. Start with the free lessons and tools, then move to a course when you are ready.</p></details>
       <details><summary>Are the tools really free?</summary><p>Yes. There is no sign-up and no fee. Your data is saved only on your own device.</p></details>
-      <details><summary>When will the courses launch?</summary><p>Options Trading Foundations is launching first. Join the waitlist on the course page and we will email you when enrollment opens.</p></details>
+      <details><summary>When will the courses launch?</summary><p>Options Trading Foundations opens first. The date is not fixed yet. Join the free waitlist on the course page and we will email you the date and the final price before enrollment opens.</p></details>
       <details><summary>What language are the lessons in?</summary><p>Simple Hindi with English trading terms. We also share learning content in Punjabi.</p></details>
-      <details><summary>Can I get a refund?</summary><p>Yes, within 7 days under the conditions in our <a href="policies.html#refund" style="color:var(--blue)">Refund Policy</a>.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Trading Journal Premium (₹49 by UPI) is non-refundable. For courses, once they open, refunds are possible within 7 days under the conditions in our <a href="policies.html#refund" style="color:var(--blue)">Refund Policy</a>.</p></details>
     </div>
   </div>
 </section>
@@ -492,7 +503,7 @@ home = f'''
   <div class="wrap"><div class="cta">
     <h2>Start learning the right way</h2>
     <p>Build your foundation, protect your capital and trade with a plan.</p>
-    <div class="ctas" style="justify-content:center"><a class="btn primary" href="courses.html">Explore courses</a><a class="btn ghost" href="learn.html">Start free lessons</a></div>
+    <div class="ctas" style="justify-content:center"><a class="btn primary" href="learn.html">Start free lessons</a><a class="btn ghost" href="courses.html">Explore courses</a></div>
   </div></div>
 </section>'''
 page("index.html", "Stock Market Guru Ji | Learn. Analyze. Connect. Grow.",
@@ -500,6 +511,20 @@ page("index.html", "Stock Market Guru Ji | Learn. Analyze. Connect. Grow.",
 
 # ---------------- COURSES ----------------
 courses = phead("Courses", "Courses that build real skill", "Step-by-step courses in simple Hindi, from your first trade to options and risk management. Education only.", "Courses") + f'''
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <div class="card launchbox">
+      <div class="kicker">Launch status</div>
+      <h2>No course is on sale yet</h2>
+      <p><b>Options Trading Foundations</b> opens first. Its launch date is <b>not fixed yet</b>; the waitlist hears it first. The other three courses come after it.</p>
+      <ol class="lsteps">
+        <li><b>Join the waitlist.</b> Tap the button on a course below and send us the short email it opens. It is free.</li>
+        <li><b>We email you</b> the launch date, the final price and what the course includes, before enrollment opens.</li>
+        <li><b>You decide then.</b> We take no payment now, and joining the waitlist does not commit you to buy.</li>
+      </ol>
+    </div>
+  </div>
+</section>
 <section>
   <div class="wrap">
     <div class="courses" data-courses="full"></div>
@@ -518,7 +543,8 @@ courses = phead("Courses", "Courses that build real skill", "Step-by-step course
 <section>
   <div class="wrap faq">
     <div class="sh c"><div class="kicker">Questions</div><h2>About our courses</h2></div>
-    <details><summary>When will the courses open?</summary><p>Options Trading Foundations launches first. The other courses are being prepared. Tap "Notify me" on any course and we will email you when it opens.</p></details>
+    <details><summary>When will the courses open?</summary><p>Options Trading Foundations opens first. Its date is not fixed yet, so we do not show one. Join the waitlist and we will email you the date and the final price before enrollment opens. The other courses follow after it.</p></details>
+    <details><summary>Do I pay anything now?</summary><p>No. Joining the waitlist is free and we take no payment until a course opens.</p></details>
     <details><summary>Do I need any experience?</summary><p>No. Stock Market for Beginners starts from zero. The options course explains the basics before moving on.</p></details>
     <details><summary>Will you tell me which stocks to buy?</summary><p>No. We teach concepts, risk management and how to build your own plan. We do not give buy or sell recommendations.</p></details>
   </div>
@@ -630,7 +656,22 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
       <p class="paynote">Pay only through this QR. We will never ask for your UPI PIN, OTP or card details.</p>
     </div>
   </div>
-  <div class="wrap" id="get" style="max-width:620px;margin-top:40px;scroll-margin-top:90px">
+  <div class="wrap" style="max-width:820px;margin-top:40px">
+    <div class="card beforepay" id="before-you-pay">
+      <div class="kicker">Read before you pay</div>
+      <h3>What you get, and what we need</h3>
+      <dl>
+        <div><dt>Price</dt><dd>₹49 for 1 month (₹147 / ₹294 / ₹588 for 3 / 6 / 12 months), paid by UPI to our QR above. There is no card payment or payment gateway.</dd></div>
+        <div><dt>Access delivery</dt><dd>We match your UTR with our bank statement and send an access code on WhatsApp, usually within 24 hours (Monday to Saturday, 10 AM to 6 PM IST).</dd></div>
+        <div><dt>One phone</dt><dd>Each code works on one phone. Changing your phone? Contact us and we will move it.</dd></div>
+        <div><dt>Refund</dt><dd><b>Non-refundable.</b> Nothing renews automatically, so there is nothing to cancel. If the code fails because of a problem on our side, we fix it.</dd></div>
+        <div><dt>Details we ask for</dt><dd>Your name, WhatsApp number and UTR (email is optional). We use them only to check your payment, send your code and help you. We never ask for your UPI PIN, OTP or bank details.</dd></div>
+        <div><dt>Support</dt><dd>Email <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a> or use the <a href="contact.html">contact form</a>. We reply within 48 hours.</dd></div>
+      </dl>
+      <p class="bp-links"><a href="policies.html#refund">Refund Policy</a> · <a href="policies.html#privacy">Privacy Policy</a></p>
+    </div>
+  </div>
+  <div class="wrap" id="get" style="max-width:620px;margin-top:28px;scroll-margin-top:90px">
     <form class="form card" id="accessForm" data-inbox data-wa data-topic="Trading Journal access (₹49/month)">
       <div class="kicker">Step 2 · Send the form</div><h3 style="margin:0;color:var(--navy)">Request your access code</h3>
       <label>Your name<input name="name" required autocomplete="name"></label>
@@ -642,7 +683,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <button class="btn go" type="submit" style="justify-content:center;cursor:pointer">Send request</button>
       <p class="cf-status" role="status"></p>
-      <small>We check your payment and send your access code on WhatsApp, usually within 24 hours. Payments are non-refundable (<a href="policies.html#refund">Refund Policy</a>). Not paid yet? You can still send the form and we will help.</small>
+      <small>By sending this form you agree that the payment is non-refundable (<a href="policies.html#refund">Refund Policy</a>) and that we use these details only to send your code (<a href="policies.html#privacy">Privacy Policy</a>). Not paid yet? You can still send the form and we will help.</small>
     </form>
   </div>
 </section>
@@ -652,7 +693,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
     <div class="faq">
       {faq("Where are my trades stored?", "Only on your own phone or computer, in the browser. We do not see your trades. Download a backup (CSV) before you change your phone or clear your browser.")}
       {faq("What happens after one month?", "The journal locks again until you renew. Your trades are not deleted: they stay on your phone, and you can still download them as a backup. Renew and your code works again.")}
-      {faq("Can I use one code on two devices?", "The code is for you only. Please do not share it. Each device keeps its own trades, so use one main device for your journal.")}
+      {faq("Can I use one code on two devices?", "No. Each code works on one phone only, and each device keeps its own trades. If you change your phone, download a backup and contact us; we will move your code.")}
       {faq("Are the calculators free?", "Yes. The position size, risk : reward, option P&amp;L and SIP calculators are free for everyone.")}
       {faq("Can I lock the journal with a PIN?", "Yes. In the journal, open Backup &amp; settings and set a 4 to 6 digit PIN. The journal then asks for it every time you open it. Forgot your PIN? Tap Forgot PIN and enter your access code to remove it; your trades stay safe. The free calculators never need a PIN.")}
       {faq("Can I get a refund?", "No. Payments for Trading Journal Premium are non-refundable, so please read the features above before you pay. Your access simply ends on its last date unless you renew; nothing renews automatically. If your code does not work because of a problem on our side, contact us and we will fix it. See our <a href=\"policies.html#refund\">Refund Policy</a>.")}
