@@ -368,3 +368,10 @@ html[lang="hi"] body { line-height:1.7; }
 .vids-g b { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:14.5px; color:var(--navy); margin:10px 12px 4px; line-height:1.4; }
 .vids-g small { display:block; color:var(--muted); font-size:12.5px; margin:0 12px 12px; }
 @media (max-width:860px) { .vids-g { grid-template-columns:1fr 1fr; gap:12px; } }
+
+/* Small phones: keep the menu button and the footer inside the screen */
+@media (max-width:480px) {
+  nav .wrap { padding:0 16px; gap:12px; }
+  .langbtn { padding:6px 11px; }
+  footer .cols > * { min-width:0; } footer .cols > :first-child { grid-column:1 / -1; }
+}

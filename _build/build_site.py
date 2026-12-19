@@ -49,20 +49,7 @@ RISK_HI = '''<section style="padding-top:20px;padding-bottom:64px"><div class="w
 RISK = '''<section style="padding-top:20px;padding-bottom:64px"><div class="wrap"><div class="risk"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>
 <div><b>Risk disclosure.</b> Stock Market Guru Ji is not registered with SEBI as an investment adviser or research analyst. All content on this website and our channels is for educational purposes only and is not a recommendation to buy, sell or hold any security. Trading in securities and derivatives involves substantial risk of loss; according to a SEBI study, about 9 out of 10 individual traders in equity F&amp;O incurred net losses. Please consult a SEBI-registered adviser before investing.</div></div></div></section>'''
 
-# Live chat (Tawk.to). The widget ID is public; replies come in the owner's Tawk.to app.
-TAWK = '''<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b24f06fd064714409ee2600/1ka44md5p';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->'''
+# Live chat (Tawk.to) is loaded by assets/chat.js
 
 # Visitor counts: Cloudflare Web Analytics (no cookies). Snippet from the Cloudflare dashboard; the token is public.
 CF_BEACON = '''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6bc8cdb4bda94f87891571186d7daf40"}'></script><!-- End Cloudflare Web Analytics -->'''
@@ -117,7 +104,7 @@ def page(fname, title, desc, body, active, lang="en"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=20">
+<link rel="stylesheet" href="{P}assets/site.css?v=21">
 <title>{title}</title>
 </head>
 <body>
@@ -134,7 +121,7 @@ def page(fname, title, desc, body, active, lang="en"):
 {RISK_HI if hi else RISK}
 {foot}
 <script src="{P}assets/site.js?v=21"></script>
-{TAWK}
+<script src="{P}assets/chat.js?v=1"></script>
 {CF_BEACON}
 </body>
 </html>

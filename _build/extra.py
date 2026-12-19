@@ -9,7 +9,7 @@ RECAP_CSS = """<style>
 .rc-idx .card{padding:18px}.rc-idx small{display:block;color:var(--muted);font-weight:700;font-size:12.5px;letter-spacing:.04em}
 .rc-idx b{display:block;font-size:24px;color:var(--navy);margin:4px 0 2px}.up{color:#15803d !important}.dn{color:#b91c1c !important}
 .rc-idx span{font-weight:800;font-size:14.5px}
-.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .rc-tbl{width:100%;border-collapse:collapse;font-size:14.5px}.rc-tbl td{padding:9px 6px;border-top:1px solid var(--line)}.rc-tbl tr:first-child td{border-top:0}
 .rc-tbl td:nth-child(2),.rc-tbl td:nth-child(3){text-align:right;white-space:nowrap}.rc-tbl small{display:block;color:var(--muted);font-size:12px}
 .rc-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}.rc-h h3{margin:0;font-size:17px;color:var(--navy)}
@@ -18,7 +18,7 @@ RECAP_CSS = """<style>
 .rc-note{color:var(--muted);font-size:13.5px}
 .rc-pcr{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rc-pcr div{background:var(--soft);border-radius:12px;padding:12px}
 .rc-pcr small{color:var(--muted);font-weight:700;font-size:12px;display:block}.rc-pcr b{font-size:20px;color:var(--navy)}
-@media (max-width:860px){.rc-idx{grid-template-columns:1fr 1fr}.rc-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.rc-idx{grid-template-columns:1fr 1fr}.rc-grid{grid-template-columns:minmax(0,1fr)}}
 </style>"""
 
 def recap_body(hi):
