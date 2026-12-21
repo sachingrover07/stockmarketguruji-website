@@ -52,6 +52,7 @@ RISK = '''<section style="padding-top:20px;padding-bottom:64px"><div class="wrap
 # Live chat (Tawk.to) is loaded by assets/chat.js
 
 # Visitor counts: Cloudflare Web Analytics (no cookies). Snippet from the Cloudflare dashboard; the token is public.
+ADSENSE = '''<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5138073262557902" crossorigin="anonymous"></script>'''
 CF_BEACON = '''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6bc8cdb4bda94f87891571186d7daf40"}'></script><!-- End Cloudflare Web Analytics -->'''
 
 FOOT_EN = f'''<footer>
@@ -106,6 +107,7 @@ def page(fname, title, desc, body, active, lang="en"):
 {hreflang}<link rel="icon" href="{ICO}">
 <link rel="stylesheet" href="{P}assets/site.css?v=21">
 <title>{title}</title>
+{ADSENSE}
 </head>
 <body>
 
