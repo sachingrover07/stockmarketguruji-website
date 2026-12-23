@@ -13,14 +13,17 @@
   window.SMG = { on: !!GID, done: () => !!(get() || {}).done };
   if (!GID) return;
 
-  async function call(path, body = {}) {
+  async function call(path, body = {}, opt = {}) {
     let out;
-    try { const r = await fetch(API + "/acc/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: (get() || {}).token, ...body }) }); out = await r.json(); }
+    try { const r = await fetch(API + "/acc/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: (get() || {}).token, ...body }), ...opt }); out = await r.json(); }
     catch { return { ok: false, error: "net" }; }
     if (out.error === "session") { put(null); if (box) draw(null); }
     if (out.ok && out.user) put({ token: out.token || get().token, name: out.user.name, done: out.user.done, prem: out.user.premium?.on ? out.user.premium.exp : "", at: Date.now() });
     return out;
   }
+  // For the paper trading page: who is logged in, and the member's saved practice (get, put, off)
+  SMG.uid = () => { const a = get(); return a && a.done && a.token ? a.token.split(".")[0] : ""; };
+  SMG.paper = (what, body, opt) => call("paper/" + what, body, opt);
   const say = e => ({
     net: T("No connection. Please check your internet and try again.", "कनेक्शन नहीं है। इंटरनेट देखकर फिर कोशिश करें।"),
     slow: T("Too many tries. Please wait a while and try again.", "बहुत बार कोशिश हुई। थोड़ी देर बाद फिर करें।"),
@@ -120,7 +123,7 @@
       <div class="card"><h2>${T("My details", "मेरी जानकारी")}</h2>${row(T("Name", "नाम"), h(u.name))}${row(T("Email", "ईमेल"), h(u.email))}${row("WhatsApp", h(u.phone))}${row(T("Lessons on WhatsApp", "WhatsApp पर सीखने की चीज़ें"), u.wa ? T("Yes", "हाँ") : T("No", "नहीं"))}
       <button class="aclk" type="button" data-a="edit">${T("Edit my details", "मेरी जानकारी बदलें")}</button><button class="aclk" type="button" data-a="logout">${T("Log out", "लॉग आउट")}</button><button class="aclk r" type="button" data-a="del">${T("Delete my account", "मेरा अकाउंट डिलीट करें")}</button></div></div>`;
   }
-  const delCard = u => `<div class="card" style="max-width:520px"><h2>${T("Delete your account?", "अकाउंट डिलीट करें?")}</h2><p>${T("Your name, email, number and login are removed from our server. This cannot be undone.", "आपका नाम, ईमेल, नंबर और लॉगिन हमारे सर्वर से हट जाएगा। यह वापस नहीं हो सकता।")}${u.premium?.on ? " <b>" + T("Your Premium also ends, without a refund.", "आपका Premium भी बिना रिफंड के खत्म हो जाएगा।") + "</b>" : ""} ${T("Trades saved on your own device are not touched.", "आपके डिवाइस पर सेव ट्रेड वैसे ही रहेंगे।")}</p><div class="acb"><button class="btn ghost" type="button" data-a="home">${T("Keep my account", "रहने दें")}</button><button class="btn acdel" type="button" data-a="delyes">${T("Yes, delete it", "हाँ, डिलीट करें")}</button></div><p class="cf-status bad" id="acErr" role="status"></p></div>`;
+  const delCard = u => `<div class="card" style="max-width:520px"><h2>${T("Delete your account?", "अकाउंट डिलीट करें?")}</h2><p>${T("Your name, email, number, login and saved paper trading are removed from our server. This cannot be undone.", "आपका नाम, ईमेल, नंबर, लॉगिन और सेव की हुई पेपर ट्रेडिंग हमारे सर्वर से हट जाएगी। यह वापस नहीं हो सकता।")}${u.premium?.on ? " <b>" + T("Your Premium also ends, without a refund.", "आपका Premium भी बिना रिफंड के खत्म हो जाएगा।") + "</b>" : ""} ${T("Trades saved on your own device are not touched.", "आपके डिवाइस पर सेव ट्रेड वैसे ही रहेंगे।")}</p><div class="acb"><button class="btn ghost" type="button" data-a="home">${T("Keep my account", "रहने दें")}</button><button class="btn acdel" type="button" data-a="delyes">${T("Yes, delete it", "हाँ, डिलीट करें")}</button></div><p class="cf-status bad" id="acErr" role="status"></p></div>`;
   function draw(u) {
     U = u; clearTimeout(timer);
     if (!u) { box.innerHTML = `<div class="card" style="max-width:420px"><h2>${T("Log in or sign up", "लॉगिन या साइन अप")}</h2><p>${T("One button for both. New here? Your account is made the first time.", "दोनों के लिए एक ही बटन। नए हैं? पहली बार में अकाउंट बन जाएगा।")}</p>${signIn()}</div>`; gButton($(".gb", box), $(".cf-status", box), go); return; }

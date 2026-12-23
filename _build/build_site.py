@@ -122,7 +122,7 @@ def page(fname, title, desc, body, active, lang="en", private=False):
 {RISK_HI if hi else RISK}
 {foot}
 <script src="{P}assets/site.js?v=22"></script>
-<script src="{P}assets/account.js?v=2"></script>
+<script src="{P}assets/account.js?v=3"></script>
 {CHAT}{CF_BEACON}
 </body>
 </html>
@@ -669,7 +669,7 @@ home = f'''
     <div class="faq">
       <details><summary>Do you provide stock tips or trading calls?</summary><p>No. Our courses, lessons and tools are for education only. We do not recommend buying or selling any security.</p></details>
       <details><summary>I am a complete beginner. Is this for me?</summary><p>Yes. Start with the free lessons and tools, then move to a course when you are ready.</p></details>
-      <details><summary>Are the tools really free?</summary><p>Yes. There is no fee, and the calculators and screener need no sign-up. Paper trading is free too, but asks for your name and WhatsApp number once. What you enter in the tools is saved only on your own device.</p></details>
+      <details><summary>Are the tools really free?</summary><p>Yes. There is no fee, and the calculators and screener need no sign-up. Paper trading is free too, but asks for your name and WhatsApp number once. What you enter in the tools is saved only on your own device. If you log in, you can also choose to save your paper trading in your account.</p></details>
       <details><summary>When will the courses launch?</summary><p>Options Trading Foundations opens first. The date is not fixed yet. Join the free waitlist on the courses page and we will tell you the date and the final price before enrollment opens.</p></details>
       <details><summary>What language are the lessons in?</summary><p>Simple Hindi with English trading terms. We also share learning content in Punjabi.</p></details>
       <details><summary>Can I get a refund?</summary><p>Trading Journal Premium (₹49 by UPI) is non-refundable. For courses, once they open, refunds are possible within 7 days under the conditions in our <a href="policies.html#refund" style="color:var(--blue)">Refund Policy</a>.</p></details>

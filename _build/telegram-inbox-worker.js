@@ -5,12 +5,14 @@
 //   Secret  BOT_TOKEN  token of the "SMG Inbox" bot from @BotFather (never put it in the website)
 //   Secret  CHAT_ID    your own Telegram user ID (from @userinfobot)
 //   Binding CODES      a KV namespace (Storage & databases → KV), bound with the name CODES (also holds the accounts)
+//   Binding DB         a D1 database (Storage & databases → D1), bound with the name DB: members' paper trading. Without it, that part is simply off.
 //   Text    GOOGLE_CLIENT_ID   the public Client ID from Google (…apps.googleusercontent.com). The Client Secret is never needed.
 //
 // What it does:
 //   POST /         contact and access-request forms → message to your Telegram
 //   POST /check    the journal app checks an access code (one code = one phone)
 //   POST /acc/…    website accounts: login, me, profile, pay, link, access, unlink, logout, delete
+//   POST /acc/paper/…  a member's paper trading: get, put, off
 //   POST /tg       Telegram sends your bot commands and button taps here
 //   GET  /setup    connects the bot to this Worker (open it once after every update of this file)
 
@@ -34,6 +36,7 @@ const cors = origin => ({
   "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Max-Age": "7200",
   "Vary": "Origin",
 });
 const reply = (origin, status, body) =>
@@ -252,6 +255,36 @@ async function addMonthsTo(env, sub, months, payId) {
 }
 const whoText = u => `${esc(u.name)}\n${esc(u.email)}${u.phone ? `\n${esc(u.phone)} · https://wa.me/${u.phone.replace(/\D/g, "")}` : ""}`;
 
+// ---------- a member's paper trading (D1) ----------
+// One row for each member. rev goes up with every save, and a save must name the rev it started from,
+// so two devices can never overwrite each other without the member being asked.
+const PAPER_MAX = 150000, PAPER_SAVES_PER_HOUR = 120;
+const PAPER_TABLE = "CREATE TABLE IF NOT EXISTS paper (sub TEXT PRIMARY KEY, rev INTEGER NOT NULL, data TEXT NOT NULL, at TEXT NOT NULL) WITHOUT ROWID";
+async function paper(env, ok, no, sub, what, d) {
+  if (!env.DB) return no("off");
+  const q = (sql, ...v) => env.DB.prepare(sql).bind(sub, ...v), row = () => q("SELECT rev, data, at FROM paper WHERE sub = ?1").first();
+  if (what === "get") {
+    const r = await row();
+    return ok(!r ? { rev: 0 } : r.rev === d.rev ? { rev: r.rev, at: r.at } : r);
+  }
+  if (what === "off") { await q("DELETE FROM paper WHERE sub = ?1").run(); return ok({}); }
+  if (what === "put") {
+    const base = d.base, data = d.data;
+    if (!Number.isInteger(base) || base < 0 || typeof data !== "string") return no("invalid", 400);
+    if (data.length > PAPER_MAX) return no("big", 413);
+    let o; try { o = JSON.parse(data); } catch { o = null; }
+    if (!o || ![1e5, 5e5, 1e6].includes(o.cap) || !o.pos || typeof o.pos !== "object" || !Array.isArray(o.ord) || !Array.isArray(o.his) || !Number.isFinite(o.cash)) return no("invalid", 400);
+    if (limited("paper", sub, PAPER_SAVES_PER_HOUR)) return no("slow", 429);
+    const at = new Date().toISOString();
+    const w = base === 0 ? await q("INSERT INTO paper (sub, rev, data, at) VALUES (?1, 1, ?2, ?3) ON CONFLICT (sub) DO NOTHING RETURNING rev", data, at).first()
+      : await q("UPDATE paper SET rev = rev + 1, data = ?2, at = ?3 WHERE sub = ?1 AND rev = ?4 RETURNING rev", data, at, base).first();
+    if (w) return ok({ rev: w.rev, at });
+    const r = await row();
+    return r ? no("newer", 200, r) : no("gone"); // gone: saving was switched off on another device
+  }
+  return no("path", 404);
+}
+
 async function account(env, origin, ip, path, d) {
   const ok = o => reply(origin, 200, { ok: true, ...o }), no = (error, status = 200, o = {}) => reply(origin, status, { ok: false, error, ...o });
   if (!env.CODES || !env.GOOGLE_CLIENT_ID) return no("setup", 500);
@@ -269,6 +302,7 @@ async function account(env, origin, ip, path, d) {
 
   const s = await session(env, d.token);
   if (!s) return no("session", 401);
+  if (path.startsWith("/acc/paper/")) return paper(env, ok, no, s.sub, path.slice(11), d);
   const sub = s.sub, u = await kget(env, "u:" + sub);
   if (!u) return no("session", 401);
   if (path === "/acc/me") return ok({ user: await view(env, sub, u) });
@@ -352,6 +386,7 @@ async function account(env, origin, ip, path, d) {
     let cursor; const del = ["u:" + sub, "e:" + u.email, "p:" + sub, "v:" + sub, "q:" + sub];
     do { const l = await env.CODES.list({ prefix: `s:${sub}:`, cursor }); del.push(...l.keys.map(k => k.name)); cursor = l.list_complete ? null : l.cursor; } while (cursor);
     await Promise.all(del.map(k => env.CODES.delete(k)));
+    if (env.DB) await env.DB.prepare("DELETE FROM paper WHERE sub = ?1").bind(sub).run().catch(() => {});
     await send(env, `🗑 A member deleted their account: ${esc(u.email)}\nPlease delete their chat and number too, and do not message them.`);
     return ok({});
   }
@@ -426,6 +461,7 @@ export default {
 
     // Connect the bot to this Worker. Safe to open more than once.
     if (path === "/setup" && request.method === "GET") {
+      if (env.DB) await env.DB.prepare(PAPER_TABLE).run();
       const res = await (await tg(env, "setWebhook", { url: url.origin + "/tg", secret_token: hookSecret, allowed_updates: ["message", "callback_query"], drop_pending_updates: true })).json();
       await tg(env, "setMyCommands", { commands: [
         { command: "users", description: "Members" },

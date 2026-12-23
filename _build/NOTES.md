@@ -134,3 +134,9 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 ## Top menu
 - Tabs and their lists live in `_build/menu.py` (English and Hindi together). The lists open on mouse over, or with the arrow button on phones. SIP is inside Trading Tools; Community, About and Contact are inside More.
 - Members with active Premium: `premium()` in `assets/account.js` sends every link to `journal.html` straight to the journal app and hides the payment part of that page. When Premium ends, the plans come back.
+
+## Paper trading saved in the account
+- Only for logged-in members who press "Save in my account" on the paper trading page (asked once; the link in the footer changes it). "Stop and delete the copy" deletes the server's row. The Privacy Policy says this: keep both in step.
+- Server: D1 database bound to the Worker as `DB`, one row for each member (table `paper`, made by opening `/setup`). Routes `/acc/paper/get, put, off`. A save names the version (`rev`) it started from; if another device saved in between, the answer is `newer` with that copy. Without the `DB` binding, or with an older Worker, the page hides this part.
+- Page: `cm` and the functions after it in `_build/paper_trading.html`. Saves at most every 45 seconds and only when trades, orders or the day changed, and when the page is left. If two devices went on separately, the member chooses; nothing is replaced silently.
+- Free plan limits (checked 23 Dec 2026): 100,000 Worker requests and 100,000 D1 rows written a day, shared with login and the forms.
