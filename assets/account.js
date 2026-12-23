@@ -70,7 +70,7 @@
   // ---------- header button and login box ----------
   const P = HI && !/\/hi\//.test(location.pathname) ? "hi/" : "", accountUrl = P + "account.html";
   // Members with Premium go straight to the journal, not to the page that sells it
-  const JOURNAL = "https://journal.stockmarketguruji.co.in/#add";
+  const JHOME = (LOCAL && ls("smg_journal")) || "https://journal.stockmarketguruji.co.in", JOURNAL = JHOME + "/#add";
   function premium() {
     const a = get(), day = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10), on = !!(a && a.prem && a.prem >= day);
     document.documentElement.classList.toggle("prem", on);
@@ -95,7 +95,22 @@
   }
   // The account button opens a small list, like the tabs of the top menu: on mouse over, tap or keyboard
   const show = (m, on) => { m.classList.toggle("op", on); $(".inb.me", m)?.setAttribute("aria-expanded", on); if (on && $("#links")?.classList.contains("open")) $("#menuBtn").click(); };
-  async function logout() { await call("logout"); window.google?.accounts?.id?.disableAutoSelect(); put(null); if (box) draw(null); }
+  async function logout() { await Promise.all([call("logout"), journalOut()]); window.google?.accounts?.id?.disableAutoSelect(); put(null); if (box) draw(null); }
+  // The journal app keeps its own login on its own address: its small page logout.html ends it in this browser. Trades and access codes stay.
+  function journalOut() {
+    return new Promise(done => {
+      const f = document.createElement("iframe"), end = () => { clearTimeout(t); removeEventListener("message", got); f.remove(); done(); };
+      const got = e => { if (e.origin !== JHOME || e.source !== f.contentWindow) return; if (e.data === "smg-ready") f.contentWindow.postMessage("smg-logout", JHOME); if (e.data === "smg-out") end(); };
+      const t = setTimeout(end, 5000); addEventListener("message", got);
+      f.hidden = true; f.title = "Log out"; f.src = JHOME + "/logout.html"; document.body.append(f);
+    });
+  }
+  // Links into the journal ask for the login first. The journal itself checks Premium.
+  document.addEventListener("click", e => {
+    const a = e.target.closest?.("a[href]");
+    if (!a || a.dataset.code || get() || !/^https:\/\/journal\.stockmarketguruji\.co\.in\/#(add|list|stats)$/.test(a.href)) return;
+    e.preventDefault(); if (box) return box.scrollIntoView({ behavior: "smooth", block: "center" }); openLogin(JHOME + "/" + a.hash);
+  });
   function listen(m) {
     let t; const mouse = e => e.pointerType === "mouse" && matchMedia("(min-width:1181px)").matches;
     m.addEventListener("click", e => {
@@ -110,11 +125,11 @@
   }
   const legal = () => `<p class="acn">${T('Login is needed only for paper trading and Premium. Google gives us only your name and email, never your password. <a href="policies.html#privacy">Privacy Policy</a>', 'लॉगिन सिर्फ़ पेपर ट्रेडिंग और Premium के लिए ज़रूरी है। Google से हमें सिर्फ़ आपका नाम और ईमेल मिलता है, पासवर्ड कभी नहीं। <a href="policies.html#privacy">प्राइवेसी पॉलिसी</a>')}</p>`;
   const signIn = () => `<div class="gb"></div><p class="cf-status bad" role="status"></p>${legal()}`;
-  function openLogin() {
+  function openLogin(journal) {
     let d = $("#smgDlg");
     if (!d) { d = document.createElement("dialog"); d.id = "smgDlg"; d.className = "acd"; document.body.append(d); d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-x]")) d.close(); }); }
-    d.innerHTML = `<button class="acx" data-x type="button" aria-label="${T("Close", "बंद करें")}">×</button><h2>${T("Log in or sign up", "लॉगिन या साइन अप")}</h2><p>${T("One button for both. New here? Your account is made the first time.", "दोनों के लिए एक ही बटन। नए हैं? पहली बार में अकाउंट बन जाएगा।")}</p>${signIn()}`;
-    d.showModal(); gButton($(".gb", d), $(".cf-status", d), u => { d.close(); if (!u.done) location.href = accountUrl; });
+    d.innerHTML = `<button class="acx" data-x type="button" aria-label="${T("Close", "बंद करें")}">×</button><h2>${T("Log in or sign up", "लॉगिन या साइन अप")}</h2><p>${T("One button for both. New here? Your account is made the first time.", "दोनों के लिए एक ही बटन। नए हैं? पहली बार में अकाउंट बन जाएगा।")}</p>${signIn()}${journal ? `<p class="acn"><a href="${journal}" data-code="1">${T("I use an access code, not an account", "मेरे पास अकाउंट नहीं, access code है")}</a></p>` : ""}`;
+    d.showModal(); gButton($(".gb", d), $(".cf-status", d), u => { d.close(); if (!u.done || journal && !u.premium?.on) location.href = accountUrl; else if (journal) location.href = journal; });
   }
 
   // ---------- account page ----------
