@@ -784,7 +784,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
           <li>{TICK}<span>Reports: net P&amp;L, win rate, profit factor, average R and an equity curve</span></li>
           <li>{TICK}<span>Monthly P&amp;L calendar, and P&amp;L by setup and by mindset</span></li>
           <li>{TICK}<span>Works offline and installs like an app</span></li>
-          <li>{TICK}<span>Log in with Google and see the same trades on your phone and your computer</span></li>
+          <li>{TICK}<span>Your trades are saved in your own account, linked to your Google email. Log in with the same email on your phone or computer and they open there</span></li>
           <li>{TICK}<span>Optional PIN lock, so nobody else can open your journal</span></li>
           <li>{TICK}<span>Backup to a CSV file any time</span></li>
         </ul>
@@ -802,7 +802,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
 <section class="soft" id="your-data">
   <div class="wrap">
     <div class="sh"><div class="kicker">Your data</div><h2>Your trades, on all your devices</h2>
-      <p>Log in with Google and your trades are saved in your account, so the same journal opens on your phone and your computer. You can turn this off at any time and keep them on one device only.</p></div>
+      <p>Your trades are saved in your own account, linked to your Google email. Log in with the same email on your phone or computer (up to 2 devices) and the same journal opens there. No other member's login can open it. You can turn this off at any time and keep them on one device only.</p></div>
     <div class="grid3">
       <div class="card"><div class="ico">🔒</div><h3>Private</h3><p>We keep your trades only so that they open on your devices. We do not sell or share them, and we do not go through them unless you ask us for help.</p></div>
       <div class="card"><div class="ico g">📶</div><h3>Works offline</h3><p>Add and check trades without internet, even in a weak network.</p></div>
