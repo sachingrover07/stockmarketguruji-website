@@ -1,0 +1,49 @@
+# Refreshes the paper trading data (paper-trading.html) every weekday evening.
+# Prices are always at least 30 days old. The data lives on its own branch "paper-data" as a single
+# commit (replaced each time), so the main branch and the website history stay small.
+name: Paper trading data
+
+on:
+  schedule:
+    - cron: "15 15 * * 1-5"   # 8:45 pm IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the current data
+        run: |
+          mkdir -p out
+          if git ls-remote --exit-code origin paper-data >/dev/null 2>&1; then
+            git fetch --depth=1 origin paper-data
+            git show origin/paper-data:raw.json.gz > out/raw.json.gz
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build stocks.json and fo.json
+        run: python _build/paper_data.py out
+
+      - name: Publish to the paper-data branch
+        run: |
+          cd out
+          git init -q -b paper-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          echo "Past prices (at least 30 days old) for the paper trading page. This branch is replaced each time." > README.md
+          git add raw.json.gz stocks.json fo.json README.md
+          git commit -q -m "Paper trading data $(date -u +%F)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" paper-data

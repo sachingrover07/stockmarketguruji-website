@@ -99,3 +99,12 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - GitHub Action `trading-journal/.github/workflows/screener-data.yml` runs weekdays 7:15 pm and 10 pm IST (and by hand), keeps ~260 days in `hist.json.gz` and publishes `screener.json` on the branch `screener-data` (one commit, force-replaced each run).
 - App reads https://raw.githubusercontent.com/sachingrover07/trading-journal/screener-data/screener.json
 - Shown as "end of day, not live, education only". Keep it free; NSE data is not for resale.
+
+## Paper trading terminal (`paper-trading.html`, `hi/paper-trading.html`)
+- Full-screen page without the site menu. Edit `_build/paper_trading.html` (page and code) and `_build/paper.py` (titles, Hindi text), then run `build_site.py`. If an English text changes, change it in `PAPER_HI` too; the build stops if one no longer matches.
+- Virtual money only (₹1, 5 or 10 lakh). NIFTY 50 shares, and NIFTY / BANKNIFTY / FINNIFTY / MIDCPNIFTY option buying and selling. No futures yet. Trades are kept in the visitor's browser (localStorage `smg_paper`).
+- **SEBI rule: education may only use prices at least 30 days old.** `LAG = 31` in `_build/paper_data.py` enforces it. Do not lower it, and never add entry fees or real prizes.
+- Data: `_build/paper_data.py` reads NSE's daily files. The Action `.github/workflows/paper-data.yml` runs it on weekdays at 8:45 pm IST and replaces the branch `paper-data` (`raw.json.gz`, `stocks.json`, `fo.json`). The page reads that branch.
+- Margin is our own estimate (13% of index value less the out-of-the-money gap, at least 9%), not exchange SPAN. Option charges use the rates in `brokerage.html`; when those change, change `fee()` too.
+- The share list is fixed at the first run. To refresh it after a NIFTY 50 change, delete `names` from `raw.json.gz` and rebuild from the start.
+- Local test: `python _build/paper_data.py paper-data`, then serve the website folder; on localhost the page reads `/paper-data/`.

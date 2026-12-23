@@ -123,6 +123,7 @@ home_hi = _home_style + f'''
   <div class="wrap">
     <div class="sh"><div class="kicker">लोकप्रिय ट्रेडिंग टूल्स</div><h2>हर ट्रेड लेने से पहले उसका प्लान बनाएँ</h2><p>फ्री कैलकुलेटर, स्टॉक स्क्रीनर और एनालिसिस टूल्स, बिना साइन-अप। साथ में एक Premium जर्नल।</p></div>
     <div class="grid3">
+      {card_hi("grow","g","पेपर ट्रेडिंग टर्मिनल","NSE के पुराने भाव पर वर्चुअल पैसे से शेयर और ऑप्शन की प्रैक्टिस करें: चार्ट, option chain, stop loss, target और margin।","paper-trading.html","प्रैक्टिस शुरू करें",'<span class="badge">फ्री · नया</span>')}
       {card_hi("journal","g","ट्रेडिंग जर्नल","हर ट्रेड लिखें और देखें अपना P&amp;L, win rate, equity curve और वो गलतियाँ जो सबसे महँगी पड़ीं।","journal.html","प्लान देखें",'<span class="badge prem">PREMIUM · ₹49/महीना</span>')}
       {card_hi("target","","Position Size कैलकुलेटर","अपनी पूँजी और stop loss डालें और सही quantity जानें, ताकि एक ट्रेड में तय से ज़्यादा रिस्क न हो।",J+"#pos","कैलकुलेटर खोलें",'<span class="badge">फ्री</span>')}
       {card_hi("scale","a","Risk : Reward और Option P&amp;L","ट्रेड लेने से पहले ही देखें कि target और stop पर कितना मिल सकता है या जा सकता है।",J+"#rr","कैलकुलेटर खोलें",'<span class="badge">फ्री</span>')}
@@ -223,6 +224,10 @@ def tool_hi(icon, cls, name, desc, link, steps, chip='<span class="chip free">�
 tools_hi = phead("ट्रेडिंग टूल्स सेंटर", "हर ट्रेड प्लान करने के लिए फ्री टूल्स", "कैलकुलेटर, फ्री स्टॉक स्क्रीनर, pivot points, Fibonacci, expected move और ATR stop loss। फ़ोन पर चलते हैं, कोई साइन-अप नहीं।", "ट्रेडिंग टूल्स", hi=True) + f'''
 <section>
   <div class="wrap">
+    <div class="tgroup"><h2>प्रैक्टिस</h2><p>असली पैसा गँवाए बिना गलतियों से सीखें।</p>
+      <div class="grid3">
+        {tool_hi("grow","g","पेपर ट्रेडिंग टर्मिनल","NIFTY 50 शेयर और इंडेक्स ऑप्शन की प्रैक्टिस वर्चुअल पैसे से। मार्केट NSE के पुराने भाव (कम से कम 30 दिन पुराने) पर दिन-ब-दिन चलता है।","paper-trading.html",["शेयर चुनें, या option chain के लिए F&amp;O खोलें।","मात्रा डालें, stop loss और target लगाएँ और ऑर्डर दें।","अगला दिन या चलाएँ दबाएँ और अपना P&amp;L देखें।"])}
+      </div></div>
     <div class="tgroup"><h2>कैलकुलेटर</h2><p>ट्रेड में घुसने से पहले अपना रिस्क जानें।</p>
       <div class="grid3">
         {tool_hi("target","","Position Size कैलकुलेटर","सही quantity जानें, ताकि एक ट्रेड में कभी तय से ज़्यादा रिस्क न हो।",J+"#pos",["अपनी पूँजी और कितने % रिस्क लेना है, डालें (जैसे 1%)।","Entry price और stop loss डालें।","इंडेक्स चुनें (NIFTY, BANKNIFTY, SENSEX...), lot size अपने आप भर जाएगा। स्टॉक के लिए Stock / other चुनें। टूल quantity, lots और stop लगने पर नुकसान दिखाएगा।"])}

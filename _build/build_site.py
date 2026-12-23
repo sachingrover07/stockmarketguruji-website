@@ -33,12 +33,12 @@ I = {
  "rupee": '<svg class="i" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg>',
 }
 NAV = [("index.html", "Home"), ("courses.html", "Courses"), ("sip.html", "SIP Calculator"), ("tools.html", "Trading Tools"),
-       ("journal.html", "Trading Journal"), ("learn.html", "Free Learning"),
+       ("paper-trading.html", "Paper Trading"), ("journal.html", "Trading Journal"), ("learn.html", "Free Learning"),
        ("community.html", "Community"), ("index.html#about", "About"), ("contact.html", "Contact")]
 # Pages that also exist in Hindi under /hi/. The EN | हिंदी button switches between the two.
 HI_PAGES = {"index.html", "tools.html", "holidays.html", "brokerage.html", "courses.html", "sip.html", "journal.html",
-            "learn.html", "community.html", "contact.html", "game.html", "policies.html"}
-NAV_HI = {"Home": "होम", "Courses": "कोर्स", "SIP Calculator": "SIP कैलकुलेटर", "Trading Tools": "ट्रेडिंग टूल्स", "Trading Journal": "ट्रेडिंग जर्नल",
+            "learn.html", "community.html", "contact.html", "game.html", "policies.html", "paper-trading.html"}
+NAV_HI = {"Home": "होम", "Courses": "कोर्स", "SIP Calculator": "SIP कैलकुलेटर", "Trading Tools": "ट्रेडिंग टूल्स", "Paper Trading": "पेपर ट्रेडिंग", "Trading Journal": "ट्रेडिंग जर्नल",
           "Free Learning": "फ्री लर्निंग", "Community": "कम्युनिटी", "About": "हमारे बारे में", "Contact": "संपर्क"}
 def hil(h):
     """A link written for an English page, as seen from a page in /hi/."""
@@ -59,7 +59,7 @@ FOOT_EN = f'''<footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html" aria-label="Stock Market Guru Ji home">{MARK}</a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
-      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="glossary.html">Glossary A–Z</a><a href="market-recap.html">Daily market recap</a><a href="community.html">Community</a></div>
+      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="paper-trading.html">Paper trading</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="glossary.html">Glossary A–Z</a><a href="market-recap.html">Daily market recap</a><a href="community.html">Community</a></div>
       <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
       <div><h4>Connect</h4><a href="contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
@@ -70,7 +70,7 @@ FOOT_HI = f'''<footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="./" aria-label="Stock Market Guru Ji home">{MARK}</a>सीखें · ट्रेड करें · आगे बढ़ें<br>बेहतर कल के लिए शेयर मार्केट की शिक्षा।</div>
-      <div><h4>सीखें</h4><a href="courses.html">कोर्स</a><a href="sip.html">SIP कैलकुलेटर</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="journal.html">ट्रेडिंग जर्नल</a><a href="game.html">बबल गेम</a><a href="learn.html">फ्री लर्निंग</a><a href="glossary.html">शब्दकोश A–Z</a><a href="market-recap.html">डेली मार्केट रिकैप</a><a href="community.html">कम्युनिटी</a></div>
+      <div><h4>सीखें</h4><a href="courses.html">कोर्स</a><a href="sip.html">SIP कैलकुलेटर</a><a href="paper-trading.html">पेपर ट्रेडिंग</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="journal.html">ट्रेडिंग जर्नल</a><a href="game.html">बबल गेम</a><a href="learn.html">फ्री लर्निंग</a><a href="glossary.html">शब्दकोश A–Z</a><a href="market-recap.html">डेली मार्केट रिकैप</a><a href="community.html">कम्युनिटी</a></div>
       <div><h4>कानूनी</h4><a href="policies.html#terms">उपयोग की शर्तें</a><a href="policies.html#privacy">प्राइवेसी पॉलिसी</a><a href="policies.html#refund">रिफंड पॉलिसी</a><a href="policies.html#disclaimer">डिस्क्लेमर</a></div>
       <div><h4>जुड़ें</h4><a href="contact.html">संपर्क करें</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
@@ -105,7 +105,7 @@ def page(fname, title, desc, body, active, lang="en"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=21">
+<link rel="stylesheet" href="{P}assets/site.css?v=22">
 <title>{title}</title>
 {ADSENSE}
 </head>
@@ -593,6 +593,7 @@ home = f'''
   <div class="wrap">
     <div class="sh"><div class="kicker">Popular trading tools</div><h2>Plan every trade before you take it</h2><p>Free calculators, a stock screener and analysis tools with no sign-up, and a Premium journal.</p></div>
     <div class="grid3">
+      {card("grow","g","Paper Trading Terminal","Practise shares and options with virtual money on past NSE prices: charts, option chain, stop loss, target and margin.","paper-trading.html","Start practising",'<span class="badge">FREE · NEW</span>')}
       {card("journal","g","Trading Journal","Log every trade and see your P&amp;L, win rate, equity curve and the mistakes that cost you the most.","journal.html","See plans",'<span class="badge prem">PREMIUM · ₹49/mo</span>')}
       {card("target","","Position Size Calculator","Enter your capital and stop loss to find the right quantity, so no single trade risks more than you planned.",J+"#pos","Open the calculator",'<span class="badge">FREE</span>')}
       {card("scale","a","Risk : Reward &amp; Option P&amp;L","See exactly what you stand to gain or lose at your target and stop before you enter a trade.",J+"#rr","Open the calculator",'<span class="badge">FREE</span>')}
@@ -907,6 +908,10 @@ def tool(icon, cls, name, desc, link, steps, chip='<span class="chip free">Free<
 tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calculators, a free stock screener, pivot points, Fibonacci, expected move and ATR stop loss. They work on your phone, with no sign-up.", "Trading Tools") + f'''
 <section>
   <div class="wrap">
+    <div class="tgroup"><h2>Practice</h2><p>Learn from mistakes without losing real money.</p>
+      <div class="grid3">
+        {tool("grow","g","Paper Trading Terminal","Practise NIFTY 50 shares and index options with virtual money. The market replays day by day on past NSE prices, at least 30 days old.","paper-trading.html",["Pick a share, or open F&amp;O for the option chain.","Enter the quantity, add a stop loss and target, and place the order.","Press Next day or Play and watch your P&amp;L."])}
+      </div></div>
     <div class="tgroup"><h2>Calculators</h2><p>Know your risk before you enter.</p>
       <div class="grid3">
         {tool("target","","Position Size Calculator","Find the right quantity so a single trade never risks more than you planned.",J+"#pos",["Enter your capital and the % you are willing to risk (for example 1%).","Enter your entry price and stop loss.","Choose the index (NIFTY, BANKNIFTY, SENSEX...) and the lot size fills in. For stocks choose Stock / other. The tool shows your quantity, lots and the loss if the stop is hit."])}
@@ -1354,7 +1359,7 @@ page("brokerage.html", "Brokerage Calculator: STT, GST & All Charges (Intraday, 
      "Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.", brokerage_body, "Trading Tools")
 
 # ---------------- HINDI PAGES ----------------
-for _f in ("hi.py", "hi2.py", "extra.py", "iv.py"):
+for _f in ("hi.py", "hi2.py", "extra.py", "iv.py", "paper.py"):
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), encoding="utf-8").read())
 
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------
@@ -1368,6 +1373,7 @@ _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "
           ("hi/courses.html", "0.6", "monthly"), ("hi/sip.html", "0.8", "monthly"), ("hi/journal.html", "0.7", "monthly"), ("hi/learn.html", "0.8", "weekly"),
           ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly"),
           ("market-recap.html", "0.9", "daily"), ("hi/market-recap.html", "0.8", "daily"), ("glossary.html", "0.8", "monthly"), ("hi/glossary.html", "0.8", "monthly"),
+          ("paper-trading.html", "0.9", "weekly"), ("hi/paper-trading.html", "0.9", "weekly"),
           ("iv-calculator.html", "0.8", "monthly"), ("hi/iv-calculator.html", "0.8", "monthly")]
 _urls = "".join(f"  <url><loc>https://stockmarketguruji.co.in/{u}</loc><lastmod>{_today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in _pages)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
