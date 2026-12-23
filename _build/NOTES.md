@@ -105,6 +105,8 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - Virtual money only (₹1, 5 or 10 lakh). NIFTY 50 shares, and NIFTY / BANKNIFTY / FINNIFTY / MIDCPNIFTY option buying and selling. No futures yet. Trades are kept in the visitor's browser (localStorage `smg_paper`).
 - **SEBI rule: education may only use prices at least 30 days old.** `LAG = 31` in `_build/paper_data.py` enforces it. Do not lower it, and never add entry fees or real prizes.
 - Data: `_build/paper_data.py` reads NSE's daily files. The Action `.github/workflows/paper-data.yml` runs it on weekdays at 8:45 pm IST and replaces the branch `paper-data` (`raw.json.gz`, `stocks.json`, `fo.json`). The page reads that branch.
+- The market runs by itself from 9:15 am to 3:30 pm. **The open, high, low and close of each day are NSE's; the movement between them is simulated** (`path()` in the page), because NSE gives no free minute data. Keep that sentence in the footer. Do not add a market depth table: its numbers would be made up.
+- Intraday positions have keys ending in `~I`: 20% margin for shares, short selling allowed, closed at 3:20 pm. Limit orders are valid for the day.
 - Margin is our own estimate (13% of index value less the out-of-the-money gap, at least 9%), not exchange SPAN. Option charges use the rates in `brokerage.html`; when those change, change `fee()` too.
 - The share list is fixed at the first run. To refresh it after a NIFTY 50 change, delete `names` from `raw.json.gz` and rebuild from the start.
 - Local test: `python _build/paper_data.py paper-data`, then serve the website folder; on localhost the page reads `/paper-data/`.
