@@ -84,12 +84,29 @@
     card.innerHTML = !on ? card.was : `<span class="acs ok">${a.prem >= "2090" ? T("Active: lifetime", "चालू: हमेशा के लिए") : T("Active till ", "चालू है, ") + nice(a.prem) + T("", " तक")}</span><h3>${T("You have Premium", "आपके पास Premium है")}</h3><p>${T("Your journal is ready. Log in there once with the same Google account.", "आपका जर्नल तैयार है। वहाँ एक बार इसी Google अकाउंट से लॉगिन करें।")}</p><a class="btn go" href="${JOURNAL}">${T("Open my journal", "मेरा जर्नल खोलें")}</a><p class="member-link"><a href="account.html">${T("Add more months", "और महीने जोड़ें")}</a></p>`;
   }
   function button() {
+    const nav = $("nav .wrap"); if (!nav) return premium();
+    nav.classList.add("hasin"); let m = $("#smgIn"); if (!m) { m = document.createElement("div"); m.id = "smgIn"; m.className = "inw"; nav.insertBefore(m, $("#menuBtn")); listen(m); }
+    const a = get(), li = (href, en, hi) => `<a href="${P + href}">${T(en, hi)}</a>`;
+    const html = !a ? `<a class="inb" href="${accountUrl}" aria-label="${T("Login or sign up", "लॉगिन या साइन अप")}">${T("Login", "लॉगिन")}</a>`
+      : `<button class="inb me" type="button" aria-expanded="false" aria-label="${T("My account: show the list", "मेरा अकाउंट: लिस्ट खोलें")}"><span class="av">${h([...(a.name || "?")][0].toUpperCase())}</span><span class="mt">${T("My account", "मेरा अकाउंट")}</span></button>
+        <div class="inp"><div><b>${h(a.name || T("My account", "मेरा अकाउंट"))}</b>${a.done ? li("account.html", "My account", "मेरा अकाउंट") + li("paper-trading.html", "Paper Trading", "पेपर ट्रेडिंग") + li("journal.html", "Trading Journal", "ट्रेडिंग जर्नल") : li("account.html", "Finish your details", "अपनी जानकारी पूरी करें")}<button type="button" data-out>${T("Log out", "लॉग आउट")}</button></div></div>`;
+    if (m.was !== html) { m.was = html; m.innerHTML = html; show(m, false); }
     premium();
-    const nav = $("nav .wrap"); if (!nav) return;
-    nav.classList.add("hasin"); let b = $("#smgIn"); if (!b) { b = document.createElement("a"); b.id = "smgIn"; b.className = "inb"; nav.insertBefore(b, $("#menuBtn")); b.addEventListener("click", e => { if (!get() && !box) { e.preventDefault(); openLogin(); } }); }
-    const a = get(); b.href = accountUrl; b.classList.toggle("me", !!a);
-    b.innerHTML = a ? `<span class="av">${h([...(a.name || "?")][0].toUpperCase())}</span><span class="mt">${T("My account", "मेरा अकाउंट")}</span>` : T("Login", "लॉगिन");
-    b.setAttribute("aria-label", a ? T("My account", "मेरा अकाउंट") : T("Login or sign up", "लॉगिन या साइन अप"));
+  }
+  // The account button opens a small list, like the tabs of the top menu: on mouse over, tap or keyboard
+  const show = (m, on) => { m.classList.toggle("op", on); $(".inb.me", m)?.setAttribute("aria-expanded", on); if (on && $("#links")?.classList.contains("open")) $("#menuBtn").click(); };
+  async function logout() { await call("logout"); window.google?.accounts?.id?.disableAutoSelect(); put(null); if (box) draw(null); }
+  function listen(m) {
+    let t; const mouse = e => e.pointerType === "mouse" && matchMedia("(min-width:1181px)").matches;
+    m.addEventListener("click", e => {
+      const out = e.target.closest("[data-out]"), b = e.target.closest(".inb");
+      if (out) { out.disabled = true; logout(); } else if (b?.classList.contains("me")) show(m, m.hov || !m.classList.contains("op")); else if (b && !box) { e.preventDefault(); openLogin(); }
+    });
+    m.addEventListener("pointerenter", e => { if (mouse(e)) { clearTimeout(t); m.hov = true; t = setTimeout(() => show(m, true), 60); } });
+    m.addEventListener("pointerleave", e => { if (mouse(e)) { clearTimeout(t); m.hov = false; t = setTimeout(() => { if (!m.hov) show(m, false); }, 180); } });
+    m.addEventListener("focusout", e => { if (e.relatedTarget && !m.contains(e.relatedTarget)) show(m, false); });
+    document.addEventListener("pointerdown", e => { if (!m.contains(e.target)) show(m, false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && m.classList.contains("op")) { if (m.contains(document.activeElement)) $(".inb", m).focus(); show(m, false); } });
   }
   const legal = () => `<p class="acn">${T('Login is needed only for paper trading and Premium. Google gives us only your name and email, never your password. <a href="policies.html#privacy">Privacy Policy</a>', 'लॉगिन सिर्फ़ पेपर ट्रेडिंग और Premium के लिए ज़रूरी है। Google से हमें सिर्फ़ आपका नाम और ईमेल मिलता है, पासवर्ड कभी नहीं। <a href="policies.html#privacy">प्राइवेसी पॉलिसी</a>')}</p>`;
   const signIn = () => `<div class="gb"></div><p class="cf-status bad" role="status"></p>${legal()}`;
@@ -127,9 +144,8 @@
       ${p?.on ? "" : `<details class="acm"><summary>${T("I have an access code", "मेरे पास access code है")}</summary><form class="form" data-f="link"><label>${T("Access code", "Access code")}<input name="code" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="SMG-XXXX-XXXX"></label><button class="btn ghost" type="submit">${T("Add to my account", "मेरे अकाउंट में जोड़ें")}</button><p class="cf-status bad" role="status"></p></form></details>`}
       ${u.devices.length ? `<h3>${T("Journal devices", "जर्नल वाले डिवाइस")} (${u.devices.length} / ${u.max})</h3>${u.devices.map(d => `<div class="acr"><span>${h(d.name)}<br><small>${T("since ", "")}${nice(d.at)}${T("", " से")}</small></span><button class="aclk" type="button" data-a="unlink" data-id="${h(d.id)}">${T("Remove", "हटाएँ")}</button></div>`).join("")}` : ""}<p class="cf-status bad" id="acErr" role="status"></p></div>
       <div class="card"><h2>${T("My details", "मेरी जानकारी")}</h2>${row(T("Name", "नाम"), h(u.name))}${row(T("Email", "ईमेल"), h(u.email))}${row("WhatsApp", h(u.phone))}${row(T("Lessons on WhatsApp", "WhatsApp पर सीखने की चीज़ें"), u.wa ? T("Yes", "हाँ") : T("No", "नहीं"))}
-      <button class="aclk" type="button" data-a="edit">${T("Edit my details", "मेरी जानकारी बदलें")}</button><button class="aclk" type="button" data-a="logout">${T("Log out", "लॉग आउट")}</button><button class="aclk r" type="button" data-a="del">${T("Delete my account", "मेरा अकाउंट डिलीट करें")}</button></div></div>`;
+      <button class="aclk" type="button" data-a="edit">${T("Edit my details", "मेरी जानकारी बदलें")}</button><button class="aclk" type="button" data-a="logout">${T("Log out", "लॉग आउट")}</button><p class="acn">${T('Want your account deleted? Write to us from this email at <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a>.', 'अकाउंट डिलीट करवाना है? इसी ईमेल से हमें <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a> पर लिखें।')}</p></div></div>`;
   }
-  const delCard = u => `<div class="card" style="max-width:520px"><h2>${T("Delete your account?", "अकाउंट डिलीट करें?")}</h2><p>${T("Your name, email, number, login and saved paper trading are removed from our server. This cannot be undone.", "आपका नाम, ईमेल, नंबर, लॉगिन और सेव की हुई पेपर ट्रेडिंग हमारे सर्वर से हट जाएगी। यह वापस नहीं हो सकता।")}${u.premium?.on ? " <b>" + T("Your Premium also ends, without a refund.", "आपका Premium भी बिना रिफंड के खत्म हो जाएगा।") + "</b>" : ""} ${T("Trades saved on your own device are not touched.", "आपके डिवाइस पर सेव ट्रेड वैसे ही रहेंगे।")}</p><div class="acb"><button class="btn ghost" type="button" data-a="home">${T("Keep my account", "रहने दें")}</button><button class="btn acdel" type="button" data-a="delyes">${T("Yes, delete it", "हाँ, डिलीट करें")}</button></div><p class="cf-status bad" id="acErr" role="status"></p></div>`;
   function draw(u) {
     U = u; clearTimeout(timer);
     if (!u) { box.innerHTML = `<div class="card" style="max-width:420px"><h2>${T("Log in or sign up", "लॉगिन या साइन अप")}</h2><p>${T("One button for both. New here? Your account is made the first time.", "दोनों के लिए एक ही बटन। नए हैं? पहली बार में अकाउंट बन जाएगा।")}</p>${signIn()}</div>`; gButton($(".gb", box), $(".cf-status", box), go); return; }
@@ -157,10 +173,8 @@
       const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a, err = t => { const x = $("#acErr"); if (x) x.textContent = t; };
       if (a === "home") draw(U);
       if (a === "edit") box.innerHTML = `<div style="max-width:460px">${profile(U, false)}</div>`;
-      if (a === "del") box.innerHTML = delCard(U);
       if (a === "unlink") { b.disabled = true; const o = await call("unlink", { id: b.dataset.id }); b.disabled = false; o.ok ? draw(o.user) : err(say(o.error)); }
-      if (a === "logout") { await call("logout"); window.google?.accounts?.id?.disableAutoSelect(); put(null); draw(null); }
-      if (a === "delyes") { b.disabled = true; const o = await call("delete", { confirm: "DELETE" }); b.disabled = false; if (o.ok) { put(null); draw(null); } else err(say(o.error)); }
+      if (a === "logout") { b.disabled = true; logout(); }
     });
     if (get()) { box.innerHTML = `<p>${T("Loading your account…", "आपका अकाउंट खुल रहा है…")}</p>`; call("me").then(o => o.ok ? go(o.user) : o.error === "session" || (box.innerHTML = `<p>${say(o.error)}</p>`)); } else draw(null);
     document.addEventListener("visibilitychange", () => { if (!document.hidden && U) refresh(); });

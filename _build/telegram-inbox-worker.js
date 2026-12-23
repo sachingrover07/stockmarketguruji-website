@@ -103,10 +103,12 @@ const HELP =
 /user EMAIL — one member's details
 /premium EMAIL 1 — add 1 month of Premium (or 3, 6, 12, life)
 /stop EMAIL — stop Premium
+/delete EMAIL — delete a member who asked for it by email
 
 <b>Paper trading</b>
 /paper — members who practise, last saved first
 /paper EMAIL — one member's practice trades
+/paper EMAIL OFF — stop saving and delete the copy, if a member asks
 
 <b>Trading Journal codes</b>
 /code 1 — new code for 1 month (use 3, 6, 12 or life)
@@ -125,8 +127,8 @@ async function command(env, text) {
 
   if (cmd === "/start" || cmd === "/help") return HELP;
 
-  if (cmd === "/paper") return paperCommand(env, String(parts[1] || "").toLowerCase());
-  if (["/users", "/user", "/premium", "/stop"].includes(cmd)) return memberCommand(env, cmd, parts);
+  if (cmd === "/paper") return paperCommand(env, String(parts[1] || "").toLowerCase(), parts[2] === "OFF");
+  if (["/users", "/user", "/premium", "/stop", "/delete"].includes(cmd)) return memberCommand(env, cmd, parts);
 
   if (cmd === "/code") {
     const m = parsePlan(parts[1] ?? "1");
@@ -301,7 +303,7 @@ async function paper(env, ok, no, sub, what, d) {
 const inr = n => (n < 0 ? "-₹" : "₹") + Math.abs(Math.round(+n || 0)).toLocaleString("en-IN");
 const when = s => new Date(s).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 const contract = s => { const [b, x] = String(s).split("~"), o = b.split("|"); return esc((o.length === 4 ? `${o[0]} ${nice(o[1])} ${o[2]} ${o[3]}` : b) + (x === "I" ? " (intraday)" : "")).slice(0, 80); };
-async function paperCommand(env, email) {
+async function paperCommand(env, email, off) {
   if (!env.DB) return "⚠️ The DB database is not connected to this Worker yet.";
   if (!email) {
     const { results } = await env.DB.prepare("SELECT sub, at, json_array_length(data, '$.his') AS n, COUNT(*) OVER () AS total FROM paper ORDER BY at DESC LIMIT 25").all();
@@ -312,6 +314,8 @@ async function paperCommand(env, email) {
   }
   const sub = await kget(env, "e:" + email), u = sub && await kget(env, "u:" + sub);
   if (!u) return "No member with this email. Send /users to see all members.";
+  // A member asked by email not to have practice saved: the copy is deleted and saving stays off until they switch it on themselves
+  if (off) { await env.DB.prepare("DELETE FROM paper WHERE sub = ?1").bind(sub).run(); u.po = todayIST(); await saveUser(env, sub, u); return `🚫 Saving practice is off for ${esc(u.name)}, and the saved copy is deleted.`; }
   const row = await env.DB.prepare("SELECT data, at FROM paper WHERE sub = ?1").bind(sub).first();
   if (!row) return `${esc(u.name)} has no saved practice.`;
   if (!u.pn) return `${esc(u.name)} has not yet read the note that our team can see practice trades. It shows on the paper trading page at the next visit.`;
@@ -416,19 +420,17 @@ async function account(env, origin, ip, path, d) {
     const user = await view(env, sub, u); user.devices = v.list.map(x => ({ id: x.id.slice(0, 10), name: x.name, at: x.at }));
     return ok({ user });
   }
-
-  if (path === "/acc/delete") {
-    if (d.confirm !== "DELETE") return no("confirm");
-    const p = await kget(env, "p:" + sub);
-    if (p?.code) { const c = await getCode(env, p.code); if (c?.sub === sub) { delete c.sub; await putCode(env, p.code, c); } }
-    let cursor; const del = ["u:" + sub, "e:" + u.email, "p:" + sub, "v:" + sub, "q:" + sub];
-    do { const l = await env.CODES.list({ prefix: `s:${sub}:`, cursor }); del.push(...l.keys.map(k => k.name)); cursor = l.list_complete ? null : l.cursor; } while (cursor);
-    await Promise.all(del.map(k => env.CODES.delete(k)));
-    if (env.DB) await env.DB.prepare("DELETE FROM paper WHERE sub = ?1").bind(sub).run().catch(() => {});
-    await send(env, `🗑 A member deleted their account: ${esc(u.email)}\nPlease delete their chat and number too, and do not message them.`);
-    return ok({});
-  }
   return no("path", 404);
+}
+// Removes a member and everything kept about them. Members ask for this by email; only the owner can do it, with /delete.
+async function removeMember(env, sub, u) {
+  const p = await kget(env, "p:" + sub);
+  if (p?.code) { const c = await getCode(env, p.code); if (c?.sub === sub) { delete c.sub; await putCode(env, p.code, c); } }
+  // If saved practice cannot be removed, nothing is, and the owner can send the command again
+  if (env.DB) try { await env.DB.prepare("DELETE FROM paper WHERE sub = ?1").bind(sub).run(); } catch (e) { if (!/no such table/i.test(e)) throw e; }
+  let cursor; const del = ["u:" + sub, "e:" + u.email, "p:" + sub, "v:" + sub, "q:" + sub];
+  do { const l = await env.CODES.list({ prefix: `s:${sub}:`, cursor }); del.push(...l.keys.map(k => k.name)); cursor = l.list_complete ? null : l.cursor; } while (cursor);
+  await Promise.all(del.map(k => env.CODES.delete(k)));
 }
 // Taking a device off frees its place, but only a few times a month, so one Premium cannot be passed around.
 async function dropDevice(env, sub, v, match) {
@@ -484,6 +486,12 @@ async function memberCommand(env, cmd, parts) {
     await env.CODES.delete("p:" + sub);
     return `🚫 Premium stopped for ${esc(u.name)}.${p?.code ? ` Their old code ${pretty(p.code)} still works on its own phone; use /off to stop it too.` : ""}`;
   }
+  if (cmd === "/delete") {
+    const p = await kget(env, "p:" + sub);
+    if (parts[2] !== "YES") return `⚠️ Delete this member?\n\n${whoText(u)}\nPremium: ${p ? nice(p.exp) : "none"}\n\nTheir login, details, Premium and saved practice are removed. This cannot be undone. First check that the request came from this same email address.\n\nTo delete, send:\n/delete ${esc(email)} YES`;
+    try { await removeMember(env, sub, u); } catch { return "⚠️ The member could not be deleted completely. Please send the same command again in a minute."; }
+    return `🗑 Deleted: ${esc(email)}\nPlease delete their chat and number too, and do not message them.`;
+  }
   const x = await view(env, sub, u);
   return `${whoText(u)}\nWhatsApp messages: ${u.wa ? "YES" : "NO, do not message"}\nPremium: <b>${x.premium ? nice(x.premium.exp) + (x.premium.on ? "" : " (ended)") : "none"}</b>\nDevices: ${x.devices.length} of ${DEVICES}\nJoined: ${nice(u.made)} · last login ${nice(u.at)}${x.pay ? `\nLast payment: ${esc(x.pay.utr)} (${{ wait: "waiting for you", ok: "done", no: "not found" }[x.pay.st]})` : ""}`;
 }
@@ -506,6 +514,7 @@ export default {
         { command: "user", description: "One member: /user EMAIL" },
         { command: "premium", description: "Give Premium: /premium EMAIL 1" },
         { command: "stop", description: "Stop Premium: /stop EMAIL" },
+        { command: "delete", description: "Delete a member: /delete EMAIL" },
         { command: "code", description: "New code: /code 1 (or 3, 6, 12, life)" },
         { command: "renew", description: "Renew: /renew CODE 1" },
         { command: "off", description: "Switch off: /off CODE" },

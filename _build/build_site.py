@@ -104,7 +104,7 @@ def page(fname, title, desc, body, active, lang="en", private=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=24">
+<link rel="stylesheet" href="{P}assets/site.css?v=25">
 <title>{title}</title>
 {ADS}
 </head>
@@ -122,7 +122,7 @@ def page(fname, title, desc, body, active, lang="en", private=False):
 {RISK_HI if hi else RISK}
 {foot}
 <script src="{P}assets/site.js?v=22"></script>
-<script src="{P}assets/account.js?v=5"></script>
+<script src="{P}assets/account.js?v=6"></script>
 {CHAT}{CF_BEACON}
 </body>
 </html>

@@ -127,7 +127,8 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - `GID` in `assets/account.js` and in the journal app's `index.html` is the public Google Client ID. While it is empty no login shows anywhere. The Client Secret is never needed: never store it or ask for it.
 - Google project: Web client with JavaScript origins for the main site, www and the journal. No redirect URI.
 - The Worker keeps accounts in the same KV (`CODES`) and needs the text variable `GOOGLE_CLIENT_ID`. After pasting a new Worker file, open its `/setup` once, or the Telegram buttons do not work.
-- Payment: member enters UTR on the account page, the owner finds it in the bank, then taps 1/3/6/12 months or "Payment not found" in Telegram. Bot commands: `/users`, `/user EMAIL`, `/premium EMAIL 1`, `/stop EMAIL`.
+- Payment: member enters UTR on the account page, the owner finds it in the bank, then taps 1/3/6/12 months or "Payment not found" in Telegram. Bot commands: `/users`, `/user EMAIL`, `/premium EMAIL 1`, `/stop EMAIL`, `/delete EMAIL`.
+- The account button opens a small list (My account, Paper Trading, Trading Journal, Log out) like the top menu tabs. Members cannot delete their account themselves (owner's decision, 23 Dec 2026): they write to the contact email, as the account page and Privacy Policy say, and the owner uses `/delete EMAIL`. Such requests must be carried out.
 - One account = 2 journal devices, 2 removals in 30 days. Old codes still work and can be added to an account. Journal trades are never uploaded.
 - Local test: on localhost, localStorage `smg_gid` and `smg_api` override the Client ID and server.
 
@@ -136,7 +137,7 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - Members with active Premium: `premium()` in `assets/account.js` sends every link to `journal.html` straight to the journal app and hides the payment part of that page. When Premium ends, the plans come back.
 
 ## Paper trading saved in the account
-- Saving is automatic for logged-in members who were told about it and that our team can see it: new members in the login form (`pn` in the profile), older ones in a small note on the paper trading page (OK sets `pn`; "Do not save" sets `po` and deletes the row on the server). The footer link changes it later. Login form, note and Privacy Policy (EN + HI) must keep saying it.
+- Saving is always on for logged-in members and has no switch or status line on the page (owner's decision, 23 Dec 2026); the footer shows a line only when a save failed. New members are told in the login form (`pn`), older ones in the note `#nb` until they press OK. Someone who refused earlier (`po`) is not saved until they press OK. A member who does not want it writes to us: `/paper EMAIL OFF` deletes the copy. Login form, login box, note and Privacy Policy (EN + HI) must keep saying that practice is saved and our team can see it.
 - The owner reads practice in Telegram: `/paper` (list) and `/paper EMAIL`. Members without `pn` are never shown there. Use it for teaching only, never buy or sell advice.
 - Server: D1 database bound to the Worker as `DB`, one row for each member (table `paper`, made by opening `/setup`). Routes `/acc/paper/get, put, off`. A save names the version (`rev`) it started from; if another device saved in between, the answer is `newer` with that copy. Without the `DB` binding, or with an older Worker, the page hides this part.
 - Page: `cm` and the functions after it in `_build/paper_trading.html`. Saves at most every 45 seconds and only when trades, orders or the day changed, and when the page is left. If two devices went on separately, the member chooses; nothing is replaced silently.
