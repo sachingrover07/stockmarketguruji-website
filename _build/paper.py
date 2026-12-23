@@ -4,6 +4,7 @@
 
 
 PAPER_HI = [
+    ('Have an account? Log in with Google', 'अकाउंट है? Google से लॉगिन करें'),
     ('<h2>Start paper trading<', '<h2>पेपर ट्रेडिंग शुरू करें<'),
     ('It is free, with virtual money. Please tell us who is practising. You fill this in only once on this device.', 'यह फ्री है, वर्चुअल पैसे से। कृपया बताएँ कि प्रैक्टिस कौन कर रहा है। इस डिवाइस पर यह सिर्फ़ एक बार भरना है।'),
     ('<label>Name<', '<label>नाम<'),
@@ -216,10 +217,10 @@ def paper_page(hi):
     if hi:
         html = _sub(html, PAPER_HI)
         title = "Paper Trading हिंदी में: ₹1 लाख वर्चुअल पैसे से शेयर और F&O की फ्री प्रैक्टिस | Stock Market Guru Ji"
-        desc = "फ्री पेपर ट्रेडिंग टर्मिनल: NIFTY 50 शेयर और NIFTY, BANKNIFTY ऑप्शन की प्रैक्टिस वर्चुअल पैसे और NSE के पुराने भाव से। Option chain, stop loss, target, margin। कोई साइन-अप नहीं।"
+        desc = "फ्री पेपर ट्रेडिंग टर्मिनल: NIFTY 50 शेयर और NIFTY, BANKNIFTY ऑप्शन की प्रैक्टिस वर्चुअल पैसे और NSE के पुराने भाव से। Option chain, stop loss, target, margin।"
     else:
         title = "Paper Trading Terminal: Practise Stocks & Options Free with Virtual Money | Stock Market Guru Ji"
-        desc = "Free paper trading terminal: practise NIFTY 50 shares and NIFTY, BANKNIFTY options with virtual money on past NSE prices. Option chain, stop loss, target and margin. No sign-up."
+        desc = "Free paper trading terminal: practise NIFTY 50 shares and NIFTY, BANKNIFTY options with virtual money on past NSE prices. Option chain, stop loss, target and margin."
     canon = site + ("hi/" if hi else "") + name
     e = lambda s: s.replace("&", "&amp;")
     head = f'''<title>{e(title)}</title>
@@ -235,7 +236,7 @@ def paper_page(hi):
 <link rel="alternate" hreflang="hi" href="{site}hi/{name}">
 <link rel="alternate" hreflang="x-default" href="{site}{name}">
 <link rel="icon" href="{ICO}">'''
-    for k, v in {"LANG": "hi" if hi else "en", "HEAD": head, "HOME": "./" if hi else "index.html", "ALT": ("../" if hi else "hi/") + name,
+    for k, v in {"ROOT": "../" if hi else "", "LANG": "hi" if hi else "en", "HEAD": head, "HOME": "./" if hi else "index.html", "ALT": ("../" if hi else "hi/") + name,
                  "ALTLANG": "en" if hi else "hi", "ALTNAME": "EN" if hi else "हिंदी", "BEACON": CF_BEACON}.items():
         assert "{{" + k + "}}" in html, k
         html = html.replace("{{" + k + "}}", v)

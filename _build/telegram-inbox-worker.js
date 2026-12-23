@@ -1,16 +1,18 @@
-// Stock Market Guru Ji: website inbox + Trading Journal access codes.
+// Stock Market Guru Ji: website inbox + Trading Journal access codes + website accounts (Google login).
 // Runs on Cloudflare Workers (free). Paste this whole file into the Worker editor and Deploy.
 //
 // Needs, in the Worker's Settings:
 //   Secret  BOT_TOKEN  token of the "SMG Inbox" bot from @BotFather (never put it in the website)
 //   Secret  CHAT_ID    your own Telegram user ID (from @userinfobot)
-//   Binding CODES      a KV namespace (Storage & databases → KV), bound with the name CODES
+//   Binding CODES      a KV namespace (Storage & databases → KV), bound with the name CODES (also holds the accounts)
+//   Text    GOOGLE_CLIENT_ID   the public Client ID from Google (…apps.googleusercontent.com). The Client Secret is never needed.
 //
 // What it does:
 //   POST /         contact and access-request forms → message to your Telegram
 //   POST /check    the journal app checks an access code (one code = one phone)
-//   POST /tg       Telegram sends your bot commands here (/code, /renew, /off, /reset, /list, /add)
-//   GET  /setup    connects the bot to this Worker (open it once after deploying)
+//   POST /acc/…    website accounts: login, me, profile, pay, link, access, unlink, logout, delete
+//   POST /tg       Telegram sends your bot commands and button taps here
+//   GET  /setup    connects the bot to this Worker (open it once after every update of this file)
 
 const ALLOWED_ORIGINS = [
   "https://stockmarketguruji.co.in",
@@ -24,6 +26,7 @@ const LIMITS = { name: 80, email: 120, phone: 20, topic: 60, message: 2000, page
 const FORMS_PER_IP_PER_HOUR = 5, CHECKS_PER_IP_PER_HOUR = 30;
 const ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const LIFETIME = "2099-12-31";
+const LOGINS_PER_IP_PER_HOUR = 60, DEVICES = 2, MOVES_PER_MONTH = 2, SESSION_DAYS = 180, PAY_KEEP_DAYS = 400;
 const hits = new Map(); // "kind:ip" -> [timestamps] (per Worker instance; a light brake on repeats)
 
 // ---------- helpers ----------
@@ -55,7 +58,7 @@ async function tg(env, method, body) {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
   });
 }
-const send = (env, text) => tg(env, "sendMessage", { chat_id: env.CHAT_ID, text, parse_mode: "HTML", disable_web_page_preview: true });
+const send = (env, text, buttons) => tg(env, "sendMessage", { chat_id: env.CHAT_ID, text, parse_mode: "HTML", disable_web_page_preview: true, ...(buttons ? { reply_markup: buttons } : {}) });
 
 // ---------- access codes (stored in KV as  c:<CODE>  →  {exp, dev, note, made}) ----------
 const key = n => "c:" + n;
@@ -92,7 +95,13 @@ The code works on one phone only. Please do not share it.
 Stock Market Guru Ji`;
 
 const HELP =
-`<b>Trading Journal codes</b>
+`<b>Accounts (Google login)</b>
+/users — members, newest first
+/user EMAIL — one member's details
+/premium EMAIL 1 — add 1 month of Premium (or 3, 6, 12, life)
+/stop EMAIL — stop Premium
+
+<b>Trading Journal codes</b>
 /code 1 — new code for 1 month (use 3, 6, 12 or life)
 /code 1 C-001 — same, with a short note
 /renew CODE 1 — add 1 month to a code
@@ -108,6 +117,8 @@ async function command(env, text) {
   if (!env.CODES) return "⚠️ The CODES storage is not connected to this Worker yet.";
 
   if (cmd === "/start" || cmd === "/help") return HELP;
+
+  if (["/users", "/user", "/premium", "/stop"].includes(cmd)) return memberCommand(env, cmd, parts);
 
   if (cmd === "/code") {
     const m = parsePlan(parts[1] ?? "1");
@@ -163,6 +174,247 @@ async function command(env, text) {
   return "I did not understand that. Send /help to see the commands.";
 }
 
+// ---------- website accounts ----------
+// KV keys. Each part has its own key, so a visitor's edit can never overwrite Premium that you just switched on.
+//   u:<sub> profile   e:<email> → sub   p:<sub> Premium {exp, code, last}   v:<sub> journal devices   s:<sub>:<hash> login
+//   q:<sub> → latest payment id   y:<id> payment {sub, utr, months, st, at}   t:<utr> → payment id
+const day = 86400;
+const kget = async (env, k) => { const v = await env.CODES.get(k); return v ? JSON.parse(v) : null; };
+const kput = (env, k, v, o) => env.CODES.put(k, JSON.stringify(v), o);
+const rand = n => { const r = crypto.getRandomValues(new Uint32Array(n)); return [...r].map(x => ABC[x % ABC.length]).join(""); };
+const b64 = t => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(t.length / 4) * 4, "=")), c => c.charCodeAt(0));
+const PRICE = { 1: 49, 3: 147, 6: 294, 12: 588 };
+let certs = { at: 0, keys: [] };
+async function googleKey(kid) {
+  let k = certs.keys.find(x => x.kid === kid);
+  if (k && Date.now() - certs.at < 3600e3) return k;
+  if (Date.now() - certs.at > 60e3) { // Google changes its keys now and then
+    const res = await fetch("https://www.googleapis.com/oauth2/v3/certs");
+    if (!res.ok) throw new Error("certs");
+    certs = { at: Date.now(), keys: (await res.json()).keys || [] };
+    k = certs.keys.find(x => x.kid === kid);
+  }
+  return k;
+}
+// Checks the login that Google signed: real signature, made for this website, not expired, email confirmed.
+async function googleUser(env, cred) {
+  try {
+    const [h, p, g, extra] = String(cred || "").split(".");
+    if (!g || extra !== undefined) return null;
+    const head = JSON.parse(new TextDecoder().decode(b64(h)));
+    if (head.alg !== "RS256") return null;
+    const jwk = await googleKey(head.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey("jwk", { kty: "RSA", n: jwk.n, e: jwk.e, alg: "RS256", ext: true }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    if (!(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64(g), new TextEncoder().encode(h + "." + p)))) return null;
+    const c = JSON.parse(new TextDecoder().decode(b64(p))), now = Date.now() / 1000;
+    if (c.aud !== env.GOOGLE_CLIENT_ID || !["https://accounts.google.com", "accounts.google.com"].includes(c.iss)) return null;
+    if (!(c.exp > now - 30) || c.iat > now + 300 || c.email_verified !== true || !/^\d{5,40}$/.test(c.sub) || !c.email) return null;
+    return { sub: c.sub, email: String(c.email).toLowerCase().slice(0, 120), name: clean(c.name || c.email.split("@")[0], 60) };
+  } catch (e) { if (e.message === "certs") throw e; return null; }
+}
+async function newSession(env, sub) {
+  const raw = rand(40);
+  await kput(env, `s:${sub}:${await sha256(raw)}`, { at: todayIST() }, { expirationTtl: SESSION_DAYS * day });
+  return sub + "." + raw;
+}
+async function session(env, token) {
+  const m = /^(\d{5,40})\.([A-Z0-9]{40})$/.exec(String(token || ""));
+  if (!m) return null;
+  const k = `s:${m[1]}:${await sha256(m[2])}`;
+  return (await kget(env, k)) ? { sub: m[1], k } : null;
+}
+// Premium from a payment and Premium from a linked old code: the later date counts. /off and /renew on the code still work.
+async function premiumOf(env, sub) {
+  const p = await kget(env, "p:" + sub);
+  if (!p) return "";
+  const c = p.code ? await getCode(env, p.code) : null;
+  return [p.exp || "", c && c.sub === sub ? c.exp : ""].sort().pop();
+}
+const premView = exp => exp ? { exp, on: exp >= todayIST() } : null;
+async function view(env, sub, u) {
+  u = u || await kget(env, "u:" + sub);
+  const [exp, q, v] = await Promise.all([premiumOf(env, sub), kget(env, "q:" + sub), kget(env, "v:" + sub)]);
+  const y = q ? await kget(env, "y:" + q.id) : null;
+  return { name: u.name, email: u.email, phone: u.phone || "", wa: !!u.wa, done: !!u.phone, premium: premView(exp),
+    pay: y ? { st: y.st, utr: y.utr, months: y.months, at: y.at } : null, devices: (v?.list || []).map(d => ({ id: d.id.slice(0, 10), name: d.name, at: d.at })), max: DEVICES };
+}
+const saveUser = (env, sub, u) => kput(env, "u:" + sub, u, { metadata: { n: u.name.slice(0, 40), e: u.email, ph: u.phone || "", at: u.at, wa: u.wa ? 1 : 0 } });
+async function addMonthsTo(env, sub, months, payId) {
+  const p = (await kget(env, "p:" + sub)) || {}, today = todayIST();
+  if (payId && p.last === payId) return p.exp; // the same button tapped twice
+  const cur = await premiumOf(env, sub);
+  if (!months || cur >= LIFETIME) p.exp = LIFETIME;
+  else p.exp = addMonths(cur >= today ? addDays(cur, 1) : today, months);
+  if (payId) p.last = payId;
+  await kput(env, "p:" + sub, p);
+  return p.exp;
+}
+const whoText = u => `${esc(u.name)}\n${esc(u.email)}${u.phone ? `\n${esc(u.phone)} · https://wa.me/${u.phone.replace(/\D/g, "")}` : ""}`;
+
+async function account(env, origin, ip, path, d) {
+  const ok = o => reply(origin, 200, { ok: true, ...o }), no = (error, status = 200, o = {}) => reply(origin, status, { ok: false, error, ...o });
+  if (!env.CODES || !env.GOOGLE_CLIENT_ID) return no("setup", 500);
+
+  if (path === "/acc/login") {
+    if (limited("login", ip, LOGINS_PER_IP_PER_HOUR)) return no("slow", 429);
+    let g; try { g = await googleUser(env, d.credential); } catch { return no("google", 502); }
+    if (!g) return no("login", 401);
+    const u = (await kget(env, "u:" + g.sub)) || { name: g.name, made: todayIST() };
+    if (u.email && u.email !== g.email) await env.CODES.delete("e:" + u.email);
+    u.email = g.email; u.at = todayIST();
+    await Promise.all([saveUser(env, g.sub, u), kput(env, "e:" + g.email, g.sub)]);
+    return ok({ token: await newSession(env, g.sub), user: await view(env, g.sub, u) });
+  }
+
+  const s = await session(env, d.token);
+  if (!s) return no("session", 401);
+  const sub = s.sub, u = await kget(env, "u:" + sub);
+  if (!u) return no("session", 401);
+  if (path === "/acc/me") return ok({ user: await view(env, sub, u) });
+  if (path === "/acc/logout") { await env.CODES.delete(s.k); return ok({}); }
+
+  if (path === "/acc/profile") {
+    let ph = String(d.phone || "").replace(/\D/g, "");
+    if (ph.length === 11 && ph[0] === "0") ph = ph.slice(1);
+    if (ph.length === 10) ph = "91" + ph;
+    if (ph.length < 11 || ph.length > 15 || ph.startsWith("91") && !/^91[6-9]\d{9}$/.test(ph)) return no("phone");
+    const name = clean(d.name, 60), first = !u.phone;
+    if (!name) return no("name");
+    if (first && d.agree !== true) return no("agree");
+    const waChanged = !first && u.wa !== !!d.wa;
+    u.name = name; u.phone = "+" + ph; u.wa = !!d.wa; if (first) u.agreed = todayIST();
+    await saveUser(env, sub, u);
+    const wa = `Lessons and news on WhatsApp: ${u.wa ? "YES" : "NO, do not message"}`;
+    if (first) await send(env, `👤 <b>New member</b>\n${whoText(u)}\n${wa}`);
+    else if (waChanged) await send(env, `✏️ <b>Member changed a choice</b>\n${whoText(u)}\n${wa}`);
+    return ok({ user: await view(env, sub, u) });
+  }
+
+  if (path === "/acc/pay") {
+    const utr = String(d.utr || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), months = +d.months;
+    if (!u.phone) return no("profile");
+    if (!/^[A-Z0-9]{10,22}$/.test(utr) || !/\d{6}/.test(utr)) return no("utr");
+    if (!PRICE[months]) return no("plan");
+    const q = await kget(env, "q:" + sub), last = q && await kget(env, "y:" + q.id);
+    if (last && last.st === "wait" && last.utr === utr) return ok({ user: await view(env, sub, u) });
+    const seen = await kget(env, "t:" + utr), was = seen && await kget(env, "y:" + seen);
+    if (was && was.sub === sub && was.st === "ok") return no("used");
+    if (limited("pay", sub, 4)) return no("slow", 429);
+    const id = rand(12), y = { sub, utr, months, st: "wait", at: todayIST() }, o = { expirationTtl: PAY_KEEP_DAYS * day };
+    const b = (n, t) => ({ text: t, callback_data: `pay:${id}:${n}` });
+    const res = await send(env, `💳 <b>New Premium payment</b>\n${whoText(u)}\n\nPlan: ${months} month${months > 1 ? "s" : ""}, ₹${PRICE[months]}\nUTR: <code>${esc(utr)}</code>\n` +
+      (was && was.sub !== sub ? `\n⚠️ <b>Another member already sent this UTR.</b> Check carefully.\n` : "") + `\nFind this UTR in your bank or UPI app first, then tap:`,
+      { inline_keyboard: [[b(1, "✅ 1 month"), b(3, "✅ 3 months")], [b(6, "✅ 6 months"), b(12, "✅ 12 months")], [b("no", "Payment not found")]] });
+    if (!res.ok) return no("telegram", 502);
+    await Promise.all([kput(env, "y:" + id, y, o), kput(env, "q:" + sub, { id }, o), was ? null : kput(env, "t:" + utr, id, o)]);
+    const user = await view(env, sub, u); user.pay = { st: "wait", utr, months, at: y.at };
+    return ok({ user });
+  }
+
+  if (path === "/acc/link") {
+    if (limited("link", sub, 10)) return no("slow", 429);
+    const n = norm(d.code), rec = n.length === 11 ? await getCode(env, n) : null;
+    if (!rec || rec.sub && rec.sub !== sub) return no("code");
+    if (rec.exp < todayIST()) return no("expired");
+    rec.sub = sub; await putCode(env, n, rec);
+    const p = (await kget(env, "p:" + sub)) || {}; p.code = n; await kput(env, "p:" + sub, p);
+    const user = await view(env, sub, u); user.premium = premView([p.exp || "", rec.exp].sort().pop());
+    return ok({ user });
+  }
+
+  // The journal app: is Premium on, and is this one of the member's devices?
+  if (path === "/acc/access") {
+    const dev = clean(d.device, 64);
+    if (!/^[a-z0-9-]{16,64}$/i.test(dev)) return no("invalid", 400);
+    const exp = await premiumOf(env, sub), me = { name: u.name, email: u.email, done: !!u.phone };
+    if (!exp || exp < todayIST()) return no("premium", 200, { exp, me });
+    const v = (await kget(env, "v:" + sub)) || { list: [], moves: [] };
+    if (!v.list.some(x => x.id === dev)) {
+      if (v.list.length >= DEVICES) return no("devices", 200, { me, max: DEVICES });
+      v.list.push({ id: dev, name: clean(d.name, 40) || "Device", at: todayIST() });
+      await kput(env, "v:" + sub, v);
+    }
+    return ok({ exp, me });
+  }
+  if (path === "/acc/unlink") {
+    const v = await kget(env, "v:" + sub), id = String(d.id || "");
+    if (!v || id.length !== 10 || !v.list.some(x => x.id.startsWith(id))) return ok({ user: await view(env, sub, u) });
+    if (!(await dropDevice(env, sub, v, x => x.id.startsWith(id)))) return no("moves");
+    const user = await view(env, sub, u); user.devices = v.list.map(x => ({ id: x.id.slice(0, 10), name: x.name, at: x.at }));
+    return ok({ user });
+  }
+
+  if (path === "/acc/delete") {
+    if (d.confirm !== "DELETE") return no("confirm");
+    const p = await kget(env, "p:" + sub);
+    if (p?.code) { const c = await getCode(env, p.code); if (c?.sub === sub) { delete c.sub; await putCode(env, p.code, c); } }
+    let cursor; const del = ["u:" + sub, "e:" + u.email, "p:" + sub, "v:" + sub, "q:" + sub];
+    do { const l = await env.CODES.list({ prefix: `s:${sub}:`, cursor }); del.push(...l.keys.map(k => k.name)); cursor = l.list_complete ? null : l.cursor; } while (cursor);
+    await Promise.all(del.map(k => env.CODES.delete(k)));
+    await send(env, `🗑 A member deleted their account: ${esc(u.email)}\nPlease delete their chat and number too, and do not message them.`);
+    return ok({});
+  }
+  return no("path", 404);
+}
+// Taking a device off frees its place, but only a few times a month, so one Premium cannot be passed around.
+async function dropDevice(env, sub, v, match) {
+  const from = addDays(todayIST(), -30);
+  v.moves = (v.moves || []).filter(x => x > from);
+  if (v.moves.length >= MOVES_PER_MONTH) return false;
+  v.moves.push(todayIST()); v.list = v.list.filter(x => !match(x));
+  await kput(env, "v:" + sub, v);
+  return true;
+}
+// You tapped a button under a payment message.
+async function tapped(env, q) {
+  const [, id, what] = /^pay:([A-Z0-9]{12}):(no|\d{1,2})$/.exec(q.data || "") || [];
+  const answer = t => tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: t });
+  const y = id && await kget(env, "y:" + id);
+  if (!y) return answer("This payment is too old or was removed.");
+  const u = await kget(env, "u:" + y.sub);
+  if (!u) return answer("This member deleted their account.");
+  const close = t => tg(env, "editMessageText", { chat_id: env.CHAT_ID, message_id: q.message.message_id, parse_mode: "HTML", disable_web_page_preview: true, text: t });
+  if (y.st !== "wait") return answer(y.st === "ok" ? "Already done: Premium was given." : "Already marked as not found. To give Premium, use /premium " + u.email + " 1");
+  let line;
+  if (what === "no") { y.st = "no"; line = "❌ <b>Payment not found.</b> The member sees this on their account page."; }
+  else {
+    if (!PRICE[+what]) return answer("Unknown plan");
+    const exp = await addMonthsTo(env, y.sub, +what, id);
+    y.st = "ok"; y.months = +what; line = `✅ <b>Premium is on till ${nice(exp)}</b>`;
+  }
+  await kput(env, "y:" + id, y, { expirationTtl: PAY_KEEP_DAYS * day });
+  await answer(what === "no" ? "Marked as not found" : "Premium is on");
+  return close(`${line}\n\n${whoText(u)}\nUTR: <code>${esc(y.utr)}</code>`);
+}
+async function memberCommand(env, cmd, parts) {
+  const today = todayIST();
+  if (cmd === "/users") {
+    const rows = []; let cursor;
+    do { const l = await env.CODES.list({ prefix: "u:", cursor }); rows.push(...l.keys.map(k => k.metadata || {})); cursor = l.list_complete ? null : l.cursor; } while (cursor && rows.length < 5000);
+    if (!rows.length) return "No members yet.";
+    rows.sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+    return `<b>${rows.length} members</b> (latest login first)\n\n` + rows.slice(0, 30).map(r => `${esc(r.n || "")} · ${esc(r.e || "")}${r.ph ? " · " + esc(r.ph) + (r.wa ? " · WhatsApp YES" : " · do not message") : " · not finished"} · ${nice(r.at || today)}`).join("\n") + (rows.length > 30 ? "\n…" : "");
+  }
+  const email = String(parts[1] || "").toLowerCase();
+  if (!email.includes("@")) return `Use: ${cmd} name@example.com${cmd === "/premium" ? " 1" : ""}`;
+  const sub = await kget(env, "e:" + email), u = sub && await kget(env, "u:" + sub);
+  if (!u) return `❌ No member with the email ${esc(email)}`;
+  if (cmd === "/premium") {
+    const m = parsePlan(parts[2] ?? "1");
+    if (m === null) return "Use: /premium EMAIL 1   (or 3, 6, 12, life)";
+    return `✅ ${esc(u.name)}: Premium till <b>${nice(await addMonthsTo(env, sub, m))}</b>.`;
+  }
+  if (cmd === "/stop") {
+    const p = await kget(env, "p:" + sub);
+    if (p?.code) { const c = await getCode(env, p.code); if (c?.sub === sub) { delete c.sub; await putCode(env, p.code, c); } }
+    await env.CODES.delete("p:" + sub);
+    return `🚫 Premium stopped for ${esc(u.name)}.${p?.code ? ` Their old code ${pretty(p.code)} still works on its own phone; use /off to stop it too.` : ""}`;
+  }
+  const x = await view(env, sub, u);
+  return `${whoText(u)}\nWhatsApp messages: ${u.wa ? "YES" : "NO, do not message"}\nPremium: <b>${x.premium ? nice(x.premium.exp) + (x.premium.on ? "" : " (ended)") : "none"}</b>\nDevices: ${x.devices.length} of ${DEVICES}\nJoined: ${nice(u.made)} · last login ${nice(u.at)}${x.pay ? `\nLast payment: ${esc(x.pay.utr)} (${{ wait: "waiting for you", ok: "done", no: "not found" }[x.pay.st]})` : ""}`;
+}
+
 // ---------- routes ----------
 export default {
   async fetch(request, env) {
@@ -174,8 +426,12 @@ export default {
 
     // Connect the bot to this Worker. Safe to open more than once.
     if (path === "/setup" && request.method === "GET") {
-      const res = await (await tg(env, "setWebhook", { url: url.origin + "/tg", secret_token: hookSecret, allowed_updates: ["message"], drop_pending_updates: true })).json();
+      const res = await (await tg(env, "setWebhook", { url: url.origin + "/tg", secret_token: hookSecret, allowed_updates: ["message", "callback_query"], drop_pending_updates: true })).json();
       await tg(env, "setMyCommands", { commands: [
+        { command: "users", description: "Members" },
+        { command: "user", description: "One member: /user EMAIL" },
+        { command: "premium", description: "Give Premium: /premium EMAIL 1" },
+        { command: "stop", description: "Stop Premium: /stop EMAIL" },
         { command: "code", description: "New code: /code 1 (or 3, 6, 12, life)" },
         { command: "renew", description: "Renew: /renew CODE 1" },
         { command: "off", description: "Switch off: /off CODE" },
@@ -192,7 +448,10 @@ export default {
     if (path === "/tg" && request.method === "POST") {
       if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== hookSecret) return new Response("forbidden", { status: 403 });
       const upd = await request.json().catch(() => ({}));
-      const msg = upd.message;
+      const msg = upd.message, tap = upd.callback_query;
+      if (tap && String(tap.from?.id) === String(env.CHAT_ID) && String(tap.message?.chat?.id) === String(env.CHAT_ID)) {
+        try { await tapped(env, tap); } catch (e) { await send(env, "⚠️ Error: " + esc(e.message || e)); }
+      }
       if (msg && String(msg.chat?.id) === String(env.CHAT_ID) && typeof msg.text === "string" && msg.text.startsWith("/")) {
         let out;
         try { out = await command(env, msg.text); } catch (e) { out = "⚠️ Error: " + esc(e.message || e); }
@@ -205,6 +464,12 @@ export default {
     if (request.method === "GET") return new Response("Stock Market Guru Ji inbox is running.", { headers: { "Content-Type": "text/plain" } });
     if (request.method !== "POST") return reply(origin, 405, { ok: false, error: "method" });
     if (!ALLOWED_ORIGINS.includes(origin)) return reply(origin, 403, { ok: false, error: "origin" });
+
+    if (path.startsWith("/acc/")) {
+      const d = await request.json().catch(() => null);
+      if (!d || typeof d !== "object") return reply(origin, 400, { ok: false, error: "format" });
+      try { return await account(env, origin, ip, path, d); } catch (e) { return reply(origin, 500, { ok: false, error: "server" }); }
+    }
 
     // Journal app: check a code and link it to one phone.
     if (path === "/check") {

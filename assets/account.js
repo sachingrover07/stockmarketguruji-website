@@ -1,0 +1,146 @@
+// Website accounts: optional login with Google. The server is the Cloudflare Worker (_build/telegram-inbox-worker.js).
+// GID is the public Google Client ID. While it is empty, the login button does not show anywhere.
+// The Google Client Secret is never needed: do not put it here or anywhere else.
+(() => {
+  const LOCAL = location.hostname === "localhost", ls = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const GID = (LOCAL && ls("smg_gid")) || "";
+  const API = (LOCAL && ls("smg_api")) || "https://smg-inbox.stockmarketguruji.workers.dev", KEY = "smg_acct";
+  const HI = document.documentElement.lang === "hi", T = (en, hi) => HI ? hi : en;
+  const $ = (q, el = document) => el.querySelector(q), h = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  const get = () => { try { return JSON.parse(ls(KEY) || "null"); } catch { return null; } };
+  const put = v => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch {} button(); };
+  const nice = d => d >= "2090" ? T("lifetime", "हमेशा के लिए") : new Date(d + "T00:00:00").toLocaleDateString(HI ? "hi-IN" : "en-IN", { day: "numeric", month: "short", year: "numeric" });
+  window.SMG = { on: !!GID, done: () => !!(get() || {}).done };
+  if (!GID) return;
+
+  async function call(path, body = {}) {
+    let out;
+    try { const r = await fetch(API + "/acc/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: (get() || {}).token, ...body }) }); out = await r.json(); }
+    catch { return { ok: false, error: "net" }; }
+    if (out.error === "session") { put(null); if (box) draw(null); }
+    if (out.ok && out.user) put({ token: out.token || get().token, name: out.user.name, done: out.user.done });
+    return out;
+  }
+  const say = e => ({
+    net: T("No connection. Please check your internet and try again.", "कनेक्शन नहीं है। इंटरनेट देखकर फिर कोशिश करें।"),
+    slow: T("Too many tries. Please wait a while and try again.", "बहुत बार कोशिश हुई। थोड़ी देर बाद फिर करें।"),
+    login: T("Google login did not work. Please try again.", "Google लॉगिन नहीं हुआ। फिर कोशिश करें।"),
+    session: T("Please log in again.", "कृपया फिर से लॉगिन करें।"),
+    name: T("Please enter your name.", "कृपया अपना नाम लिखें।"),
+    phone: T("Please enter a valid WhatsApp number, for example 98765 43210.", "कृपया सही WhatsApp नंबर लिखें, जैसे 98765 43210।"),
+    agree: T("Please tick the box to agree.", "कृपया सहमति वाले डिब्बे पर टिक करें।"),
+    utr: T("Please check the UTR number. It is usually 12 digits.", "UTR नंबर जाँचें। यह आम तौर पर 12 अंकों का होता है।"),
+    used: T("This UTR was already used for your Premium.", "यह UTR आपके Premium के लिए पहले ही इस्तेमाल हो चुका है।"),
+    code: T("This code is not valid, or it is already in another account.", "यह कोड सही नहीं है, या किसी और अकाउंट में जुड़ा है।"),
+    expired: T("This code has ended.", "यह कोड खत्म हो चुका है।"),
+    moves: T("Devices can be removed only twice in 30 days. Please contact us if you need help.", "30 दिन में सिर्फ़ दो बार डिवाइस हटाए जा सकते हैं। मदद चाहिए तो संपर्क करें।"),
+  })[e] || T("Something went wrong. Please try again later.", "कुछ गड़बड़ हुई। बाद में फिर कोशिश करें।");
+
+  // ---------- Google button ----------
+  let gsi;
+  const google = () => gsi = gsi || new Promise((ok, no) => {
+    if (window.google?.accounts?.id) return ok();
+    const s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client"; s.async = true; s.onload = ok; s.onerror = () => { gsi = null; no(); }; document.head.append(s);
+  });
+  const inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|; wv\)/.test(navigator.userAgent);
+  async function gButton(el, note, after) {
+    if (inApp) note.textContent = T("Google does not allow login inside this app. Open this page in Chrome or Safari to log in.", "Google इस ऐप के अंदर लॉगिन नहीं करने देता। लॉगिन के लिए यह पेज Chrome या Safari में खोलें।");
+    try { await google(); } catch { note.textContent = say("net"); return; }
+    google_init(after, note);
+    el.innerHTML = ""; window.google.accounts.id.renderButton(el, { theme: "outline", size: "large", text: "continue_with", shape: "rectangular", width: Math.min(340, Math.max(220, el.clientWidth || 300)), locale: HI ? "hi" : "en" });
+  }
+  function google_init(after, note) {
+    window.google.accounts.id.initialize({ client_id: GID, ux_mode: "popup", auto_select: false, callback: async r => {
+      note.textContent = T("Logging in…", "लॉगिन हो रहा है…");
+      const o = await call("login", { credential: r.credential });
+      if (!o.ok) { note.textContent = say(o.error === "setup" ? "" : o.error); return; }
+      note.textContent = ""; after(o.user);
+    } });
+  }
+
+  // ---------- header button and login box ----------
+  const P = HI && !/\/hi\//.test(location.pathname) ? "hi/" : "", accountUrl = P + "account.html";
+  function button() {
+    const nav = $("nav .wrap"); if (!nav) return;
+    nav.classList.add("hasin"); let b = $("#smgIn"); if (!b) { b = document.createElement("a"); b.id = "smgIn"; b.className = "inb"; nav.insertBefore(b, $("#menuBtn")); b.addEventListener("click", e => { if (!get() && !box) { e.preventDefault(); openLogin(); } }); }
+    const a = get(); b.href = accountUrl; b.classList.toggle("me", !!a);
+    b.innerHTML = a ? `<span class="av">${h([...(a.name || "?")][0].toUpperCase())}</span><span class="mt">${T("My account", "मेरा अकाउंट")}</span>` : T("Login", "लॉगिन");
+    b.setAttribute("aria-label", a ? T("My account", "मेरा अकाउंट") : T("Login or sign up", "लॉगिन या साइन अप"));
+  }
+  const legal = () => `<p class="acn">${T('Login is optional. Google gives us only your name and email, never your password. <a href="policies.html#privacy">Privacy Policy</a>', 'लॉगिन ज़रूरी नहीं है। Google से हमें सिर्फ़ आपका नाम और ईमेल मिलता है, पासवर्ड कभी नहीं। <a href="policies.html#privacy">प्राइवेसी पॉलिसी</a>')}</p>`;
+  const signIn = () => `<div class="gb"></div><p class="cf-status bad" role="status"></p>${legal()}`;
+  function openLogin() {
+    let d = $("#smgDlg");
+    if (!d) { d = document.createElement("dialog"); d.id = "smgDlg"; d.className = "acd"; document.body.append(d); d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-x]")) d.close(); }); }
+    d.innerHTML = `<button class="acx" data-x type="button" aria-label="${T("Close", "बंद करें")}">×</button><h2>${T("Log in or sign up", "लॉगिन या साइन अप")}</h2><p>${T("One button for both. New here? Your account is made the first time.", "दोनों के लिए एक ही बटन। नए हैं? पहली बार में अकाउंट बन जाएगा।")}</p>${signIn()}`;
+    d.showModal(); gButton($(".gb", d), $(".cf-status", d), u => { d.close(); if (!u.done) location.href = accountUrl; });
+  }
+
+  // ---------- account page ----------
+  const box = $("#acct"); let U = null, timer = 0;
+  const next = () => { const n = new URLSearchParams(location.search).get("next") || ""; return /^[a-z-]+\.html$/.test(n) ? n : ""; };
+  const profile = (u, first) => `<form class="card form" data-f="profile"><h2>${first ? T("One last step", "बस एक आख़िरी कदम") : T("Edit my details", "मेरी जानकारी बदलें")}</h2>
+    <label>${T("Name", "नाम")}<input name="name" maxlength="60" autocomplete="name" value="${h(u.name)}"></label>
+    <label>${T("WhatsApp number", "WhatsApp नंबर")}<input name="phone" type="tel" inputmode="tel" maxlength="18" autocomplete="tel" placeholder="98765 43210" value="${h(u.phone)}"></label>
+    ${first ? `<label class="ck"><input type="checkbox" name="agree"><span>${T('I am 18 or older and agree that my details are used as the <a href="policies.html#privacy" target="_blank" rel="noopener">Privacy Policy</a> says.', 'मेरी उम्र 18 या उससे ज़्यादा है और मैं सहमत हूँ कि मेरी जानकारी का इस्तेमाल इसके हिसाब से हो: <a href="policies.html#privacy" target="_blank" rel="noopener">प्राइवेसी पॉलिसी</a>')}</span></label>` : ""}
+    <label class="ck"><input type="checkbox" name="wa"${u.wa ? " checked" : ""}><span>${T("Optional: send me lessons and website news on WhatsApp. Never tips or buy and sell calls.", "ज़रूरी नहीं: मुझे WhatsApp पर सीखने की चीज़ें और वेबसाइट की खबर भेजें। कोई टिप या buy/sell कॉल नहीं।")}</span></label>
+    <button class="btn primary" type="submit">${first ? T("Finish", "पूरा करें") : T("Save", "सेव करें")}</button><p class="cf-status bad" role="status"></p>${first ? "" : `<button class="aclk" type="button" data-a="home">${T("Go back", "वापस")}</button>`}</form>`;
+  const plans = [[1, 49], [3, 147], [6, 294], [12, 588]];
+  const payForm = () => `<form class="form" data-f="pay"><div class="acq"><img src="${HI ? "../" : ""}img/upi-qr.jpg" width="150" height="152" alt="${T("UPI QR code for paying Stock Market Guru Ji", "Stock Market Guru Ji का UPI QR कोड")}"><ol><li>${T("Scan this QR in any UPI app and pay for your plan.", "किसी भी UPI ऐप से यह QR स्कैन करें और अपने प्लान का पेमेंट करें।")}</li><li>${T("Copy the UTR number from the payment details.", "पेमेंट की जानकारी से UTR नंबर कॉपी करें।")}</li><li>${T("Enter it below. We check it and switch Premium on.", "उसे नीचे डालें। हम जाँचकर Premium चालू कर देते हैं।")}</li></ol></div>
+    <a class="aclk" href="${HI ? "../" : ""}img/upi-qr.jpg" download="stockmarketguruji-upi-qr.jpg">${T("On your phone? Download the QR", "फ़ोन पर हैं? QR डाउनलोड करें")}</a>
+    <label>${T("Plan", "प्लान")}<select name="months">${plans.map(([m, r]) => `<option value="${m}">${m} ${T(m > 1 ? "months" : "month", m > 1 ? "महीने" : "महीना")} · ₹${r}</option>`).join("")}</select></label>
+    <label>${T("UTR / transaction number", "UTR / ट्रांज़ैक्शन नंबर")}<input name="utr" inputmode="numeric" maxlength="26" autocomplete="off" placeholder="${T("12-digit number from your UPI app", "UPI ऐप से 12 अंकों का नंबर")}"></label>
+    <button class="btn primary" type="submit">${T("Send for checking", "जाँच के लिए भेजें")}</button><p class="cf-status bad" role="status"></p>
+    <small>${T('Payments are non-refundable (<a href="policies.html#refund">Refund Policy</a>). Nothing renews automatically. Never share your UPI PIN or OTP.', 'पेमेंट नॉन-रिफंडेबल है (<a href="policies.html#refund">रिफंड पॉलिसी</a>)। कुछ भी अपने आप रिन्यू नहीं होता। अपना UPI PIN या OTP कभी न बताएँ।')}</small></form>`;
+  function home(u) {
+    const p = u.premium, wait = u.pay?.st === "wait", st = p?.on ? ["ok", p.exp >= "2090" ? T("Active: lifetime", "चालू: हमेशा के लिए") : T("Active till ", "चालू है, ") + nice(p.exp) + T("", " तक")] : p ? ["", T("Ended on ", "खत्म हुआ: ") + nice(p.exp)] : ["", T("Not active", "चालू नहीं")];
+    const waiting = `<div class="acw"><b>${T("Payment being checked", "पेमेंट की जाँच हो रही है")}</b><br>UTR ${h(u.pay?.utr)}. ${T("Usually within 24 hours, Monday to Saturday. This page updates by itself. No code is needed.", "आम तौर पर 24 घंटे में, सोमवार से शनिवार। यह पेज अपने आप बदल जाएगा। किसी कोड की ज़रूरत नहीं।")}</div>`;
+    const lost = u.pay?.st === "no" ? `<div class="acw bad">${T(`We could not find a payment with UTR ${h(u.pay.utr)}. Check the number and send it again, or <a href="contact.html">contact us</a>.`, `UTR ${h(u.pay.utr)} वाला पेमेंट नहीं मिला। नंबर जाँचकर फिर भेजें, या <a href="contact.html">हमसे संपर्क करें</a>।`)}</div>` : "";
+    const row = (k, v) => `<div class="acr"><span>${k}</span><b>${v}</b></div>`;
+    return `<div class="acg"><div class="card"><span class="acs ${st[0]}">${st[1]}</span><h2>${T("Trading Journal Premium", "ट्रेडिंग जर्नल Premium")}</h2>
+      ${p?.on ? `<p>${T("Open the journal and log in there with the same Google account.", "जर्नल खोलें और वहाँ इसी Google अकाउंट से लॉगिन करें।")}</p><a class="btn primary" href="https://journal.stockmarketguruji.co.in/#add">${T("Open the journal", "जर्नल खोलें")}</a>` : `<p>${T("₹49 a month. No code: it opens with your account.", "₹49 महीना। कोई कोड नहीं: आपके अकाउंट से खुलता है।")}</p>`}
+      ${lost}${wait ? waiting : p?.on ? (p.exp >= "2090" ? "" : `<details class="acm"><summary>${T("Add more months", "और महीने जोड़ें")}</summary>${payForm()}</details>`) : payForm()}
+      ${p?.on ? "" : `<details class="acm"><summary>${T("I have an access code", "मेरे पास access code है")}</summary><form class="form" data-f="link"><label>${T("Access code", "Access code")}<input name="code" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="SMG-XXXX-XXXX"></label><button class="btn ghost" type="submit">${T("Add to my account", "मेरे अकाउंट में जोड़ें")}</button><p class="cf-status bad" role="status"></p></form></details>`}
+      ${u.devices.length ? `<h3>${T("Journal devices", "जर्नल वाले डिवाइस")} (${u.devices.length} / ${u.max})</h3>${u.devices.map(d => `<div class="acr"><span>${h(d.name)}<br><small>${T("since ", "")}${nice(d.at)}${T("", " से")}</small></span><button class="aclk" type="button" data-a="unlink" data-id="${h(d.id)}">${T("Remove", "हटाएँ")}</button></div>`).join("")}` : ""}<p class="cf-status bad" id="acErr" role="status"></p></div>
+      <div class="card"><h2>${T("My details", "मेरी जानकारी")}</h2>${row(T("Name", "नाम"), h(u.name))}${row(T("Email", "ईमेल"), h(u.email))}${row("WhatsApp", h(u.phone))}${row(T("Lessons on WhatsApp", "WhatsApp पर सीखने की चीज़ें"), u.wa ? T("Yes", "हाँ") : T("No", "नहीं"))}
+      <button class="aclk" type="button" data-a="edit">${T("Edit my details", "मेरी जानकारी बदलें")}</button><button class="aclk" type="button" data-a="logout">${T("Log out", "लॉग आउट")}</button><button class="aclk r" type="button" data-a="del">${T("Delete my account", "मेरा अकाउंट डिलीट करें")}</button></div></div>`;
+  }
+  const delCard = u => `<div class="card" style="max-width:520px"><h2>${T("Delete your account?", "अकाउंट डिलीट करें?")}</h2><p>${T("Your name, email, number and login are removed from our server. This cannot be undone.", "आपका नाम, ईमेल, नंबर और लॉगिन हमारे सर्वर से हट जाएगा। यह वापस नहीं हो सकता।")}${u.premium?.on ? " <b>" + T("Your Premium also ends, without a refund.", "आपका Premium भी बिना रिफंड के खत्म हो जाएगा।") + "</b>" : ""} ${T("Trades saved on your own device are not touched.", "आपके डिवाइस पर सेव ट्रेड वैसे ही रहेंगे।")}</p><div class="acb"><button class="btn ghost" type="button" data-a="home">${T("Keep my account", "रहने दें")}</button><button class="btn acdel" type="button" data-a="delyes">${T("Yes, delete it", "हाँ, डिलीट करें")}</button></div><p class="cf-status bad" id="acErr" role="status"></p></div>`;
+  function draw(u) {
+    U = u; clearTimeout(timer);
+    if (!u) { box.innerHTML = `<div class="card" style="max-width:420px"><h2>${T("Log in or sign up", "लॉगिन या साइन अप")}</h2><p>${T("One button for both. New here? Your account is made the first time.", "दोनों के लिए एक ही बटन। नए हैं? पहली बार में अकाउंट बन जाएगा।")}</p>${signIn()}</div>`; gButton($(".gb", box), $(".cf-status", box), go); return; }
+    box.innerHTML = u.done ? home(u) : `<div style="max-width:460px">${profile(u, true)}</div>`;
+    if (u.pay?.st === "wait") timer = setTimeout(refresh, 45000);
+  }
+  function go(u) { if (u.done && next()) location.replace(next()); else draw(u); }
+  // Redraw only when something changed and the visitor is not typing
+  async function refresh() {
+    clearTimeout(timer); if (!get()) return;
+    if (document.hidden) { timer = setTimeout(refresh, 45000); return; }
+    const o = await call("me");
+    if (o.ok && JSON.stringify(o.user) !== JSON.stringify(U) && !box.contains(document.activeElement?.closest?.("form"))) draw(o.user);
+    else if (U?.pay?.st === "wait") timer = setTimeout(refresh, 45000);
+  }
+  if (box) {
+    box.addEventListener("submit", async e => {
+      e.preventDefault(); const f = e.target, k = f.dataset.f, d = Object.fromEntries(new FormData(f)), st = $(".cf-status", f), b = $("[type=submit]", f);
+      if (k === "profile") { d.wa = !!d.wa; d.agree = !!d.agree; } if (k === "pay") d.months = +d.months;
+      b.disabled = true; st.textContent = ""; const o = await call(k, d); b.disabled = false;
+      if (!o.ok) { st.textContent = say(o.error); return; }
+      go(o.user);
+    });
+    box.addEventListener("click", async e => {
+      const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a, err = t => { const x = $("#acErr"); if (x) x.textContent = t; };
+      if (a === "home") draw(U);
+      if (a === "edit") box.innerHTML = `<div style="max-width:460px">${profile(U, false)}</div>`;
+      if (a === "del") box.innerHTML = delCard(U);
+      if (a === "unlink") { b.disabled = true; const o = await call("unlink", { id: b.dataset.id }); b.disabled = false; o.ok ? draw(o.user) : err(say(o.error)); }
+      if (a === "logout") { await call("logout"); window.google?.accounts?.id?.disableAutoSelect(); put(null); draw(null); }
+      if (a === "delyes") { b.disabled = true; const o = await call("delete", { confirm: "DELETE" }); b.disabled = false; if (o.ok) { put(null); draw(null); } else err(say(o.error)); }
+    });
+    if (get()) { box.innerHTML = `<p>${T("Loading your account…", "आपका अकाउंट खुल रहा है…")}</p>`; call("me").then(o => o.ok ? go(o.user) : o.error === "session" || (box.innerHTML = `<p>${say(o.error)}</p>`)); } else draw(null);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && U) refresh(); });
+  }
+  document.querySelectorAll("[data-smg-login]").forEach(x => x.hidden = false);
+  button();
+})();

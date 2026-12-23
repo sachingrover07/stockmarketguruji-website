@@ -37,7 +37,7 @@ NAV = [("index.html", "Home"), ("courses.html", "Courses"), ("sip.html", "SIP Ca
        ("community.html", "Community"), ("index.html#about", "About"), ("contact.html", "Contact")]
 # Pages that also exist in Hindi under /hi/. The EN | हिंदी button switches between the two.
 HI_PAGES = {"index.html", "tools.html", "holidays.html", "brokerage.html", "courses.html", "sip.html", "journal.html",
-            "learn.html", "community.html", "contact.html", "game.html", "policies.html", "paper-trading.html"}
+            "learn.html", "community.html", "contact.html", "game.html", "policies.html", "paper-trading.html", "account.html"}
 NAV_HI = {"Home": "होम", "Courses": "कोर्स", "SIP Calculator": "SIP कैलकुलेटर", "Trading Tools": "ट्रेडिंग टूल्स", "Paper Trading": "पेपर ट्रेडिंग", "Trading Journal": "ट्रेडिंग जर्नल",
           "Free Learning": "फ्री लर्निंग", "Community": "कम्युनिटी", "About": "हमारे बारे में", "Contact": "संपर्क"}
 def hil(h):
@@ -78,7 +78,7 @@ FOOT_HI = f'''<footer>
   </div>
 </footer>'''
 
-def page(fname, title, desc, body, active, lang="en"):
+def page(fname, title, desc, body, active, lang="en", private=False):
     hi = lang == "hi"; P = "../" if hi else ""; L = hil if hi else (lambda h: h)
     links = "".join(f'<a href="{L(h)}"{" class=\"on\" aria-current=\"page\"" if t == active else ""}>{NAV_HI[t] if hi else t}</a>' for h, t in NAV)
     SITE = "https://stockmarketguruji.co.in/"; slug = "" if fname == "index.html" else fname
@@ -91,6 +91,9 @@ def page(fname, title, desc, body, active, lang="en"):
     lbtn = (f'<a class="langbtn" href="{alt}" hreflang="en" lang="en" data-lang="en" aria-label="Read this page in English">EN</a>' if hi
             else f'<a class="langbtn" href="{alt or "hi/"}" hreflang="hi" lang="hi" data-lang="hi" aria-label="हिंदी में पढ़ें">हिंदी</a>')
     foot = FOOT_HI if hi else FOOT_EN
+    # The account page is not for search engines, and carries no ads or chat scripts.
+    ADS = '<meta name="robots" content="noindex">' if private else ADSENSE
+    CHAT = "" if private else f'<script src="{P}assets/chat.js?v=1"></script>\n'
     html = f'''<!DOCTYPE html>
 <html lang="{lang}"{alt_attr}>
 <head>
@@ -105,9 +108,9 @@ def page(fname, title, desc, body, active, lang="en"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=22">
+<link rel="stylesheet" href="{P}assets/site.css?v=23">
 <title>{title}</title>
-{ADSENSE}
+{ADS}
 </head>
 <body>
 
@@ -123,8 +126,8 @@ def page(fname, title, desc, body, active, lang="en"):
 {RISK_HI if hi else RISK}
 {foot}
 <script src="{P}assets/site.js?v=21"></script>
-<script src="{P}assets/chat.js?v=1"></script>
-{CF_BEACON}
+<script src="{P}assets/account.js?v=1"></script>
+{CHAT}{CF_BEACON}
 </body>
 </html>
 '''
@@ -832,6 +835,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
     </div>
   </div>
 
+  <div class="wrap" data-smg-login hidden><div class="smgpay"><p><b>New: no code needed.</b> Log in with Google, pay, and enter your UTR in your account. Premium opens by itself after we check the payment.</p><a class="btn primary" href="account.html">Log in and get Premium</a></div></div>
   <div class="wrap paygrid" id="pay">
     <div class="card qrcard">
       <div class="kicker">Step 1 · Pay ₹49</div>
@@ -897,6 +901,12 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
   </div>
 </section>"""
 page("journal.html", "Trading Journal (Premium) | Stock Market Guru Ji", "A trading journal on your phone: log trades, see P&L, win rate, equity curve and a mistakes report. Premium at ₹49 a month.", journal, "Trading Journal")
+
+# ---------------- ACCOUNT ----------------
+for _hi in (False, True):
+    page("account.html", ("मेरा अकाउंट" if _hi else "My account") + " | Stock Market Guru Ji", "Log in to your Stock Market Guru Ji account.",
+         phead("अकाउंट" if _hi else "Account", "मेरा अकाउंट" if _hi else "My account", "एक लॉगिन से पेपर ट्रेडिंग और ट्रेडिंग जर्नल Premium।" if _hi else "One login for paper trading and Trading Journal Premium.", "मेरा अकाउंट" if _hi else "My account", hi=_hi)
+         + '<section class="acp"><div class="wrap" id="acct"></div></section>', "", "hi" if _hi else "en", private=True)
 
 # ---------------- TOOLS ----------------
 def tool(icon, cls, name, desc, link, steps, chip='<span class="chip free">Free</span>', hi=False):

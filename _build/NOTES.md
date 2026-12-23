@@ -121,3 +121,12 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - Local test: `python _build/paper_data.py paper-data`, then serve the website folder; on localhost the page reads `/paper-data/`.
 - Paper trading: the owner asked for the straddle chart and the straddle and strangle basket examples to be removed (23 Dec 2026). Do not add them back.
 - Option chain: the owner wants only strikes and prices on the main view, with large strikes and no OI (23 Dec 2026). Greeks stay behind their own button.
+
+## Login with Google and accounts
+- Optional login on every page: `assets/account.js` (header button, login box, account page) and `account.html` / `hi/account.html` (made by build_site.py; noindex, no ads, no chat). Paper trading skips its entry form for members.
+- `GID` in `assets/account.js` and in the journal app's `index.html` is the public Google Client ID. While it is empty no login shows anywhere. The Client Secret is never needed: never store it or ask for it.
+- Google project: Web client with JavaScript origins for the main site, www and the journal. No redirect URI.
+- The Worker keeps accounts in the same KV (`CODES`) and needs the text variable `GOOGLE_CLIENT_ID`. After pasting a new Worker file, open its `/setup` once, or the Telegram buttons do not work.
+- Payment: member enters UTR on the account page, the owner finds it in the bank, then taps 1/3/6/12 months or "Payment not found" in Telegram. Bot commands: `/users`, `/user EMAIL`, `/premium EMAIL 1`, `/stop EMAIL`.
+- One account = 2 journal devices, 2 removals in 30 days. Old codes still work and can be added to an account. Journal trades are never uploaded.
+- Local test: on localhost, localStorage `smg_gid` and `smg_api` override the Client ID and server.
