@@ -4,6 +4,8 @@
 
 
 PAPER_HI = [
+    ('Your practice will be saved in your account, so it opens on all your devices. Our team can see it to help you learn.', 'आपकी प्रैक्टिस आपके अकाउंट में सेव होगी, इसलिए आपके सभी डिवाइस पर खुलेगी। हमारी टीम आपको सिखाने के लिए इसे देख सकती है।'),
+    ('id="nbo">OK<', 'id="nbo">ठीक है<'), ('id="nbx">Do not save<', 'id="nbx">सेव न करें<'),
     ('Log in to save your practice', 'प्रैक्टिस सेव करने के लिए लॉगिन करें'),
     ('Saved only on this device', 'सिर्फ़ इस डिवाइस पर सेव है'),
     ('Saving…', 'सेव हो रहा है…'),
@@ -12,8 +14,8 @@ PAPER_HI = [
     ('Your practice was opened from your account.', 'आपकी प्रैक्टिस आपके अकाउंट से खुल गई।'),
     ('Your practice is saved in your account', 'आपकी प्रैक्टिस आपके अकाउंट में सेव है'),
     ('Save your practice in your account?', 'प्रैक्टिस अपने अकाउंट में सेव करें?'),
-    ('It opens on every phone and computer where you log in to this page. If you stop, the copy on our server is deleted. Your practice stays on this device.', 'जिस फ़ोन या कंप्यूटर पर आप इस पेज में लॉगिन करेंगे, वहाँ यह खुल जाएगी। बंद करने पर हमारे सर्वर वाली कॉपी डिलीट हो जाएगी। इस डिवाइस पर आपकी प्रैक्टिस बनी रहेगी।'),
-    ('Then it opens on every phone and computer where you log in, and it is safe if this browser is cleared. We store your practice trades, virtual balance and practice day on our server. You can stop any time, and the copy is then deleted.', 'फिर यह हर उस फ़ोन और कंप्यूटर पर खुलेगी जहाँ आप लॉगिन करेंगे, और ब्राउज़र साफ़ होने पर भी सुरक्षित रहेगी। हम आपके प्रैक्टिस ट्रेड, वर्चुअल बैलेंस और प्रैक्टिस का दिन अपने सर्वर पर रखते हैं। आप कभी भी बंद कर सकते हैं, तब कॉपी डिलीट हो जाती है।'),
+    ('It opens on every phone and computer where you log in to this page, and our team can see it to help you learn. If you stop, the copy on our server is deleted. Your practice stays on this device.', 'जिस फ़ोन या कंप्यूटर पर आप इस पेज में लॉगिन करेंगे, वहाँ यह खुल जाएगी, और हमारी टीम आपको सिखाने के लिए इसे देख सकती है। बंद करने पर हमारे सर्वर वाली कॉपी डिलीट हो जाएगी। इस डिवाइस पर आपकी प्रैक्टिस बनी रहेगी।'),
+    ('Then it opens on every phone and computer where you log in, and it is safe if this browser is cleared. Our team can see your practice trades to help you learn. You can stop any time, and the copy is then deleted.', 'फिर यह हर उस फ़ोन और कंप्यूटर पर खुलेगी जहाँ आप लॉगिन करेंगे, और ब्राउज़र साफ़ होने पर भी सुरक्षित रहेगी। हमारी टीम आपको सिखाने के लिए आपके प्रैक्टिस ट्रेड देख सकती है। आप कभी भी बंद कर सकते हैं, तब कॉपी डिलीट हो जाती है।'),
     ('Stop and delete the copy', 'बंद करें और कॉपी डिलीट करें'),
     ('Only on this device', 'सिर्फ़ इस डिवाइस पर'),
     ('Keep saving', 'सेव करते रहें'),

@@ -100,7 +100,7 @@
   const profile = (u, first) => `<form class="card form" data-f="profile"><h2>${first ? T("One last step", "बस एक आख़िरी कदम") : T("Edit my details", "मेरी जानकारी बदलें")}</h2>
     <label>${T("Name", "नाम")}<input name="name" maxlength="60" autocomplete="name" value="${h(u.name)}"></label>
     <label>${T("WhatsApp number", "WhatsApp नंबर")}<input name="phone" type="tel" inputmode="tel" maxlength="18" autocomplete="tel" placeholder="98765 43210" value="${h(u.phone)}"></label>
-    ${first ? `<label class="ck"><input type="checkbox" name="agree"><span>${T('I am 18 or older and agree that my details are used as the <a href="policies.html#privacy" target="_blank" rel="noopener">Privacy Policy</a> says.', 'मेरी उम्र 18 या उससे ज़्यादा है और मैं सहमत हूँ कि मेरी जानकारी का इस्तेमाल इसके हिसाब से हो: <a href="policies.html#privacy" target="_blank" rel="noopener">प्राइवेसी पॉलिसी</a>')}</span></label>` : ""}
+    ${first ? `<label class="ck"><input type="checkbox" name="agree"><span>${T('I am 18 or older and agree that my details are used as the <a href="policies.html#privacy" target="_blank" rel="noopener">Privacy Policy</a> says. When you log in, your practice trades are saved in your account, and our team can see them to help you learn.', 'मेरी उम्र 18 या उससे ज़्यादा है और मैं सहमत हूँ कि मेरी जानकारी का इस्तेमाल इसके हिसाब से हो: <a href="policies.html#privacy" target="_blank" rel="noopener">प्राइवेसी पॉलिसी</a>। लॉगिन करने पर आपके प्रैक्टिस ट्रेड आपके अकाउंट में सेव होते हैं, और हमारी टीम आपको सिखाने के लिए इन्हें देख सकती है।')}</span></label>` : ""}
     <label class="ck"><input type="checkbox" name="wa"${u.wa ? " checked" : ""}><span>${T("Optional: send me lessons and website news on WhatsApp. Never tips or buy and sell calls.", "ज़रूरी नहीं: मुझे WhatsApp पर सीखने की चीज़ें और वेबसाइट की खबर भेजें। कोई टिप या buy/sell कॉल नहीं।")}</span></label>
     <button class="btn primary" type="submit">${first ? T("Finish", "पूरा करें") : T("Save", "सेव करें")}</button><p class="cf-status bad" role="status"></p>${first ? "" : `<button class="aclk" type="button" data-a="home">${T("Go back", "वापस")}</button>`}</form>`;
   const plans = [[1, 49], [3, 147], [6, 294], [12, 588]];
@@ -142,7 +142,7 @@
   if (box) {
     box.addEventListener("submit", async e => {
       e.preventDefault(); const f = e.target, k = f.dataset.f, d = Object.fromEntries(new FormData(f)), st = $(".cf-status", f), b = $("[type=submit]", f);
-      if (k === "profile") { d.wa = !!d.wa; d.agree = !!d.agree; } if (k === "pay") d.months = +d.months;
+      if (k === "profile") { d.wa = !!d.wa; d.agree = d.pn = !!d.agree; } if (k === "pay") d.months = +d.months;
       b.disabled = true; st.textContent = ""; const o = await call(k, d); b.disabled = false;
       if (!o.ok) { st.textContent = say(o.error); return; }
       go(o.user);

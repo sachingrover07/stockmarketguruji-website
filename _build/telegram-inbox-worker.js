@@ -12,7 +12,7 @@
 //   POST /         contact and access-request forms → message to your Telegram
 //   POST /check    the journal app checks an access code (one code = one phone)
 //   POST /acc/…    website accounts: login, me, profile, pay, link, access, unlink, logout, delete
-//   POST /acc/paper/…  a member's paper trading: get, put, off
+//   POST /acc/paper/…  a member's paper trading: get, put, ok, off
 //   POST /tg       Telegram sends your bot commands and button taps here
 //   GET  /setup    connects the bot to this Worker (open it once after every update of this file)
 
@@ -104,6 +104,10 @@ const HELP =
 /premium EMAIL 1 — add 1 month of Premium (or 3, 6, 12, life)
 /stop EMAIL — stop Premium
 
+<b>Paper trading</b>
+/paper — members who practise, last saved first
+/paper EMAIL — one member's practice trades
+
 <b>Trading Journal codes</b>
 /code 1 — new code for 1 month (use 3, 6, 12 or life)
 /code 1 C-001 — same, with a short note
@@ -121,6 +125,7 @@ async function command(env, text) {
 
   if (cmd === "/start" || cmd === "/help") return HELP;
 
+  if (cmd === "/paper") return paperCommand(env, String(parts[1] || "").toLowerCase());
   if (["/users", "/user", "/premium", "/stop"].includes(cmd)) return memberCommand(env, cmd, parts);
 
   if (cmd === "/code") {
@@ -264,10 +269,17 @@ async function paper(env, ok, no, sub, what, d) {
   if (!env.DB) return no("off");
   const q = (sql, ...v) => env.DB.prepare(sql).bind(sub, ...v), row = () => q("SELECT rev, data, at FROM paper WHERE sub = ?1").first();
   if (what === "get") {
-    const r = await row();
-    return ok(!r ? { rev: 0 } : r.rev === d.rev ? { rev: r.rev, at: r.at } : r);
+    const [r, u] = await Promise.all([row(), kget(env, "u:" + sub)]), told = { pn: !!u?.pn, off: !!u?.po };
+    return ok({ ...told, ...(!r ? { rev: 0 } : r.rev === d.rev ? { rev: r.rev, at: r.at } : r) });
   }
-  if (what === "off") { await q("DELETE FROM paper WHERE sub = ?1").run(); return ok({}); }
+  // ok: the member has read that practice is saved and that our team can see it. off: no saving, and the copy is deleted.
+  if (what === "ok" || what === "off") {
+    const u = await kget(env, "u:" + sub);
+    if (!u) return no("session", 401);
+    if (what === "off") { u.po = todayIST(); await q("DELETE FROM paper WHERE sub = ?1").run(); } else { u.pn = u.pn || todayIST(); delete u.po; }
+    await saveUser(env, sub, u);
+    return ok({});
+  }
   if (what === "put") {
     const base = d.base, data = d.data;
     if (!Number.isInteger(base) || base < 0 || typeof data !== "string") return no("invalid", 400);
@@ -283,6 +295,32 @@ async function paper(env, ok, no, sub, what, d) {
     return r ? no("newer", 200, r) : no("gone"); // gone: saving was switched off on another device
   }
   return no("path", 404);
+}
+
+// /paper in Telegram. Only members who were told that our team can see their practice (u.pn) are shown.
+const inr = n => (n < 0 ? "-₹" : "₹") + Math.abs(Math.round(+n || 0)).toLocaleString("en-IN");
+const when = s => new Date(s).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+const contract = s => { const [b, x] = String(s).split("~"), o = b.split("|"); return esc((o.length === 4 ? `${o[0]} ${nice(o[1])} ${o[2]} ${o[3]}` : b) + (x === "I" ? " (intraday)" : "")).slice(0, 80); };
+async function paperCommand(env, email) {
+  if (!env.DB) return "⚠️ The DB database is not connected to this Worker yet.";
+  if (!email) {
+    const { results } = await env.DB.prepare("SELECT sub, at, json_array_length(data, '$.his') AS n, COUNT(*) OVER () AS total FROM paper ORDER BY at DESC LIMIT 25").all();
+    if (!results.length) return "No member has saved practice yet.";
+    const us = await Promise.all(results.map(x => kget(env, "u:" + x.sub))), seen = results.map((x, i) => [x, us[i]]).filter(([, u]) => u?.pn), hid = results.length - seen.length;
+    return `<b>Practice saved: ${results[0].total} member${results[0].total > 1 ? "s" : ""}</b>\n\n` + seen.map(([x, u]) => `${esc(u.name)} · ${esc(u.email)}\n   ${x.n} orders · saved ${when(x.at)}`).join("\n") +
+      (hid ? `\n\n${hid} more: hidden until they have read the note about it on the paper trading page.` : "") + "\n\nOne member: /paper EMAIL";
+  }
+  const sub = await kget(env, "e:" + email), u = sub && await kget(env, "u:" + sub);
+  if (!u) return "No member with this email. Send /users to see all members.";
+  const row = await env.DB.prepare("SELECT data, at FROM paper WHERE sub = ?1").bind(sub).first();
+  if (!row) return `${esc(u.name)} has no saved practice.`;
+  if (!u.pn) return `${esc(u.name)} has not yet read the note that our team can see practice trades. It shows on the paper trading page at the next visit.`;
+  const o = JSON.parse(row.data), isO = z => z && typeof z === "object"; o.his = o.his.filter(isO);
+  const day = i => o.dd?.[i] ? nice(o.dd[i]) : "", clock = k => { const m = 555 + Math.floor((+k || 0) / 4); return `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, "0")} ${m < 720 ? "am" : "pm"}`; };
+  const done = o.his.filter(z => Number.isFinite(z.pl)), pos = Object.entries(o.pos).filter(([, z]) => isO(z)), num = v => String(+v || 0);
+  return `📒 <b>Practice of ${esc(u.name)}</b>\n${esc(u.email)}\nSaved ${when(row.at)}\n\nStart money ${inr(o.cap)} · practice day ${esc(o.d || "")}\n${o.his.length} orders · ${done.length} closed, ${done.filter(z => z.pl > 0).length} in profit\nProfit or loss on closed trades, after charges: <b>${inr(done.reduce((a, z) => a + z.pl, 0))}</b>\nClosed without a stop loss: ${done.filter(z => z.ns).length}` +
+    `\n\n<b>Open now</b>\n${pos.slice(0, 10).map(([s, z]) => `${z.q > 0 ? "Bought" : "Sold"} ${num(Math.abs(z.q))} ${contract(s)}, average ₹${Math.abs(z.cost / z.q).toFixed(2)}${z.sl ? `, stop loss ₹${num(z.sl)}` : ", no stop loss"}`).join("\n") || "Nothing"}${pos.length > 10 ? `\nand ${pos.length - 10} more` : ""}` +
+    `\n\n<b>Last orders</b>\n${o.his.slice(0, 15).map(z => `${day(z.i)} ${clock(z.k)} · ${esc(String(z.t).slice(0, 30))} ${num(z.q)} ${contract(z.s)} at ₹${num(z.p)}${Number.isFinite(z.pl) ? ` · <b>${z.pl >= 0 ? "+" : ""}${inr(z.pl)}</b>` : ""}`).join("\n") || "None"}\n\nVirtual money on past prices. For teaching only: no buy or sell advice.`;
 }
 
 async function account(env, origin, ip, path, d) {
@@ -317,7 +355,7 @@ async function account(env, origin, ip, path, d) {
     if (!name) return no("name");
     if (first && d.agree !== true) return no("agree");
     const waChanged = !first && u.wa !== !!d.wa;
-    u.name = name; u.phone = "+" + ph; u.wa = !!d.wa; if (first) u.agreed = todayIST();
+    u.name = name; u.phone = "+" + ph; u.wa = !!d.wa; if (first) { u.agreed = todayIST(); if (d.pn === true) u.pn = todayIST(); }
     await saveUser(env, sub, u);
     const wa = `Lessons and news on WhatsApp: ${u.wa ? "YES" : "NO, do not message"}`;
     if (first) await send(env, `👤 <b>New member</b>\n${whoText(u)}\n${wa}`);
@@ -474,6 +512,7 @@ export default {
         { command: "reset", description: "New phone: /reset CODE" },
         { command: "info", description: "Details: /info CODE" },
         { command: "list", description: "All codes" },
+        { command: "paper", description: "Practice trades: /paper or /paper EMAIL" },
         { command: "help", description: "Help" },
       ] });
       return new Response(res.ok ? "✅ Bot connected. Open your SMG Inbox bot in Telegram and send /help" : "❌ Could not connect: " + (res.description || "unknown error"),
