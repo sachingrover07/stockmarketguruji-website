@@ -68,7 +68,7 @@ PAPER_HI = [
     ("Delete the selected drawing", "चुनी हुई ड्रॉइंग हटाएँ"), ("Delete all drawings", "सारी ड्रॉइंग हटाएँ"), ("Large chart", "बड़ा चार्ट"), ("Chart tools", "चार्ट के टूल"),
     ("Make candles smaller", "कैंडल छोटी करें"), ("Make candles bigger", "कैंडल बड़ी करें"), ("Change the chart height", "चार्ट की ऊँचाई बदलें"), ("Drag to change the chart height", "चार्ट की ऊँचाई बदलने के लिए खींचें"),
     ('aria-controls="ip">Indicators<', 'aria-controls="ip">इंडिकेटर<'), ('textContent="Indicators"', 'textContent="इंडिकेटर"'), ('vol:["Volume"', 'vol:["वॉल्यूम"'), ('"MA 20 and 50"', '"MA 20 और 50"'), ('"EMA 9 and 21"', '"EMA 9 और 21"'), (" (not available here)", " (यहाँ उपलब्ध नहीं)"),
-    ("Tap the chart at the price you want.", "चार्ट पर जिस भाव पर लाइन चाहिए वहाँ टैप करें।"), ("Press and drag on the chart to draw.", "बनाने के लिए चार्ट पर दबाकर खींचें।"),
+    ("Tap the chart at the price you want.", "चार्ट पर जिस भाव पर लाइन चाहिए वहाँ टैप करें।"), ("Click where it starts, then click where it ends.", "जहाँ से शुरू करना है वहाँ क्लिक करें, फिर जहाँ खत्म करना है वहाँ क्लिक करें।"), ("Older candles", "पुरानी कैंडल"), ("Newer candles", "नई कैंडल"),
     ("▶ Start market", "▶ मार्केट चलाएँ"), ("Go to close", "बंद होने तक जाएँ"), (">Delivery<", ">डिलीवरी<"), (">Intraday<", ">इंट्राडे<"), ('I.o?"Carry forward":"Delivery"', 'I.o?"आगे ले जाएँ":"डिलीवरी"'), ("❚❚ Pause", "❚❚ रोकें"), ("Next day →", "अगला दिन →"), ('aria-label="Play speed"', 'aria-label="रफ़्तार"'),
     ('data-v="buy">Buy<', 'data-v="buy">Buy (खरीदें)<'), ('data-v="sell">Sell<', 'data-v="sell">Sell (बेचें)<'),
     ('<label>Stop loss ₹', '<label>Stop loss ₹'), (">Max<", ">पूरा<"), ("Limit price ₹", "Limit भाव ₹"), ('placeholder="Optional"', 'placeholder="ज़रूरी नहीं"'),
