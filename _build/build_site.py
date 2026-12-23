@@ -786,7 +786,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
           <li>{TICK}<span>Works offline and installs like an app</span></li>
           <li>{TICK}<span>Your trades are saved in your own account, linked to your Google email. Log in with the same email on your phone or computer and they open there</span></li>
           <li>{TICK}<span>Optional PIN lock, so nobody else can open your journal</span></li>
-          <li>{TICK}<span>Backup to a CSV file any time</span></li>
+          <li>{TICK}<span>Download your trades as an Excel file with P&amp;L and totals, or as a CSV backup</span></li>
         </ul>
       </div>
       <div class="card price-card">
