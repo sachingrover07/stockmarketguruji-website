@@ -4,6 +4,15 @@
 
 
 PAPER_HI = [
+    ('Drag to change the size of the two charts. Double tap to reset.', 'दोनों चार्ट का साइज़ बदलने के लिए खींचें। वापस करने के लिए दो बार टैप करें।'),
+    ('Change the size of the two charts', 'दोनों चार्ट का साइज़ बदलें'),
+    ('No option contracts for this day.', 'इस दिन के लिए कोई ऑप्शन contract नहीं है।'),
+    ('aria-label="Choose a strike"', 'aria-label="Strike चुनें"'),
+    ('(!o?"Straddle":!d', '(!o?"स्ट्रैडल":!d'),
+    ('" disabled")+">Exit"+(h', '" disabled")+">बंद करें"+(h'),
+    ('rs(Math.max(0,x.m),0)):"Close")+"</small></button>":', 'rs(Math.max(0,x.m),0)):"बंद करें")+"</small></button>":'),
+    ('data-v="z">Add straddle to basket<', 'data-v="z">स्ट्रैडल बास्केट में डालें<'),
+    ('<small>Free</small>', '<small>बाकी पैसा</small>'),
     ('</svg>Basket</button>', '</svg>बास्केट</button>'),
     ('</svg>Straddle</button>', '</svg>स्ट्रैडल</button>'),
     ('aria-pressed="false">Basket</button>', 'aria-pressed="false">बास्केट</button>'),
@@ -70,11 +79,11 @@ PAPER_HI = [
     ("▶ Start market", "▶ मार्केट चलाएँ"), ("Go to close", "बंद होने तक जाएँ"), (">Delivery<", ">डिलीवरी<"), (">Intraday<", ">इंट्राडे<"), ('I.o?"Carry forward":"Delivery"', 'I.o?"आगे ले जाएँ":"डिलीवरी"'), ("❚❚ Pause", "❚❚ रोकें"), ("Next day →", "अगला दिन →"), ('aria-label="Play speed"', 'aria-label="रफ़्तार"'),
     ('data-v="buy">Buy<', 'data-v="buy">Buy (खरीदें)<'), ('data-v="sell">Sell<', 'data-v="sell">Sell (बेचें)<'),
     ('<label>Stop loss ₹', '<label>Stop loss ₹'), (">Max<", ">पूरा<"), ("Limit price ₹", "Limit भाव ₹"), ('placeholder="Optional"', 'placeholder="ज़रूरी नहीं"'),
-    ("Education only, not SEBI-registered, not investment advice. Real past NSE open, high, low and close, at least 30 days old. Movement inside the day is simulated. Charges and margins are estimates.",
-     "सिर्फ़ शिक्षा के लिए, SEBI में रजिस्टर्ड नहीं, निवेश की सलाह नहीं। NSE के असली पुराने open, high, low, close, कम से कम 30 दिन पुराने। दिन के अंदर की चाल simulated है। चार्ज और margin अंदाज़े से हैं।"),
+    ("Education only, not SEBI-registered, not investment advice. <span class=\"fl\">Real past NSE open, high, low and close, at least 30 days old. Movement inside the day is simulated. Charges and margins are estimates.</span><span class=\"fs\">Prices are 30+ days old, movement is simulated.</span>",
+     "सिर्फ़ शिक्षा के लिए, SEBI में रजिस्टर्ड नहीं, निवेश की सलाह नहीं। <span class=\"fl\">NSE के असली पुराने open, high, low, close, कम से कम 30 दिन पुराने। दिन के अंदर की चाल simulated है। चार्ज और margin अंदाज़े से हैं।</span><span class=\"fs\">भाव 30+ दिन पुराने, चाल simulated है।</span>"),
     (">Risk disclosure</a>", ">जोखिम की सूचना</a>"),
-    (">Market</button><button type=\"button\" data-v=\"cv\">Chart</button><button type=\"button\" data-v=\"ot\">Order</button><button type=\"button\" data-v=\"pf\">Portfolio</button>",
-     ">मार्केट</button><button type=\"button\" data-v=\"cv\">चार्ट</button><button type=\"button\" data-v=\"ot\">ऑर्डर</button><button type=\"button\" data-v=\"pf\">पोर्टफोलियो</button>"),
+    (">Market</button><button type=\"button\" data-v=\"cv\">Chart</button><button type=\"button\" data-v=\"qs\">Scalp</button><button type=\"button\" data-v=\"ot\">Order</button><button type=\"button\" data-v=\"pf\">Portfolio</button>",
+     ">मार्केट</button><button type=\"button\" data-v=\"cv\">चार्ट</button><button type=\"button\" data-v=\"qs\">स्कैल्प</button><button type=\"button\" data-v=\"ot\">ऑर्डर</button><button type=\"button\" data-v=\"pf\">पोर्टफोलियो</button>"),
     # messages on top of the page
     ("Loading past prices…", "पुराने भाव लोड हो रहे हैं…"), ("Loading option prices…", "ऑप्शन के भाव लोड हो रहे हैं…"), (">Try again<", ">फिर कोशिश करें<"),
     ("Please turn on JavaScript to use the paper trading terminal.", "पेपर ट्रेडिंग टर्मिनल चलाने के लिए JavaScript चालू करें।"),
