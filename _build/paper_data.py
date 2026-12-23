@@ -1,7 +1,7 @@
 """Builds the price data for the paper trading terminal (paper-trading.html).
 
 Runs every weekday evening on GitHub Actions (see .github/workflows/paper-data.yml).
-Source: NSE's public daily files: shares (sec_bhavdata_full) and F&O (UDiFF bhavcopy).
+Source: NSE's public daily files: shares (sec_bhavdata_full), indices (ind_close_all) and F&O (UDiFF bhavcopy).
 SEBI rule (from 1 July 2026): price data used for education must be at least 30 days old.
 This script never stores a day newer than LAG days, so the page cannot show newer prices.
 
@@ -10,7 +10,7 @@ The folder keeps raw.json.gz (what was read from NSE) and gets stocks.json and f
 Only the Python standard library is used.
 """
 import csv, datetime as dt, gzip, io, json, os, sys, time, urllib.error, urllib.request, zipfile
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 LAG = 31                              # days; keep above 30
 FO_START = dt.date(2026, 5, 11)       # first F&O day; share prices start earlier so charts have some history
@@ -22,6 +22,8 @@ AROUND = 12                           # strikes on each side of the money
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 EQ = "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{:%d%m%Y}.csv"
 FO = "https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_{:%Y%m%d}_F_0000.csv.zip"
+IX = "https://nsearchives.nseindia.com/content/indices/ind_close_all_{:%d%m%Y}.csv"
+IX_NAMES = {"nifty 50": "NIFTY", "nifty bank": "BANKNIFTY", "nifty financial services": "FINNIFTY", "nifty midcap select": "MIDCPNIFTY"}
 NIFTY50 = "https://nsearchives.nseindia.com/content/indices/ind_nifty50list.csv"
 CACHE = os.environ.get("PAPER_CACHE")  # optional folder of already downloaded files, for local tests
 
@@ -107,6 +109,26 @@ def read_fo(day):
     return out
 
 
+def read_ix(day):
+    """{index: [open, high, low, close]}"""
+    raw = get(IX.format(day), f"ix/{day}.csv")
+    if raw is None:
+        raise RuntimeError(f"index file missing for {day}")
+    out = {}
+    for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig", "replace"))):
+        s = IX_NAMES.get(r["Index Name"].strip().lower())
+        if s:
+            if r["Index Date"].strip() != f"{day:%d-%m-%Y}":
+                raise RuntimeError(f"index file for {day} is dated {r['Index Date']}")
+            o, h, l, c = (num(r[k]) for k in ("Open Index Value", "High Index Value", "Low Index Value", "Closing Index Value"))
+            if min(o, h, l, c) <= 0:
+                raise RuntimeError(f"index prices missing: {s} {day}")
+            out[s] = [tidy(o), tidy(max(o, h, l, c)), tidy(min(o, h, l, c)), tidy(c)]
+    if set(out) != set(INDICES):
+        raise RuntimeError(f"index file for {day} has only {sorted(out)}")
+    return out
+
+
 def read_day(job):
     day, names = job
     eq = read_eq(day, names)
@@ -142,7 +164,8 @@ def build_stocks(raw):
     if len(S) < 40:
         raise RuntimeError(f"only {len(S)} shares have complete prices")
     return {"asof": days[-1], "source": "Past NSE end-of-day prices, at least 30 days old. For education only.",
-            "start": min(raw["fo"]), "dates": days, "s": S}
+            "start": min(raw["fo"]), "dates": days, "s": S,
+            "ix": {s: [raw["ix"][d][s] for d in days] for s in INDICES}}
 
 
 def build_fo(raw):
@@ -212,6 +235,11 @@ def main(folder):
             raw["fo"][d.isoformat()] = fo
     raw["eq"] = {d: raw["eq"][d] for d in sorted(raw["eq"])[-KEEP_EQ:]}
     raw["fo"] = {d: raw["fo"][d] for d in sorted(raw["fo"])[-KEEP_FO:]}
+    ix = raw.get("ix", {})
+    need = [d for d in raw["eq"] if d not in ix]
+    with ThreadPoolExecutor(4) as pool:
+        ix.update(zip(need, pool.map(read_ix, map(dt.date.fromisoformat, need))))
+    raw["ix"] = {d: ix[d] for d in raw["eq"]}
     stocks, fo = build_stocks(raw), build_fo(raw)
     n = len(fo["dates"])
     if stocks["dates"][-n:] != fo["dates"]:
