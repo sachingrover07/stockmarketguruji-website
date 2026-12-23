@@ -23,6 +23,12 @@
   }
   // For the paper trading page: who is logged in, and the member's saved practice (get, put, off)
   SMG.uid = () => { const a = get(); return a && a.done && a.token ? a.token.split(".")[0] : ""; };
+  // The login box of the paper trading page: afterwards the page opens again, or the member finishes their details first
+  SMG.login = (el, note) => {
+    const next = accountUrl + "?next=paper-trading.html", a = get();
+    if (a && !a.done) { el.innerHTML = `<a href="${next}">${T("Finish your details", "अपनी जानकारी पूरी करें")}</a>`; return; }
+    return gButton(el, note, u => { if (u.done) location.reload(); else location.href = next; });
+  };
   SMG.paper = (what, body, opt) => call("paper/" + what, body, opt);
   const say = e => ({
     net: T("No connection. Please check your internet and try again.", "कनेक्शन नहीं है। इंटरनेट देखकर फिर कोशिश करें।"),
@@ -85,7 +91,7 @@
     b.innerHTML = a ? `<span class="av">${h([...(a.name || "?")][0].toUpperCase())}</span><span class="mt">${T("My account", "मेरा अकाउंट")}</span>` : T("Login", "लॉगिन");
     b.setAttribute("aria-label", a ? T("My account", "मेरा अकाउंट") : T("Login or sign up", "लॉगिन या साइन अप"));
   }
-  const legal = () => `<p class="acn">${T('Login is optional. Google gives us only your name and email, never your password. <a href="policies.html#privacy">Privacy Policy</a>', 'लॉगिन ज़रूरी नहीं है। Google से हमें सिर्फ़ आपका नाम और ईमेल मिलता है, पासवर्ड कभी नहीं। <a href="policies.html#privacy">प्राइवेसी पॉलिसी</a>')}</p>`;
+  const legal = () => `<p class="acn">${T('Login is needed only for paper trading and Premium. Google gives us only your name and email, never your password. <a href="policies.html#privacy">Privacy Policy</a>', 'लॉगिन सिर्फ़ पेपर ट्रेडिंग और Premium के लिए ज़रूरी है। Google से हमें सिर्फ़ आपका नाम और ईमेल मिलता है, पासवर्ड कभी नहीं। <a href="policies.html#privacy">प्राइवेसी पॉलिसी</a>')}</p>`;
   const signIn = () => `<div class="gb"></div><p class="cf-status bad" role="status"></p>${legal()}`;
   function openLogin() {
     let d = $("#smgDlg");
