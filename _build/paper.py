@@ -4,6 +4,12 @@
 
 
 PAPER_HI = [
+    ("</svg>Chain</button>", "</svg>चेन</button>"), ("</svg>Stocks</button>", "</svg>शेयर</button>"), ("</svg>Order</button>", "</svg>ऑर्डर</button>"), ("</svg>Positions</button>", "</svg>पोज़िशन</button>"), ("</svg>Orders</button>", "</svg>ऑर्डर बुक</button>"),
+    ("</svg>1 chart</button>", "</svg>1 चार्ट</button>"), ("</svg>2 charts</button>", "</svg>2 चार्ट</button>"), ("</svg>Scalper</button>", "</svg>स्कैल्पर</button>"), ('aria-label="Tools"', 'aria-label="टूल"'), ('aria-label="Quick orders"', 'aria-label="झटपट ऑर्डर"'),
+    ('<div id="hb"><button type="button" data-v="buy">Buy</button><button type="button" data-v="sell">Sell</button>', '<div id="hb"><button type="button" data-v="buy">खरीदें</button><button type="button" data-v="sell">बेचें</button>'),
+    ('data-q="buy">Buy</button>', 'data-q="buy">खरीदें</button>'), ('data-q="sell">Sell</button>', 'data-q="sell">बेचें</button>'),
+    ('aria-label="Lower strike"', 'aria-label="नीचे की strike"'), ('aria-label="Higher strike"', 'aria-label="ऊपर की strike"'), ('aria-label="Fewer lots"', 'aria-label="लॉट कम करें"'), ('aria-label="More lots"', 'aria-label="लॉट बढ़ाएँ"'),
+    ('"Low margin":"Margin "', '"मार्जिन कम":"मार्जिन "'), (':"Close")+" · Shift "', ':"बंद करें")+" · Shift "'), ('<small>Open P&amp;L</small>', '<small>चालू P&amp;L</small>'), ('" disabled")+">Exit all<', '" disabled")+">सब बंद करें<'),
     # screen text
     ("<small>Paper trading · virtual money</small>", "<small>पेपर ट्रेडिंग · वर्चुअल पैसा</small>"),
     ('>Light</button>', '>लाइट</button>'), ('t==="dark"?"Light":"Dark"', 't==="dark"?"लाइट":"डार्क"'),
@@ -11,8 +17,12 @@ PAPER_HI = [
     ('data-v="eq">Stocks<', 'data-v="eq">शेयर<'),
     ("Search NIFTY 50 stocks", "NIFTY 50 के शेयर खोजें"), ('aria-label="Search stocks"', 'aria-label="शेयर खोजें"'),
     ('data-v="all">All<', 'data-v="all">सभी<'), (">Gainers<", ">बढ़े<"), (">Losers<", ">गिरे<"), (">Mine<", ">मेरे<"),
-    (">Candle<", ">कैंडल<"), (">Line<", ">लाइन<"), (">Volume<", ">वॉल्यूम<"),
-    ("Average of the last 20 and 50 candles", "पिछली 20 और 50 कैंडल का औसत"),
+    (">Candle<", ">कैंडल<"), (">Line<", ">लाइन<"), ("Reset view", "चार्ट रीसेट"),
+    ("Move the chart", "चार्ट खिसकाएँ"), ("Trend line", "ट्रेंड लाइन"), ("Horizontal line", "सीधी लाइन (support/resistance)"), ("Rectangle", "बॉक्स"), ("Fibonacci levels", "Fibonacci लेवल"),
+    ("Delete the selected drawing", "चुनी हुई ड्रॉइंग हटाएँ"), ("Delete all drawings", "सारी ड्रॉइंग हटाएँ"), ("Large chart", "बड़ा चार्ट"), ("Chart tools", "चार्ट के टूल"),
+    ("Make candles smaller", "कैंडल छोटी करें"), ("Make candles bigger", "कैंडल बड़ी करें"), ("Change the chart height", "चार्ट की ऊँचाई बदलें"), ("Drag to change the chart height", "चार्ट की ऊँचाई बदलने के लिए खींचें"),
+    ('aria-controls="ip">Indicators<', 'aria-controls="ip">इंडिकेटर<'), ('textContent="Indicators"', 'textContent="इंडिकेटर"'), ('vol:["Volume"', 'vol:["वॉल्यूम"'), ('"MA 20 and 50"', '"MA 20 और 50"'), ('"EMA 9 and 21"', '"EMA 9 और 21"'), (" (not available here)", " (यहाँ उपलब्ध नहीं)"),
+    ("Tap the chart at the price you want.", "चार्ट पर जिस भाव पर लाइन चाहिए वहाँ टैप करें।"), ("Press and drag on the chart to draw.", "बनाने के लिए चार्ट पर दबाकर खींचें।"),
     ("▶ Start market", "▶ मार्केट चलाएँ"), ("Go to close", "बंद होने तक जाएँ"), (">Delivery<", ">डिलीवरी<"), (">Intraday<", ">इंट्राडे<"), ('I.o?"Carry forward":"Delivery"', 'I.o?"आगे ले जाएँ":"डिलीवरी"'), ("❚❚ Pause", "❚❚ रोकें"), ("Next day →", "अगला दिन →"), ('aria-label="Play speed"', 'aria-label="रफ़्तार"'),
     ('data-v="buy">Buy<', 'data-v="buy">Buy (खरीदें)<'), ('data-v="sell">Sell<', 'data-v="sell">Sell (बेचें)<'),
     ('<label>Stop loss ₹', '<label>Stop loss ₹'), (">Max<", ">पूरा<"), ("Limit price ₹", "Limit भाव ₹"), ('placeholder="Optional"', 'placeholder="ज़रूरी नहीं"'),
@@ -39,7 +49,7 @@ PAPER_HI = [
     (">Open P&amp;L<", ">चालू P&amp;L<"), ('"Market closed · "+l+" days left"', '"मार्केट बंद · "+l+" दिन बाकी"'), ("Market open · replay of a past day", "मार्केट चालू · पुराने दिन का रीप्ले"), ('h("Today"', 'h("आज"'), (">Exit all<", ">सब बंद करें<"), ("Replay finished. Press Reset to start again.", "रीप्ले पूरा हुआ। फिर से शुरू करने के लिए रीसेट दबाएँ।"),
     # lists
     ('"Holding "+(', '"आपके पास "+('), ("You hold no shares yet.", "अभी आपके पास कोई शेयर नहीं है।"), ("No stock found.", "कोई शेयर नहीं मिला।"),
-    ("View index chart", "इंडेक्स का चार्ट देखें"), ('n:"Index",idx', 'n:"इंडेक्स",idx'), ("<th>OI (lakh)</th>", "<th>OI (लाख)</th>"), ('"No trade"', '"सौदा नहीं"'),
+    (">← Back<", ">← वापस<"), ('n:"Index",idx', 'n:"इंडेक्स",idx'), ("<th>OI (lakh)</th>", "<th>OI (लाख)</th>"), ('"No trade"', '"सौदा नहीं"'),
     ('>Expiry "+new Date', '>एक्सपायरी "+new Date'), ('" day(s) left)</option>"', '" दिन बाकी)</option>"'), ('n:"Expiry "+', 'n:"एक्सपायरी "+'),
     ('" lot":" lots")', '" lot":" lots")'), ('" share":" shares")', '" शेयर":" शेयर")'), ('" lakh")+"</b>"', '" लाख")+"</b>"'),
     ('" sold":"")+", avg "', '" बेचे":"")+", औसत "'),
