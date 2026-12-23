@@ -3,7 +3,7 @@
 // The Google Client Secret is never needed: do not put it here or anywhere else.
 (() => {
   const LOCAL = location.hostname === "localhost", ls = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const GID = (LOCAL && ls("smg_gid")) || "";
+  const GID = (LOCAL && ls("smg_gid")) || "645916742137-nrre4a85v9i30sak9kidju2rgqc4r54d.apps.googleusercontent.com";
   const API = (LOCAL && ls("smg_api")) || "https://smg-inbox.stockmarketguruji.workers.dev", KEY = "smg_acct";
   const HI = document.documentElement.lang === "hi", T = (en, hi) => HI ? hi : en;
   const $ = (q, el = document) => el.querySelector(q), h = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
