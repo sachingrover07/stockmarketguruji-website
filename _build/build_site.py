@@ -783,7 +783,8 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
           <li>{TICK}<span>Tag your setup and your mindset, and add notes</span></li>
           <li>{TICK}<span>Reports: net P&amp;L, win rate, profit factor, average R and an equity curve</span></li>
           <li>{TICK}<span>Monthly P&amp;L calendar, and P&amp;L by setup and by mindset</span></li>
-          <li>{TICK}<span>Works offline and installs like an app. Your trades stay on your own phone</span></li>
+          <li>{TICK}<span>Works offline and installs like an app</span></li>
+          <li>{TICK}<span>Log in with Google and see the same trades on your phone and your computer</span></li>
           <li>{TICK}<span>Optional PIN lock, so nobody else can open your journal</span></li>
           <li>{TICK}<span>Backup to a CSV file any time</span></li>
         </ul>
@@ -800,16 +801,16 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
 </section>
 <section class="soft" id="your-data">
   <div class="wrap">
-    <div class="sh"><div class="kicker">Your data</div><h2>Your trades stay on your phone</h2>
-      <p>The journal saves your trades inside your own phone's browser. They are never sent to our server or to anyone else.</p></div>
+    <div class="sh"><div class="kicker">Your data</div><h2>Your trades, on all your devices</h2>
+      <p>Log in with Google and your trades are saved in your account, so the same journal opens on your phone and your computer. You can turn this off at any time and keep them on one device only.</p></div>
     <div class="grid3">
-      <div class="card"><div class="ico">🔒</div><h3>100% private</h3><p>Only you can see your trades. Not even we can see them.</p></div>
+      <div class="card"><div class="ico">🔒</div><h3>Private</h3><p>We keep your trades only so that they open on your devices. We do not sell or share them, and we do not go through them unless you ask us for help.</p></div>
       <div class="card"><div class="ico g">📶</div><h3>Works offline</h3><p>Add and check trades without internet, even in a weak network.</p></div>
       <div class="card"><div class="ico a">⚡</div><h3>Fast and simple</h3><p>No password to remember. Add an optional PIN lock if you like.</p></div>
     </div>
     <div class="backup-box">
       <h3>⚠️ Keep a backup of your trades</h3>
-      <p>Because your trades live only on your phone, they can be lost if you:</p>
+      <p>With an access code only, or with saving in your account turned off, your trades live only on your phone. They can be lost if you:</p>
       <ul>
         <li>clear your browser's data or "site data"</li>
         <li>uninstall the app or the browser</li>
@@ -817,7 +818,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
         <li>open the journal in a different browser (it will look empty there)</li>
       </ul>
       <p><b>Easy fix:</b> in the journal, tap <b>Download backup (CSV)</b> once a week. The file is saved on your phone; you can also keep a copy on Google Drive or WhatsApp yourself.</p>
-      <p><b>New phone?</b> Download a backup on the old phone, ask us to move your code, then tap <b>Restore backup</b> on the new phone. All your trades come back.</p>
+      <p><b>New phone?</b> Download a backup on the old phone, ask us to move your code, then tap <b>Restore backup</b> on the new phone. All your trades come back. If you log in with Google and your trades are saved in your account, just log in on the new phone.</p>
     </div>
   </div>
 </section>
@@ -886,9 +887,9 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
   <div class="wrap" style="max-width:820px">
     <div class="sh"><div class="kicker">Questions</div><h2>Before you subscribe</h2></div>
     <div class="faq">
-      {faq("Where are my trades stored?", "Only on your own phone or computer, in the browser. We do not see your trades. Download a backup (CSV) before you change your phone or clear your browser.")}
+      {faq("Where are my trades stored?", "On your own device and, when you log in with Google, also in your account on our server, so that they open on your other devices. You can turn saving in your account off in Backup &amp; settings; the copy on our server is then deleted. With an access code only, trades stay on that one phone, so download a backup (CSV) before you change it.")}
       {faq("What happens after one month?", "The journal locks again until you renew. Your trades are not deleted: they stay on your phone, and you can still download them as a backup. Renew and your code works again.")}
-      {faq("Can I use one code on two devices?", "No. Each code works on one phone only, and each device keeps its own trades. If you change your phone, download a backup and contact us; we will move your code.")}
+      {faq("Can I use one code on two devices?", "No. Each code works on one phone only, and keeps its trades on that phone. To use the journal on two devices with the same trades, log in with Google and add your code to your account.")}
       {faq("Are the calculators free?", "Yes. The position size, risk : reward, option P&amp;L and SIP calculators are free for everyone.")}
       {faq("Can I lock the journal with a PIN?", "Yes. In the journal, open Backup &amp; settings and set a 4 to 6 digit PIN. The journal then asks for it every time you open it. Forgot your PIN? Tap Forgot PIN and enter your access code to remove it; your trades stay safe. The free calculators never need a PIN.")}
       {faq("Can I get a refund?", "No. Payments for Trading Journal Premium are non-refundable, so please read the features above before you pay. Your access simply ends on its last date unless you renew; nothing renews automatically. If your code does not work because of a problem on our side, contact us and we will fix it. See our <a href=\"policies.html#refund\">Refund Policy</a>.")}

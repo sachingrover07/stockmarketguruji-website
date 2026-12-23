@@ -5,7 +5,7 @@
 //   Secret  BOT_TOKEN  token of the "SMG Inbox" bot from @BotFather (never put it in the website)
 //   Secret  CHAT_ID    your own Telegram user ID (from @userinfobot)
 //   Binding CODES      a KV namespace (Storage & databases → KV), bound with the name CODES (also holds the accounts)
-//   Binding DB         a D1 database (Storage & databases → D1), bound with the name DB: members' paper trading. Without it, that part is simply off.
+//   Binding DB         a D1 database (Storage & databases → D1), bound with the name DB: members' paper trading and journal trades. Without it, those parts are simply off.
 //   Text    GOOGLE_CLIENT_ID   the public Client ID from Google (…apps.googleusercontent.com). The Client Secret is never needed.
 //
 // What it does:
@@ -13,6 +13,7 @@
 //   POST /check    the journal app checks an access code (one code = one phone)
 //   POST /acc/…    website accounts: login, me, profile, pay, link, access, unlink, logout, delete
 //   POST /acc/paper/…  a member's paper trading: get, put, ok, off
+//   POST /acc/journal/…  a member's own trading journal: get, put, off
 //   POST /tg       Telegram sends your bot commands and button taps here
 //   GET  /setup    connects the bot to this Worker (open it once after every update of this file)
 
@@ -299,6 +300,37 @@ async function paper(env, ok, no, sub, what, d) {
   return no("path", 404);
 }
 
+// ---------- a member's trading journal (D1) ----------
+// Real trades the member wrote down, kept only so that they open on the member's own devices. No Telegram command shows them.
+// One row for each member, with a rev as in the paper table. The app merges trade by trade when another device saved first.
+// data = "off": the member stopped saving. The trades are gone from here, and no device starts again without the member's tap.
+const JOURNAL_MAX = 1500000, JOURNAL_SAVES_PER_HOUR = 240;
+const JOURNAL_TABLE = "CREATE TABLE IF NOT EXISTS journal (sub TEXT PRIMARY KEY, rev INTEGER NOT NULL, data TEXT NOT NULL, at TEXT NOT NULL) WITHOUT ROWID";
+async function journal(env, ok, no, sub, what, d) {
+  if (!env.DB) return no("off");
+  const q = (sql, ...v) => env.DB.prepare(sql).bind(sub, ...v), at = new Date().toISOString();
+  const row = async () => { const r = await q("SELECT rev, data, at FROM journal WHERE sub = ?1").first(); return !r ? { rev: 0 } : r.data === "off" ? { rev: r.rev, off: true } : r; };
+  if (what === "get") { const r = await row(); return ok(r.data && r.rev === d.rev ? { rev: r.rev, at: r.at } : r); }
+  if (what === "off") {
+    const w = await q("INSERT INTO journal (sub, rev, data, at) VALUES (?1, 1, 'off', ?2) ON CONFLICT (sub) DO UPDATE SET rev = rev + 1, data = 'off', at = ?2 RETURNING rev", at).first();
+    return ok({ rev: w.rev, off: true });
+  }
+  if (what === "put") {
+    const base = d.base, data = d.data;
+    if (!Number.isInteger(base) || base < 0 || typeof data !== "string") return no("invalid", 400);
+    if (new TextEncoder().encode(data).length > JOURNAL_MAX) return no("big", 413);
+    let o; try { o = JSON.parse(data); } catch { o = null; }
+    if (!o || !Array.isArray(o.t) || !o.t.every(x => x && typeof x === "object" && typeof x.id === "string" && x.id) || !o.g || typeof o.g !== "object" || Array.isArray(o.g)) return no("invalid", 400);
+    if (limited("journal", sub, JOURNAL_SAVES_PER_HOUR)) return no("slow", 429);
+    const exp = await premiumOf(env, sub);
+    if (!exp || exp < todayIST()) return no("premium");
+    const w = base === 0 ? await q("INSERT INTO journal (sub, rev, data, at) VALUES (?1, 1, ?2, ?3) ON CONFLICT (sub) DO NOTHING RETURNING rev", data, at).first()
+      : await q("UPDATE journal SET rev = rev + 1, data = ?2, at = ?3 WHERE sub = ?1 AND rev = ?4 AND (data <> 'off' OR ?5 = 1) RETURNING rev", data, at, base, d.on === true ? 1 : 0).first();
+    return w ? ok({ rev: w.rev, at }) : no("newer", 200, await row());
+  }
+  return no("path", 404);
+}
+
 // /paper in Telegram. Only members who were told that our team can see their practice (u.pn) are shown.
 const inr = n => (n < 0 ? "-₹" : "₹") + Math.abs(Math.round(+n || 0)).toLocaleString("en-IN");
 const when = s => new Date(s).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
@@ -345,6 +377,7 @@ async function account(env, origin, ip, path, d) {
   const s = await session(env, d.token);
   if (!s) return no("session", 401);
   if (path.startsWith("/acc/paper/")) return paper(env, ok, no, s.sub, path.slice(11), d);
+  if (path.startsWith("/acc/journal/")) return journal(env, ok, no, s.sub, path.slice(13), d);
   const sub = s.sub, u = await kget(env, "u:" + sub);
   if (!u) return no("session", 401);
   if (path === "/acc/me") return ok({ user: await view(env, sub, u) });
@@ -426,8 +459,8 @@ async function account(env, origin, ip, path, d) {
 async function removeMember(env, sub, u) {
   const p = await kget(env, "p:" + sub);
   if (p?.code) { const c = await getCode(env, p.code); if (c?.sub === sub) { delete c.sub; await putCode(env, p.code, c); } }
-  // If saved practice cannot be removed, nothing is, and the owner can send the command again
-  if (env.DB) try { await env.DB.prepare("DELETE FROM paper WHERE sub = ?1").bind(sub).run(); } catch (e) { if (!/no such table/i.test(e)) throw e; }
+  // If saved practice or journal trades cannot be removed, nothing is, and the owner can send the command again
+  if (env.DB) for (const table of ["paper", "journal"]) try { await env.DB.prepare(`DELETE FROM ${table} WHERE sub = ?1`).bind(sub).run(); } catch (e) { if (!/no such table/i.test(e)) throw e; }
   let cursor; const del = ["u:" + sub, "e:" + u.email, "p:" + sub, "v:" + sub, "q:" + sub];
   do { const l = await env.CODES.list({ prefix: `s:${sub}:`, cursor }); del.push(...l.keys.map(k => k.name)); cursor = l.list_complete ? null : l.cursor; } while (cursor);
   await Promise.all(del.map(k => env.CODES.delete(k)));
@@ -488,7 +521,7 @@ async function memberCommand(env, cmd, parts) {
   }
   if (cmd === "/delete") {
     const p = await kget(env, "p:" + sub);
-    if (parts[2] !== "YES") return `⚠️ Delete this member?\n\n${whoText(u)}\nPremium: ${p ? nice(p.exp) : "none"}\n\nTheir login, details, Premium and saved practice are removed. This cannot be undone. First check that the request came from this same email address.\n\nTo delete, send:\n/delete ${esc(email)} YES`;
+    if (parts[2] !== "YES") return `⚠️ Delete this member?\n\n${whoText(u)}\nPremium: ${p ? nice(p.exp) : "none"}\n\nTheir login, details, Premium, saved practice and saved journal trades are removed. This cannot be undone. First check that the request came from this same email address.\n\nTo delete, send:\n/delete ${esc(email)} YES`;
     try { await removeMember(env, sub, u); } catch { return "⚠️ The member could not be deleted completely. Please send the same command again in a minute."; }
     return `🗑 Deleted: ${esc(email)}\nPlease delete their chat and number too, and do not message them.`;
   }
@@ -507,7 +540,7 @@ export default {
 
     // Connect the bot to this Worker. Safe to open more than once.
     if (path === "/setup" && request.method === "GET") {
-      if (env.DB) await env.DB.prepare(PAPER_TABLE).run();
+      if (env.DB) { await env.DB.prepare(PAPER_TABLE).run(); await env.DB.prepare(JOURNAL_TABLE).run(); }
       const res = await (await tg(env, "setWebhook", { url: url.origin + "/tg", secret_token: hookSecret, allowed_updates: ["message", "callback_query"], drop_pending_updates: true })).json();
       await tg(env, "setMyCommands", { commands: [
         { command: "users", description: "Members" },
