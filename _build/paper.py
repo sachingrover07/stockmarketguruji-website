@@ -1,14 +1,19 @@
+import json
 # Paper trading terminal (paper-trading.html), in English and Hindi. A full-screen page without the site menu.
 # Run from build_site.py with exec(), after hi.py. The page itself is _build/paper_trading.html;
 # its prices come from the "paper-data" branch (see _build/paper_data.py).
 
 
 PAPER_HI = [
+    ('NIFTY 50 shares, and index options such as NIFTY and BANKNIFTY', 'NIFTY 50 के शेयर, और NIFTY, BANKNIFTY जैसे इंडेक्स ऑप्शन'),
+    ('Candle charts, option chain, stop loss, target and margin', 'कैंडल चार्ट, option chain, stop loss, target और margin'),
+    ('Past NSE prices, at least 30 days old: for learning, not live trading', 'NSE के पुराने भाव, कम से कम 30 दिन पुराने: सीखने के लिए, लाइव ट्रेडिंग नहीं'),
+    ('Free paper trading: practise with ₹1 lakh of virtual money', 'फ्री पेपर ट्रेडिंग: ₹1 लाख वर्चुअल पैसे से प्रैक्टिस'),
+    ('Log in to start. ', 'शुरू करने के लिए लॉगिन करें। '),
     ('Your practice is saved in your account, so it opens on all your devices. Our team can see it to help you learn.', 'आपकी प्रैक्टिस आपके अकाउंट में सेव होती है, इसलिए आपके सभी डिवाइस पर खुलती है। हमारी टीम आपको सिखाने के लिए इसे देख सकती है।'),
     ('Saving in your account is off. Press OK to switch it on: your practice then opens on all your devices, and our team can see it to help you learn.', 'अकाउंट में सेव करना बंद है। चालू करने के लिए ठीक है दबाएँ: तब आपकी प्रैक्टिस आपके सभी डिवाइस पर खुलेगी, और हमारी टीम आपको सिखाने के लिए इसे देख सकेगी।'),
     ('Saving in your account was switched off. Your practice is still on this device.', 'अकाउंट में सेव करना बंद कर दिया गया है। आपकी प्रैक्टिस इस डिवाइस पर अब भी है।'),
     ('id="nbx" hidden>Not now<', 'id="nbx" hidden>अभी नहीं<'),
-    ('Log in to start paper trading', 'पेपर ट्रेडिंग शुरू करने के लिए लॉगिन करें'),
     ('It is free, with virtual money. Your practice is saved in your account and opens on all your devices.', 'यह फ्री है, वर्चुअल पैसे से। आपकी प्रैक्टिस आपके अकाउंट में सेव होती है और आपके सभी डिवाइस पर खुलती है।'),
     ('Google gives us only your name and email, never your password. Our team can see your practice trades to help you learn.', 'Google से हमें सिर्फ़ आपका नाम और ईमेल मिलता है, पासवर्ड कभी नहीं। हमारी टीम आपको सिखाने के लिए आपके प्रैक्टिस ट्रेड देख सकती है।'),
     ('The login could not be loaded. Please refresh the page.', 'लॉगिन लोड नहीं हो पाया। पेज रिफ़्रेश करें।'),
@@ -222,6 +227,9 @@ def paper_page(hi):
         desc = "Free paper trading terminal: practise NIFTY 50 shares and NIFTY, BANKNIFTY options with virtual money on past NSE prices. Option chain, stop loss, target and margin."
     canon = site + ("hi/" if hi else "") + name
     e = lambda s: s.replace("&", "&amp;")
+    ld = json.dumps({"@context": "https://schema.org", "@type": "WebApplication", "name": "पेपर ट्रेडिंग टर्मिनल" if hi else "Paper Trading Terminal", "url": canon, "description": desc,
+                     "inLanguage": "hi" if hi else "en", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
+                     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "Stock Market Guru Ji", "url": site}}, ensure_ascii=False)
     head = f'''<title>{e(title)}</title>
 <meta name="theme-color" content="#0b1b33">
 <meta name="description" content="{e(desc)}">
@@ -234,7 +242,8 @@ def paper_page(hi):
 <link rel="alternate" hreflang="en" href="{site}{name}">
 <link rel="alternate" hreflang="hi" href="{site}hi/{name}">
 <link rel="alternate" hreflang="x-default" href="{site}{name}">
-<link rel="icon" href="{ICO}">'''
+<link rel="icon" href="{ICO}">
+<script type="application/ld+json">{ld}</script>'''
     for k, v in {"ROOT": "../" if hi else "", "LANG": "hi" if hi else "en", "HEAD": head, "HOME": "./" if hi else "index.html", "ALT": ("../" if hi else "hi/") + name,
                  "ALTLANG": "en" if hi else "hi", "ALTNAME": "EN" if hi else "हिंदी", "BEACON": CF_BEACON}.items():
         assert "{{" + k + "}}" in html, k
