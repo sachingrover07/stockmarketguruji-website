@@ -18,7 +18,7 @@
     try { const r = await fetch(API + "/acc/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: (get() || {}).token, ...body }) }); out = await r.json(); }
     catch { return { ok: false, error: "net" }; }
     if (out.error === "session") { put(null); if (box) draw(null); }
-    if (out.ok && out.user) put({ token: out.token || get().token, name: out.user.name, done: out.user.done });
+    if (out.ok && out.user) put({ token: out.token || get().token, name: out.user.name, done: out.user.done, prem: out.user.premium?.on ? out.user.premium.exp : "", at: Date.now() });
     return out;
   }
   const say = e => ({
@@ -60,7 +60,22 @@
 
   // ---------- header button and login box ----------
   const P = HI && !/\/hi\//.test(location.pathname) ? "hi/" : "", accountUrl = P + "account.html";
+  // Members with Premium go straight to the journal, not to the page that sells it
+  const JOURNAL = "https://journal.stockmarketguruji.co.in/#add";
+  function premium() {
+    const a = get(), day = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10), on = !!(a && a.prem && a.prem >= day);
+    document.documentElement.classList.toggle("prem", on);
+    document.querySelectorAll("a[href]").forEach(x => {
+      if (on && /(^|\/)journal\.html$/.test(x.getAttribute("href")) && !x.classList.contains("langbtn")) { x.dataset.was = x.getAttribute("href"); x.href = JOURNAL; if (/→\s*$/.test(x.textContent)) { x.dataset.txt = x.textContent; x.textContent = T("Open my journal →", "मेरा जर्नल खोलें →"); } }
+      else if (!on && x.dataset.was) { x.setAttribute("href", x.dataset.was); delete x.dataset.was; if (x.dataset.txt) { x.textContent = x.dataset.txt; delete x.dataset.txt; } }
+    });
+    const card = $(".price-card"), pay = $("#pay"); if (!card || !pay) return; // the journal page itself
+    pay.hidden = on; document.querySelectorAll("[data-smg-login]").forEach(x => x.hidden = on);
+    card.was = card.was || card.innerHTML; card.classList.toggle("isprem", on);
+    card.innerHTML = !on ? card.was : `<span class="acs ok">${a.prem >= "2090" ? T("Active: lifetime", "चालू: हमेशा के लिए") : T("Active till ", "चालू है, ") + nice(a.prem) + T("", " तक")}</span><h3>${T("You have Premium", "आपके पास Premium है")}</h3><p>${T("Your journal is ready. Log in there once with the same Google account.", "आपका जर्नल तैयार है। वहाँ एक बार इसी Google अकाउंट से लॉगिन करें।")}</p><a class="btn go" href="${JOURNAL}">${T("Open my journal", "मेरा जर्नल खोलें")}</a><p class="member-link"><a href="account.html">${T("Add more months", "और महीने जोड़ें")}</a></p>`;
+  }
   function button() {
+    premium();
     const nav = $("nav .wrap"); if (!nav) return;
     nav.classList.add("hasin"); let b = $("#smgIn"); if (!b) { b = document.createElement("a"); b.id = "smgIn"; b.className = "inb"; nav.insertBefore(b, $("#menuBtn")); b.addEventListener("click", e => { if (!get() && !box) { e.preventDefault(); openLogin(); } }); }
     const a = get(); b.href = accountUrl; b.classList.toggle("me", !!a);
@@ -143,4 +158,6 @@
   }
   document.querySelectorAll("[data-smg-login]").forEach(x => x.hidden = false);
   button();
+  // Premium can start or end at any time: ask the server now and then
+  const me = get(); if (me && !box && (me.at === undefined || Date.now() - me.at > (me.prem ? 6 * 36e5 : 6e5))) call("me");
 })();

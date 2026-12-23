@@ -32,14 +32,10 @@ I = {
  "cal": '<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
  "rupee": '<svg class="i" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg>',
 }
-NAV = [("index.html", "Home"), ("courses.html", "Courses"), ("sip.html", "SIP Calculator"), ("tools.html", "Trading Tools"),
-       ("paper-trading.html", "Paper Trading"), ("journal.html", "Trading Journal"), ("learn.html", "Free Learning"),
-       ("community.html", "Community"), ("index.html#about", "About"), ("contact.html", "Contact")]
+from menu import menu_html  # the top menu lives in _build/menu.py
 # Pages that also exist in Hindi under /hi/. The EN | हिंदी button switches between the two.
 HI_PAGES = {"index.html", "tools.html", "holidays.html", "brokerage.html", "courses.html", "sip.html", "journal.html",
             "learn.html", "community.html", "contact.html", "game.html", "policies.html", "paper-trading.html", "account.html"}
-NAV_HI = {"Home": "होम", "Courses": "कोर्स", "SIP Calculator": "SIP कैलकुलेटर", "Trading Tools": "ट्रेडिंग टूल्स", "Paper Trading": "पेपर ट्रेडिंग", "Trading Journal": "ट्रेडिंग जर्नल",
-          "Free Learning": "फ्री लर्निंग", "Community": "कम्युनिटी", "About": "हमारे बारे में", "Contact": "संपर्क"}
 def hil(h):
     """A link written for an English page, as seen from a page in /hi/."""
     if h.startswith(("http", "mailto:", "#", "../", "data:", "tel:")): return h
@@ -80,7 +76,7 @@ FOOT_HI = f'''<footer>
 
 def page(fname, title, desc, body, active, lang="en", private=False):
     hi = lang == "hi"; P = "../" if hi else ""; L = hil if hi else (lambda h: h)
-    links = "".join(f'<a href="{L(h)}"{" class=\"on\" aria-current=\"page\"" if t == active else ""}>{NAV_HI[t] if hi else t}</a>' for h, t in NAV)
+    links = menu_html(active, hi, L)
     SITE = "https://stockmarketguruji.co.in/"; slug = "" if fname == "index.html" else fname
     canon = SITE + ("hi/" if hi else "") + slug
     both = fname in HI_PAGES
@@ -108,7 +104,7 @@ def page(fname, title, desc, body, active, lang="en", private=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=23">
+<link rel="stylesheet" href="{P}assets/site.css?v=24">
 <title>{title}</title>
 {ADS}
 </head>
@@ -125,8 +121,8 @@ def page(fname, title, desc, body, active, lang="en", private=False):
 {body}
 {RISK_HI if hi else RISK}
 {foot}
-<script src="{P}assets/site.js?v=21"></script>
-<script src="{P}assets/account.js?v=1"></script>
+<script src="{P}assets/site.js?v=22"></script>
+<script src="{P}assets/account.js?v=2"></script>
 {CHAT}{CF_BEACON}
 </body>
 </html>

@@ -155,8 +155,26 @@ document.addEventListener("click", e => { const a = e.target.closest && e.target
 (() => { const h = document.documentElement, alt = h.dataset.alt; let pref = null; try { pref = localStorage.getItem("smg_lang"); } catch (_) {}
   if (alt && h.lang === "en" && pref === "hi") location.replace(alt + location.search + location.hash); })();
 const links = document.getElementById("links");
-document.getElementById("menuBtn").onclick = () => links.classList.toggle("open");
-links.addEventListener("click", e => { if (e.target.tagName === "A") links.classList.remove("open"); });
+// Top menu: the lists open on mouse over (wide screens) or with the arrow button (touch and keyboard)
+const wide = matchMedia("(min-width:1181px)"), menuBtn = document.getElementById("menuBtn");
+const openTab = tab => links.querySelectorAll(".mi").forEach(m => { const on = m === tab; m.classList.toggle("op", on); m.querySelector(".mx")?.setAttribute("aria-expanded", on); });
+const showMenu = on => { links.classList.toggle("open", on); menuBtn.setAttribute("aria-expanded", on); if (!on) openTab(null); };
+menuBtn.onclick = () => showMenu(!links.classList.contains("open"));
+links.addEventListener("click", e => {
+  const b = e.target.closest(".mx"), tab = e.target.closest(".mi");
+  if (b) openTab(tab.classList.contains("op") && !tab.hov ? null : tab); else if (e.target.closest("a")) showMenu(false);
+});
+links.querySelectorAll(".mi").forEach(m => {
+  let t; const mouse = e => wide.matches && e.pointerType === "mouse";
+  m.addEventListener("pointerenter", e => { if (mouse(e)) { clearTimeout(t); m.hov = true; t = setTimeout(() => openTab(m), 60); } });
+  m.addEventListener("pointerleave", e => { if (mouse(e)) { clearTimeout(t); m.hov = false; t = setTimeout(() => { if (!m.hov && m.classList.contains("op")) openTab(null); }, 180); } });
+});
+document.addEventListener("pointerdown", e => { if (!e.target.closest("nav")) showMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { const m = links.querySelector(".mi.op"); if (m && m.contains(document.activeElement)) m.querySelector(".mx").focus(); showMenu(false); } });
+links.addEventListener("focusout", e => { if (wide.matches && e.relatedTarget && !links.contains(e.relatedTarget)) openTab(null); });
+// A link such as learn.html#l-options opens that lesson
+const openLesson = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView(); } };
+addEventListener("hashchange", openLesson); openLesson();
 
 // Motion: reveal on scroll, chart draw, count-up
 (() => {

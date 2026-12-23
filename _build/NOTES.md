@@ -130,3 +130,7 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - Payment: member enters UTR on the account page, the owner finds it in the bank, then taps 1/3/6/12 months or "Payment not found" in Telegram. Bot commands: `/users`, `/user EMAIL`, `/premium EMAIL 1`, `/stop EMAIL`.
 - One account = 2 journal devices, 2 removals in 30 days. Old codes still work and can be added to an account. Journal trades are never uploaded.
 - Local test: on localhost, localStorage `smg_gid` and `smg_api` override the Client ID and server.
+
+## Top menu
+- Tabs and their lists live in `_build/menu.py` (English and Hindi together). The lists open on mouse over, or with the arrow button on phones. SIP is inside Trading Tools; Community, About and Contact are inside More.
+- Members with active Premium: `premium()` in `assets/account.js` sends every link to `journal.html` straight to the journal app and hides the payment part of that page. When Premium ends, the plans come back.
