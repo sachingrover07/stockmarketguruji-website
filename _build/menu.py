@@ -30,11 +30,11 @@ MENU = [
             ("account.html", "My Premium and devices", "मेरा Premium और डिवाइस")], "yep")]),
     ("learn.html", "Free Learning", "Free Learning", "फ्री लर्निंग", [
         ("Basics", "शुरुआत", [
-            ("learn.html#l-market", "What is the stock market?", "शेयर मार्केट क्या है?"), ("learn.html#l-orders", "Order types", "ऑर्डर के प्रकार"), ("learn.html#l-candles", "Reading a candlestick", "कैंडलस्टिक पढ़ना"),
-            ("learn.html#l-sr", "Support and resistance", "सपोर्ट और रेजिस्टेंस"), ("glossary.html", "Glossary A to Z", "शब्दावली A से Z")], ""),
+            ("what-is-stock-market.html", "What is the stock market?", "शेयर मार्केट क्या है?"), ("order-types.html", "Order types", "ऑर्डर के प्रकार"), ("candlestick.html", "Reading a candlestick", "कैंडलस्टिक पढ़ना"),
+            ("support-resistance.html", "Support and resistance", "सपोर्ट और रेजिस्टेंस"), ("glossary.html", "Glossary A to Z", "शब्दावली A से Z")], ""),
         ("Options and risk", "ऑप्शन और रिस्क", [
-            ("learn.html#l-options", "Call and put options", "कॉल और पुट ऑप्शन"), ("learn.html#l-lots", "Lot size and premium", "लॉट साइज़ और प्रीमियम"), ("learn.html#l-sizing", "Position sizing", "पोज़िशन साइज़िंग"),
-            ("learn.html#l-rr", "Risk : reward and win rate", "रिस्क : रिवॉर्ड और विन रेट"), ("learn.html#l-psych", "Trading psychology", "ट्रेडिंग साइकोलॉजी")], "")]),
+            ("call-put-options.html", "Call and put options", "कॉल और पुट ऑप्शन"), ("lot-size-premium.html", "Lot size and premium", "लॉट साइज़ और प्रीमियम"), ("position-sizing.html", "Position sizing", "पोज़िशन साइज़िंग"),
+            ("risk-reward.html", "Risk : reward and win rate", "रिस्क : रिवॉर्ड और विन रेट"), ("trading-psychology.html", "Trading psychology", "ट्रेडिंग साइकोलॉजी")], "")]),
     ("courses.html", "Courses", "Courses", "कोर्स", [
         ("Courses", "कोर्स", [("courses.html", "About our courses", "हमारे कोर्स के बारे में"), ("courses.html#waitlist", "Join the waitlist", "वेटलिस्ट में जुड़ें"), ("learn.html", "Start with free lessons →", "फ्री लेसन से शुरू करें →")], "")]),
     (None, "More", "More", "और", [

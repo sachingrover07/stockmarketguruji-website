@@ -14,6 +14,7 @@
 //   POST /acc/…    website accounts: login, me, profile, pay, link, access, unlink, logout, delete
 //   POST /acc/paper/…  a member's paper trading: get, put, ok, off
 //   POST /acc/journal/…  a member's own trading journal: get, put, off
+//   POST /n        counts one step (for example: the login box was shown). Only a number for each day, nothing about the visitor
 //   POST /tg       Telegram sends your bot commands and button taps here
 //   GET  /setup    connects the bot to this Worker (open it once after every update of this file)
 
@@ -109,7 +110,10 @@ The code works on one phone only. Please do not share it.
 Stock Market Guru Ji`;
 
 const HELP =
-`<b>Accounts (Google login)</b>
+`<b>Website</b>
+/stats — how many visitors reached each step
+
+<b>Accounts (Google login)</b>
 /users — all members, and who is logged in now
 /login — only the members who are logged in now
 /user EMAIL — one member's details
@@ -139,6 +143,7 @@ async function command(env, text) {
 
   if (cmd === "/start" || cmd === "/help") return HELP;
 
+  if (cmd === "/stats") return statsCommand(env);
   if (cmd === "/paper") return paperCommand(env, String(parts[1] || "").toLowerCase(), parts[2] === "OFF");
   if (["/users", "/login", "/user", "/premium", "/stop", "/delete"].includes(cmd)) return memberCommand(env, cmd, parts);
 
@@ -194,6 +199,23 @@ async function command(env, text) {
   }
 
   return "I did not understand that. Send /help to see the commands.";
+}
+
+// ---------- step counts (D1) ----------
+// One number for each step and day, so the owner sees where visitors stop. No name, email, address or device is kept.
+// The website sends PAGE_STEPS once per visit; the others are counted here, when they really happen. A count that fails never stops anything else.
+const COUNT_TABLE = "CREATE TABLE IF NOT EXISTS counts (d TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (d, k)) WITHOUT ROWID";
+const PAGE_STEPS = ["lesson", "quiz", "box", "plans"], COUNTS_PER_IP_PER_HOUR = 60;
+async function count(env, k) {
+  try { if (env.DB) await env.DB.prepare("INSERT INTO counts (d, k, n) VALUES (?1, ?2, 1) ON CONFLICT (d, k) DO UPDATE SET n = n + 1").bind(todayIST(), k).run(); } catch {}
+}
+async function statsCommand(env) {
+  if (!env.DB) return "⚠️ The DB database is not connected to this Worker yet.";
+  const today = todayIST(), week = addDays(today, -6), { results } = await env.DB.prepare("SELECT d, k, n FROM counts WHERE d >= ?1").bind(addDays(today, -29)).all();
+  if (!results.length) return "No counts yet. They start when visitors use the website after this update.";
+  const sum = (k, from) => results.filter(r => r.k === k && r.d >= from).reduce((a, r) => a + r.n, 0);
+  const line = (k, t) => `${t}: <b>${sum(k, today)}</b> · ${sum(k, week)} · ${sum(k, "")}`;
+  return `📊 <b>Website steps</b>\nToday · last 7 days · last 30 days\n\n<b>Lessons</b>\n${line("lesson", "Opened a lesson")}\n${line("quiz", "Finished a quiz")}\n\n<b>Login</b>\n${line("box", "Saw the paper trading login box")}\n${line("login", "Logged in with Google")}\n${line("new", "New accounts")}\n${line("details", "Finished their details")}\n\n<b>Premium</b>\n${line("plans", "Opened the Premium page")}\n${line("pay", "Sent a payment")}\n${line("prem", "Payment approved by you")}\n\nThese are visits, not people: one person on two days counts twice.`;
 }
 
 // ---------- website accounts ----------
@@ -378,10 +400,11 @@ async function account(env, origin, ip, path, d) {
     if (limited("login", ip, LOGINS_PER_IP_PER_HOUR)) return no("slow", 429);
     let g; try { g = await googleUser(env, d.credential); } catch { return no("google", 502); }
     if (!g) return no("login", 401);
-    const u = (await kget(env, "u:" + g.sub)) || { name: g.name, made: todayIST() };
+    const old = await kget(env, "u:" + g.sub), u = old || { name: g.name, made: todayIST() };
     if (u.email && u.email !== g.email) await env.CODES.delete("e:" + u.email);
     u.email = g.email; u.at = todayIST();
     await Promise.all([saveUser(env, g.sub, u), kput(env, "e:" + g.email, g.sub)]);
+    await count(env, "login"); if (!old) await count(env, "new");
     return ok({ token: await newSession(env, g.sub), user: await view(env, g.sub, u) });
   }
 
@@ -406,6 +429,7 @@ async function account(env, origin, ip, path, d) {
     u.name = name; u.phone = "+" + ph; u.wa = !!d.wa; if (first) { u.agreed = todayIST(); if (d.pn === true) u.pn = todayIST(); }
     await saveUser(env, sub, u);
     const wa = `Lessons and news on WhatsApp: ${u.wa ? "YES" : "NO, do not message"}`;
+    if (first) await count(env, "details");
     if (first) await send(env, `👤 <b>New member</b>\n${whoText(u)}\n${wa}`);
     else if (waChanged) await send(env, `✏️ <b>Member changed a choice</b>\n${whoText(u)}\n${wa}`);
     return ok({ user: await view(env, sub, u) });
@@ -428,6 +452,7 @@ async function account(env, origin, ip, path, d) {
       { inline_keyboard: [[b(1, "✅ 1 month"), b(3, "✅ 3 months")], [b(6, "✅ 6 months"), b(12, "✅ 12 months")], [b("no", "Payment not found")]] });
     if (!res.ok) return no("telegram", 502);
     await Promise.all([kput(env, "y:" + id, y, o), kput(env, "q:" + sub, { id }, o), was ? null : kput(env, "t:" + utr, id, o)]);
+    await count(env, "pay");
     const user = await view(env, sub, u); user.pay = { st: "wait", utr, months, at: y.at };
     return ok({ user });
   }
@@ -503,6 +528,7 @@ async function tapped(env, q) {
     y.st = "ok"; y.months = +what; line = `✅ <b>Premium is on till ${nice(exp)}</b>`;
   }
   await kput(env, "y:" + id, y, { expirationTtl: PAY_KEEP_DAYS * day });
+  if (what !== "no") await count(env, "prem");
   await answer(what === "no" ? "Marked as not found" : "Premium is on");
   return close(`${line}\n\n${whoText(u)}\nUTR: <code>${esc(y.utr)}</code>`);
 }
@@ -557,7 +583,7 @@ export default {
 
     // Connect the bot to this Worker. Safe to open more than once.
     if (path === "/setup" && request.method === "GET") {
-      if (env.DB) { await env.DB.prepare(PAPER_TABLE).run(); await env.DB.prepare(JOURNAL_TABLE).run(); }
+      if (env.DB) { await env.DB.prepare(PAPER_TABLE).run(); await env.DB.prepare(JOURNAL_TABLE).run(); await env.DB.prepare(COUNT_TABLE).run(); }
       const res = await (await tg(env, "setWebhook", { url: url.origin + "/tg", secret_token: hookSecret, allowed_updates: ["message", "callback_query"], drop_pending_updates: true })).json();
       await tg(env, "setMyCommands", { commands: [
         { command: "users", description: "All members, and who is logged in now" },
@@ -572,6 +598,7 @@ export default {
         { command: "reset", description: "New phone: /reset CODE" },
         { command: "info", description: "Details: /info CODE" },
         { command: "list", description: "All codes" },
+        { command: "stats", description: "How many visitors reached each step" },
         { command: "paper", description: "Practice trades: /paper or /paper EMAIL" },
         { command: "help", description: "Help" },
       ] });
@@ -604,6 +631,14 @@ export default {
       const d = await request.json().catch(() => null);
       if (!d || typeof d !== "object") return reply(origin, 400, { ok: false, error: "format" });
       try { return await account(env, origin, ip, path, d); } catch (e) { return reply(origin, 500, { ok: false, error: "server" }); }
+    }
+
+    // One step on the website, counted without anything about the visitor.
+    if (path === "/n") {
+      const k = await request.text().catch(() => "");
+      if (!PAGE_STEPS.includes(k)) return reply(origin, 400, { ok: false, error: "invalid" });
+      if (!limited("n", ip, COUNTS_PER_IP_PER_HOUR)) await count(env, k);
+      return reply(origin, 200, { ok: true });
     }
 
     // Journal app: check a code and link it to one phone.

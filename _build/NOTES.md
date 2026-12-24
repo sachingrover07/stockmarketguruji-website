@@ -143,3 +143,9 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - Server: D1 database bound to the Worker as `DB`, one row for each member (table `paper`, made by opening `/setup`). Routes `/acc/paper/get, put, off`. A save names the version (`rev`) it started from; if another device saved in between, the answer is `newer` with that copy. Without the `DB` binding, or with an older Worker, the page hides this part.
 - Page: `cm` and the functions after it in `_build/paper_trading.html`. Saves at most every 45 seconds and only when trades, orders or the day changed, and when the page is left. If two devices went on separately, the member chooses; nothing is replaced silently.
 - Free plan limits (checked 23 Dec 2026): 100,000 Worker requests and 100,000 D1 rows written a day, shared with login and the forms.
+
+## Lessons, short home page and step counts (24 Dec 2026)
+- Each free lesson has its own page in both languages: texts, quiz and Google titles in `_build/lessons.py` (the first part of a lesson is still in `L` / `LH`). A new lesson needs an entry in `LFILE`, `HI_PAGES`, `L`, `LH` and `LES`; the build stops if the lists do not match. Progress is only in the browser (`smg_les`), see `assets/lessons.js`.
+- Home page: `home_top()` in `build_site.py` makes both languages. Keep it short (it was 24 phone screens): new tools go on `tools.html`. The game and the SIP calculator are on their own pages.
+- `img/paper-trading.webp` (home page and login box) is a real picture of the terminal with past prices.
+- `/stats` in Telegram: daily totals of steps in the D1 table `counts` (made by `/setup`). The website sends only a word (`SMG.count`), once per visit. Never add anything about the visitor; the Privacy Policy says so.

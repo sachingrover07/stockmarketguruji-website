@@ -35,135 +35,7 @@ SIPCALC_HI = _sub(SIPCALC, [
     ("Open full calculator with yearly table →", "सालाना टेबल के साथ पूरा कैलकुलेटर खोलें →"),
 ])
 
-_home_style = home[:home.index('<header class="hero dark"')]
-home_hi = _home_style + f'''
-<header class="hero dark" style="position:relative;overflow:hidden">
-  <span class="bgblob" style="background:#2563eb;top:-260px;right:-160px;opacity:.25"></span><span class="bgblob" style="background:#22c55e;bottom:-300px;left:-200px;animation-delay:-6s;opacity:.18"></span>
-  <div class="wrap" style="position:relative">
-    <div class="intro">
-      <span class="tag">STOCK MARKET GURU JI</span>
-      <h1>सीखें. समझें.<br>जुड़ें. <em>आगे बढ़ें.</em></h1>
-      <p class="lead">आसान कोर्स, काम के टूल्स और सीखने वालों की कम्युनिटी के साथ शेयर मार्केट की समझ बनाइए। पहले शिक्षा: कोई टिप्स नहीं, कोई शॉर्टकट नहीं।</p>
-      <div class="ctas"><a class="btn go" href="learn.html">नए हैं? फ्री लेसन से शुरू करें</a><a class="btn line" href="tools.html">टूल्स देखें</a></div>
-      <div class="points"><span>{TICK}नए लोगों के लिए आसान</span><span>{TICK}पहले रिस्क, फिर ट्रेड</span><span>{TICK}हिंदी और पंजाबी</span></div>
-    </div>
-    <div class="panel gpanel">
-      <span class="gsticker">🔥 खेलकर देखें!</span>
-      <div class="ph"><b><i>🎈</i> Market Bubble Pop</b><span class="gfree">नया · फ्री</span></div>
-      <div class="bg-target" id="bgTarget">सिर्फ़ ये फोड़ें: <b>CALL (CE)</b></div>
-      <div class="bg-stats gtop">
-        <div class="bg-stat"><small>स्कोर</small><span id="bgPts">0</span></div>
-        <div class="bg-stat"><small>समय</small><span id="bgTime">60s</span></div>
-        <div class="bg-stat"><small>बेस्ट</small><span id="bgBest">0</span></div>
-        <button class="bg-mute" id="bgMute" type="button" aria-label="आवाज़ चालू या बंद">🔊</button>
-      </div>
-      <div class="bg-stage mini" id="bgStage">
-        <div class="bg-over" id="bgStart">
-          <div class="gdemo" aria-hidden="true"><b style="left:4%;--c:#2563eb;animation-delay:0s">NIFTY 50</b><b style="left:26%;--c:#16a34a;animation-delay:-3s">NIFTY 25800 CE</b><b style="left:50%;--c:#7c3aed;animation-delay:-6s">RELIANCE</b><b style="left:72%;--c:#dc2626;animation-delay:-1.5s">BANKNIFTY 56000 PE</b><b style="left:38%;--c:#ea580c;animation-delay:-4.5s">SENSEX</b><b style="left:84%;--c:#0891b2;animation-delay:-7.5s">TCS</b></div>
-          <div class="bg-card">
-            <h2>क्या आप <span>सही बबल</span> फोड़ पाएँगे?</h2>
-            <p>ऊपर जो लिखा हो, सिर्फ़ वही फोड़ें: <b>INDEX</b>, <b>STOCKS</b>, <b>CE</b> या <b>PE</b>।</p>
-            <button class="gplay" id="bgPlay" type="button">▶ अभी खेलें</button>
-            <div class="gmeta"><span>⏱ 60 सेकंड</span><span class="p">सही +10</span><span class="m">गलत −5</span></div>
-          </div>
-        </div>
-        <div class="bg-over" id="bgEnd" hidden><div class="bg-card">
-          <h2>समय खत्म!</h2><div class="big" id="bgScore">0</div>
-          <div class="bg-res"><div><small>सही</small><span id="bgEndOk">0</span></div><div><small>गलत</small><span id="bgEndBad">0</span></div><div><small>सटीकता</small><span id="bgEndAcc">0%</span></div></div>
-          <p id="bgEndMsg" style="font-weight:800;color:var(--navy)"></p><p id="bgEndTip" style="font-size:13px"></p>
-          <button class="btn primary" id="bgAgain" type="button" style="justify-content:center;cursor:pointer;width:100%;margin-top:6px">↻ फिर से खेलें</button>
-        </div></div>
-        <div class="bg-hud"><i id="bgBar"></i></div>
-      </div>
-      <div class="bg-bar low">
-        <div class="bg-stat"><small>✅ सही</small><span id="bgOk">0</span></div>
-        <div class="bg-stat"><small>❌ गलत</small><span id="bgBad">0</span></div>
-        <div class="bg-stat"><small>🎯 सटीक</small><span id="bgAcc">–</span></div>
-        <div class="bg-stat"><small>🔥 स्ट्रीक</small><span id="bgStreak">0</span></div>
-      </div>
-      <div class="note"><a href="game.html">⛶ फुल स्क्रीन में खेलें</a> · सिर्फ़ मज़े के लिए, ट्रेड का आइडिया नहीं</div>
-    </div>
-  </div>
-</header>
-{GAME_JS}
-
-<section class="starthere">
-  <div class="wrap">
-    <div class="sh c"><div class="kicker">मार्केट में नए हैं?</div><h2>यहाँ से शुरू करें, एक-एक कदम</h2><p>इस पेज की हर चीज़ अभी ज़रूरी नहीं। बस ये तीन कदम क्रम से करें।</p></div>
-    <div class="grid3">
-      <a class="card sh-step first" href="learn.html"><div class="ico">1</div><h3>फ्री लेसन पढ़ें</h3><p>मार्केट कैसे चलता है, कैंडलस्टिक, ऑप्शन और रिस्क पर छोटे लेसन। फ्री, कोई साइन-अप नहीं।</p><span class="go-l">पहला लेसन शुरू करें →</span></a>
-      <a class="card sh-step" href="tools.html"><div class="ico g">2</div><h3>फ्री टूल्स से अभ्यास करें</h3><p>Position size और risk : reward कैलकुलेटर से असली पैसा लगाने से पहले कागज़ पर ट्रेड प्लान करें।</p><span class="go-l">टूल्स खोलें →</span></a>
-      <a class="card sh-step" href="courses.html"><div class="ico a">3</div><h3>बाद में और गहराई से</h3><p>जब बेसिक आसान लगने लगे, तो एक पूरे कोर्स के लिए वेटलिस्ट में नाम लिखवाएँ।</p><span class="go-l">कोर्स देखें →</span></a>
-    </div>
-  </div>
-</section>
-
-{SIPCALC_HI}
-
-<section>
-  <div class="wrap">
-    <div class="sh c"><div class="kicker">सीखने के लिए सब कुछ</div><h2>मार्केट सीखने के लिए जो चाहिए, सब एक जगह</h2><p>फ्री में शुरू करें, कदम-दर-कदम सीखें और साथ सीखने वालों के साथ आगे बढ़ें।</p></div>
-    <div class="eco">
-      <a href="courses.html"><div class="card"><div class="ico">{I["cap"]}</div><h3>कोर्स</h3><p>बेसिक से लेकर ऑप्शन और रिस्क मैनेजमेंट तक, क्रम से लेसन।</p><span class="go-l">स्किल सीखें →</span></div></a>
-      <a href="tools.html"><div class="card"><div class="ico g">{I["tool"]}</div><h3>ट्रेडिंग टूल्स</h3><p>हर ट्रेड से पहले प्लान करने के लिए फ्री कैलकुलेटर और जर्नल।</p><span class="go-l">ट्रेड प्लान करें →</span></div></a>
-      <a href="learn.html"><div class="card"><div class="ico a">{I["book"]}</div><h3>फ्री लर्निंग</h3><p>हर ट्रेडर को पता होनी चाहिए, ऐसी बातों पर छोटे और आसान लेसन।</p><span class="go-l">पढ़ना शुरू करें →</span></div></a>
-      <a href="community.html"><div class="card"><div class="ico">{I["users"]}</div><h3>कम्युनिटी</h3><p>हिंदी और पंजाबी में रोज़ सीखने वाले वीडियो और पोस्ट।</p><span class="go-l">जुड़ें →</span></div></a>
-    </div>
-  </div>
-</section>
-
-<section class="soft">
-  <div class="wrap">
-    <div class="sh"><div class="kicker">कोर्स</div><h2>क्रम से, सही तरीके से सीखें</h2><p>अभी कोई कोर्स बिक्री पर नहीं है। पहला कोर्स (Options Trading Foundations) जल्द खुलेगा; तारीख़ अभी तय नहीं। फ्री वेटलिस्ट में नाम लिखवाएँ, तारीख़ और कीमत सबसे पहले आपको बताएँगे।</p></div>
-    <p style="margin:0"><a class="btn primary" href="courses.html#waitlist">वेटलिस्ट में नाम लिखवाएँ</a> <a class="btn ghost" href="courses.html">सभी कोर्स देखें →</a></p>
-  </div>
-</section>
-
-<section id="tools">
-  <div class="wrap">
-    <div class="sh"><div class="kicker">लोकप्रिय ट्रेडिंग टूल्स</div><h2>हर ट्रेड लेने से पहले उसका प्लान बनाएँ</h2><p>फ्री कैलकुलेटर, स्टॉक स्क्रीनर और एनालिसिस टूल्स, बिना साइन-अप। साथ में एक Premium जर्नल।</p></div>
-    <div class="grid3">
-      {card_hi("grow","g","पेपर ट्रेडिंग टर्मिनल","NSE के पुराने भाव पर वर्चुअल पैसे से शेयर और ऑप्शन की प्रैक्टिस करें: चार्ट, option chain, stop loss, target और margin।","paper-trading.html","प्रैक्टिस शुरू करें",'<span class="badge">फ्री · नया</span>')}
-      {card_hi("journal","g","ट्रेडिंग जर्नल","हर ट्रेड लिखें और देखें अपना P&amp;L, win rate, equity curve और वो गलतियाँ जो सबसे महँगी पड़ीं।","journal.html","प्लान देखें",'<span class="badge prem">PREMIUM · ₹49/महीना</span>')}
-      {card_hi("target","","Position Size कैलकुलेटर","अपनी पूँजी और stop loss डालें और सही quantity जानें, ताकि एक ट्रेड में तय से ज़्यादा रिस्क न हो।",J+"#pos","कैलकुलेटर खोलें",'<span class="badge">फ्री</span>')}
-      {card_hi("scale","a","Risk : Reward और Option P&amp;L","ट्रेड लेने से पहले ही देखें कि target और stop पर कितना मिल सकता है या जा सकता है।",J+"#rr","कैलकुलेटर खोलें",'<span class="badge">फ्री</span>')}
-      {card_hi("search","g","स्टॉक स्क्रीनर","52-week high के पास, 20-दिन ब्रेकआउट, वॉल्यूम स्पाइक, RSI वाले NSE स्टॉक खोजें। End-of-day डेटा।",J+"#scr","स्क्रीनर खोलें",'<span class="badge">फ्री · नया</span>')}
-      {card_hi("target","a","Pivot Points और CPR","कल के भाव से आज के support, resistance और Central Pivot Range, एक टैप में।",J+"#piv","टूल खोलें",'<span class="badge">फ्री · नया</span>')}
-      {card_hi("chart","g","Put Call Ratio (PCR)","NIFTY और BANKNIFTY का PCR, ट्रेंड चार्ट, स्ट्राइक के हिसाब से OI और max pain। End-of-day डेटा।",J+"#pcr","PCR टूल खोलें",'<span class="badge">फ्री · नया</span>')}
-      {card_hi("scale","g","IV और Greeks कैलकुलेटर","प्रीमियम से ऑप्शन का implied volatility निकालें, साथ में delta, theta, vega और IV बढ़ने-घटने का असर।","iv-calculator.html","कैलकुलेटर खोलें",'<span class="badge">फ्री · नया</span>')}
-      {card_hi("rupee","","ब्रोकरेज और चार्ज","किसी भी ट्रेड पर ब्रोकरेज, STT, एक्सचेंज फ़ीस, GST, स्टांप ड्यूटी और सारे चार्ज के बाद असली मुनाफ़ा।","brokerage.html","कैलकुलेटर खोलें",'<span class="badge">फ्री · नया</span>')}
-      {card_hi("chart","","डेली मार्केट रिकैप","आज NIFTY और BANKNIFTY कैसे बंद हुए, टॉप गेनर और लूज़र, मार्केट ब्रेड्थ और PCR। हर कार्यदिवस की शाम अपडेट।","market-recap.html","आज का रिकैप देखें",'<span class="badge">फ्री · नया</span>')}
-      {card_hi("book","g","शब्दकोश A–Z","OI, IV, theta, circuit, STT और 100 से ज़्यादा मार्केट शब्द आसान भाषा में।","glossary.html","शब्दकोश खोलें",'<span class="badge">फ्री · नया</span>')}
-      {card_hi("cal","a","छुट्टियाँ और एक्सपायरी कैलेंडर","क्या आज मार्केट खुला है? NSE की छुट्टियाँ और अगली NIFTY, SENSEX और मंथली एक्सपायरी।","holidays.html","कैलेंडर देखें",'<span class="badge">फ्री · नया</span>')}
-      {card_hi("target","g","Market Bubble Pop","60 सेकंड का गेम: INDEX, STOCK, CE या PE वाले बबल फोड़ें और अपना बेस्ट स्कोर तोड़ें।","game.html","अभी खेलें",'<span class="badge">फ्री गेम</span>')}
-    </div>
-    <p style="margin:26px 0 0"><a class="btn ghost" href="tools.html">सभी टूल्स देखें →</a></p>
-  </div>
-</section>
-
-<section class="soft">
-  <div class="wrap">
-    <div class="sh"><div class="kicker">फ्री लर्निंग</div><h2>नए लेसन</h2><p>कुछ ही मिनट में पढ़े जा सकने वाले छोटे लेसन।</p></div>
-    <div class="grid3">
-      {card_hi("cap","","Call और Put ऑप्शन, आसान भाषा में","ऑप्शन असल में क्या है, प्रीमियम कौन देता है और रिस्क कहाँ है।","learn.html#l-options","लेसन पढ़ें")}
-      {card_hi("target","g","Position sizing: 1% नियम","Quantity कैसे तय करें, ताकि एक खराब ट्रेड आपका अकाउंट न बिगाड़े।","learn.html#l-sizing","लेसन पढ़ें")}
-      {card_hi("chart","a","कैंडलस्टिक कैसे पढ़ें","Open, high, low और close, और कैंडल की body और wick क्या बताती है।","learn.html#l-candles","लेसन पढ़ें")}
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sh c"><div class="kicker">शुरुआत कैसे करें</div><h2>नए ट्रेडर्स के लिए आसान रास्ता</h2></div>
-    <div class="steps">
-      <div><h3>बेसिक सीखें</h3><p>फ्री लेसन और YouTube व Instagram के रोज़ के वीडियो से शुरुआत करें।</p></div>
-      <div><h3>नींव मज़बूत करें</h3><p>कोर्स को एक-एक मॉड्यूल करके पूरा करें।</p></div>
-      <div><h3>कागज़ पर अभ्यास</h3><p>पहले पेपर-ट्रेड करें और हर ट्रेड जर्नल में लिखें।</p></div>
-      <div><h3>छोटे से शुरू करें</h3><p>कम पूँजी, तय रिस्क और अपने लिखे हुए नियमों के साथ लाइव जाएँ।</p></div>
-    </div>
-  </div>
-</section>
-
+home_hi = home_top(True) + f'''
 <section id="community" class="soft">
   <div class="wrap">
     <div class="sh c"><div class="kicker">हमारी कम्युनिटी से जुड़ें</div><h2>हर दिन हमारे साथ सीखें</h2><p>हिंदी और पंजाबी में फ्री कॉन्सेप्ट, चार्ट स्टडी और मार्केट की शिक्षा।</p></div>
@@ -181,13 +53,14 @@ home_hi = _home_style + f'''
       <p>Stock Market Guru Ji एक शेयर मार्केट शिक्षा प्लेटफ़ॉर्म है, जो नए लोगों और ट्रेडर्स को फ़ाइनेंशियल मार्केट समझने में मदद करता है।</p>
       <p>हम ऑप्शन ट्रेडिंग, टेक्निकल एनालिसिस, चार्ट पढ़ना और रिस्क मैनेजमेंट जैसे मुश्किल विषयों को आसान और काम आने वाले लेसन में बदलते हैं।</p>
       <p>हमारा मकसद आपको ट्रेडिंग कॉल्स पर निर्भर बनाना नहीं है। मकसद है कि आप वो ज्ञान, अनुशासन और भरोसा बनाएँ जिससे अपने फ़ैसले खुद सोच-समझकर ले सकें।</p>
-      <h3 class="ab-h">हम क्या मानते हैं</h3>
+      <details class="abm"><summary>हम क्या मानते हैं</summary>
       <div class="vals">
         <div><b>साफ़ समझ</b><span>मार्केट की मुश्किल बातें आसान भाषा में।</span></div>
         <div><b>अनुशासन</b><span>अच्छी ट्रेडिंग आदतें, सही नियम और रिस्क मैनेजमेंट सबसे पहले।</span></div>
         <div><b>ईमानदारी</b><span>सच्ची शिक्षा, सही उम्मीदें और पक्के मुनाफ़े का कोई दावा नहीं।</span></div>
       </div>
       <div class="mission"><span>हमारा मिशन</span>शेयर मार्केट की शिक्षा को आसान, काम की और सबके लिए उपलब्ध बनाना, ताकि हर सीखने वाला मार्केट को बेहतर समझ सके।</div>
+      </details>
       <p class="motto">मार्केट सीखें। रिस्क का सम्मान करें। अनुशासन से ट्रेड करें।</p>
     </div>
   </div>
@@ -205,14 +78,6 @@ home_hi = _home_style + f'''
       ("क्या रिफंड मिल सकता है?", 'Trading Journal Premium (₹49, UPI से) नॉन-रिफंडेबल है। कोर्स खुलने के बाद, हमारी <a href="policies.html#refund" style="color:var(--blue)">Refund Policy</a> की शर्तों के अनुसार 7 दिन में रिफंड हो सकता है।'),
     ])}
   </div>
-</section>
-
-<section style="padding-bottom:40px">
-  <div class="wrap"><div class="cta">
-    <h2>सही तरीके से सीखना शुरू करें</h2>
-    <p>नींव मज़बूत करें, अपनी पूँजी बचाएँ और प्लान के साथ ट्रेड करें।</p>
-    <div class="ctas" style="justify-content:center"><a class="btn primary" href="learn.html">फ्री लेसन शुरू करें</a><a class="btn ghost" href="courses.html">कोर्स देखें</a></div>
-  </div></div>
 </section>'''
 page("index.html", "Stock Market Guru Ji | शेयर मार्केट सीखें हिंदी में – Share market kaise sikhe",
      "शेयर मार्केट और ऑप्शन ट्रेडिंग आसान हिंदी में सीखें: फ्री लेसन, फ्री ट्रेडिंग टूल्स और कैलकुलेटर। Share market kya hai, option trading kaise kare. सिर्फ़ शिक्षा, निवेश सलाह नहीं।",

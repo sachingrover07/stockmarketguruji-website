@@ -29,6 +29,14 @@
   }
   adopt();
 
+  // Counts one step per visit (lesson, quiz, box, plans): only the word is sent, nothing about the visitor. The owner sees the numbers with /stats.
+  SMG.count = k => {
+    if (LOCAL && !ls("smg_api")) return;
+    try { if (sessionStorage.getItem("smg_n_" + k)) return; sessionStorage.setItem("smg_n_" + k, "1"); } catch { return; }
+    fetch(API + "/n", { method: "POST", body: k, keepalive: true }).catch(() => {});
+  };
+  if (/\/journal\.html$/.test(location.pathname) && !(get() || {}).prem) SMG.count("plans");
+
   async function call(path, body = {}, opt = {}) {
     let out; const sent = (get() || {}).token;
     try { const r = await fetch(API + "/acc/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: sent, ...body }), ...opt }); out = await r.json(); }

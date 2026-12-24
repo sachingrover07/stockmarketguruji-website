@@ -35,7 +35,9 @@ I = {
 from menu import menu_html  # the top menu lives in _build/menu.py
 # Pages that also exist in Hindi under /hi/. The EN | हिंदी button switches between the two.
 HI_PAGES = {"index.html", "tools.html", "holidays.html", "brokerage.html", "courses.html", "sip.html", "journal.html",
-            "learn.html", "community.html", "contact.html", "game.html", "policies.html", "paper-trading.html", "account.html"}
+            "learn.html", "community.html", "contact.html", "game.html", "policies.html", "paper-trading.html", "account.html",
+            # the free lessons (lessons.py)
+            "what-is-stock-market.html", "order-types.html", "candlestick.html", "support-resistance.html", "call-put-options.html", "lot-size-premium.html", "position-sizing.html", "risk-reward.html", "trading-psychology.html"}
 def hil(h):
     """A link written for an English page, as seen from a page in /hi/."""
     if h.startswith(("http", "mailto:", "#", "../", "data:", "tel:")): return h
@@ -104,7 +106,7 @@ def page(fname, title, desc, body, active, lang="en", private=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=25">
+<link rel="stylesheet" href="{P}assets/site.css?v=26">
 <title>{title}</title>
 {ADS}
 </head>
@@ -122,7 +124,7 @@ def page(fname, title, desc, body, active, lang="en", private=False):
 {RISK_HI if hi else RISK}
 {foot}
 <script src="{P}assets/site.js?v=22"></script>
-<script src="{P}assets/account.js?v=8"></script>
+<script src="{P}assets/account.js?v=9"></script>
 {CHAT}{CF_BEACON}
 </body>
 </html>
@@ -449,191 +451,78 @@ SIPCALC = f'''<section class="wealth" id="sip-calculator">
 </section>'''
 
 # ---------------- HOME ----------------
-home = f'''
-{GAME_CSS}
-<style>
-.gpanel{{position:relative;padding:18px;border:0;border-radius:24px;color:#e2e8f0;
- background:linear-gradient(160deg,#13275c 0%,#0b1530 55%,#0a1a3a 100%);box-shadow:0 30px 70px -25px rgba(37,99,235,.65),0 0 0 1px rgba(255,255,255,.08) inset;isolation:isolate}}
-.gpanel::before{{content:"";position:absolute;inset:-2px;border-radius:26px;z-index:-1;
- background:conic-gradient(from var(--ga,0deg),#22c55e,#3b82f6,#a855f7,#f59e0b,#22c55e);animation:gspin 6s linear infinite;filter:blur(1px);opacity:.9}}
-.gpanel::after{{content:"";position:absolute;inset:0;border-radius:24px;z-index:-1;background:linear-gradient(160deg,#13275c 0%,#0b1530 55%,#0a1a3a 100%)}}
-@property --ga{{syntax:"<angle>";inherits:false;initial-value:0deg}}
-@keyframes gspin{{to{{--ga:360deg}}}}
-.gpanel .ph{{margin-bottom:10px}}
-.gpanel .ph b{{color:#fff;font-size:17px;letter-spacing:.02em;display:flex;align-items:center;gap:8px}}
-.gpanel .ph b i{{font-style:normal;font-size:22px;display:inline-block;animation:gbob 1.6s ease-in-out infinite}}
-@keyframes gbob{{50%{{transform:translateY(-4px) rotate(-8deg)}}}}
-.gpanel .gfree{{background:linear-gradient(110deg,#fde68a 20%,#fff7d6 40%,#f59e0b 60%);background-size:250% 100%;animation:gshine 2.5s linear infinite;
- color:#3b2600;font-weight:900;font-size:11px;padding:4px 10px;border-radius:999px;letter-spacing:.06em;box-shadow:0 0 18px rgba(245,158,11,.55)}}
-@keyframes gshine{{to{{background-position:-150% 0}}}}
-.gpanel .bg-target{{display:block;font-size:15px;padding:8px 12px;margin:0 0 10px;color:#fff;background:rgba(34,197,94,.12);border:1.5px solid rgba(74,222,128,.7);box-shadow:0 0 18px rgba(34,197,94,.35)}}
-.gpanel .bg-target small{{color:#a7f3d0 !important}}
-.gpanel .bg-target b{{filter:brightness(1.7) saturate(1.2)}}
-.gpanel .bg-card p,.gpanel .bg-card h2{{text-shadow:0 2px 10px rgba(11,21,48,.9)}}
-.gpanel .bg-target.flash{{background:rgba(34,197,94,.35)}}
-.gpanel .gtop{{margin-bottom:10px;gap:6px}}
-.gpanel .bg-stat{{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff}}
-.gpanel .bg-stat small{{color:#94a3b8}}
-.gpanel .gtop .bg-stat{{padding:4px 10px;font-size:15px;min-width:58px}}
-.gpanel .bg-mute{{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15);color:#fff}}
-.gpanel .bg-stage.mini{{height:310px;border-radius:18px;background:radial-gradient(circle at 50% 110%,#1d4ed8 0%,#0b1530 60%),#0b1530;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -40px 60px -30px rgba(59,130,246,.5)}}
-.gpanel .bg-over{{background:radial-gradient(circle at 50% 40%,rgba(11,21,48,.35),rgba(11,21,48,.85));backdrop-filter:none}}
-.gpanel .bg-card{{background:transparent;padding:10px;color:#fff;position:relative;z-index:2}}
-.gpanel .bg-card h2{{color:#fff;font-size:24px;line-height:1.15;margin-bottom:6px}}
-.gpanel .bg-card h2 span{{background:linear-gradient(90deg,#4ade80,#60a5fa,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}}
-.gpanel .bg-card p{{color:#cbd5e1;font-size:14px}}
-.gpanel .gplay{{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:14px 18px;border:0;border-radius:14px;cursor:pointer;
- font:inherit;font-size:17px;font-weight:900;letter-spacing:.04em;color:#052e16;background:linear-gradient(135deg,#4ade80,#22c55e);box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:gpulse 1.8s infinite}}
-.gpanel .gplay:hover{{filter:brightness(1.08);transform:translateY(-1px)}}
-@keyframes gpulse{{70%{{box-shadow:0 0 0 16px rgba(74,222,128,0)}}100%{{box-shadow:0 0 0 0 rgba(74,222,128,0)}}}}
-.gpanel .gmeta{{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}}
-.gpanel .gmeta span{{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e2e8f0}}
-.gpanel .gmeta .p{{color:#4ade80}}.gpanel .gmeta .m{{color:#f87171}}
-.gdemo{{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}}
-.gdemo b{{position:absolute;bottom:-90px;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11.5px;font-weight:800;color:#fff;line-height:1.1;padding:6px;box-sizing:border-box;
- background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.8),rgba(255,255,255,.15) 22%,var(--c) 62%);border:2px solid rgba(255,255,255,.5);opacity:.55;animation:gfloat 9s linear infinite;text-shadow:0 1px 3px rgba(0,0,0,.6)}}
-@keyframes gfloat{{0%{{transform:translateY(0) translateX(0)}}50%{{transform:translateY(-220px) translateX(12px)}}100%{{transform:translateY(-440px) translateX(0)}}}}
-.gpanel .bg-card .big{{color:#4ade80;font-size:44px;text-shadow:0 0 24px rgba(74,222,128,.6)}}
-.gpanel .bg-res div{{background:rgba(255,255,255,.08);color:#fff}}.gpanel .bg-res small{{color:#94a3b8}}
-.gpanel #bgEndMsg{{color:#fde68a !important}}.gpanel #bgEndTip{{color:#94a3b8}}
-.gpanel .bg-bar.low{{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 0}}
-.gpanel .bg-bar.low .bg-stat{{min-width:0;padding:5px 4px;font-size:15px}}.gpanel .bg-bar.low small{{font-size:9.5px}}
-.gpanel .note{{color:#94a3b8;text-align:center;margin-top:10px}}
-.gpanel .note a{{color:#60a5fa;font-weight:800}}
-.gsticker{{position:absolute;top:-14px;left:-14px;z-index:6;background:#ef4444;color:#fff;font-weight:900;font-size:12px;padding:6px 10px;border-radius:12px;transform:rotate(-8deg);box-shadow:0 8px 20px rgba(239,68,68,.5);animation:gwig 2.4s ease-in-out infinite}}
-@keyframes gwig{{0%,100%{{transform:rotate(-8deg)}}50%{{transform:rotate(-2deg) scale(1.06)}}}}
-@media (max-width:860px){{.gsticker{{left:8px}}}}
-@media (prefers-reduced-motion:reduce){{.gpanel::before,.gdemo b,.gplay,.gsticker,.gfree,.ph b i{{animation:none}}}}
-</style>
+# ---------------- HOME: the part above the community block, English and Hindi together ----------------
+# Kept short on purpose (Dec 2026): it was about 24 phone screens long. New tools go on tools.html; list only the main ones here.
+def row(ico, cls, h, p, link, tag=""):
+    return f'<a class="tl" href="{link}"><span class="ico {cls}">{I.get(ico, ico)}</span><span><b>{h}{f"<em>{tag}</em>" if tag else ""}</b><small>{p}</small></span></a>'
+
+def home_top(hi):
+    T = lambda en, hn: hn if hi else en
+    L = hil if hi else (lambda h: h)
+    free = T("FREE", "फ्री")
+    return f'''
 <header class="hero dark" style="position:relative;overflow:hidden">
   <span class="bgblob" style="background:#2563eb;top:-260px;right:-160px;opacity:.25"></span><span class="bgblob" style="background:#22c55e;bottom:-300px;left:-200px;animation-delay:-6s;opacity:.18"></span>
   <div class="wrap" style="position:relative">
     <div class="intro">
       <span class="tag">STOCK MARKET GURU JI</span>
-      <h1>Learn. Analyze.<br>Connect. <em>Grow.</em></h1>
-      <p class="lead">Build your trading knowledge with practical courses, useful tools and a community of learners. Education first: no tips, no shortcuts.</p>
-      <div class="ctas"><a class="btn go" href="learn.html">New here? Start free lessons</a><a class="btn line" href="tools.html">Explore tools</a></div>
-      <div class="points"><span>{TICK}Beginner friendly</span><span>{TICK}Risk-first approach</span><span>{TICK}Hindi &amp; Punjabi</span></div>
+      <h1>{T("Learn. Analyze.<br>Connect. <em>Grow.</em>", "सीखें. समझें.<br>जुड़ें. <em>आगे बढ़ें.</em>")}</h1>
+      <p class="lead">{T("Read short free lessons, then practise shares and options with virtual money. Education first: no tips, no shortcuts.", "छोटे फ्री लेसन पढ़ें, फिर वर्चुअल पैसे से शेयर और ऑप्शन की प्रैक्टिस करें। पहले शिक्षा: कोई टिप्स नहीं, कोई शॉर्टकट नहीं।")}</p>
+      <div class="ctas"><a class="btn go" href="paper-trading.html">{T("Practise with virtual money", "वर्चुअल पैसे से प्रैक्टिस करें")}</a><a class="btn line" href="learn.html">{T("New here? Free lessons", "नए हैं? फ्री लेसन")}</a></div>
+      <div class="points"><span>{TICK}{T("Beginner friendly", "नए लोगों के लिए आसान")}</span><span>{TICK}{T("Risk-first approach", "पहले रिस्क, फिर ट्रेड")}</span><span>{TICK}{T("Hindi &amp; Punjabi", "हिंदी और पंजाबी")}</span></div>
     </div>
-    <div class="panel gpanel">
-      <span class="gsticker">🔥 Try it!</span>
-      <div class="ph"><b><i>🎈</i> Market Bubble Pop</b><span class="gfree">NEW · FREE</span></div>
-      <div class="bg-target" id="bgTarget">Pop only: <b>CALL (CE)</b></div>
-      <div class="bg-stats gtop">
-        <div class="bg-stat"><small>Score</small><span id="bgPts">0</span></div>
-        <div class="bg-stat"><small>Time</small><span id="bgTime">60s</span></div>
-        <div class="bg-stat"><small>Best</small><span id="bgBest">0</span></div>
-        <button class="bg-mute" id="bgMute" type="button" aria-label="Sound on or off">🔊</button>
-      </div>
-      <div class="bg-stage mini" id="bgStage">
-        <div class="bg-over" id="bgStart">
-          <div class="gdemo" aria-hidden="true"><b style="left:4%;--c:#2563eb;animation-delay:0s">NIFTY 50</b><b style="left:26%;--c:#16a34a;animation-delay:-3s">NIFTY 25800 CE</b><b style="left:50%;--c:#7c3aed;animation-delay:-6s">RELIANCE</b><b style="left:72%;--c:#dc2626;animation-delay:-1.5s">BANKNIFTY 56000 PE</b><b style="left:38%;--c:#ea580c;animation-delay:-4.5s">SENSEX</b><b style="left:84%;--c:#0891b2;animation-delay:-7.5s">TCS</b></div>
-          <div class="bg-card">
-            <h2>Can you pop the <span>right bubbles?</span></h2>
-            <p>Pop only <b>INDEX</b>, <b>STOCKS</b>, <b>CE</b> or <b>PE</b>, whichever the target says.</p>
-            <button class="gplay" id="bgPlay" type="button">▶ PLAY NOW</button>
-            <div class="gmeta"><span>⏱ 60 sec</span><span class="p">Right +10</span><span class="m">Wrong −5</span></div>
-          </div>
-        </div>
-        <div class="bg-over" id="bgEnd" hidden><div class="bg-card">
-          <h2>Time up!</h2><div class="big" id="bgScore">0</div>
-          <div class="bg-res"><div><small>Right</small><span id="bgEndOk">0</span></div><div><small>Wrong</small><span id="bgEndBad">0</span></div><div><small>Accuracy</small><span id="bgEndAcc">0%</span></div></div>
-          <p id="bgEndMsg" style="font-weight:800;color:var(--navy)"></p><p id="bgEndTip" style="font-size:13px"></p>
-          <button class="btn primary" id="bgAgain" type="button" style="justify-content:center;cursor:pointer;width:100%;margin-top:6px">↻ Play again</button>
-        </div></div>
-        <div class="bg-hud"><i id="bgBar"></i></div>
-      </div>
-      <div class="bg-bar low">
-        <div class="bg-stat"><small>✅ Right</small><span id="bgOk">0</span></div>
-        <div class="bg-stat"><small>❌ Wrong</small><span id="bgBad">0</span></div>
-        <div class="bg-stat"><small>🎯 Acc.</small><span id="bgAcc">–</span></div>
-        <div class="bg-stat"><small>🔥 Streak</small><span id="bgStreak">0</span></div>
-      </div>
-      <div class="note"><a href="game.html">⛶ Play full screen</a> · Just for fun, not trade ideas</div>
-    </div>
+    <a class="ptp" href="paper-trading.html"><span class="ptw"><img src="{T("", "../")}img/paper-trading.webp" width="1280" height="736" alt="{T("Paper trading terminal with a chart and an option chain", "चार्ट और option chain वाला पेपर ट्रेडिंग टर्मिनल")}" fetchpriority="high"></span>
+      <b>{T("Paper Trading Terminal", "पेपर ट्रेडिंग टर्मिनल")}<em>{free}</em></b><small>{T("₹1 lakh of virtual money, past NSE prices (at least 30 days old), option chain, stop loss and target. Free login with Google.", "₹1 लाख वर्चुअल पैसा, NSE के पुराने भाव (कम से कम 30 दिन पुराने), option chain, stop loss और target। Google से फ्री लॉगिन।")}</small></a>
   </div>
 </header>
-{GAME_JS}
 
-<section class="starthere">
+<section class="starthere hs">
   <div class="wrap">
-    <div class="sh c"><div class="kicker">New to the market?</div><h2>Start here, one step at a time</h2><p>You do not need everything on this page. Follow these three steps in order.</p></div>
-    <div class="grid3">
-      <a class="card sh-step first" href="learn.html"><div class="ico">1</div><h3>Read the free lessons</h3><p>Short lessons on how the market works, candlesticks, options and risk. Free, no sign-up.</p><span class="go-l">Start lesson 1 →</span></a>
-      <a class="card sh-step" href="tools.html"><div class="ico g">2</div><h3>Practise with free tools</h3><p>Use the position size and risk : reward calculators to plan a trade on paper before risking money.</p><span class="go-l">Open the tools →</span></a>
-      <a class="card sh-step" href="courses.html"><div class="ico a">3</div><h3>Go deeper later</h3><p>When the basics feel easy, join the waitlist for a structured course.</p><span class="go-l">See courses →</span></a>
+    <div class="sh"><h2>{T("New to the market? Three steps", "मार्केट में नए हैं? तीन कदम")}</h2></div>
+    <div class="tls t3">
+      {row("1", "", T("Read 9 free lessons", "9 फ्री लेसन पढ़ें"), T("Market basics, options and risk. Each with a short quiz.", "मार्केट, ऑप्शन और रिस्क। हर लेसन के साथ छोटा क्विज़।"), "learn.html")}
+      {row("2", "g", T("Practise with virtual money", "वर्चुअल पैसे से प्रैक्टिस करें"), T("Place orders and see charges, without risking real money.", "असली पैसा लगाए बिना ऑर्डर लगाएँ और चार्ज देखें।"), "paper-trading.html")}
+      {row("3", "a", T("Learn from your own trades", "अपने ट्रेड से सीखें"), T("A journal shows which mistakes cost you the most. Premium, ₹49 a month.", "जर्नल दिखाता है कि कौन सी गलती सबसे महँगी पड़ी। Premium, ₹49 महीना।"), "journal.html")}
     </div>
   </div>
 </section>
 
-{SIPCALC}
-
-<section>
+<section id="tools" class="hs">
   <div class="wrap">
-    <div class="sh c"><div class="kicker">Our learning ecosystem</div><h2>Everything you need to learn the market</h2><p>Start free, learn step by step and grow with a community of learners.</p></div>
-    <div class="eco">
-      <a href="courses.html"><div class="card"><div class="ico">{I["cap"]}</div><h3>Courses</h3><p>Structured lessons from the basics to options and risk management.</p><span class="go-l">Learn skills →</span></div></a>
-      <a href="tools.html"><div class="card"><div class="ico g">{I["tool"]}</div><h3>Trading Tools</h3><p>Free journal and calculators to plan every trade before you take it.</p><span class="go-l">Analyze trades →</span></div></a>
-      <a href="learn.html"><div class="card"><div class="ico a">{I["book"]}</div><h3>Free Learning</h3><p>Short, simple lessons on the concepts every trader must know.</p><span class="go-l">Start reading →</span></div></a>
-      <a href="community.html"><div class="card"><div class="ico">{I["users"]}</div><h3>Community</h3><p>Daily learning videos and posts in Hindi and Punjabi.</p><span class="go-l">Connect →</span></div></a>
+    <div class="sh"><h2>{T("Popular tools", "लोकप्रिय टूल्स")}</h2><p>{T("Free, and no sign-up needed.", "फ्री, और कोई साइन-अप नहीं।")}</p></div>
+    <div class="tls">
+      {row("target", "", T("Position size", "Position size"), T("The right quantity for your risk", "आपके रिस्क के हिसाब से सही quantity"), J + "#pos")}
+      {row("search", "g", T("Stock screener", "स्टॉक स्क्रीनर"), T("52-week highs, breakouts, RSI. End of day", "52-week high, ब्रेकआउट, RSI। End of day"), J + "#scr")}
+      {row("chart", "g", T("Put Call Ratio (PCR)", "Put Call Ratio (PCR)"), T("NIFTY and BANKNIFTY PCR, OI, max pain", "NIFTY और BANKNIFTY का PCR, OI, max pain"), J + "#pcr")}
+      {row("scale", "a", T("IV and Greeks", "IV और Greeks"), T("Delta, theta, vega from the premium", "प्रीमियम से delta, theta, vega"), L("iv-calculator.html"))}
+      {row("rupee", "", T("Brokerage and charges", "ब्रोकरेज और चार्ज"), T("Your real profit after all costs", "सारे ख़र्च के बाद असली मुनाफ़ा"), "brokerage.html")}
+      {row("grow", "g", T("SIP calculator", "SIP कैलकुलेटर"), T("Monthly, lump sum and step-up SIP", "मंथली, एकमुश्त और step-up SIP"), "sip.html")}
+      {row("chart", "", T("Daily market recap", "डेली मार्केट रिकैप"), T("How the market closed today", "आज मार्केट कैसे बंद हुआ"), L("market-recap.html"))}
+      {row("cal", "a", T("Holidays and expiry", "छुट्टियाँ और एक्सपायरी"), T("Is the market open today?", "क्या आज मार्केट खुला है?"), "holidays.html")}
+      {row("🎈", "g", T("Bubble Pop game", "Bubble Pop गेम"), T("Learn market words in 60 seconds", "60 सेकंड में मार्केट के शब्द सीखें"), "game.html")}
     </div>
+    <p style="margin:18px 0 0"><a class="btn ghost" href="tools.html">{T("See all tools", "सभी टूल्स देखें")} →</a></p>
   </div>
 </section>
 
-<section class="soft">
+<section class="soft hs">
   <div class="wrap">
-    <div class="sh"><div class="kicker">Featured courses</div><h2>Learn in a structured way</h2><p>No course is on sale yet. The first one opens soon: join the free waitlist and we will tell you the date and price first.</p></div>
-    <div class="courses" data-courses="short"></div>
-    <p style="margin:26px 0 0"><a class="btn ghost" href="courses.html">See all courses →</a></p>
-  </div>
-</section>
-
-<section id="tools">
-  <div class="wrap">
-    <div class="sh"><div class="kicker">Popular trading tools</div><h2>Plan every trade before you take it</h2><p>Free calculators, a stock screener and analysis tools with no sign-up, and a Premium journal.</p></div>
-    <div class="grid3">
-      {card("grow","g","Paper Trading Terminal","Practise shares and options with virtual money on past NSE prices: charts, option chain, stop loss, target and margin.","paper-trading.html","Start practising",'<span class="badge">FREE · NEW</span>')}
-      {card("journal","g","Trading Journal","Log every trade and see your P&amp;L, win rate, equity curve and the mistakes that cost you the most.","journal.html","See plans",'<span class="badge prem">PREMIUM · ₹49/mo</span>')}
-      {card("target","","Position Size Calculator","Enter your capital and stop loss to find the right quantity, so no single trade risks more than you planned.",J+"#pos","Open the calculator",'<span class="badge">FREE</span>')}
-      {card("scale","a","Risk : Reward &amp; Option P&amp;L","See exactly what you stand to gain or lose at your target and stop before you enter a trade.",J+"#rr","Open the calculator",'<span class="badge">FREE</span>')}
-      {card("search","g","Stock Screener","Find NSE stocks near their 52-week high, 20-day breakouts, volume spikes, RSI extremes and more. End-of-day data.",J+"#scr","Open the screener",'<span class="badge">FREE · NEW</span>')}
-      {card("target","a","Pivot Points &amp; CPR","Today's support, resistance and Central Pivot Range from yesterday's prices, in one tap.",J+"#piv","Open the tool",'<span class="badge">FREE · NEW</span>')}
-      {card("chart","","Fibonacci, Expected Move &amp; ATR","Retracement levels, the likely range by expiry from IV, and a volatility-based stop loss.","tools.html","See all tools",'<span class="badge">FREE · NEW</span>')}
-      {card("chart","g","Put Call Ratio (PCR)","NIFTY and BANKNIFTY PCR with a trend chart, open interest by strike and max pain, plus a PCR calculator. End-of-day data.",J+"#pcr","Open the PCR tool",'<span class="badge">FREE · NEW</span>')}
-      {card("scale","g","IV &amp; Greeks Calculator","Find an option's implied volatility from its premium, plus delta, theta, vega and what happens if IV rises or falls.","iv-calculator.html","Open the calculator",'<span class="badge">FREE · NEW</span>')}
-      {card("rupee","","Brokerage &amp; Charges","Brokerage, STT, exchange fee, GST and stamp duty on any trade, and your real net profit after costs.","brokerage.html","Open the calculator",'<span class="badge">FREE · NEW</span>')}
-      {card("chart","","Daily Market Recap","How NIFTY and BANKNIFTY closed today, top gainers and losers, market breadth and PCR. Updated every weekday evening.","market-recap.html","See today's recap",'<span class="badge">FREE · NEW</span>')}
-      {card("book","g","Glossary A–Z","OI, IV, theta, circuit, STT and more than 100 other market words, explained simply.","glossary.html","Open the glossary",'<span class="badge">FREE · NEW</span>')}
-      {card("cal","a","Holidays &amp; Expiry Calendar","Is the market open today? NSE holidays and the next NIFTY, SENSEX and monthly expiry dates.","holidays.html","See the calendar",'<span class="badge">FREE · NEW</span>')}
-      {card("target","g","Market Bubble Pop","A quick 60-second game: pop the INDEX, STOCK, CE or PE bubbles and beat your best score.","game.html","Play now",'<span class="badge">FREE GAME</span>')}
+    <div class="sh"><h2>{T("Start with these lessons", "इन लेसन से शुरू करें")}</h2></div>
+    <div class="tls t3">
+      {row("book", "", T("What is the stock market?", "शेयर मार्केट क्या है?"), T("NSE, BSE, SEBI and demat", "NSE, BSE, SEBI और Demat"), "what-is-stock-market.html")}
+      {row("cap", "g", T("Call and put options", "Call और put ऑप्शन"), T("Strike, premium and the real risk", "Strike, प्रीमियम और असली रिस्क"), "call-put-options.html")}
+      {row("target", "a", T("The 1% rule", "1% नियम"), T("So that one bad trade never hurts much", "ताकि एक ख़राब ट्रेड ज़्यादा नुकसान न करे"), "position-sizing.html")}
     </div>
-    <p style="margin:26px 0 0"><a class="btn ghost" href="tools.html">Open the Tools Center →</a></p>
+    <p style="margin:18px 0 0"><a class="btn ghost" href="learn.html">{T("All 9 lessons", "सभी 9 लेसन")} →</a></p>
   </div>
 </section>
 
-<section class="soft">
-  <div class="wrap">
-    <div class="sh"><div class="kicker">Free learning</div><h2>Latest market education</h2><p>Short lessons you can read in a few minutes.</p></div>
-    <div class="grid3">
-      {card("cap","","Call and put options, simply explained","What an option really is, who pays the premium and where the risk sits.","learn.html#l-options","Read the lesson")}
-      {card("target","g","Position sizing: the 1% rule","How to work out your quantity so one bad trade never hurts your account.","learn.html#l-sizing","Read the lesson")}
-      {card("chart","a","How to read a candlestick","Open, high, low and close, and what the body and wicks tell you.","learn.html#l-candles","Read the lesson")}
-    </div>
-  </div>
+<section class="hs">
+  <div class="wrap"><div class="wls"><div><h2>{T("Options Trading Foundations: opening later", "Options Trading Foundations: बाद में खुलेगा")}</h2><p>{T("No course is on sale yet. Join the free waitlist and we will tell you the date and the price first.", "अभी कोई कोर्स बिक्री पर नहीं है। फ्री वेटलिस्ट में नाम लिखवाएँ, तारीख़ और कीमत सबसे पहले आपको बताएँगे।")}</p></div><a class="btn primary" href="courses.html#waitlist">{T("Join the waitlist", "वेटलिस्ट में नाम लिखवाएँ")}</a></div></div>
 </section>
+'''
 
-<section>
-  <div class="wrap">
-    <div class="sh c"><div class="kicker">How to start</div><h2>A simple path for new traders</h2></div>
-    <div class="steps">
-      <div><h3>Learn the basics</h3><p>Start with our free lessons and daily videos on YouTube and Instagram.</p></div>
-      <div><h3>Build your foundation</h3><p>Work through a course one module at a time.</p></div>
-      <div><h3>Practise on paper</h3><p>Paper-trade first and record every trade in the journal.</p></div>
-      <div><h3>Start small</h3><p>Go live with small capital, fixed risk and your own written rules.</p></div>
-    </div>
-  </div>
-</section>
-
+home = home_top(False) + f'''
 <section id="community" class="soft">
   <div class="wrap">
     <div class="sh c"><div class="kicker">Join our trading community</div><h2>Learn with us every day</h2><p>Free concepts, chart studies and market education in Hindi and Punjabi.</p></div>
@@ -651,13 +540,14 @@ home = f'''
       <p>Stock Market Guru Ji is a stock market education platform dedicated to helping beginners and traders understand the financial markets.</p>
       <p>We simplify complex concepts like options trading, technical analysis, chart reading and risk management into practical, easy-to-understand lessons.</p>
       <p>Our goal is not to make you dependent on trading calls. It's to help you develop the knowledge, discipline and confidence to make your own informed trading decisions.</p>
-      <h3 class="ab-h">What we believe</h3>
+      <details class="abm"><summary>What we believe</summary>
       <div class="vals">
         <div><b>Clarity</b><span>Complex market concepts explained in simple language.</span></div>
         <div><b>Discipline</b><span>Smart trading habits, proper rules and risk management come first.</span></div>
         <div><b>Transparency</b><span>Honest education, realistic expectations and no guaranteed-profit claims.</span></div>
       </div>
       <div class="mission"><span>Our mission</span>To make stock market education simple, practical and accessible so that every learner can develop a better understanding of the market.</div>
+      </details>
       <p class="motto">Learn the market. Respect the risk. Trade with discipline.</p>
     </div>
   </div>
@@ -675,14 +565,6 @@ home = f'''
       <details><summary>Can I get a refund?</summary><p>Trading Journal Premium (₹49 by UPI) is non-refundable. For courses, once they open, refunds are possible within 7 days under the conditions in our <a href="policies.html#refund" style="color:var(--blue)">Refund Policy</a>.</p></details>
     </div>
   </div>
-</section>
-
-<section style="padding-bottom:40px">
-  <div class="wrap"><div class="cta">
-    <h2>Start learning the right way</h2>
-    <p>Build your foundation, protect your capital and trade with a plan.</p>
-    <div class="ctas" style="justify-content:center"><a class="btn primary" href="learn.html">Start free lessons</a><a class="btn ghost" href="courses.html">Explore courses</a></div>
-  </div></div>
 </section>'''
 page("index.html", "Stock Market Guru Ji | Learn. Analyze. Connect. Grow.",
      "Stock Market Guru Ji: stock market and options education, free trading tools, free lessons and a learning community. Education only, no investment advice.", home, "Home")
@@ -954,8 +836,12 @@ tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calcula
 page("tools.html", "Trading Tools Center | Stock Market Guru Ji", "Free position size, risk : reward and option P&L calculators for traders. No sign-up.", tools, "Trading Tools")
 
 # ---------------- FREE LEARNING ----------------
+PROG = lambda hi: f'<div class="lprog" id="lprog" hidden><b></b><span class="lbar"><i></i></span><small>{"सिर्फ़ इसी डिवाइस पर सेव है।" if hi else "Saved on this device only."}</small></div>'  # filled by assets/lessons.js
+LREG = []
+LFILE = {"market": "what-is-stock-market.html", "orders": "order-types.html", "candles": "candlestick.html", "sr": "support-resistance.html", "options": "call-put-options.html", "lots": "lot-size-premium.html", "sizing": "position-sizing.html", "rr": "risk-reward.html", "psych": "trading-psychology.html"}
 def lesson(lid, n, title, sub, body):
-    return f'<details class="lesson" id="l-{lid}"><summary><span class="n">{n}</span><span><b>{title}</b><small>{sub}</small></span></summary><div class="lb">{body}</div></details>'
+    LREG.append((lid, title, sub, body)) # the text goes on the lesson's own page, see lessons.py
+    return f'<a class="lesson ln" id="l-{lid}" href="{LFILE[lid]}" data-les="{lid}"><span class="n">{n}</span><span><b>{title}</b><small>{sub}</small></span></a>'
 
 L = []
 L.append(('<div class="cat">Market basics</div>', [
@@ -983,11 +869,11 @@ L.append(('<div class="cat">Risk &amp; psychology</div>', [
   "<ul><li><b>FOMO:</b> jumping in late because the move has already started.</li><li><b>Greed:</b> moving your target or adding size without a plan.</li><li><b>Revenge trading:</b> trading again quickly to win back a loss.</li><li><b>Fear:</b> exiting good trades too early or skipping your setup.</li></ul><p>The fix is boring but it works: written rules, a fixed risk per trade, a daily loss limit and a journal. Our <a href=\"https://journal.stockmarketguruji.co.in/\" style=\"color:var(--blue)\">Trading Journal</a> shows how much each mindset has cost you.</p>"),
 ]))
 lessons_html = "".join(cat + '<div class="lessons">' + "".join(ls) + "</div>" for cat, ls in L)
-learn = phead("Free Learning", "Learn the basics, free", "Short, simple lessons on the concepts every trader should know. Tap a lesson to read it.", "Free Learning") + f'''
+learn = phead("Free Learning", "Learn the basics, free", "Short, simple lessons on the concepts every trader should know. Each one ends with three quick questions.", "Free Learning") + f'''
 <section style="padding-top:40px">
   <div class="wrap">
     <p style="margin:0 0 18px"><a class="btn ghost" href="glossary.html">📖 Stock market glossary A–Z (100+ words) →</a></p>
-    {lessons_html}
+    <!--progress-->{lessons_html}
   </div>
 </section>
 <section class="soft">
@@ -996,7 +882,7 @@ learn = phead("Free Learning", "Learn the basics, free", "Short, simple lessons 
     <div class="soc" data-social></div>
   </div>
 </section>'''
-page("learn.html", "Free Learning | Stock Market Guru Ji", "Free lessons on the stock market, candlesticks, options, position sizing, risk : reward and trading psychology.", learn, "Free Learning")
+page("learn.html", "Free Stock Market Course for Beginners: 9 Short Lessons with Quizzes | Stock Market Guru Ji", "Free lessons on the stock market, candlesticks, options, position sizing, risk : reward and trading psychology.", learn.replace("<!--progress-->", PROG(False)) + '<script src="assets/lessons.js?v=1"></script>', "Free Learning")
 
 # ---------------- COMMUNITY ----------------
 community = phead("Guru Ji Community", "Learn together. Discuss openly. Grow responsibly.", "Join thousands of learners on our free YouTube and Instagram channels in Hindi and Punjabi.".replace("Join thousands of learners on", "Follow"), "Community") + f'''
@@ -1366,7 +1252,7 @@ page("brokerage.html", "Brokerage Calculator: STT, GST & All Charges (Intraday, 
      "Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.", brokerage_body, "Trading Tools")
 
 # ---------------- HINDI PAGES ----------------
-for _f in ("hi.py", "hi2.py", "extra.py", "iv.py", "paper.py"):
+for _f in ("hi.py", "hi2.py", "extra.py", "iv.py", "paper.py", "lessons.py"):
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), encoding="utf-8").read())
 
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------
@@ -1381,7 +1267,7 @@ _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "
           ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly"),
           ("market-recap.html", "0.9", "daily"), ("hi/market-recap.html", "0.8", "daily"), ("glossary.html", "0.8", "monthly"), ("hi/glossary.html", "0.8", "monthly"),
           ("paper-trading.html", "0.9", "weekly"), ("hi/paper-trading.html", "0.9", "weekly"),
-          ("iv-calculator.html", "0.8", "monthly"), ("hi/iv-calculator.html", "0.8", "monthly")]
+          ("iv-calculator.html", "0.8", "monthly"), ("hi/iv-calculator.html", "0.8", "monthly")] + [(h + LFILE[k], "0.8", "monthly") for h in ("", "hi/") for k in LFILE]
 _urls = "".join(f"  <url><loc>https://stockmarketguruji.co.in/{u}</loc><lastmod>{_today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in _pages)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + _urls + "</urlset>\n")
