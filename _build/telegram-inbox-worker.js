@@ -64,6 +64,16 @@ async function tg(env, method, body) {
 }
 const send = (env, text, buttons) => tg(env, "sendMessage", { chat_id: env.CHAT_ID, text, parse_mode: "HTML", disable_web_page_preview: true, ...(buttons ? { reply_markup: buttons } : {}) });
 
+// A long answer goes out in parts: Telegram refuses a message over 4096 characters. If Telegram refuses one, you are told instead of hearing nothing.
+async function sendLong(env, text) {
+  const parts = [""];
+  for (const line of text.split("\n")) { const i = parts.length - 1; if (parts[i] && parts[i].length + line.length > 3500) parts.push(line); else parts[i] += (parts[i] ? "\n" : "") + line; }
+  for (const p of parts) {
+    const res = await send(env, p);
+    if (!res.ok) { const why = await res.json().catch(() => ({})); await tg(env, "sendMessage", { chat_id: env.CHAT_ID, text: "⚠️ Telegram did not accept the answer: " + (why.description || res.status) }); return; }
+  }
+}
+
 // ---------- access codes (stored in KV as  c:<CODE>  →  {exp, dev, note, made}) ----------
 const key = n => "c:" + n;
 async function getCode(env, n) { const v = await env.CODES.get(key(n)); return v ? JSON.parse(v) : null; }
@@ -100,7 +110,8 @@ Stock Market Guru Ji`;
 
 const HELP =
 `<b>Accounts (Google login)</b>
-/users — members, newest first
+/users — all members, and who is logged in now
+/login — only the members who are logged in now
 /user EMAIL — one member's details
 /premium EMAIL 1 — add 1 month of Premium (or 3, 6, 12, life)
 /stop EMAIL — stop Premium
@@ -129,7 +140,7 @@ async function command(env, text) {
   if (cmd === "/start" || cmd === "/help") return HELP;
 
   if (cmd === "/paper") return paperCommand(env, String(parts[1] || "").toLowerCase(), parts[2] === "OFF");
-  if (["/users", "/user", "/premium", "/stop", "/delete"].includes(cmd)) return memberCommand(env, cmd, parts);
+  if (["/users", "/login", "/user", "/premium", "/stop", "/delete"].includes(cmd)) return memberCommand(env, cmd, parts);
 
   if (cmd === "/code") {
     const m = parsePlan(parts[1] ?? "1");
@@ -175,11 +186,11 @@ async function command(env, text) {
       for (const k of page.keys) rows.push({ n: k.name.slice(2), ...(k.metadata || {}) });
       cursor = page.list_complete ? null : page.cursor;
     } while (cursor && rows.length < 500);
-    if (!rows.length) return "No codes yet. Make one with /code 1";
+    if (!rows.length) return "No codes yet. Make one with /code 1\n\nLooking for the members who logged in with Google? Send /users";
     rows.sort((a, b) => (a.exp || "").localeCompare(b.exp || ""));
     const active = rows.filter(r => r.exp >= today).length;
     const lines = rows.slice(0, 60).map(r => `${r.exp >= today ? "🟢" : "⚪"} <code>${pretty(r.n)}</code> ${nice(r.exp)}${r.dev ? " 📱" : ""}${r.note ? " · " + esc(r.note) : ""}`);
-    return `<b>${rows.length} codes</b> (${active} active). 📱 = linked to a phone\n\n${lines.join("\n")}${rows.length > 60 ? "\n…" : ""}`;
+    return `<b>${rows.length} codes</b> (${active} active). 📱 = linked to a phone\n\n${lines.join("\n")}${rows.length > 60 ? "\n…" : ""}\n\nMembers who logged in with Google: /users`;
   }
 
   return "I did not understand that. Send /help to see the commands.";
@@ -497,12 +508,18 @@ async function tapped(env, q) {
 }
 async function memberCommand(env, cmd, parts) {
   const today = todayIST();
-  if (cmd === "/users") {
-    const rows = []; let cursor;
-    do { const l = await env.CODES.list({ prefix: "u:", cursor }); rows.push(...l.keys.map(k => k.metadata || {})); cursor = l.list_complete ? null : l.cursor; } while (cursor && rows.length < 5000);
-    if (!rows.length) return "No members yet.";
-    rows.sort((a, b) => (b.at || "").localeCompare(a.at || ""));
-    return `<b>${rows.length} members</b> (latest login first)\n\n` + rows.slice(0, 30).map(r => `${esc(r.n || "")} · ${esc(r.e || "")}${r.ph ? " · " + esc(r.ph) + (r.wa ? " · WhatsApp YES" : " · do not message") : " · not finished"} · ${nice(r.at || today)}`).join("\n") + (rows.length > 30 ? "\n…" : "");
+  if (cmd === "/users" || cmd === "/login") {
+    const all = async prefix => { const keys = []; let cursor; do { const l = await env.CODES.list({ prefix, cursor }); keys.push(...l.keys); cursor = l.list_complete ? null : l.cursor; } while (cursor && keys.length < 5000); return keys; };
+    // s:<sub>:<hash> is there as long as a browser is logged in: log out deletes it, and it ends by itself after SESSION_DAYS
+    const [us, ss] = await Promise.all([all("u:"), all("s:")]), on = new Set(ss.map(k => k.name.split(":")[1]));
+    const rows = us.map(k => ({ sub: k.name.slice(2), ...(k.metadata || {}) })), now = rows.filter(r => on.has(r.sub)).length;
+    if (!rows.length) return "No members yet. A member shows here after the first login with Google on the website.";
+    const list = (cmd === "/login" ? rows.filter(r => on.has(r.sub)) : rows).sort((a, b) => on.has(b.sub) - on.has(a.sub) || (b.at || "").localeCompare(a.at || ""));
+    const SIZE = 100, pages = Math.max(1, Math.ceil(list.length / SIZE)), page = Math.min(pages, Math.max(1, parseInt(parts[1], 10) || 1)), show = list.slice((page - 1) * SIZE, page * SIZE);
+    const exp = await Promise.all(show.map(r => premiumOf(env, r.sub)));
+    return `<b>${rows.length} member${rows.length > 1 ? "s" : ""}</b> · 🟢 ${now} logged in now · ⚪ ${rows.length - now} logged out\n` +
+      show.map((r, i) => `\n${on.has(r.sub) ? "🟢" : "⚪"} <b>${esc(r.n || "No name")}</b>${exp[i] >= today ? " ⭐ Premium till " + nice(exp[i]) : ""}\n${esc(r.e || "")}\n${r.ph ? esc(r.ph) + (r.wa ? " · WhatsApp YES" : " · do not message") : "Details not finished"} · last login ${nice(r.at || today)}\n`).join("") +
+      (pages > 1 ? `\nPage ${page} of ${pages}.${page < pages ? ` Next: ${cmd} ${page + 1}` : ""}` : "");
   }
   const email = String(parts[1] || "").toLowerCase();
   if (!email.includes("@")) return `Use: ${cmd} name@example.com${cmd === "/premium" ? " 1" : ""}`;
@@ -543,7 +560,8 @@ export default {
       if (env.DB) { await env.DB.prepare(PAPER_TABLE).run(); await env.DB.prepare(JOURNAL_TABLE).run(); }
       const res = await (await tg(env, "setWebhook", { url: url.origin + "/tg", secret_token: hookSecret, allowed_updates: ["message", "callback_query"], drop_pending_updates: true })).json();
       await tg(env, "setMyCommands", { commands: [
-        { command: "users", description: "Members" },
+        { command: "users", description: "All members, and who is logged in now" },
+        { command: "login", description: "Only members who are logged in now" },
         { command: "user", description: "One member: /user EMAIL" },
         { command: "premium", description: "Give Premium: /premium EMAIL 1" },
         { command: "stop", description: "Stop Premium: /stop EMAIL" },
@@ -572,7 +590,7 @@ export default {
       if (msg && String(msg.chat?.id) === String(env.CHAT_ID) && typeof msg.text === "string" && msg.text.startsWith("/")) {
         let out;
         try { out = await command(env, msg.text); } catch (e) { out = "⚠️ Error: " + esc(e.message || e); }
-        if (out) await send(env, out);
+        if (out) await sendLong(env, out);
       }
       return new Response("ok");
     }
