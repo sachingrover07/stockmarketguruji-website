@@ -122,7 +122,7 @@ def page(fname, title, desc, body, active, lang="en", private=False):
 {RISK_HI if hi else RISK}
 {foot}
 <script src="{P}assets/site.js?v=22"></script>
-<script src="{P}assets/account.js?v=7"></script>
+<script src="{P}assets/account.js?v=8"></script>
 {CHAT}{CF_BEACON}
 </body>
 </html>

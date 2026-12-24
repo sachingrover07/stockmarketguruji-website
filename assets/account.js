@@ -13,23 +13,43 @@
   window.SMG = { on: !!GID, done: () => !!(get() || {}).done };
   if (!GID) return;
 
+  // One login for the website and the journal app: both read this cookie, because localStorage is not shared between their addresses.
+  // Value: token|details done|Premium till, or "out" after a log out. No cookie (blocked or expired) changes nothing. The journal's index.html has the same code.
+  const CK = "smg_login", shared = () => (/(?:^|; )smg_login=([^;]*)/.exec(document.cookie) || [])[1] || "", sharedTok = () => shared().split("|")[0];
+  const share = v => { document.cookie = `${CK}=${v}; path=/; max-age=15552000; samesite=lax${location.protocol === "https:" ? "; secure" : ""}${/(^|\.)stockmarketguruji\.co\.in$/.test(location.hostname) ? "; domain=stockmarketguruji.co.in" : ""}`; };
+  const shareMe = a => share([a.token, a.done ? 1 : 0, a.prem || ""].join("|"));
+  // Take over a login, another account or a log out from the journal. True when something changed here.
+  function adopt() {
+    const a = get(), [t, d, p] = shared().split("|");
+    if (!t) { if (a && a.token) shareMe(a); return false; }
+    if (t === "out") { if (!a) return false; try { localStorage.removeItem(KEY); } catch {} return true; }
+    if (!/^\d{5,40}\.[A-Z0-9]{40}$/.test(t) || a && a.token === t) return false;
+    try { localStorage.setItem(KEY, JSON.stringify({ token: t, name: "", done: d === "1", prem: /^\d{4}-\d\d-\d\d$/.test(p) ? p : "" })); } catch { return false; }
+    return true;
+  }
+  adopt();
+
   async function call(path, body = {}, opt = {}) {
-    let out;
-    try { const r = await fetch(API + "/acc/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: (get() || {}).token, ...body }), ...opt }); out = await r.json(); }
+    let out; const sent = (get() || {}).token;
+    try { const r = await fetch(API + "/acc/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: sent, ...body }), ...opt }); out = await r.json(); }
     catch { return { ok: false, error: "net" }; }
-    if (out.error === "session") { put(null); if (box) draw(null); }
-    if (out.ok && out.user) put({ token: out.token || get().token, name: out.user.name, done: out.user.done, prem: out.user.premium?.on ? out.user.premium.exp : "", at: Date.now() });
+    if (!out.token && (get() || {}).token !== sent) return out.ok ? { ok: false, error: "session" } : out; // another account logged in meanwhile: this answer is not about it
+    if (out.error === "session") { if (sharedTok() === sent) share("out"); put(null); if (box) draw(null); }
+    if (out.ok && out.user) put({ token: out.token || sent, name: out.user.name, done: out.user.done, prem: out.user.premium?.on ? out.user.premium.exp : "", at: Date.now() });
+    if (out.ok && out.user && (out.token || !shared())) shareMe(get());
     return out;
   }
   // For the paper trading page: who is logged in, and the member's saved practice (get, put, off)
-  SMG.uid = () => { const a = get(); return a && a.done && a.token ? a.token.split(".")[0] : ""; };
+  const uid = () => { const a = get(); return a && a.done && a.token ? a.token.split(".")[0] : ""; };
+  let bound = null; // the member the paper trading page was opened for
+  SMG.uid = () => bound = uid();
   // The login box of the paper trading page: afterwards the page opens again, or the member finishes their details first
   SMG.login = (el, note) => {
     const next = accountUrl + "?next=paper-trading.html", a = get();
     if (a && !a.done) { el.innerHTML = `<a href="${next}">${T("Finish your details", "अपनी जानकारी पूरी करें")}</a>`; return; }
     return gButton(el, note, u => { if (u.done) location.reload(); else location.href = next; });
   };
-  SMG.paper = (what, body, opt) => call("paper/" + what, body, opt);
+  SMG.paper = async (what, body, opt) => bound !== null && uid() !== bound ? { ok: false, error: "net" } : call("paper/" + what, body, opt); // never save one member's practice in another account
   const say = e => ({
     net: T("No connection. Please check your internet and try again.", "कनेक्शन नहीं है। इंटरनेट देखकर फिर कोशिश करें।"),
     slow: T("Too many tries. Please wait a while and try again.", "बहुत बार कोशिश हुई। थोड़ी देर बाद फिर करें।"),
@@ -81,7 +101,7 @@
     const card = $(".price-card"), pay = $("#pay"); if (!card || !pay) return; // the journal page itself
     pay.hidden = on; document.querySelectorAll("[data-smg-login]").forEach(x => x.hidden = on);
     card.was = card.was || card.innerHTML; card.classList.toggle("isprem", on);
-    card.innerHTML = !on ? card.was : `<span class="acs ok">${a.prem >= "2090" ? T("Active: lifetime", "चालू: हमेशा के लिए") : T("Active till ", "चालू है, ") + nice(a.prem) + T("", " तक")}</span><h3>${T("You have Premium", "आपके पास Premium है")}</h3><p>${T("Your journal is ready. Log in there once with the same Google account.", "आपका जर्नल तैयार है। वहाँ एक बार इसी Google अकाउंट से लॉगिन करें।")}</p><a class="btn go" href="${JOURNAL}">${T("Open my journal", "मेरा जर्नल खोलें")}</a><p class="member-link"><a href="account.html">${T("Add more months", "और महीने जोड़ें")}</a></p>`;
+    card.innerHTML = !on ? card.was : `<span class="acs ok">${a.prem >= "2090" ? T("Active: lifetime", "चालू: हमेशा के लिए") : T("Active till ", "चालू है, ") + nice(a.prem) + T("", " तक")}</span><h3>${T("You have Premium", "आपके पास Premium है")}</h3><p>${T("Your journal is ready. It opens with this login.", "आपका जर्नल तैयार है। यह इसी लॉगिन से खुल जाएगा।")}</p><a class="btn go" href="${JOURNAL}">${T("Open my journal", "मेरा जर्नल खोलें")}</a><p class="member-link"><a href="account.html">${T("Add more months", "और महीने जोड़ें")}</a></p>`;
   }
   function button() {
     const nav = $("nav .wrap"); if (!nav) return premium();
@@ -95,7 +115,7 @@
   }
   // The account button opens a small list, like the tabs of the top menu: on mouse over, tap or keyboard
   const show = (m, on) => { m.classList.toggle("op", on); $(".inb.me", m)?.setAttribute("aria-expanded", on); if (on && $("#links")?.classList.contains("open")) $("#menuBtn").click(); };
-  async function logout() { await Promise.all([call("logout"), journalOut()]); window.google?.accounts?.id?.disableAutoSelect(); put(null); if (box) draw(null); }
+  async function logout() { const bye = call("logout"); share("out"); await Promise.all([bye, journalOut()]); window.google?.accounts?.id?.disableAutoSelect(); put(null); if (box) draw(null); }
   // The journal app keeps its own login on its own address: its small page logout.html ends it in this browser. Trades and access codes stay.
   function journalOut() {
     return new Promise(done => {
@@ -133,7 +153,7 @@
   }
 
   // ---------- account page ----------
-  const box = $("#acct"); let U = null, timer = 0;
+  const box = $("#acct"); let U = null, timer = 0, open = null;
   const next = () => { const n = new URLSearchParams(location.search).get("next") || ""; return /^[a-z-]+\.html$/.test(n) ? n : ""; };
   const profile = (u, first) => `<form class="card form" data-f="profile"><h2>${first ? T("One last step", "बस एक आख़िरी कदम") : T("Edit my details", "मेरी जानकारी बदलें")}</h2>
     <label>${T("Name", "नाम")}<input name="name" maxlength="60" autocomplete="name" value="${h(u.name)}"></label>
@@ -154,7 +174,7 @@
     const lost = u.pay?.st === "no" ? `<div class="acw bad">${T(`We could not find a payment with UTR ${h(u.pay.utr)}. Check the number and send it again, or <a href="contact.html">contact us</a>.`, `UTR ${h(u.pay.utr)} वाला पेमेंट नहीं मिला। नंबर जाँचकर फिर भेजें, या <a href="contact.html">हमसे संपर्क करें</a>।`)}</div>` : "";
     const row = (k, v) => `<div class="acr"><span>${k}</span><b>${v}</b></div>`;
     return `<div class="acg"><div class="card"><span class="acs ${st[0]}">${st[1]}</span><h2>${T("Trading Journal Premium", "ट्रेडिंग जर्नल Premium")}</h2>
-      ${p?.on ? `<p>${T("Open the journal and log in there with the same Google account.", "जर्नल खोलें और वहाँ इसी Google अकाउंट से लॉगिन करें।")}</p><a class="btn primary" href="https://journal.stockmarketguruji.co.in/#add">${T("Open the journal", "जर्नल खोलें")}</a>` : `<p>${T("₹49 a month. No code: it opens with your account.", "₹49 महीना। कोई कोड नहीं: आपके अकाउंट से खुलता है।")}</p>`}
+      ${p?.on ? `<p>${T("The journal opens with this login. You do not need to log in again.", "जर्नल इसी लॉगिन से खुलता है। दोबारा लॉगिन करने की ज़रूरत नहीं।")}</p><a class="btn primary" href="https://journal.stockmarketguruji.co.in/#add">${T("Open the journal", "जर्नल खोलें")}</a>` : `<p>${T("₹49 a month. No code: it opens with your account.", "₹49 महीना। कोई कोड नहीं: आपके अकाउंट से खुलता है।")}</p>`}
       ${lost}${wait ? waiting : p?.on ? (p.exp >= "2090" ? "" : `<details class="acm"><summary>${T("Add more months", "और महीने जोड़ें")}</summary>${payForm()}</details>`) : payForm()}
       ${p?.on ? "" : `<details class="acm"><summary>${T("I have an access code", "मेरे पास access code है")}</summary><form class="form" data-f="link"><label>${T("Access code", "Access code")}<input name="code" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="SMG-XXXX-XXXX"></label><button class="btn ghost" type="submit">${T("Add to my account", "मेरे अकाउंट में जोड़ें")}</button><p class="cf-status bad" role="status"></p></form></details>`}
       ${u.devices.length ? `<h3>${T("Journal devices", "जर्नल वाले डिवाइस")} (${u.devices.length} / ${u.max})</h3>${u.devices.map(d => `<div class="acr"><span>${h(d.name)}<br><small>${T("since ", "")}${nice(d.at)}${T("", " से")}</small></span><button class="aclk" type="button" data-a="unlink" data-id="${h(d.id)}">${T("Remove", "हटाएँ")}</button></div>`).join("")}` : ""}<p class="cf-status bad" id="acErr" role="status"></p></div>
@@ -191,11 +211,19 @@
       if (a === "unlink") { b.disabled = true; const o = await call("unlink", { id: b.dataset.id }); b.disabled = false; o.ok ? draw(o.user) : err(say(o.error)); }
       if (a === "logout") { b.disabled = true; logout(); }
     });
-    if (get()) { box.innerHTML = `<p>${T("Loading your account…", "आपका अकाउंट खुल रहा है…")}</p>`; call("me").then(o => o.ok ? go(o.user) : o.error === "session" || (box.innerHTML = `<p>${say(o.error)}</p>`)); } else draw(null);
+    open = () => { if (get()) { box.innerHTML = `<p>${T("Loading your account…", "आपका अकाउंट खुल रहा है…")}</p>`; call("me").then(o => o.ok ? go(o.user) : o.error === "session" || (box.innerHTML = `<p>${say(o.error)}</p>`)); } else draw(null); }; open();
     document.addEventListener("visibilitychange", () => { if (!document.hidden && U) refresh(); });
   }
   document.querySelectorAll("[data-smg-login]").forEach(x => x.hidden = false);
   button();
+  // Back on this page after a login, another account or a log out in the journal or in another tab
+  function changed() {
+    if (bound !== null && uid() !== bound) return location.reload();
+    button(); if (open) open(); else if (get()) call("me");
+  }
+  const look = () => { if (!document.hidden && adopt()) changed(); };
+  document.addEventListener("visibilitychange", look); addEventListener("pageshow", e => { if (e.persisted) look(); }); addEventListener("focus", look);
+  addEventListener("storage", e => { if (e.key !== KEY) return; if (bound !== null && uid() !== bound) location.reload(); else button(); });
   // Premium can start or end at any time: ask the server now and then
   const me = get(); if (me && !box && (me.at === undefined || Date.now() - me.at > (me.prem ? 6 * 36e5 : 6e5))) call("me");
 })();
