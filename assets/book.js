@@ -4,9 +4,9 @@
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const free = [...$("bFree").content.children].map(x => x.innerHTML), page = $("bPage"), S = window.SMG || {};
   const got = new Map([[1, { p: free }]]), N = B.ch.length;
-  let user = null, mail = "", at = [0, 0], timer = 0, run = 0, fail = ""; // at = [chapter, page]; chapter 0 is the cover
+  let user = null, mail = "", at = [0, 0], timer = 0, run = 0, fail = ""; // at = [chapter, page]; chapter 0 is the cover, HOME the page with all chapters
   const own = () => !!user?.book?.on, me0 = S.uid?.() || "", logged = () => !!me0;
-  const len = n => n === 0 ? 1 : n === 1 || own() ? B.ch[n - 1].p : 1;
+  const HOME = .5, len = n => n < 1 ? 1 : n === 1 || own() ? B.ch[n - 1].p : 1;
   function device() { let d = get("smg_bdev", ""); if (!/^[a-z0-9-]{16,64}$/.test(d)) { d = crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join(""); put("smg_bdev", d); } return d; }
   const devName = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? "Android phone" : /Windows/.test(u) ? "Windows computer" : /Mac/.test(u) ? "Mac" : "Device"; };
   const say = e => ({ net: "Internet nahi chal raha. Dekhkar phir koshish karo.", slow: "Bahut baar koshish hui. Thodi der baad phir karo.", session: "Phir se login karo.", utr: "UTR number dekho. Yeh aam taur par 12 ank ka hota hai.", used: "Yeh UTR pehle hi istemaal ho chuka hai.", moves: "30 din mein sirf do baar device hataye ja sakte hain. Madad chahiye to humse sampark karo." })[e] || "Kuch gadbad hui. Thodi der baad phir koshish karo.";
@@ -29,6 +29,12 @@
       `<div class="bqr"><img src="img/upi-qr.jpg" width="150" height="152" alt="Stock Market Guru Ji ka UPI QR code"><ol><li>Kisi bhi UPI app se scan karke <b>₹${B.price}</b> bhejo.</li><li>Payment ki jaankari se UTR number copy karo.</li><li>Neeche daalo. Hum check karke book khol dete hain.</li></ol></div><a class="blk" href="img/upi-qr.jpg" download="stockmarketguruji-upi-qr.jpg">Phone par ho? QR download karo</a>
       <form id="bPay"><label class="bf">UTR / transaction number<input name="utr" inputmode="numeric" maxlength="26" autocomplete="off" placeholder="UPI app se 12 ank ka number"></label><button class="bgo" type="submit">Check ke liye bhejo</button><p class="bst" id="bSt" role="status"></p></form><small>Payment wapas nahi hota (<a href="policies.html#refund">Refund Policy</a>), isliye pehle Chapter 1 padh lo. Book sirf aapke liye hai: share karne par band ho sakti hai. UPI PIN ya OTP kabhi kisi ko mat batao.</small></div>`];
   }
+  // The home page of the book: start or go on, and every chapter to tap
+  const homePage = () => {
+    const r = resume(), i = (r || [1])[0];
+    return [`<div class="bhm"><em>Home</em><h2>${B.t}</h2><img src="img/book/ch${i}.svg" width="600" height="200" alt=""><p>${r ? `Aap yahan the: <b>Chapter ${i}, page ${nth(...r)}</b>` : "Chapter 1 free hai, login ke bina."}</p><button class="bgo" type="button" data-go="resume">${r ? "Wahin se aage padho" : "Chapter 1 free padho"}</button>${own() ? "" : `<p class="bhp">Poori book <b>₹${B.price}</b>, ek baar ka payment.</p>`}<p class="bhl"><a href="index.html">Website ka home page</a><a href="account.html">Mera account</a></p></div>`,
+      `<div class="bcl"><h3>Kis chapter par jana hai?</h3>${B.ch.map((c, k) => `<button type="button" data-ch="${k + 1}"><img src="img/book/ch${k + 1}.svg" width="600" height="200" alt=""><span><b>${k + 1}. ${c.t}</b></span><small>${own() ? "Page " + nth(k + 1, 0) : k ? "₹" + B.price : "Free"}</small></button>`).join("")}</div>`];
+  };
   const devices = (n, list) => [head(n), `<div class="block"><h3>Yeh teesra device hai</h3><p>Book 2 device par chalti hai. Yahan padhne ke liye ek purana device hatao.</p>${list.map(d => `<div class="bdev"><span>${h(d.name)}</span><button class="blk" type="button" data-rm="${h(d.id)}">Hatao</button></div>`).join("")}<p class="bst" id="bSt" role="status"></p><small>30 din mein sirf 2 baar device hata sakte ho.</small></div>`];
 
   // What is on the open pages now: [left, right] on a wide screen, [page] on a phone. html is one chapter page, or the two halves of a message.
@@ -36,12 +42,13 @@
     const [n, k] = at, two = wide.matches; let out;
     if (!n) out = two ? ["<div></div>", cover()] : [cover()];
     else if (v.p) { const f = i => v.p[i] === undefined ? "<div></div>" : paper(v.p[i], n > 1, i % 2 ? "" : " lf", nth(n, i)); out = two ? [f(k), f(k + 1)] : [f(k)]; }
+    else if (n === HOME) out = two ? [paper(v[0], false, " lf"), paper(v[1])] : [paper(v.join(""))];
     else out = two ? [paper(v[0], false, " lf", nth(n, 0)), paper(v[1], false, "", nth(n, 1))] : [paper(v.join(""), false, "", nth(n, 0))];
     page.innerHTML = out.join(""); book.classList.toggle("shut", !n);
-    const d = n ? (nth(n, k) - 1) / ALL : 0; book.style.setProperty("--el", 3 + d * 12 + "px"); book.style.setProperty("--er", 3 + (1 - d) * 12 + "px");
+    const d = n >= 1 ? (nth(n, k) - 1) / ALL : 0; book.style.setProperty("--el", 3 + d * 12 + "px"); book.style.setProperty("--er", 3 + (1 - d) * 12 + "px");
     if (two) page.querySelectorAll(".bpage:not(.bcover)").forEach(s => { const x = s.firstChild; let z = 1; while (s.scrollHeight > s.clientHeight + 1 && z > .76) x.style.zoom = z -= .02; if (s.scrollHeight > s.clientHeight + 1) s.classList.add("tall"); });
     bar(); fill();
-    if (n && (n === 1 || own())) put("smg_bk", at);
+    if (n === 1 || n > 1 && own()) put("smg_bk", at);
     const g = $("bGb"); if (g) S.login ? S.login(g, $("bSt"), "book.html") : g.textContent = "Login abhi nahi chal raha.";
   }
   const full = () => document.fullscreenElement === root, topY = () => full() ? 0 : root.getBoundingClientRect().top + scrollY - 68;
@@ -85,7 +92,7 @@
     const me = ++run, [n] = at; if (wide.matches) at[1] -= at[1] % 2; clearTimeout(timer); fx?.end();
     const go3 = dir && !calm.matches && page.querySelector(".bpage"), two = wide.matches, was = [...page.children], old = go3 ? (two ? [was[0], was[1]] : [was[0]]).map(copy) : null;
     let v, load = false;
-    if (!n) v = 0; else if (n > 1 && !own()) { v = lock(n); if (user?.book?.pay?.st === "wait") timer = setTimeout(check, 45000); }
+    if (!n) v = 0; else if (n === HOME) v = homePage(); else if (n > 1 && !own()) { v = lock(n); if (user?.book?.pay?.st === "wait") timer = setTimeout(check, 45000); }
     else if (got.has(n)) v = got.get(n); else { v = [head(n), "<p>Chapter khul raha hai…</p>"]; load = true; }
     put2(v); const dy = dir ? toTop() : 0;
     if (go3) { fx = leaf(dir, old, two ? 0 : dy); if (!hold) { rustle(); run2(fx, 1, 850); } }
@@ -106,13 +113,13 @@
     return { v: [head(n), `<div class="bwait bad">${o.error === "soon" ? "Yeh chapter jald aa raha hai." : say(o.error)}</div><button class="bgo" type="button" data-go="again">Phir koshish karo</button>`] };
   }
   function bar() {
-    const [n, k] = at, all = B.ch.reduce((a, c) => a + c.p, 0), done = B.ch.slice(0, Math.max(0, n - 1)).reduce((a, c) => a + c.p, 0) + (n ? k + 1 : 0);
-    $("bWhere").textContent = n ? `Chapter ${n} / ${N}` : "Cover"; $("bBar").style.width = done / all * 100 + "%";
-    $("bNo").textContent = n ? `Page ${nth(n, k)}${wide.matches && B.ch[n - 1].p > k + 1 ? "–" + nth(n, k + 1) : ""} / ${ALL}` : own() ? "Poori book khuli hai" : `Poori book ₹${B.price}`; $("bPv").hidden = !n; $("bNx").textContent = n ? "Next" : resume() ? "Wahin se aage padho" : "Chapter 1 free padho"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
+    const [n, k] = at, all = B.ch.reduce((a, c) => a + c.p, 0), done = B.ch.slice(0, Math.max(0, n - 1)).reduce((a, c) => a + c.p, 0) + (n >= 1 ? k + 1 : 0);
+    $("bWhere").textContent = n >= 1 ? `Chapter ${n} / ${N}` : n ? "" : "Cover"; $("bBar").style.width = done / all * 100 + "%";
+    $("bHome").classList.toggle("on", n === HOME); n === HOME ? $("bHome").setAttribute("aria-current", "page") : $("bHome").removeAttribute("aria-current"); $("bNo").textContent = n >= 1 ? `Page ${nth(n, k)}${wide.matches && B.ch[n - 1].p > k + 1 ? "–" + nth(n, k + 1) : ""} / ${ALL}` : own() ? "Poori book khuli hai" : `Poori book ₹${B.price}`; $("bPv").hidden = !n; $("bNx").textContent = n ? "Next" : "Book kholo"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
     $("bList").innerHTML = B.ch.map((c, i) => `<button type="button" data-ch="${i + 1}" class="${i + 1 === n ? "on" : ""}"${i + 1 === n ? ' aria-current="true"' : ""}><span class="n">${i + 1}</span>${c.t}<small>${own() ? "Page " + nth(i + 1, 0) : i ? "₹" + B.price : "Free"}</small></button>`).join("");
   }
   const menu = on => { $("bSide").classList.toggle("open", on); $("bToc").setAttribute("aria-expanded", on); document.body.style.overflow = on ? "hidden" : ""; };
-  function next(d) { let [n, k] = at; k += wide.matches ? 2 * d : d; if (k >= len(n)) { if (n >= N) return; n++; k = 0; } else if (k < 0) { if (!n) return; n--; k = len(n) - 1; if (wide.matches) k -= k % 2; } return [n, k]; }
+  function next(d) { let [n, k] = at; k += wide.matches ? 2 * d : d; if (k >= len(n)) { if (n >= N) return; n += n < 1 ? .5 : 1; k = 0; } else if (k < 0) { if (!n) return; n -= n > 1 ? 1 : .5; k = len(n) - 1; if (wide.matches) k -= k % 2; } return [n, k]; }
   function go(d) { const x = next(d); if (x) { at = x; show(d); } }
   const jump = x => { const d = Math.sign(x[0] - at[0] || x[1] - at[1]); at = x; show(d); };
   // Notes, ticks and the size calculator stay on this device
@@ -130,13 +137,13 @@
     const o = await S.call("me"); if (o.ok) { const was = JSON.stringify(user?.book); user = o.user; if (JSON.stringify(user.book) !== was) return show(); }
     if (at[0] > 1 && user?.book?.pay?.st === "wait") { clearTimeout(timer); timer = setTimeout(check, 45000); }
   }
-  $("bNx").onclick = () => at[0] ? go(1) : jump(resume() || [1, 0]); $("bPv").onclick = () => go(-1); $("bToc").onclick = () => { menu(true); $("bClose").focus(); }; $("bClose").onclick = () => { menu(false); $("bToc").focus(); };
+  $("bNx").onclick = () => go(1); $("bHome").onclick = () => at[0] !== HOME && jump([HOME, 0]); $("bPv").onclick = () => go(-1); $("bToc").onclick = () => { menu(true); $("bClose").focus(); }; $("bClose").onclick = () => { menu(false); $("bToc").focus(); };
   $("book").addEventListener("click", async e => {
     const t = e.target, c = t.closest("[data-ch]"), g = t.closest("[data-go]"), rm = t.closest("[data-rm]"), q = t.closest(".bq button");
     if (c) { menu(false); return jump([+c.dataset.ch, 0]); }
     if (t.closest(".bedge")) return go(t.closest(".pv") ? -1 : 1);
     if (g && g.dataset.go === "again" && !user && logged()) return account(); if (g) { if (g.dataset.go !== "again") return jump(g.dataset.go === "resume" && resume() || [1, 0]); return show(); }
-    if (t.closest(".bcover")) return jump(resume() || [1, 0]);
+    if (t.closest(".bcover")) return go(1);
     if (q) { const w = q.parentNode, all = [...w.querySelectorAll("button")], ok = all.indexOf(q) === +w.dataset.a; all.forEach(x => x.className = ""); q.className = ok ? "ok" : "no"; w.querySelector(".bw").textContent = ok ? "Sahi! " + w.dataset.w : "Dobara socho."; }
     if (rm) { rm.disabled = true; const o = await S.call("book/unlink", { id: rm.dataset.rm }); if (o.ok) { user = o.user; show(); } else { rm.disabled = false; $("bSt").textContent = say(o.error); } }
   });
