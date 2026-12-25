@@ -86,7 +86,10 @@
     if (inApp) note.textContent = T("Google does not allow login inside this app. Open this page in Chrome or Safari to log in.", "Google इस ऐप के अंदर लॉगिन नहीं करने देता। लॉगिन के लिए यह पेज Chrome या Safari में खोलें।");
     try { await google(); } catch { note.textContent = say("net"); return; }
     google_init(after, note);
-    el.innerHTML = ""; window.google.accounts.id.renderButton(el, { theme: "outline", size: "large", text: "continue_with", shape: "rectangular", width: Math.min(340, Math.max(220, el.clientWidth || 300)), locale: HI ? "hi" : "en" });
+    // Size medium: on a large button Google shows the last account's name, even after a log out, and it looks as if no other account can be used
+    const w = Math.min(340, Math.max(220, el.clientWidth || 300)), b = document.createElement("div"), p = document.createElement("p");
+    p.className = "acn"; p.textContent = T("Want another Gmail? Choose it in the Google window, or tap “Use another account” there.", "दूसरे Gmail से लॉगिन करना है? Google की विंडो में उसे चुनें, या वहाँ “Use another account” दबाएँ।");
+    el.replaceChildren(b, p); window.google.accounts.id.renderButton(b, { theme: "outline", size: "medium", text: "continue_with", shape: "rectangular", width: w, locale: HI ? "hi" : "en" });
   }
   function google_init(after, note) {
     window.google.accounts.id.initialize({ client_id: GID, ux_mode: "popup", auto_select: false, callback: async r => {
@@ -125,7 +128,8 @@
   }
   // The account button opens a small list, like the tabs of the top menu: on mouse over, tap or keyboard
   const show = (m, on) => { m.classList.toggle("op", on); $(".inb.me", m)?.setAttribute("aria-expanded", on); if (on && $("#links")?.classList.contains("open")) $("#menuBtn").click(); };
-  async function logout() { const bye = call("logout"); share("out"); await Promise.all([bye, journalOut()]); window.google?.accounts?.id?.disableAutoSelect(); put(null); if (box) draw(null); }
+  // Logged out here at once; the server and the journal follow. Waiting for them would also remove a new login made in those seconds.
+  function logout() { call("logout"); share("out"); journalOut(); window.google?.accounts?.id?.disableAutoSelect(); put(null); if (box) draw(null); }
   // The journal app keeps its own login on its own address: its small page logout.html ends it in this browser. Trades and access codes stay.
   function journalOut() {
     return new Promise(done => {
