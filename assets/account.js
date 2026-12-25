@@ -8,7 +8,7 @@
   const HI = document.documentElement.lang === "hi", T = (en, hi) => HI ? hi : en;
   const $ = (q, el = document) => el.querySelector(q), h = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const get = () => { try { return JSON.parse(ls(KEY) || "null"); } catch { return null; } };
-  const put = v => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch {} button(); };
+  const put = v => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch {} button(); document.dispatchEvent(new CustomEvent("smg-user", { detail: uid() })); };
   const nice = d => d >= "2090" ? T("lifetime", "हमेशा के लिए") : new Date(d + "T00:00:00").toLocaleDateString(HI ? "hi-IN" : "en-IN", { day: "numeric", month: "short", year: "numeric" });
   window.SMG = { on: !!GID, done: () => !!(get() || {}).done };
   if (!GID) return;
@@ -52,8 +52,10 @@
   let bound = null; // the member the paper trading page was opened for
   SMG.uid = () => bound = uid();
   // The login box of the paper trading page: afterwards the page opens again, or the member finishes their details first
-  SMG.login = (el, note) => {
-    const next = accountUrl + "?next=paper-trading.html", a = get();
+  // The book page uses the same box, and SMG.call for its own requests
+  SMG.call = call;
+  SMG.login = (el, note, to = "paper-trading.html") => {
+    const next = accountUrl + "?next=" + to, a = get();
     if (a && !a.done) { el.innerHTML = `<a href="${next}">${T("Finish your details", "अपनी जानकारी पूरी करें")}</a>`; return; }
     return gButton(el, note, u => { if (u.done) location.reload(); else location.href = next; });
   };
@@ -186,8 +188,14 @@
       ${lost}${wait ? waiting : p?.on ? (p.exp >= "2090" ? "" : `<details class="acm"><summary>${T("Add more months", "और महीने जोड़ें")}</summary>${payForm()}</details>`) : payForm()}
       ${p?.on ? "" : `<details class="acm"><summary>${T("I have an access code", "मेरे पास access code है")}</summary><form class="form" data-f="link"><label>${T("Access code", "Access code")}<input name="code" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="SMG-XXXX-XXXX"></label><button class="btn ghost" type="submit">${T("Add to my account", "मेरे अकाउंट में जोड़ें")}</button><p class="cf-status bad" role="status"></p></form></details>`}
       ${u.devices.length ? `<h3>${T("Journal devices", "जर्नल वाले डिवाइस")} (${u.devices.length} / ${u.max})</h3>${u.devices.map(d => `<div class="acr"><span>${h(d.name)}<br><small>${T("since ", "")}${nice(d.at)}${T("", " से")}</small></span><button class="aclk" type="button" data-a="unlink" data-id="${h(d.id)}">${T("Remove", "हटाएँ")}</button></div>`).join("")}` : ""}<p class="cf-status bad" id="acErr" role="status"></p></div>
-      <div class="card"><h2>${T("My details", "मेरी जानकारी")}</h2>${row(T("Name", "नाम"), h(u.name))}${row(T("Email", "ईमेल"), h(u.email))}${row("WhatsApp", h(u.phone))}${row(T("Lessons on WhatsApp", "WhatsApp पर सीखने की चीज़ें"), u.wa ? T("Yes", "हाँ") : T("No", "नहीं"))}
+      ${bookCard(u.book)}<div class="card"><h2>${T("My details", "मेरी जानकारी")}</h2>${row(T("Name", "नाम"), h(u.name))}${row(T("Email", "ईमेल"), h(u.email))}${row("WhatsApp", h(u.phone))}${row(T("Lessons on WhatsApp", "WhatsApp पर सीखने की चीज़ें"), u.wa ? T("Yes", "हाँ") : T("No", "नहीं"))}
       <button class="aclk" type="button" data-a="edit">${T("Edit my details", "मेरी जानकारी बदलें")}</button><button class="aclk" type="button" data-a="logout">${T("Log out", "लॉग आउट")}</button><p class="acn">${T('Want your account deleted? Write to us from this email at <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a>.', 'अकाउंट डिलीट करवाना है? इसी ईमेल से हमें <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a> पर लिखें।')}</p></div></div>`;
+  }
+  function bookCard(b) {
+    if (!b) return "";
+    const [cl, st] = b.on ? ["ok", T("Yours for life", "हमेशा के लिए आपकी")] : b.pay?.st === "wait" ? ["", T("Payment being checked", "पेमेंट की जाँच हो रही है")] : ["", T("₹99, one time", "₹99, एक बार")];
+    return `<div class="card"><span class="acs ${cl}">${st}</span><h2>Trading ki Kitaab</h2><p>${T("12 chapters in simple Hinglish. It opens on this website, on 2 devices.", "आसान Hinglish में 12 चैप्टर। इसी वेबसाइट पर, 2 डिवाइस पर खुलती है।")}</p><a class="btn ${b.on ? "primary" : "ghost"}" href="${HI ? "../" : ""}book.html">${b.on ? T("Open the book", "किताब खोलें") : T("See the book", "किताब देखें")}</a>
+      ${b.devices.length ? `<h3>${T("Book devices", "किताब वाले डिवाइस")} (${b.devices.length} / 2)</h3>${b.devices.map(d => `<div class="acr"><span>${h(d.name)}<br><small>${T("since ", "")}${nice(d.at)}${T("", " से")}</small></span><button class="aclk" type="button" data-a="unlink" data-bk="1" data-id="${h(d.id)}">${T("Remove", "हटाएँ")}</button></div>`).join("")}<p class="cf-status bad" id="acErrB" role="status"></p>` : ""}</div>`;
   }
   function draw(u) {
     U = u; clearTimeout(timer);
@@ -213,10 +221,10 @@
       go(o.user);
     });
     box.addEventListener("click", async e => {
-      const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a, err = t => { const x = $("#acErr"); if (x) x.textContent = t; };
+      const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a, err = t => { const x = $(b.dataset.bk ? "#acErrB" : "#acErr"); if (x) x.textContent = t; };
       if (a === "home") draw(U);
       if (a === "edit") box.innerHTML = `<div style="max-width:460px">${profile(U, false)}</div>`;
-      if (a === "unlink") { b.disabled = true; const o = await call("unlink", { id: b.dataset.id }); b.disabled = false; o.ok ? draw(o.user) : err(say(o.error)); }
+      if (a === "unlink") { b.disabled = true; const o = await call(b.dataset.bk ? "book/unlink" : "unlink", { id: b.dataset.id }); b.disabled = false; o.ok ? draw(o.user) : err(say(o.error)); }
       if (a === "logout") { b.disabled = true; logout(); }
     });
     open = () => { if (get()) { box.innerHTML = `<p>${T("Loading your account…", "आपका अकाउंट खुल रहा है…")}</p>`; call("me").then(o => o.ok ? go(o.user) : o.error === "session" || (box.innerHTML = `<p>${say(o.error)}</p>`)); } else draw(null); }; open();

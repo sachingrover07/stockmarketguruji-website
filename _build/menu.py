@@ -36,7 +36,8 @@ MENU = [
             ("call-put-options.html", "Call and put options", "कॉल और पुट ऑप्शन"), ("lot-size-premium.html", "Lot size and premium", "लॉट साइज़ और प्रीमियम"), ("position-sizing.html", "Position sizing", "पोज़िशन साइज़िंग"),
             ("risk-reward.html", "Risk : reward and win rate", "रिस्क : रिवॉर्ड और विन रेट"), ("trading-psychology.html", "Trading psychology", "ट्रेडिंग साइकोलॉजी")], "")]),
     ("courses.html", "Courses", "Courses", "कोर्स", [
-        ("Courses", "कोर्स", [("courses.html", "About our courses", "हमारे कोर्स के बारे में"), ("courses.html#waitlist", "Join the waitlist", "वेटलिस्ट में जुड़ें"), ("learn.html", "Start with free lessons →", "फ्री लेसन से शुरू करें →")], "")]),
+        ("Courses", "कोर्स", [("courses.html", "About our courses", "हमारे कोर्स के बारे में"), ("courses.html#waitlist", "Join the waitlist", "वेटलिस्ट में जुड़ें"), ("learn.html", "Start with free lessons →", "फ्री लेसन से शुरू करें →")], ""),
+        ("Book", "किताब", [("book.html", "Trading ki Kitaab, ₹99", "Trading ki Kitaab, ₹99"), ("book.html#1", "Read chapter 1 free →", "चैप्टर 1 फ्री पढ़ें →")], "")]),
     (None, "More", "More", "और", [
         ("Stock Market Guru Ji", "Stock Market Guru Ji", [
             ("index.html#about", "About us", "हमारे बारे में"), ("community.html", "Community", "कम्युनिटी"), ("contact.html", "Contact", "संपर्क"), ("policies.html", "Policies", "पॉलिसी")], "")]),

@@ -14,6 +14,7 @@
 //   POST /acc/…    website accounts: login, me, profile, pay, link, access, unlink, logout, delete
 //   POST /acc/paper/…  a member's paper trading: get, put, ok, off
 //   POST /acc/journal/…  a member's own trading journal: get, put, off
+//   POST /acc/book/…  the paid book: read (one chapter, only for buyers, on 2 devices), unlink. Send book.json to the bot to put the chapters in.
 //   POST /n        counts one step (for example: the login box was shown). Only a number for each day, nothing about the visitor
 //   POST /tg       Telegram sends your bot commands and button taps here
 //   GET  /setup    connects the bot to this Worker (open it once after every update of this file)
@@ -121,6 +122,12 @@ const HELP =
 /stop EMAIL — stop Premium
 /delete EMAIL — delete a member who asked for it by email
 
+<b>Book (₹99, one time)</b>
+/book — who has the book, and which chapters are saved
+/book EMAIL — give the book to a member
+/book EMAIL OFF — take the book back
+New chapters: send the file book.json here, in this chat
+
 <b>Paper trading</b>
 /paper — members who practise, last saved first
 /paper EMAIL — one member's practice trades
@@ -144,6 +151,7 @@ async function command(env, text) {
   if (cmd === "/start" || cmd === "/help") return HELP;
 
   if (cmd === "/stats") return statsCommand(env);
+  if (cmd === "/book") return bookCommand(env, String(parts[1] || "").toLowerCase(), String(parts[2] || "").toUpperCase() === "OFF");
   if (cmd === "/paper") return paperCommand(env, String(parts[1] || "").toLowerCase(), parts[2] === "OFF");
   if (["/users", "/login", "/user", "/premium", "/stop", "/delete"].includes(cmd)) return memberCommand(env, cmd, parts);
 
@@ -205,7 +213,7 @@ async function command(env, text) {
 // One number for each step and day, so the owner sees where visitors stop. No name, email, address or device is kept.
 // The website sends PAGE_STEPS once per visit; the others are counted here, when they really happen. A count that fails never stops anything else.
 const COUNT_TABLE = "CREATE TABLE IF NOT EXISTS counts (d TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (d, k)) WITHOUT ROWID";
-const PAGE_STEPS = ["lesson", "quiz", "box", "plans"], COUNTS_PER_IP_PER_HOUR = 60;
+const PAGE_STEPS = ["lesson", "quiz", "box", "plans", "book"], COUNTS_PER_IP_PER_HOUR = 60;
 async function count(env, k) {
   try { if (env.DB) await env.DB.prepare("INSERT INTO counts (d, k, n) VALUES (?1, ?2, 1) ON CONFLICT (d, k) DO UPDATE SET n = n + 1").bind(todayIST(), k).run(); } catch {}
 }
@@ -215,19 +223,20 @@ async function statsCommand(env) {
   if (!results.length) return "No counts yet. They start when visitors use the website after this update.";
   const sum = (k, from) => results.filter(r => r.k === k && r.d >= from).reduce((a, r) => a + r.n, 0);
   const line = (k, t) => `${t}: <b>${sum(k, today)}</b> · ${sum(k, week)} · ${sum(k, "")}`;
-  return `📊 <b>Website steps</b>\nToday · last 7 days · last 30 days\n\n<b>Lessons</b>\n${line("lesson", "Opened a lesson")}\n${line("quiz", "Finished a quiz")}\n\n<b>Login</b>\n${line("box", "Saw the paper trading login box")}\n${line("login", "Logged in with Google")}\n${line("new", "New accounts")}\n${line("details", "Finished their details")}\n\n<b>Premium</b>\n${line("plans", "Opened the Premium page")}\n${line("pay", "Sent a payment")}\n${line("prem", "Payment approved by you")}\n\nThese are visits, not people: one person on two days counts twice.`;
+  return `📊 <b>Website steps</b>\nToday · last 7 days · last 30 days\n\n<b>Lessons</b>\n${line("lesson", "Opened a lesson")}\n${line("quiz", "Finished a quiz")}\n\n<b>Login</b>\n${line("box", "Saw the paper trading login box")}\n${line("login", "Logged in with Google")}\n${line("new", "New accounts")}\n${line("details", "Finished their details")}\n\n<b>Premium</b>\n${line("plans", "Opened the Premium page")}\n${line("pay", "Sent a payment")}\n${line("prem", "Payment approved by you")}\n\n<b>Book</b>\n${line("book", "Opened the book page")}\n${line("bpay", "Sent a payment")}\n${line("bok", "Payment approved by you")}\n\nThese are visits, not people: one person on two days counts twice.`;
 }
 
 // ---------- website accounts ----------
 // KV keys. Each part has its own key, so a visitor's edit can never overwrite Premium that you just switched on.
 //   u:<sub> profile   e:<email> → sub   p:<sub> Premium {exp, code, last}   v:<sub> journal devices   s:<sub>:<hash> login
-//   q:<sub> → latest payment id   y:<id> payment {sub, utr, months, st, at}   t:<utr> → payment id
+//   b:<sub> the book {on, at, list, moves}: it has its own 2 devices   qb:<sub> → latest book payment id   book → the chapters   book:old → the ones before
+//   q:<sub> → latest payment id   y:<id> payment {sub, utr, months (or book: 1), st, at}   t:<utr> → payment id
 const day = 86400;
 const kget = async (env, k) => { const v = await env.CODES.get(k); return v ? JSON.parse(v) : null; };
 const kput = (env, k, v, o) => env.CODES.put(k, JSON.stringify(v), o);
 const rand = n => { const r = crypto.getRandomValues(new Uint32Array(n)); return [...r].map(x => ABC[x % ABC.length]).join(""); };
 const b64 = t => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(t.length / 4) * 4, "=")), c => c.charCodeAt(0));
-const PRICE = { 1: 49, 3: 147, 6: 294, 12: 588 };
+const PRICE = { 1: 49, 3: 147, 6: 294, 12: 588 }, BOOK_PRICE = 99;
 let certs = { at: 0, keys: [] };
 async function googleKey(kid) {
   let k = certs.keys.find(x => x.kid === kid);
@@ -275,13 +284,15 @@ async function premiumOf(env, sub) {
   const c = p.code ? await getCode(env, p.code) : null;
   return [p.exp || "", c && c.sub === sub ? c.exp : ""].sort().pop();
 }
+const devView = v => (v?.list || []).map(d => ({ id: d.id.slice(0, 10), name: d.name, at: d.at }));
 const premView = exp => exp ? { exp, on: exp >= todayIST() } : null;
 async function view(env, sub, u) {
   u = u || await kget(env, "u:" + sub);
-  const [exp, q, v] = await Promise.all([premiumOf(env, sub), kget(env, "q:" + sub), kget(env, "v:" + sub)]);
-  const y = q ? await kget(env, "y:" + q.id) : null;
+  const [exp, q, v, b, qb] = await Promise.all([premiumOf(env, sub), kget(env, "q:" + sub), kget(env, "v:" + sub), kget(env, "b:" + sub), kget(env, "qb:" + sub)]);
+  const [y, yb] = await Promise.all([q, qb].map(x => x ? kget(env, "y:" + x.id) : null));
   return { name: u.name, email: u.email, phone: u.phone || "", wa: !!u.wa, done: !!u.phone, premium: premView(exp),
-    pay: y ? { st: y.st, utr: y.utr, months: y.months, at: y.at } : null, devices: (v?.list || []).map(d => ({ id: d.id.slice(0, 10), name: d.name, at: d.at })), max: DEVICES };
+    pay: y ? { st: y.st, utr: y.utr, months: y.months, at: y.at } : null, devices: devView(v), max: DEVICES,
+    book: { on: !!b?.on, at: b?.at || "", pay: yb ? { st: yb.st, utr: yb.utr, at: yb.at } : null, devices: devView(b) } };
 }
 const saveUser = (env, sub, u) => kput(env, "u:" + sub, u, { metadata: { n: u.name.slice(0, 40), e: u.email, ph: u.phone || "", at: u.at, wa: u.wa ? 1 : 0 } });
 async function addMonthsTo(env, sub, months, payId) {
@@ -436,24 +447,25 @@ async function account(env, origin, ip, path, d) {
   }
 
   if (path === "/acc/pay") {
-    const utr = String(d.utr || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), months = +d.months;
+    const utr = String(d.utr || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), book = d.plan === "book", months = +d.months, qk = (book ? "qb:" : "q:") + sub;
     if (!u.phone) return no("profile");
     if (!/^[A-Z0-9]{10,22}$/.test(utr) || !/\d{6}/.test(utr)) return no("utr");
-    if (!PRICE[months]) return no("plan");
-    const q = await kget(env, "q:" + sub), last = q && await kget(env, "y:" + q.id);
+    if (!book && !PRICE[months]) return no("plan");
+    if (book && (await kget(env, "b:" + sub))?.on) return no("have", 200, { user: await view(env, sub, u) });
+    const q = await kget(env, qk), last = q && await kget(env, "y:" + q.id);
     if (last && last.st === "wait" && last.utr === utr) return ok({ user: await view(env, sub, u) });
     const seen = await kget(env, "t:" + utr), was = seen && await kget(env, "y:" + seen);
-    if (was && was.sub === sub && was.st === "ok") return no("used");
+    if (was && was.sub === sub && (was.st === "ok" || was.st === "wait" && !!was.book !== book)) return no("used"); // one payment buys one thing
     if (limited("pay", sub, 4)) return no("slow", 429);
-    const id = rand(12), y = { sub, utr, months, st: "wait", at: todayIST() }, o = { expirationTtl: PAY_KEEP_DAYS * day };
+    const id = rand(12), y = { sub, utr, ...(book ? { book: 1 } : { months }), st: "wait", at: todayIST() }, o = { expirationTtl: PAY_KEEP_DAYS * day };
     const b = (n, t) => ({ text: t, callback_data: `pay:${id}:${n}` });
-    const res = await send(env, `💳 <b>New Premium payment</b>\n${whoText(u)}\n\nPlan: ${months} month${months > 1 ? "s" : ""}, ₹${PRICE[months]}\nUTR: <code>${esc(utr)}</code>\n` +
+    const res = await send(env, `💳 <b>New ${book ? "BOOK" : "Premium"} payment</b>\n${whoText(u)}\n\n${book ? `Book: ₹${BOOK_PRICE}, one time` : `Plan: ${months} month${months > 1 ? "s" : ""}, ₹${PRICE[months]}`}\nUTR: <code>${esc(utr)}</code>\n` +
       (was && was.sub !== sub ? `\n⚠️ <b>Another member already sent this UTR.</b> Check carefully.\n` : "") + `\nFind this UTR in your bank or UPI app first, then tap:`,
-      { inline_keyboard: [[b(1, "✅ 1 month"), b(3, "✅ 3 months")], [b(6, "✅ 6 months"), b(12, "✅ 12 months")], [b("no", "Payment not found")]] });
+      { inline_keyboard: book ? [[b("book", "✅ Open the book")], [b("no", "Payment not found")]] : [[b(1, "✅ 1 month"), b(3, "✅ 3 months")], [b(6, "✅ 6 months"), b(12, "✅ 12 months")], [b("no", "Payment not found")]] });
     if (!res.ok) return no("telegram", 502);
-    await Promise.all([kput(env, "y:" + id, y, o), kput(env, "q:" + sub, { id }, o), was ? null : kput(env, "t:" + utr, id, o)]);
-    await count(env, "pay");
-    const user = await view(env, sub, u); user.pay = { st: "wait", utr, months, at: y.at };
+    await Promise.all([kput(env, "y:" + id, y, o), kput(env, qk, { id }, o), was && was.sub !== sub ? null : kput(env, "t:" + utr, id, o)]);
+    await count(env, book ? "bpay" : "pay");
+    const user = await view(env, sub, u); if (book) user.book.pay = { st: "wait", utr, at: y.at }; else user.pay = { st: "wait", utr, months, at: y.at };
     return ok({ user });
   }
 
@@ -482,11 +494,26 @@ async function account(env, origin, ip, path, d) {
     }
     return ok({ exp, me });
   }
-  if (path === "/acc/unlink") {
-    const v = await kget(env, "v:" + sub), id = String(d.id || "");
-    if (!v || id.length !== 10 || !v.list.some(x => x.id.startsWith(id))) return ok({ user: await view(env, sub, u) });
-    if (!(await dropDevice(env, sub, v, x => x.id.startsWith(id)))) return no("moves");
-    const user = await view(env, sub, u); user.devices = v.list.map(x => ({ id: x.id.slice(0, 10), name: x.name, at: x.at }));
+  if (path === "/acc/book/read") {
+    const dev = clean(d.device, 64), n = +d.ch;
+    if (!/^[a-z0-9-]{16,64}$/i.test(dev) || !Number.isInteger(n) || n < 1 || n > 99) return no("invalid", 400);
+    const b = await kget(env, "b:" + sub);
+    if (!b?.on) return no("buy");
+    if (limited("book", sub, BOOK_READS_PER_HOUR)) return no("slow", 429);
+    b.list = b.list || [];
+    if (!b.list.some(x => x.id === dev)) {
+      if (b.list.length >= DEVICES) return no("devices", 200, { max: DEVICES, devices: devView(b) });
+      b.list.push({ id: dev, name: clean(d.name, 40) || "Device", at: todayIST() });
+      await kput(env, "b:" + sub, b);
+    }
+    const c = (await kget(env, "book"))?.ch.find(x => x.n === n);
+    return c ? ok({ n, t: c.t, p: c.p, email: u.email }) : no("soon");
+  }
+  if (path === "/acc/unlink" || path === "/acc/book/unlink") {
+    const kv = (path === "/acc/unlink" ? "v:" : "b:") + sub, v = await kget(env, kv), id = String(d.id || "");
+    if (!v || id.length !== 10 || !v.list?.some(x => x.id.startsWith(id))) return ok({ user: await view(env, sub, u) });
+    if (!(await dropDevice(env, kv, v, x => x.id.startsWith(id)))) return no("moves");
+    const user = await view(env, sub, u); (path === "/acc/unlink" ? user : user.book).devices = devView(v);
     return ok({ user });
   }
   return no("path", 404);
@@ -497,40 +524,85 @@ async function removeMember(env, sub, u) {
   if (p?.code) { const c = await getCode(env, p.code); if (c?.sub === sub) { delete c.sub; await putCode(env, p.code, c); } }
   // If saved practice or journal trades cannot be removed, nothing is, and the owner can send the command again
   if (env.DB) for (const table of ["paper", "journal"]) try { await env.DB.prepare(`DELETE FROM ${table} WHERE sub = ?1`).bind(sub).run(); } catch (e) { if (!/no such table/i.test(e)) throw e; }
-  let cursor; const del = ["u:" + sub, "e:" + u.email, "p:" + sub, "v:" + sub, "q:" + sub];
+  let cursor; const del = ["u:" + sub, "e:" + u.email, "p:" + sub, "v:" + sub, "q:" + sub, "b:" + sub, "qb:" + sub];
   do { const l = await env.CODES.list({ prefix: `s:${sub}:`, cursor }); del.push(...l.keys.map(k => k.name)); cursor = l.list_complete ? null : l.cursor; } while (cursor);
   await Promise.all(del.map(k => env.CODES.delete(k)));
 }
-// Taking a device off frees its place, but only a few times a month, so one Premium cannot be passed around.
-async function dropDevice(env, sub, v, match) {
+// Taking a device off frees its place, but only a few times a month, so one Premium (or one book) cannot be passed around.
+async function dropDevice(env, kv, v, match) {
   const from = addDays(todayIST(), -30);
   v.moves = (v.moves || []).filter(x => x > from);
   if (v.moves.length >= MOVES_PER_MONTH) return false;
   v.moves.push(todayIST()); v.list = v.list.filter(x => !match(x));
-  await kput(env, "v:" + sub, v);
+  await kput(env, kv, v);
   return true;
 }
 // You tapped a button under a payment message.
 async function tapped(env, q) {
-  const [, id, what] = /^pay:([A-Z0-9]{12}):(no|\d{1,2})$/.exec(q.data || "") || [];
+  const [, id, what] = /^pay:([A-Z0-9]{12}):(no|book|\d{1,2})$/.exec(q.data || "") || [];
   const answer = t => tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: t });
   const y = id && await kget(env, "y:" + id);
   if (!y) return answer("This payment is too old or was removed.");
   const u = await kget(env, "u:" + y.sub);
   if (!u) return answer("This member deleted their account.");
   const close = t => tg(env, "editMessageText", { chat_id: env.CHAT_ID, message_id: q.message.message_id, parse_mode: "HTML", disable_web_page_preview: true, text: t });
-  if (y.st !== "wait") return answer(y.st === "ok" ? "Already done: Premium was given." : "Already marked as not found. To give Premium, use /premium " + u.email + " 1");
+  if (y.st !== "wait") return answer(y.st === "ok" ? "Already done." : "Already marked as not found. To give it anyway, use " + (y.book ? "/book " + u.email : "/premium " + u.email + " 1"));
   let line;
   if (what === "no") { y.st = "no"; line = "❌ <b>Payment not found.</b> The member sees this on their account page."; }
-  else {
+  else if (y.book) {
+    if (what !== "book") return answer("Unknown plan");
+    await giveBook(env, y.sub); y.st = "ok"; line = "✅ <b>The book is open for this member</b>";
+  } else {
     if (!PRICE[+what]) return answer("Unknown plan");
     const exp = await addMonthsTo(env, y.sub, +what, id);
     y.st = "ok"; y.months = +what; line = `✅ <b>Premium is on till ${nice(exp)}</b>`;
   }
   await kput(env, "y:" + id, y, { expirationTtl: PAY_KEEP_DAYS * day });
-  if (what !== "no") await count(env, "prem");
-  await answer(what === "no" ? "Marked as not found" : "Premium is on");
+  if (what !== "no") await count(env, y.book ? "bok" : "prem");
+  await answer(what === "no" ? "Marked as not found" : y.book ? "The book is open" : "Premium is on");
   return close(`${line}\n\n${whoText(u)}\nUTR: <code>${esc(y.utr)}</code>`);
+}
+// ---------- the paid book ----------
+// The chapters are not in this file, because the website's code is public. They sit in KV under "book" and go only to buyers, one chapter at a time.
+// The owner changes them by sending the file book.json to the bot: {"smgBook": 1, "ch": [{"n": 2, "t": "Title", "p": ["page html", …]}, …]}
+const BOOK_READS_PER_HOUR = 120, BOOK_MAX = 2000000;
+async function giveBook(env, sub) {
+  const b = (await kget(env, "b:" + sub)) || { list: [], moves: [] };
+  if (!b.on) { b.on = true; b.at = todayIST(); await kput(env, "b:" + sub, b); }
+}
+async function bookFile(env, doc) {
+  if (!/\.json$/i.test(doc.file_name || "") || doc.file_size > BOOK_MAX) return "I can only read the file book.json (up to 2 MB). Nothing was changed.";
+  const f = await (await tg(env, "getFile", { file_id: doc.file_id })).json();
+  const res = f.ok && await fetch(`https://api.telegram.org/file/bot${env.BOT_TOKEN}/${f.result.file_path}`);
+  if (!res || !res.ok) return "⚠️ Telegram did not give me the file. Please send it again. Nothing was changed.";
+  let o; try { o = JSON.parse(await res.text()); } catch { o = null; }
+  const good = o && o.smgBook === 1 && Array.isArray(o.ch) && o.ch.length && new Set(o.ch.map(c => c?.n)).size === o.ch.length &&
+    o.ch.every(c => c && Number.isInteger(c.n) && c.n > 0 && c.n < 100 && typeof c.t === "string" && c.t && Array.isArray(c.p) && c.p.length && c.p.every(x => typeof x === "string" && x));
+  if (!good) return "⚠️ This file is not a correct book.json. Nothing was changed.";
+  const old = await env.CODES.get("book");
+  if (old) await env.CODES.put("book:old", old);
+  await kput(env, "book", { at: todayIST(), ch: o.ch });
+  return `📘 <b>Book saved</b>: ${o.ch.length} chapters, ${o.ch.reduce((a, c) => a + c.p.length, 0)} pages.\n\n${o.ch.map(c => `${c.n}. ${esc(c.t)}`).join("\n")}\n\nBuyers see it within about a minute.`;
+}
+async function buyers(env) {
+  const out = []; let cursor;
+  do { const l = await env.CODES.list({ prefix: "b:", cursor }); out.push(...l.keys.map(k => k.name.slice(2))); cursor = l.list_complete ? null : l.cursor; } while (cursor && out.length < 1000);
+  return out;
+}
+async function bookCommand(env, email, off) {
+  if (!email) {
+    const [bk, subs] = await Promise.all([kget(env, "book"), buyers(env)]);
+    const rows = (await Promise.all(subs.slice(0, 300).map(async s => [await kget(env, "b:" + s), await kget(env, "u:" + s)]))).filter(([b, u]) => b?.on && u).sort((a, b) => b[0].at.localeCompare(a[0].at));
+    return `📘 <b>Book</b>: ${bk ? `${bk.ch.length} chapters saved on ${nice(bk.at)}` : "no chapters yet. Send me the file book.json"}\n<b>${rows.length} member${rows.length === 1 ? " has" : "s have"} it</b>\n` +
+      rows.map(([b, u]) => `\n${esc(u.name)} · ${esc(u.email)}\n   since ${nice(b.at)} · ${b.list?.length || 0} of ${DEVICES} devices`).join("");
+  }
+  const sub = await kget(env, "e:" + email), u = sub && await kget(env, "u:" + sub);
+  if (!u) return `❌ No member with the email ${esc(email)}`;
+  if (!off) { await giveBook(env, sub); return `✅ The book is open for ${esc(u.name)}.`; }
+  const b = await kget(env, "b:" + sub);
+  if (!b?.on) return `${esc(u.name)} does not have the book.`;
+  b.on = false; await kput(env, "b:" + sub, b);
+  return `🚫 The book is closed for ${esc(u.name)}.`;
 }
 async function memberCommand(env, cmd, parts) {
   const today = todayIST();
@@ -564,12 +636,12 @@ async function memberCommand(env, cmd, parts) {
   }
   if (cmd === "/delete") {
     const p = await kget(env, "p:" + sub);
-    if (parts[2] !== "YES") return `⚠️ Delete this member?\n\n${whoText(u)}\nPremium: ${p ? nice(p.exp) : "none"}\n\nTheir login, details, Premium, saved practice and saved journal trades are removed. This cannot be undone. First check that the request came from this same email address.\n\nTo delete, send:\n/delete ${esc(email)} YES`;
+    if (parts[2] !== "YES") return `⚠️ Delete this member?\n\n${whoText(u)}\nPremium: ${p ? nice(p.exp) : "none"}\n\nTheir login, details, Premium, book, saved practice and saved journal trades are removed. This cannot be undone. First check that the request came from this same email address.\n\nTo delete, send:\n/delete ${esc(email)} YES`;
     try { await removeMember(env, sub, u); } catch { return "⚠️ The member could not be deleted completely. Please send the same command again in a minute."; }
     return `🗑 Deleted: ${esc(email)}\nPlease delete their chat and number too, and do not message them.`;
   }
   const x = await view(env, sub, u);
-  return `${whoText(u)}\nWhatsApp messages: ${u.wa ? "YES" : "NO, do not message"}\nPremium: <b>${x.premium ? nice(x.premium.exp) + (x.premium.on ? "" : " (ended)") : "none"}</b>\nDevices: ${x.devices.length} of ${DEVICES}\nJoined: ${nice(u.made)} · last login ${nice(u.at)}${x.pay ? `\nLast payment: ${esc(x.pay.utr)} (${{ wait: "waiting for you", ok: "done", no: "not found" }[x.pay.st]})` : ""}`;
+  return `${whoText(u)}\nWhatsApp messages: ${u.wa ? "YES" : "NO, do not message"}\nPremium: <b>${x.premium ? nice(x.premium.exp) + (x.premium.on ? "" : " (ended)") : "none"}</b>\nDevices: ${x.devices.length} of ${DEVICES}\nBook: ${x.book.on ? `<b>yes</b>, ${x.book.devices.length} of ${DEVICES} devices` : x.book.pay?.st === "wait" ? `payment ${esc(x.book.pay.utr)} is waiting for you` : "no"}\nJoined: ${nice(u.made)} · last login ${nice(u.at)}${x.pay ? `\nLast payment: ${esc(x.pay.utr)} (${{ wait: "waiting for you", ok: "done", no: "not found" }[x.pay.st]})` : ""}`;
 }
 
 // ---------- routes ----------
@@ -598,6 +670,7 @@ export default {
         { command: "reset", description: "New phone: /reset CODE" },
         { command: "info", description: "Details: /info CODE" },
         { command: "list", description: "All codes" },
+        { command: "book", description: "Book: who has it, /book EMAIL to give it" },
         { command: "stats", description: "How many visitors reached each step" },
         { command: "paper", description: "Practice trades: /paper or /paper EMAIL" },
         { command: "help", description: "Help" },
@@ -618,6 +691,11 @@ export default {
         let out;
         try { out = await command(env, msg.text); } catch (e) { out = "⚠️ Error: " + esc(e.message || e); }
         if (out) await sendLong(env, out);
+      }
+      if (msg && String(msg.chat?.id) === String(env.CHAT_ID) && msg.document) {
+        let out;
+        try { out = await bookFile(env, msg.document); } catch { out = "⚠️ The file could not be saved. Please send it again."; }
+        await sendLong(env, out);
       }
       return new Response("ok");
     }
