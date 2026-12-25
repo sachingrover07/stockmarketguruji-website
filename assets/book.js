@@ -8,39 +8,39 @@
   const mine = () => K > 1 ? user?.books?.[K] : user?.book;
   let user = null, mail = "", at = [0, 0], timer = 0, run = 0, fail = ""; // at = [chapter, page]; chapter 0 is the cover, HOME the page with all chapters
   const own = () => !!mine()?.on, me0 = S.uid?.() || "", logged = () => !!me0;
-  const LOCK = `<span class="blo" role="img" aria-label="Poori book ke saath khulega">🔒</span>`;
+  const LOCK = `<span class="blo" role="img" aria-label="Opens with the full book">🔒</span>`;
   const HOME = .5, len = n => n < 1 ? 1 : n === 1 || own() ? B.ch[n - 1].p : 1;
   function device() { let d = get("smg_bdev", ""); if (!/^[a-z0-9-]{16,64}$/.test(d)) { d = crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join(""); put("smg_bdev", d); } return d; }
   const devName = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? "Android phone" : /Windows/.test(u) ? "Windows computer" : /Mac/.test(u) ? "Mac" : "Device"; };
-  const say = e => ({ net: "Internet nahi chal raha. Dekhkar phir koshish karo.", slow: "Bahut baar koshish hui. Thodi der baad phir karo.", session: "Phir se login karo.", utr: "UTR number dekho. Yeh aam taur par 12 ank ka hota hai.", used: "Yeh UTR pehle hi istemaal ho chuka hai.", moves: "30 din mein sirf do baar device hataye ja sakte hain. Madad chahiye to humse sampark karo." })[e] || "Kuch gadbad hui. Thodi der baad phir koshish karo.";
+  const say = e => ({ net: "No internet connection. Please check it and try again.", slow: "Too many tries. Please wait a while and try again.", session: "Please log in again.", utr: "Please check the UTR number. It is usually 12 digits.", used: "This UTR has already been used.", moves: "Devices can be removed only twice in 30 days. Please contact us if you need help." })[e] || "Something went wrong. Please try again after some time.";
 
   const head = n => `<div class="bhd"><img src="${PIC}ch${n}.svg" width="600" height="200" alt=""><em>Chapter ${n}</em><h2>${B.ch[n - 1].t}</h2><p>${B.ch[n - 1].s}</p></div>`;
-  const cover = () => `<section class="bpage bcover"><img src="${B.cover || "img/book-cover.webp"}" width="1160" height="1640" alt="${B.t}. ${B.alt || "Beginners ke liye practical trading guide"}. Stock Market Guru Ji. Yeh sab maine apni trading journey se seekha hai."></section>`;
+  const cover = () => `<section class="bpage bcover"><img src="${B.cover || "img/book-cover.webp"}" width="1160" height="1640" alt="${B.t}. ${B.alt || "A practical trading guide for beginners"}. Stock Market Guru Ji."></section>`;
   const resume = () => { const r = get(BK, null); return Array.isArray(r) && r[0] >= 1 && r[0] <= N && (r[0] === 1 || own()) && r[1] < B.ch[r[0] - 1].p ? r : null; };
   const wide = matchMedia("(min-width:1100px)"), calm = matchMedia("(prefers-reduced-motion:reduce)"), book = $("bBook"), root = $("book");
   const nth = (n, k) => B.ch.slice(0, n - 1).reduce((a, c) => a + c.p, 0) + k + 1, ALL = nth(N + 1, -1);
-  const paper = (html, paid, side = "", no = "") => `<section class="bpage${paid ? " paid" : ""}${side}"><div class="bin">${html}</div>${paid ? `<div class="bwm" aria-hidden="true">${`<span>${h(mail)}</span>`.repeat(10)}</div>` : ""}<div class="bft"><span>Sirf education ke liye, trading advice nahi</span>${no ? `<b aria-label="Page ${no}">${no}</b>` : ""}</div></section>`;
+  const paper = (html, paid, side = "", no = "") => `<section class="bpage${paid ? " paid" : ""}${side}"><div class="bin">${html}</div>${paid ? `<div class="bwm" aria-hidden="true">${`<span>${h(mail)}</span>`.repeat(10)}</div>` : ""}<div class="bft"><span>For education only, not trading advice</span>${no ? `<b aria-label="Page ${no}">${no}</b>` : ""}</div></section>`;
 
-  const offer0 = `<h3>Poori book kholo</h3><div class="pr">₹${B.price}</div><p><b>Saare ${N} chapter ek saath.</b> Ek baar ka payment, har chapter ka alag paisa nahi.</p><ul><li>Chart, picture aur quiz ke saath</li><li>Aapke 2 device par, jaise phone aur computer</li><li>Sirf website par khulti hai. PDF nahi milti</li></ul>`;
+  const offer0 = `<h3>Buy the full book</h3><div class="pr">₹${B.price}</div><p><b>All ${N} chapters together.</b> One payment, no separate charge for each chapter.</p><ul><li>Written in Hinglish, with charts, pictures and quizzes</li><li>Works on 2 of your devices, like a phone and a computer</li><li>Opens only on this website. There is no PDF</li></ul>`;
   // The combo is offered only while it costs less than the books this member does not have yet
-  const combo = () => { const c = B.combo, own1 = i => i ? user?.books?.[i + 1]?.on : user?.book?.on; return c && c.all.reduce((a, p, i) => a + (own1(i) ? 0 : p), 0) > c.p ? `<a class="bcm" href="combo.html">Ya aathon books ek saath: ₹${c.p}</a>` : ""; };
+  const combo = () => { const c = B.combo, own1 = i => i ? user?.books?.[i + 1]?.on : user?.book?.on; return c && c.all.reduce((a, p, i) => a + (own1(i) ? 0 : p), 0) > c.p ? `<a class="bcm" href="combo.html">Or buy all 8 books together: ₹${c.p}</a>` : ""; };
   function lock(n) {
     const b = mine(), y = b?.pay, top = head(n), offer = offer0 + combo(), X = "</div>", D = `<div class="block">`;
-    if (logged() && !user) return [top, D + (fail ? `<div class="bwait bad">${say(fail)}</div><button class="bgo" type="button" data-go="again">Phir koshish karo</button></div>` : "<p>Aapka account khul raha hai…</p></div>")];
-    if (!logged()) return [top + D + offer + X, D + `<p><b>Pehle Google se login karo:</b></p><div class="gb" id="bGb"></div><p class="bst" id="bSt" role="status"></p><small>Chapter 1 free hai, login ke bina. Kharidne se pehle use padh lo.</small></div>`];
-    if (!user.done) return [top + D + offer + X, D + `<div class="gb"><a href="account.html?next=${FILE}">Apni jaankari poori karo</a></div></div>`];
-    if (y?.st === "wait") return [top, D + `<div class="bwait"><b>Payment check ho raha hai</b><br>UTR ${h(y.utr)}. Aam taur par 24 ghante mein, Somvaar se Shanivaar. Yeh page apne aap khul jayega.</div><p>Tab tak <button class="blk" type="button" data-ch="1">Chapter 1 padho</button></p></div>`];
-    return [top + D + offer + X, D + (y?.st === "no" ? `<div class="bwait bad">UTR ${h(y.utr)} wala payment nahi mila. Number dekhkar phir bhejo, ya <a href="contact.html">humse sampark karo</a>.</div>` : "") +
-      `<div class="bqr"><img src="img/upi-qr.jpg" width="150" height="152" alt="Stock Market Guru Ji ka UPI QR code"><ol><li>Kisi bhi UPI app se scan karke <b>₹${B.price}</b> bhejo.</li><li>Payment ki jaankari se UTR number copy karo.</li><li>Neeche daalo. Hum check karke book khol dete hain.</li></ol></div><a class="blk" href="img/upi-qr.jpg" download="stockmarketguruji-upi-qr.jpg">Phone par ho? QR download karo</a>
-      <form id="bPay"><label class="bf">UTR / transaction number<input name="utr" inputmode="numeric" maxlength="26" autocomplete="off" placeholder="UPI app se 12 ank ka number"></label><button class="bgo" type="submit">Check ke liye bhejo</button><p class="bst" id="bSt" role="status"></p></form><small>Payment wapas nahi hota (<a href="policies.html#refund">Refund Policy</a>), isliye pehle Chapter 1 padh lo. Book sirf aapke liye hai: share karne par band ho sakti hai. UPI PIN ya OTP kabhi kisi ko mat batao.</small></div>`];
+    if (logged() && !user) return [top, D + (fail ? `<div class="bwait bad">${say(fail)}</div><button class="bgo" type="button" data-go="again">Try again</button></div>` : "<p>Opening your account…</p></div>")];
+    if (!logged()) return [top + D + offer + X, D + `<p><b>First, log in with Google:</b></p><div class="gb" id="bGb"></div><p class="bst" id="bSt" role="status"></p><small>Chapter 1 is free, without login. Please read it before you buy.</small></div>`];
+    if (!user.done) return [top + D + offer + X, D + `<div class="gb"><a href="account.html?next=${FILE}">Finish your details</a></div></div>`];
+    if (y?.st === "wait") return [top, D + `<div class="bwait"><b>We are checking your payment</b><br>UTR ${h(y.utr)}. Usually within 24 hours, Monday to Saturday. This page will open by itself.</div><p>Until then, <button class="blk" type="button" data-ch="1">read Chapter 1</button></p></div>`];
+    return [top + D + offer + X, D + (y?.st === "no" ? `<div class="bwait bad">We could not find the payment with UTR ${h(y.utr)}. Check the number and send it again, or <a href="contact.html">contact us</a>.</div>` : "") +
+      `<div class="bqr"><img src="img/upi-qr.jpg" width="150" height="152" alt="UPI QR code of Stock Market Guru Ji"><ol><li>Scan with any UPI app and pay <b>₹${B.price}</b>.</li><li>Copy the UTR number from the payment details.</li><li>Enter it below. We check it and open the book for you.</li></ol></div><a class="blk" href="img/upi-qr.jpg" download="stockmarketguruji-upi-qr.jpg">On a phone? Download the QR code</a>
+      <form id="bPay"><label class="bf">UTR / transaction number<input name="utr" inputmode="numeric" maxlength="26" autocomplete="off" placeholder="12-digit number from your UPI app"></label><button class="bgo" type="submit">Send for checking</button><p class="bst" id="bSt" role="status"></p></form><small>Payments are non-refundable (<a href="policies.html#refund">Refund Policy</a>), so please read Chapter 1 first. The book is only for you: it can be closed if you share it. Never tell anyone your UPI PIN or OTP.</small></div>`];
   }
   // The home page of the book: start or go on, and every chapter to tap
   const homePage = () => {
     const r = resume(), i = (r || [1])[0];
-    return [`<div class="bhm"><em>Home</em><h2>${B.t}</h2><img src="${PIC}ch${i}.svg" width="600" height="200" alt=""><p>${r ? `Aap yahan the: <b>Chapter ${i}, page ${nth(...r)}</b>` : "Chapter 1 free hai, login ke bina."}</p><button class="bgo" type="button" data-go="resume">${r ? "Wahin se aage padho" : "Chapter 1 free padho"}</button>${own() ? "" : `<p class="bhp"><b>₹${B.price} mein poori book</b><br>Saare ${N} chapter ek saath khulte hain. Ek baar ka payment, har chapter ka alag paisa nahi.</p>`}<p class="bhl"><a href="books.html">Saari 8 books</a><a href="account.html">Mera account</a></p></div>`,
-      `<div class="bcl"><h3>Kis chapter par jana hai?</h3>${own() ? "" : `<p class="bfk">🔒 wale saare chapter ek hi ₹${B.price} mein khulte hain.</p>`}${B.ch.map((c, k) => `<button type="button" data-ch="${k + 1}"><img src="${PIC}ch${k + 1}.svg" width="600" height="200" alt=""><span><b>${k + 1}. ${c.t}</b></span><small>${own() ? "Page " + nth(k + 1, 0) : k ? LOCK : "Free"}</small></button>`).join("")}</div>`];
+    return [`<div class="bhm"><em>Home</em><h2>${B.t}</h2><img src="${PIC}ch${i}.svg" width="600" height="200" alt=""><p>${r ? `You were here: <b>Chapter ${i}, page ${nth(...r)}</b>` : "Chapter 1 is free, without login."}</p><button class="bgo" type="button" data-go="resume">${r ? "Continue reading" : "Read Chapter 1 free"}</button>${own() ? "" : `<p class="bhp"><b>Full book for ₹${B.price}</b><br>All ${N} chapters open together. One payment, no separate charge for each chapter.</p>`}<p class="bhl"><a href="books.html">All 8 books</a><a href="account.html">My account</a></p></div>`,
+      `<div class="bcl"><h3>Choose a chapter</h3>${own() ? "" : `<p class="bfk">One payment of ₹${B.price} opens all the 🔒 chapters.</p>`}${B.ch.map((c, k) => `<button type="button" data-ch="${k + 1}"><img src="${PIC}ch${k + 1}.svg" width="600" height="200" alt=""><span><b>${k + 1}. ${c.t}</b></span><small>${own() ? "Page " + nth(k + 1, 0) : k ? LOCK : "Free"}</small></button>`).join("")}</div>`];
   };
-  const devices = (n, list) => [head(n), `<div class="block"><h3>Yeh teesra device hai</h3><p>Book 2 device par chalti hai. Yahan padhne ke liye ek purana device hatao.</p>${list.map(d => `<div class="bdev"><span>${h(d.name)}</span><button class="blk" type="button" data-rm="${h(d.id)}">Hatao</button></div>`).join("")}<p class="bst" id="bSt" role="status"></p><small>30 din mein sirf 2 baar device hata sakte ho.</small></div>`];
+  const devices = (n, list) => [head(n), `<div class="block"><h3>This is a third device</h3><p>The book works on 2 devices. To read here, remove an old one.</p>${list.map(d => `<div class="bdev"><span>${h(d.name)}</span><button class="blk" type="button" data-rm="${h(d.id)}">Remove</button></div>`).join("")}<p class="bst" id="bSt" role="status"></p><small>You can remove a device only 2 times in 30 days.</small></div>`];
 
   // What is on the open pages now: [left, right] on a wide screen, [page] on a phone. html is one chapter page, or the two halves of a message.
   function put2(v) {
@@ -54,7 +54,7 @@
     if (two) page.querySelectorAll(".bpage:not(.bcover)").forEach(s => { const x = s.firstChild; let z = 1; while (s.scrollHeight > s.clientHeight + 1 && z > .76) x.style.zoom = z -= .02; if (s.scrollHeight > s.clientHeight + 1) s.classList.add("tall"); });
     bar(); fill();
     if (n === 1 || n > 1 && own()) put(BK, at);
-    const g = $("bGb"); if (g) S.login ? S.login(g, $("bSt"), FILE) : g.textContent = "Login abhi nahi chal raha.";
+    const g = $("bGb"); if (g) S.login ? S.login(g, $("bSt"), FILE) : g.textContent = "Login is not working right now.";
   }
   const full = () => document.fullscreenElement === root, topY = () => full() ? 0 : root.getBoundingClientRect().top + scrollY - 68;
   function toTop() { const y = topY(); if (full()) { const d = root.scrollTop; root.scrollTop = 0; return d; } const d = scrollY - y; if (d > 0) { scrollTo({ top: y, behavior: "instant" }); return d; } return 0; }
@@ -98,7 +98,7 @@
     const go3 = dir && !calm.matches && page.querySelector(".bpage"), two = wide.matches, was = [...page.children], old = go3 ? (two ? [was[0], was[1]] : [was[0]]).map(copy) : null;
     let v, load = false;
     if (!n) v = 0; else if (n === HOME) v = homePage(); else if (n > 1 && !own()) { v = lock(n); if (mine()?.pay?.st === "wait") timer = setTimeout(check, 45000); }
-    else if (got.has(n)) v = got.get(n); else { v = [head(n), "<p>Chapter khul raha hai…</p>"]; load = true; }
+    else if (got.has(n)) v = got.get(n); else { v = [head(n), "<p>Opening the chapter…</p>"]; load = true; }
     put2(v); const dy = dir ? toTop() : 0;
     if (go3) { fx = leaf(dir, old, two ? 0 : dy); if (!hold) { rustle(); run2(fx, 1, 850); } }
     if (load) fetch1(n).then(o => { if (me !== run || !o) return; put2(o.v || o); });
@@ -115,12 +115,12 @@
     if (quiet) return;
     if (o.error === "devices") return { v: devices(n, o.devices) };
     if (o.error === "buy") { user = K > 1 ? { ...user, books: { ...user.books, [K]: { ...mine(), on: false } } } : { ...user, book: { ...user.book, on: false } }; show(); return; }
-    return { v: [head(n), `<div class="bwait bad">${o.error === "soon" ? "Yeh chapter jald aa raha hai." : say(o.error)}</div><button class="bgo" type="button" data-go="again">Phir koshish karo</button>`] };
+    return { v: [head(n), `<div class="bwait bad">${o.error === "soon" ? "This chapter is coming soon." : say(o.error)}</div><button class="bgo" type="button" data-go="again">Try again</button>`] };
   }
   function bar() {
     const [n, k] = at, all = B.ch.reduce((a, c) => a + c.p, 0), done = B.ch.slice(0, Math.max(0, n - 1)).reduce((a, c) => a + c.p, 0) + (n >= 1 ? k + 1 : 0);
     $("bWhere").textContent = n >= 1 ? `Chapter ${n} / ${N}` : n ? "" : "Cover"; $("bBar").style.width = done / all * 100 + "%";
-    $("bHome").classList.toggle("on", n === HOME); n === HOME ? $("bHome").setAttribute("aria-current", "page") : $("bHome").removeAttribute("aria-current"); $("bNo").textContent = n >= 1 ? `Page ${nth(n, k)}${wide.matches && B.ch[n - 1].p > k + 1 ? "–" + nth(n, k + 1) : ""} / ${ALL}` : own() ? "Poori book khuli hai" : `${N} chapter, sirf ₹${B.price}`; $("bPv").hidden = $("bOne").hidden = !n; $("bOne").disabled = n === 1 && !k; $("bNx").textContent = n ? "Next" : "Book kholo"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
+    $("bHome").classList.toggle("on", n === HOME); n === HOME ? $("bHome").setAttribute("aria-current", "page") : $("bHome").removeAttribute("aria-current"); $("bNo").textContent = n >= 1 ? `Page ${nth(n, k)}${wide.matches && B.ch[n - 1].p > k + 1 ? "–" + nth(n, k + 1) : ""} / ${ALL}` : own() ? "Full book unlocked" : `${N} chapters, only ₹${B.price}`; $("bPv").hidden = $("bOne").hidden = !n; $("bOne").disabled = n === 1 && !k; $("bNx").textContent = n ? "Next" : "Open book"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
     $("bList").innerHTML = B.ch.map((c, i) => `<button type="button" data-ch="${i + 1}" class="${i + 1 === n ? "on" : ""}"${i + 1 === n ? ' aria-current="true"' : ""}><span class="n">${i + 1}</span>${c.t}<small>${own() ? "Page " + nth(i + 1, 0) : i ? LOCK : "Free"}</small></button>`).join("");
   }
   const menu = on => { $("bSide").classList.toggle("open", on); $("bToc").setAttribute("aria-expanded", on); document.body.style.overflow = on ? "hidden" : ""; };
@@ -177,8 +177,8 @@
     if (e.type === "touchend" && (quick || c.f.t > .33)) { rustle(); run2(c.f, 1, 700); } else run2(c.f, 0, 500, () => { at = c.from; show(); });
   };
   wide.addEventListener("change", () => show());
-  const snd = () => { const on = get("smg_bsnd", true); $("bSnd").textContent = on ? "Awaaz: on" : "Awaaz: off"; $("bSnd").setAttribute("aria-pressed", on); }; $("bSnd").onclick = () => { put("smg_bsnd", !get("smg_bsnd", true)); snd(); rustle(); }; snd();
-  if (root.requestFullscreen && document.fullscreenEnabled) { $("bFull").hidden = false; $("bFull").onclick = () => full() ? document.exitFullscreen() : root.requestFullscreen().catch(() => {}); document.addEventListener("fullscreenchange", () => $("bFull").textContent = full() ? "Band karo" : "Poori screen"); }
+  const snd = () => { const on = get("smg_bsnd", true); $("bSnd").textContent = on ? "Sound: on" : "Sound: off"; $("bSnd").setAttribute("aria-pressed", on); }; $("bSnd").onclick = () => { put("smg_bsnd", !get("smg_bsnd", true)); snd(); rustle(); }; snd();
+  if (root.requestFullscreen && document.fullscreenEnabled) { $("bFull").hidden = false; $("bFull").onclick = () => full() ? document.exitFullscreen() : root.requestFullscreen().catch(() => {}); document.addEventListener("fullscreenchange", () => $("bFull").textContent = full() ? "Exit full screen" : "Full screen"); }
   document.addEventListener("visibilitychange", () => { if (!document.hidden && user && !own()) check(); });
 
   // A login, a log out or another account: start again with the right one

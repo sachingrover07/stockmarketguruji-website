@@ -5,11 +5,11 @@
   document.querySelectorAll("[data-b]").forEach(li => {
     const b = of(li.dataset.b), wait = b?.pay?.st === "wait"; if (!b?.on && !wait) return;
     const p = li.querySelector(".bs-p"), a = li.querySelector(".bs-buy"), f = li.querySelector(".bs-free"), t = li.querySelector("h2").textContent;
-    p.classList.add("own"); p.textContent = b.on ? "Yeh book aapki hai" : "Payment check ho raha hai";
-    a.textContent = b.on ? "Padho" : "Dekho"; a.setAttribute("aria-label", a.textContent + ": " + t); if (b.on) { a.href = a.getAttribute("href").split("#")[0]; f.remove(); }
+    p.classList.add("own"); p.textContent = b.on ? "You have this book" : "Checking your payment";
+    a.textContent = b.on ? "Read" : "View"; a.setAttribute("aria-label", a.textContent + ": " + t); if (b.on) { a.href = a.getAttribute("href").split("#")[0]; f.remove(); }
   });
   const el = document.getElementById("combo"), c = JSON.parse(el.dataset.c), left = c.all.filter((_, i) => !of(String(i + 1))?.on), rest = left.reduce((a, b) => a + b, 0), inr = n => "₹" + n.toLocaleString("en-IN");
-  if (u.combo?.st === "wait" && left.length) { el.querySelector("p").textContent = "Aapka payment check ho raha hai. Aam taur par 24 ghante mein, Somvaar se Shanivaar."; el.querySelector(".bs-p").remove(); el.querySelector(".btn").textContent = "Dekho"; }
+  if (u.combo?.st === "wait" && left.length) { el.querySelector("p").textContent = "We are checking your payment. Usually within 24 hours, Monday to Saturday."; el.querySelector(".bs-p").remove(); el.querySelector(".btn").textContent = "View"; }
   else if (rest <= c.p) el.remove();
-  else if (left.length < c.all.length) el.querySelector("p").textContent = `Baaki ${left.length} books alag-alag ${inr(rest)}. Combo mein ${inr(rest - c.p)} ki bachat.`;
+  else if (left.length < c.all.length) el.querySelector("p").textContent = `The other ${left.length} books cost ${inr(rest)} one by one. You save ${inr(rest - c.p)}.`;
 })();

@@ -2,20 +2,20 @@
 (async () => {
   const C = window.SMGCOMBO, S = window.SMG || {}, el = document.getElementById("cbPay"), first = el.innerHTML; let timer, user;
   const h = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"), inr = n => "₹" + n.toLocaleString("en-IN"), $ = i => document.getElementById(i);
-  const say = e => ({ net: "Internet nahi chal raha. Dekhkar phir koshish karo.", slow: "Bahut baar koshish hui. Thodi der baad phir karo.", session: "Phir se login karo.", utr: "UTR number dekho. Yeh aam taur par 12 ank ka hota hai.", used: "Yeh UTR pehle hi istemaal ho chuka hai." })[e] || "Kuch gadbad hui. Thodi der baad phir koshish karo.";
+  const say = e => ({ net: "No internet connection. Please check it and try again.", slow: "Too many tries. Please wait a while and try again.", session: "Please log in again.", utr: "Please check the UTR number. It is usually 12 digits.", used: "This UTR has already been used." })[e] || "Something went wrong. Please try again after some time.";
   const has = i => !!(i ? user?.books?.[i + 1] : user?.book)?.on;
   function draw() {
     const n = C.all.filter((_, i) => has(i)).length, rest = C.all.reduce((a, p, i) => a + (has(i) ? 0 : p), 0), y = user?.combo;
-    document.querySelectorAll(".cb-l li").forEach((li, i) => { if (has(i)) li.querySelector("b").textContent = "Aapki hai"; });
-    if (!user) { el.innerHTML = first + `<p><b>Pehle Google se login karo:</b></p><div id="cbG"></div><p class="cb-e" id="cbE" role="status"></p>`; return S.login?.($("cbG"), $("cbE"), "combo.html"); }
-    if (!user.done) { el.innerHTML = first + `<a class="btn primary" href="account.html?next=combo.html">Apni jaankari poori karo</a>`; return; }
-    if (n === C.all.length) { el.innerHTML = `<h2>Aathon books aapki hain</h2><p>Kisi bhi book par tap karke padho.</p><a class="btn primary" href="books.html">Books kholo</a>`; return; }
-    if (y?.st === "wait") { el.innerHTML = `<h2>Payment check ho raha hai</h2><p>UTR ${h(y.utr)}. Aam taur par 24 ghante mein, Somvaar se Shanivaar. Yeh page apne aap badal jayega.</p>`; clearTimeout(timer); timer = setTimeout(check, 45000); return; }
-    if (rest <= C.p) { el.innerHTML = `<h2>Aapke liye combo mehnga padega</h2><p>Aapke paas ${n} books pehle se hain. Baaki ${C.all.length - n} alag se lene par sirf ${inr(rest)} lagenge.</p><a class="btn primary" href="books.html">Baaki books dekho</a>`; return; }
-    el.innerHTML = first + (n ? `<p class="cb-w">Aapke paas ${n === 1 ? "1 book" : n + " books"} pehle se ${n === 1 ? "hai" : "hain"}. Baaki ${C.all.length - n} alag se: ${inr(rest)}. Combo se bachat: ${inr(rest - C.p)}.</p>` : "") +
-      (y?.st === "no" ? `<p class="cb-w bad">UTR ${h(y.utr)} wala payment nahi mila. Number dekhkar phir bhejo, ya <a href="contact.html">humse sampark karo</a>.</p>` : "") +
-      `<div class="cb-q"><img src="img/upi-qr.jpg" width="150" height="152" alt="Stock Market Guru Ji ka UPI QR code"><ol><li>Kisi bhi UPI app se scan karke <b>${inr(C.p)}</b> bhejo.</li><li>Payment ki jaankari se UTR number copy karo.</li><li>Neeche daalo. Hum check karke aathon books khol dete hain.</li></ol></div><a class="cb-d" href="img/upi-qr.jpg" download="stockmarketguruji-upi-qr.jpg">Phone par ho? QR download karo</a>
-      <form class="form" id="cbF"><label>UTR / transaction number<input name="utr" inputmode="numeric" maxlength="26" autocomplete="off" placeholder="UPI app se 12 ank ka number"></label><button class="btn primary" type="submit">Check ke liye bhejo</button><p class="cb-e" id="cbE" role="status"></p></form><small>UPI PIN ya OTP kabhi kisi ko mat batao.</small>`;
+    document.querySelectorAll(".cb-l li").forEach((li, i) => { if (has(i)) li.querySelector("b").textContent = "You have it"; });
+    if (!user) { el.innerHTML = first + `<p><b>First, log in with Google:</b></p><div id="cbG"></div><p class="cb-e" id="cbE" role="status"></p>`; return S.login?.($("cbG"), $("cbE"), "combo.html"); }
+    if (!user.done) { el.innerHTML = first + `<a class="btn primary" href="account.html?next=combo.html">Finish your details</a>`; return; }
+    if (n === C.all.length) { el.innerHTML = `<h2>You have all 8 books</h2><p>Tap any book to read it.</p><a class="btn primary" href="books.html">Open my books</a>`; return; }
+    if (y?.st === "wait") { el.innerHTML = `<h2>We are checking your payment</h2><p>UTR ${h(y.utr)}. Usually within 24 hours, Monday to Saturday. This page will update by itself.</p>`; clearTimeout(timer); timer = setTimeout(check, 45000); return; }
+    if (rest <= C.p) { el.innerHTML = `<h2>Buying separately is cheaper for you</h2><p>You already have ${n} books. The other ${C.all.length - n} cost only ${inr(rest)} one by one.</p><a class="btn primary" href="books.html">See the other books</a>`; return; }
+    el.innerHTML = first + (n ? `<p class="cb-w">You already have ${n === 1 ? "1 book" : n + " books"}. The other ${C.all.length - n} cost ${inr(rest)} one by one. You save ${inr(rest - C.p)} with the combo.</p>` : "") +
+      (y?.st === "no" ? `<p class="cb-w bad">We could not find the payment with UTR ${h(y.utr)}. Check the number and send it again, or <a href="contact.html">contact us</a>.</p>` : "") +
+      `<div class="cb-q"><img src="img/upi-qr.jpg" width="150" height="152" alt="UPI QR code of Stock Market Guru Ji"><ol><li>Scan with any UPI app and pay <b>${inr(C.p)}</b>.</li><li>Copy the UTR number from the payment details.</li><li>Enter it below. We check it and open all 8 books for you.</li></ol></div><a class="cb-d" href="img/upi-qr.jpg" download="stockmarketguruji-upi-qr.jpg">On a phone? Download the QR code</a>
+      <form class="form" id="cbF"><label>UTR / transaction number<input name="utr" inputmode="numeric" maxlength="26" autocomplete="off" placeholder="12-digit number from your UPI app"></label><button class="btn primary" type="submit">Send for checking</button><p class="cb-e" id="cbE" role="status"></p></form><small>Never tell anyone your UPI PIN or OTP.</small>`;
   }
   async function check() {
     if (document.hidden) { timer = setTimeout(check, 45000); return; }
@@ -30,7 +30,7 @@
   async function start() {
     if (!S.uid?.()) return draw();
     const o = await S.call("me"); if (o.ok) { user = o.user; draw(); } else if (o.error === "session") draw();
-    else el.innerHTML = first + `<p class="cb-w bad">${say(o.error)}</p><button class="btn primary" id="cbAgain" type="button">Phir koshish karo</button>`;
+    else el.innerHTML = first + `<p class="cb-w bad">${say(o.error)}</p><button class="btn primary" id="cbAgain" type="button">Try again</button>`;
   }
   start();
 })();
