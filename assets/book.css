@@ -118,3 +118,4 @@
 .bk .bnav [hidden]{display:none}
 @media(max-width:600px){.bk .bnav{flex-wrap:wrap;gap:6px 10px;padding-top:6px}.bk .bnav span{order:-1;flex:0 0 100%;text-align:center;font-size:14px;line-height:1.3}.bk .bnav button{padding:9px 16px}}
 .bk .bhm .bhp{background:#fdf3dc;border-radius:12px;padding:11px 14px}.bk .bhm .bhp b{font-size:1.15em;color:var(--navy)}
+.bk .bcm{display:inline-block;padding:10px 0;color:#1d4ed8;font-weight:700}

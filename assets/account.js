@@ -194,10 +194,11 @@
   // The books this member has or paid for, and the way to all of them
   function bookCard(u) {
     if (!u.book) return "";
-    const pre = HI ? "../" : "", list = Object.entries({ 1: { t: "Trading: Zero Se Discipline Tak", ...u.book }, ...u.books }).filter(([, b]) => b.on || b.pay?.st === "wait");
+    const pre = HI ? "../" : "", list = Object.entries({ 1: { t: "Trading: Zero Se Discipline Tak", ...u.book }, ...u.books }).filter(([, b]) => b.on || b.pay?.st === "wait" && !b.pay.combo);
+    const cw = u.combo?.st === "wait" ? `<div class="acr"><span><b>${T("Combo: all 8 books", "कॉम्बो: सभी 8 किताबें")}</b><br><small>${T("Payment being checked", "पेमेंट की जाँच हो रही है")}</small></span><a class="aclk" href="${pre}combo.html">${T("See", "देखें")}</a></div>` : "";
     const one = ([k, b]) => `<div class="acr"><span><b>${h(b.t)}</b><br><small>${b.on ? T("Yours for life", "हमेशा के लिए आपकी") : T("Payment being checked", "पेमेंट की जाँच हो रही है")}</small></span><a class="aclk" href="${pre}${k > 1 ? `book-${k}` : "book"}.html">${b.on ? T("Open", "खोलें") : T("See", "देखें")}</a></div>
       ${b.on && b.devices.length ? `<details class="acm"><summary>${T("Devices", "डिवाइस")} (${b.devices.length} / 2)</summary>${b.devices.map(d => `<div class="acr"><span>${h(d.name)}<br><small>${T("since ", "")}${nice(d.at)}${T("", " से")}</small></span><button class="aclk" type="button" data-a="unlink" data-bk="${k}" data-id="${h(d.id)}">${T("Remove", "हटाएँ")}</button></div>`).join("")}</details>` : ""}`;
-    return `<div class="card acb"><h2>${T("My books", "मेरी किताबें")}</h2>${list.length ? list.map(one).join("") : `<p>${T("8 trading books in simple Hinglish, ₹99 to ₹199 each, one time. Chapter 1 of every book is free.", "आसान Hinglish में ट्रेडिंग की 8 किताबें, हर एक ₹99 से ₹199, एक बार। हर किताब का चैप्टर 1 फ्री है।")}</p>`}<p class="cf-status bad" id="acErrB" role="status"></p><a class="btn ghost" href="${pre}books.html">${T("See all 8 books", "सभी 8 किताबें देखें")}</a></div>`;
+    return `<div class="card acb"><h2>${T("My books", "मेरी किताबें")}</h2>${list.length || cw ? cw + list.map(one).join("") : `<p>${T("8 trading books in simple Hinglish, ₹99 to ₹199 each, one time. Chapter 1 of every book is free.", "आसान Hinglish में ट्रेडिंग की 8 किताबें, हर एक ₹99 से ₹199, एक बार। हर किताब का चैप्टर 1 फ्री है।")}</p>`}<p class="cf-status bad" id="acErrB" role="status"></p><a class="btn ghost" href="${pre}books.html">${T("See all 8 books", "सभी 8 किताबें देखें")}</a></div>`;
   }
   function draw(u) {
     U = u; clearTimeout(timer);

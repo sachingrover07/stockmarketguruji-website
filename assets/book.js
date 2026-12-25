@@ -21,9 +21,11 @@
   const nth = (n, k) => B.ch.slice(0, n - 1).reduce((a, c) => a + c.p, 0) + k + 1, ALL = nth(N + 1, -1);
   const paper = (html, paid, side = "", no = "") => `<section class="bpage${paid ? " paid" : ""}${side}"><div class="bin">${html}</div>${paid ? `<div class="bwm" aria-hidden="true">${`<span>${h(mail)}</span>`.repeat(10)}</div>` : ""}<div class="bft"><span>Sirf education ke liye, trading advice nahi</span>${no ? `<b aria-label="Page ${no}">${no}</b>` : ""}</div></section>`;
 
-  const offer = `<h3>Poori book kholo</h3><div class="pr">₹${B.price}</div><p><b>Saare ${N} chapter ek saath.</b> Ek baar ka payment, har chapter ka alag paisa nahi.</p><ul><li>Chart, picture aur quiz ke saath</li><li>Aapke 2 device par, jaise phone aur computer</li><li>Sirf website par khulti hai. PDF nahi milti</li></ul>`;
+  const offer0 = `<h3>Poori book kholo</h3><div class="pr">₹${B.price}</div><p><b>Saare ${N} chapter ek saath.</b> Ek baar ka payment, har chapter ka alag paisa nahi.</p><ul><li>Chart, picture aur quiz ke saath</li><li>Aapke 2 device par, jaise phone aur computer</li><li>Sirf website par khulti hai. PDF nahi milti</li></ul>`;
+  // The combo is offered only while it costs less than the books this member does not have yet
+  const combo = () => { const c = B.combo, own1 = i => i ? user?.books?.[i + 1]?.on : user?.book?.on; return c && c.all.reduce((a, p, i) => a + (own1(i) ? 0 : p), 0) > c.p ? `<a class="bcm" href="combo.html">Ya aathon books ek saath: ₹${c.p}</a>` : ""; };
   function lock(n) {
-    const b = mine(), y = b?.pay, top = head(n), X = "</div>", D = `<div class="block">`;
+    const b = mine(), y = b?.pay, top = head(n), offer = offer0 + combo(), X = "</div>", D = `<div class="block">`;
     if (logged() && !user) return [top, D + (fail ? `<div class="bwait bad">${say(fail)}</div><button class="bgo" type="button" data-go="again">Phir koshish karo</button></div>` : "<p>Aapka account khul raha hai…</p></div>")];
     if (!logged()) return [top + D + offer + X, D + `<p><b>Pehle Google se login karo:</b></p><div class="gb" id="bGb"></div><p class="bst" id="bSt" role="status"></p><small>Chapter 1 free hai, login ke bina. Kharidne se pehle use padh lo.</small></div>`];
     if (!user.done) return [top + D + offer + X, D + `<div class="gb"><a href="account.html?next=${FILE}">Apni jaankari poori karo</a></div></div>`];

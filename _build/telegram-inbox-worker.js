@@ -240,6 +240,7 @@ const b64 = t => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/").pa
 const PRICE = { 1: 49, 3: 147, 6: 294, 12: 588 };
 // Name and price of each book. The same prices are in _build/books.json, which makes the pages.
 const BOOKS = { 1: ["Trading: Zero Se Discipline Tak", 99], 2: ["Trading: Chart Se Confidence Tak", 149], 3: ["Trading: Smart Money Ki Soch", 149], 4: ["Trading: Options Ka Asli Khel", 199], 5: ["Trading: 9:15 Se 3:30 Tak", 149], 6: ["Trading: Din Se Saal Tak", 149], 7: ["Trading: Dar Se Sabr Tak", 99], 8: ["Trading: 100 Chart Ki Practice", 199] }, BOOK_NOS = Object.keys(BOOKS).map(Number);
+const COMBO = 799; // all 8 books in one payment. The same price is in _build/book.py. In a payment, "book" is then "all"; qc:<sub> → its latest payment id
 const bno = k => k > 1 ? String(k) : ""; // book 1 came first: its keys have no number
 let certs = { at: 0, keys: [] };
 async function googleKey(kid) {
@@ -296,11 +297,14 @@ async function bookView(env, sub, k) {
 }
 // Books 2 to 8, only the ones this member has or paid for
 const booksOf = all => Object.fromEntries(BOOK_NOS.map((k, i) => [k, all[i]]).filter(([k, b]) => k > 1 && (b.on || b.pay)));
-async function view(env, sub, u) {
+// While a combo payment is waiting, every book the member does not have yet shows as waiting too
+function comboWait(all, pay) { if (pay?.st === "wait") for (const b of all) if (!b.on) b.pay = { ...pay, combo: true }; }
+async function view(env, sub, u, cy) {
   u = u || await kget(env, "u:" + sub);
-  const [exp, q, v, all] = await Promise.all([premiumOf(env, sub), kget(env, "q:" + sub), kget(env, "v:" + sub), Promise.all(BOOK_NOS.map(k => bookView(env, sub, k)))]);
+  const [exp, q, v, all, c] = await Promise.all([premiumOf(env, sub), kget(env, "q:" + sub), kget(env, "v:" + sub), Promise.all(BOOK_NOS.map(k => bookView(env, sub, k))), cy ? null : kget(env, "qc:" + sub)]);
   const y = q ? await kget(env, "y:" + q.id) : null;
-  return { name: u.name, email: u.email, phone: u.phone || "", wa: !!u.wa, done: !!u.phone, premium: premView(exp),
+  cy = cy || c && await kget(env, "y:" + c.id); const combo = cy ? { st: cy.st, utr: cy.utr, at: cy.at } : null; comboWait(all, combo);
+  return { combo, name: u.name, email: u.email, phone: u.phone || "", wa: !!u.wa, done: !!u.phone, premium: premView(exp),
     pay: y ? { st: y.st, utr: y.utr, months: y.months, at: y.at } : null, devices: devView(v), max: DEVICES,
     book: all[0], books: booksOf(all) };
 }
@@ -457,11 +461,11 @@ async function account(env, origin, ip, path, d) {
   }
 
   if (path === "/acc/pay") {
-    const utr = String(d.utr || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), book = d.plan === "book" ? 1 : +(/^book([2-9])$/.exec(d.plan || "")?.[1] || 0), months = +d.months, qk = (book ? `qb${bno(book)}:` : "q:") + sub;
+    const utr = String(d.utr || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), book = d.plan === "combo" ? "all" : d.plan === "book" ? 1 : +(/^book([2-9])$/.exec(d.plan || "")?.[1] || 0), months = +d.months, all = book === "all", qk = (all ? "qc:" : book ? `qb${bno(book)}:` : "q:") + sub;
     if (!u.phone) return no("profile");
     if (!/^[A-Z0-9]{10,22}$/.test(utr) || !/\d{6}/.test(utr)) return no("utr");
-    if (book ? !BOOKS[book] : !PRICE[months]) return no("plan");
-    if (book && (await kget(env, `b${bno(book)}:${sub}`))?.on) return no("have", 200, { user: await view(env, sub, u) });
+    if (book ? !all && !BOOKS[book] : !PRICE[months]) return no("plan");
+    if (book && (await Promise.all((all ? BOOK_NOS : [book]).map(k => kget(env, `b${bno(k)}:${sub}`)))).every(b => b?.on)) return no("have", 200, { user: await view(env, sub, u) });
     const q = await kget(env, qk), last = q && await kget(env, "y:" + q.id);
     if (last && last.st === "wait" && last.utr === utr) return ok({ user: await view(env, sub, u) });
     const seen = await kget(env, "t:" + utr), was = seen && await kget(env, "y:" + seen);
@@ -469,13 +473,13 @@ async function account(env, origin, ip, path, d) {
     if (limited("pay", sub, 4)) return no("slow", 429);
     const id = rand(12), y = { sub, utr, ...(book ? { book } : { months }), st: "wait", at: todayIST() }, o = { expirationTtl: PAY_KEEP_DAYS * day };
     const b = (n, t) => ({ text: t, callback_data: `pay:${id}:${n}` });
-    const res = await send(env, `💳 <b>New ${book ? "BOOK" : "Premium"} payment</b>\n${whoText(u)}\n\n${book ? `Book ${book}: <b>${esc(BOOKS[book][0])}</b>\n₹${BOOKS[book][1]}, one time` : `Plan: ${months} month${months > 1 ? "s" : ""}, ₹${PRICE[months]}`}\nUTR: <code>${esc(utr)}</code>\n` +
+    const res = await send(env, `💳 <b>New ${book ? "BOOK" : "Premium"} payment</b>\n${whoText(u)}\n\n${all ? `<b>COMBO: all ${BOOK_NOS.length} books</b>\n₹${COMBO}, one time` : book ? `Book ${book}: <b>${esc(BOOKS[book][0])}</b>\n₹${BOOKS[book][1]}, one time` : `Plan: ${months} month${months > 1 ? "s" : ""}, ₹${PRICE[months]}`}\nUTR: <code>${esc(utr)}</code>\n` +
       (was && was.sub !== sub ? `\n⚠️ <b>Another member already sent this UTR.</b> Check carefully.\n` : "") + `\nFind this UTR in your bank or UPI app first, then tap:`,
-      { inline_keyboard: book ? [[b("book", "✅ Open book " + book)], [b("no", "Payment not found")]] : [[b(1, "✅ 1 month"), b(3, "✅ 3 months")], [b(6, "✅ 6 months"), b(12, "✅ 12 months")], [b("no", "Payment not found")]] });
+      { inline_keyboard: book ? [[b("book", all ? "✅ Open all " + BOOK_NOS.length + " books" : "✅ Open book " + book)], [b("no", "Payment not found")]] : [[b(1, "✅ 1 month"), b(3, "✅ 3 months")], [b(6, "✅ 6 months"), b(12, "✅ 12 months")], [b("no", "Payment not found")]] });
     if (!res.ok) return no("telegram", 502);
     await Promise.all([kput(env, "y:" + id, y, o), kput(env, qk, { id }, o), was && was.sub !== sub ? null : kput(env, "t:" + utr, id, o)]);
     await count(env, book ? "bpay" : "pay");
-    const user = await view(env, sub, u); if (book) (book > 1 ? user.books[book] ||= { t: BOOKS[book][0], on: false, at: "", devices: [] } : user.book).pay = { st: "wait", utr, at: y.at }; else user.pay = { st: "wait", utr, months, at: y.at };
+    const user = await view(env, sub, u, all ? y : null); if (all) return ok({ user }); if (book) (book > 1 ? user.books[book] ||= { t: BOOKS[book][0], on: false, at: "", devices: [] } : user.book).pay = { st: "wait", utr, at: y.at }; else user.pay = { st: "wait", utr, months, at: y.at };
     return ok({ user });
   }
 
@@ -536,7 +540,7 @@ async function removeMember(env, sub, u) {
   if (p?.code) { const c = await getCode(env, p.code); if (c?.sub === sub) { delete c.sub; await putCode(env, p.code, c); } }
   // If saved practice or journal trades cannot be removed, nothing is, and the owner can send the command again
   if (env.DB) for (const table of ["paper", "journal"]) try { await env.DB.prepare(`DELETE FROM ${table} WHERE sub = ?1`).bind(sub).run(); } catch (e) { if (!/no such table/i.test(e)) throw e; }
-  let cursor; const del = ["u:" + sub, "e:" + u.email, "p:" + sub, "v:" + sub, "q:" + sub, ...BOOK_NOS.flatMap(k => [`b${bno(k)}:${sub}`, `qb${bno(k)}:${sub}`])];
+  let cursor; const del = ["u:" + sub, "e:" + u.email, "p:" + sub, "v:" + sub, "q:" + sub, "qc:" + sub, ...BOOK_NOS.flatMap(k => [`b${bno(k)}:${sub}`, `qb${bno(k)}:${sub}`])];
   do { const l = await env.CODES.list({ prefix: `s:${sub}:`, cursor }); del.push(...l.keys.map(k => k.name)); cursor = l.list_complete ? null : l.cursor; } while (cursor);
   await Promise.all(del.map(k => env.CODES.delete(k)));
 }
@@ -558,10 +562,13 @@ async function tapped(env, q) {
   const u = await kget(env, "u:" + y.sub);
   if (!u) return answer("This member deleted their account.");
   const close = t => tg(env, "editMessageText", { chat_id: env.CHAT_ID, message_id: q.message.message_id, parse_mode: "HTML", disable_web_page_preview: true, text: t });
-  if (y.st !== "wait") return answer(y.st === "ok" ? "Already done." : "Already marked as not found. To give it anyway, use " + (y.book ? "/book " + u.email + " " + y.book : "/premium " + u.email + " 1"));
+  if (y.st !== "wait") return answer(y.st === "ok" ? "Already done." : "Already marked as not found. To give it anyway, use " + (y.book ? "/book " + u.email + " " + String(y.book).toUpperCase() : "/premium " + u.email + " 1"));
   let line;
   if (what === "no") { y.st = "no"; line = "❌ <b>Payment not found.</b> The member sees this on their account page."; }
-  else if (y.book) {
+  else if (y.book === "all") {
+    if (what !== "book") return answer("Unknown plan");
+    for (const k of BOOK_NOS) await giveBook(env, y.sub, k); y.st = "ok"; line = `✅ <b>All ${BOOK_NOS.length} books are open for this member</b>`;
+  } else if (y.book) {
     if (what !== "book") return answer("Unknown plan");
     if (!BOOKS[y.book]) return answer("Unknown book");
     await giveBook(env, y.sub, y.book); y.st = "ok"; line = `✅ <b>The book is open for this member</b>\nBook ${y.book}: ${esc(BOOKS[y.book][0])}`;
@@ -572,7 +579,7 @@ async function tapped(env, q) {
   }
   await kput(env, "y:" + id, y, { expirationTtl: PAY_KEEP_DAYS * day });
   if (what !== "no") await count(env, y.book ? "bok" : "prem");
-  await answer(what === "no" ? "Marked as not found" : y.book ? "The book is open" : "Premium is on");
+  await answer(what === "no" ? "Marked as not found" : y.book === "all" ? "All books are open" : y.book ? "The book is open" : "Premium is on");
   return close(`${line}\n\n${whoText(u)}\nUTR: <code>${esc(y.utr)}</code>`);
 }
 // ---------- the paid books ----------
@@ -610,7 +617,7 @@ async function bookCommand(env, email, more) {
       return `📘 <b>Book ${k}: ${esc(BOOKS[k][0])}</b>, ₹${BOOKS[k][1]}\n${bk ? `${bk.ch.length} chapters saved on ${nice(bk.at)}` : `⚠️ no chapters yet. Send me the file book${bno(k)}.json`}\n<b>${rows.length} member${rows.length === 1 ? " has" : "s have"} it</b>` +
         rows.map(([b, u]) => `\n${esc(u.name)} · ${esc(u.email)}\n   since ${nice(b.at)} · ${b.list?.length || 0} of ${DEVICES} devices`).join("");
     }));
-    return part.join("\n\n");
+    return `🎁 Combo, all ${BOOK_NOS.length} books: ₹${COMBO}\n\n` + part.join("\n\n");
   }
   const sub = await kget(env, "e:" + email), u = sub && await kget(env, "u:" + sub);
   if (!u) return `❌ No member with the email ${esc(email)}`;
@@ -658,7 +665,7 @@ async function memberCommand(env, cmd, parts) {
     return `🗑 Deleted: ${esc(email)}\nPlease delete their chat and number too, and do not message them.`;
   }
   const x = await view(env, sub, u);
-  return `${whoText(u)}\nWhatsApp messages: ${u.wa ? "YES" : "NO, do not message"}\nPremium: <b>${x.premium ? nice(x.premium.exp) + (x.premium.on ? "" : " (ended)") : "none"}</b>\nDevices: ${x.devices.length} of ${DEVICES}\nBooks: ${Object.entries({ 1: x.book, ...x.books }).filter(([, b]) => b.on || b.pay?.st === "wait").map(([k, b]) => `\n   ${k}. ${esc(b.t)}: ${b.on ? `<b>yes</b>, ${b.devices.length} of ${DEVICES} devices` : `payment ${esc(b.pay.utr)} is waiting for you`}`).join("") || "none"}\nJoined: ${nice(u.made)} · last login ${nice(u.at)}${x.pay ? `\nLast payment: ${esc(x.pay.utr)} (${{ wait: "waiting for you", ok: "done", no: "not found" }[x.pay.st]})` : ""}`;
+  return `${whoText(u)}\nWhatsApp messages: ${u.wa ? "YES" : "NO, do not message"}\nPremium: <b>${x.premium ? nice(x.premium.exp) + (x.premium.on ? "" : " (ended)") : "none"}</b>\nDevices: ${x.devices.length} of ${DEVICES}\nBooks: ${Object.entries({ 1: x.book, ...x.books }).filter(([, b]) => b.on || b.pay?.st === "wait" && !b.pay.combo).map(([k, b]) => `\n   ${k}. ${esc(b.t)}: ${b.on ? `<b>yes</b>, ${b.devices.length} of ${DEVICES} devices` : `payment ${esc(b.pay.utr)} is waiting for you`}`).join("") + (x.combo?.st === "wait" ? `\n   COMBO, all books: payment ${esc(x.combo.utr)} is waiting for you` : "") || "none"}\nJoined: ${nice(u.made)} · last login ${nice(u.at)}${x.pay ? `\nLast payment: ${esc(x.pay.utr)} (${{ wait: "waiting for you", ok: "done", no: "not found" }[x.pay.st]})` : ""}`;
 }
 
 // ---------- routes ----------

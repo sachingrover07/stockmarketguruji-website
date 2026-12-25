@@ -125,7 +125,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 {RISK_HI if hi else RISK}
 {foot}
 <script src="{P}assets/site.js?v=22"></script>
-<script src="{P}assets/account.js?v=11"></script>
+<script src="{P}assets/account.js?v=12"></script>
 {tail}{CHAT}{CF_BEACON}
 </body>
 </html>
@@ -485,7 +485,7 @@ def home_top(hi):
       {row("2", "g", T("Practise with virtual money", "वर्चुअल पैसे से प्रैक्टिस करें"), T("Place orders and see charges, without risking real money.", "असली पैसा लगाए बिना ऑर्डर लगाएँ और चार्ज देखें।"), "paper-trading.html")}
       {row("3", "a", T("Learn from your own trades", "अपने ट्रेड से सीखें"), T("A journal shows which mistakes cost you the most. Premium, ₹49 a month.", "जर्नल दिखाता है कि कौन सी गलती सबसे महँगी पड़ी। Premium, ₹49 महीना।"), "journal.html")}
     </div>
-    <div class="tls" style="margin-top:12px;grid-template-columns:1fr">{row("book", "g", T("8 trading books", "ट्रेडिंग की 8 किताबें"), T("Online, in simple Hinglish. Chapter 1 of every book is free, then ₹99 to ₹199 one time.", "ऑनलाइन, आसान Hinglish में। हर किताब का चैप्टर 1 फ्री, फिर ₹99 से ₹199 एक बार।"), L("books.html"))}</div>
+    <div class="tls" style="margin-top:12px;grid-template-columns:1fr">{row("book", "g", T("8 trading books", "ट्रेडिंग की 8 किताबें"), T("Online, in simple Hinglish. Chapter 1 of every book is free, then ₹99 to ₹199 one time, or all 8 for ₹799.", "ऑनलाइन, आसान Hinglish में। हर किताब का चैप्टर 1 फ्री, फिर ₹99 से ₹199 एक बार, या सभी 8 ₹799 में।"), L("books.html"))}</div>
   </div>
 </section>
 
@@ -1263,7 +1263,7 @@ _today = _dt.date.today().isoformat()
 _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "0.9", "monthly"), ("journal.html", "0.8", "monthly"),
           ("courses.html", "0.7", "monthly"), ("learn.html", "0.7", "weekly"), ("community.html", "0.5", "monthly"),
           ("contact.html", "0.5", "yearly"), ("game.html", "0.5", "monthly"), ("holidays.html", "0.8", "weekly"), ("brokerage.html", "0.8", "monthly"),
-          ("policies.html", "0.3", "yearly"), ("books.html", "0.9", "monthly"), ("book.html", "0.8", "monthly"), *[(f"book-{_k}.html", "0.8", "monthly") for _k in range(2, 9)],
+          ("policies.html", "0.3", "yearly"), ("books.html", "0.9", "monthly"), ("combo.html", "0.8", "monthly"), ("book.html", "0.8", "monthly"), *[(f"book-{_k}.html", "0.8", "monthly") for _k in range(2, 9)],
           ("hi/", "0.9", "weekly"), ("hi/tools.html", "0.8", "weekly"), ("hi/holidays.html", "0.8", "weekly"), ("hi/brokerage.html", "0.8", "monthly"),
           ("hi/courses.html", "0.6", "monthly"), ("hi/sip.html", "0.8", "monthly"), ("hi/journal.html", "0.7", "monthly"), ("hi/learn.html", "0.8", "weekly"),
           ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly"),
