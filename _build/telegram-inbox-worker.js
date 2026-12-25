@@ -124,8 +124,9 @@ const HELP =
 
 <b>Books (one time payment, each book by itself)</b>
 /book — all books: who has them, and which are saved
-/book EMAIL 3 — give book 3 to a member (use 1 to 8, or ALL)
-/book EMAIL 3 OFF — take book 3 back
+/book EMAIL — one member's books, with buttons to open or close each one
+/book EMAIL 3 — or by command: open book 3 (1 to 8, or ALL)
+/book EMAIL 3 OFF — close book 3 (1 to 8, or ALL)
 New chapters: send the file book.json, book2.json … here, in this chat
 
 <b>Paper trading</b>
@@ -557,6 +558,7 @@ async function dropDevice(env, kv, v, match) {
 async function tapped(env, q) {
   const [, id, what] = /^pay:([A-Z0-9]{12}):(no|book|\d{1,2})$/.exec(q.data || "") || [];
   const answer = t => tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: t });
+  const bk = /^bk:(\d{5,40}):([1-9]|[OC]Y?|B):(\d{1,3})$/.exec(q.data || ""); if (bk) return boardTap(env, q, bk[1], bk[2], +bk[3], answer);
   const y = id && await kget(env, "y:" + id);
   if (!y) return answer("This payment is too old or was removed.");
   const u = await kget(env, "u:" + y.sub);
@@ -609,6 +611,30 @@ async function buyers(env, k) {
   do { const l = await env.CODES.list({ prefix: pre, cursor }); out.push(...l.keys.map(x => x.name.slice(pre.length))); cursor = l.list_complete ? null : l.cursor; } while (cursor && out.length < 1000);
   return out;
 }
+// One member's books with a button for each. The buttons carry what is open now (one bit for each book), because KV can be a minute behind.
+const boardText = u => `📚 <b>Books of ${esc(u.name)}</b>\n${esc(u.email)}\n\n✅ = open, ❌ = closed. Tap a book to change it.`;
+function boardKeys(sub, on, ask) {
+  const b = (text, act) => ({ text, callback_data: `bk:${sub}:${act}:${on}` });
+  if (ask) return { inline_keyboard: [[b(ask === "O" ? "Yes, open all" : "Yes, close all", ask + "Y")], [b("Back", "B")]] };
+  return { inline_keyboard: [...BOOK_NOS.map((k, i) => [b(`${on >> i & 1 ? "✅" : "❌"} ${k}. ${BOOKS[k][0].replace("Trading: ", "")}`, k)]), [b("Open all", "O"), b("Close all", "C")]] };
+}
+async function setBook(env, sub, k, open) {
+  if (open) return giveBook(env, sub, k);
+  const key = `b${bno(k)}:${sub}`, b = await kget(env, key); if (b) { b.on = false; await kput(env, key, b); }
+}
+async function boardTap(env, q, sub, act, on, answer) {
+  const u = await kget(env, "u:" + sub); if (!u) return answer("This member deleted their account.");
+  let ask = "", t = "";
+  if (act === "O" || act === "C") ask = act;
+  else if (act !== "B") {
+    const all = act.length === 2, ks = all ? BOOK_NOS : [+act]; if (!BOOKS[ks[0]]) return answer("Unknown book");
+    const i = BOOK_NOS.indexOf(ks[0]), open = all ? act === "OY" : !(on >> i & 1);
+    for (const k of ks) await setBook(env, sub, k, open);
+    on = all ? open ? (1 << BOOK_NOS.length) - 1 : 0 : on ^ 1 << i; t = `${all ? "All books" : "Book " + act} ${open ? "open" : "closed"}`;
+  }
+  await answer(t);
+  await tg(env, "editMessageText", { chat_id: env.CHAT_ID, message_id: q.message.message_id, parse_mode: "HTML", text: boardText(u) + (ask ? `\n\n<b>${ask === "O" ? "Open" : "Close"} all ${BOOK_NOS.length} books for this member?</b>` : ""), reply_markup: boardKeys(sub, on, ask) });
+}
 async function bookCommand(env, email, more) {
   if (!email) {
     const users = new Map(), part = await Promise.all(BOOK_NOS.map(async k => {
@@ -622,7 +648,7 @@ async function bookCommand(env, email, more) {
   const sub = await kget(env, "e:" + email), u = sub && await kget(env, "u:" + sub);
   if (!u) return `❌ No member with the email ${esc(email)}`;
   const off = more.includes("OFF"), w = more.find(x => x !== "OFF"), ks = w === "ALL" ? BOOK_NOS : BOOKS[w] ? [+w] : null, names = (ks || []).map(k => `Book ${k}: ${esc(BOOKS[k][0])}`).join("\n");
-  if (!ks) return `Which book? For example:\n/book ${esc(email)} 3${off ? " OFF" : ""}\n\n${BOOK_NOS.map(k => `${k}. ${esc(BOOKS[k][0])}`).join("\n")}\nALL = all books`;
+  if (!ks) { const on = (await Promise.all(BOOK_NOS.map(k => kget(env, `b${bno(k)}:${sub}`)))).reduce((a, b, i) => a + (b?.on ? 1 << i : 0), 0); await send(env, boardText(u), boardKeys(sub, on)); return; }
   if (!off) { for (const k of ks) await giveBook(env, sub, k); return `✅ Open for ${esc(u.name)}:\n${names}`; }
   let n = 0;
   for (const k of ks) { const key = `b${bno(k)}:${sub}`, b = await kget(env, key); if (b?.on) { b.on = false; await kput(env, key, b); n++; } }
@@ -694,7 +720,7 @@ export default {
         { command: "reset", description: "New phone: /reset CODE" },
         { command: "info", description: "Details: /info CODE" },
         { command: "list", description: "All codes" },
-        { command: "book", description: "Books: who has them, /book EMAIL 3 to give book 3" },
+        { command: "book", description: "Books: who has them. /book EMAIL to open or close" },
         { command: "stats", description: "How many visitors reached each step" },
         { command: "paper", description: "Practice trades: /paper or /paper EMAIL" },
         { command: "help", description: "Help" },
