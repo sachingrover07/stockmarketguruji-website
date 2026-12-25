@@ -96,7 +96,10 @@
   async function fetch1(n, quiet) {
     if (!busy.has(n)) busy.set(n, S.call("book/read", { device: device(), name: devName(), ch: n }).finally(() => busy.delete(n)));
     const o = await busy.get(n);
-    if (o.ok) { mail = o.email; got.set(n, o); return o; }
+    if (o.ok) {
+      mail = o.email; o.p[0] = o.p[0].replace(/<div class="bhd">[\s\S]*?<\/div>/, () => head(n)); // the title is always the one in the chapter list
+      got.set(n, o); return o;
+    }
     if (quiet) return;
     if (o.error === "devices") return { v: devices(n, o.devices) };
     if (o.error === "buy") { user = { ...user, book: { ...user.book, on: false } }; show(); return; }

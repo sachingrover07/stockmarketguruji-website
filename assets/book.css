@@ -22,7 +22,7 @@
 .bk .bf,.bk .bcalc label{display:grid;gap:5px;font-weight:600;margin:0 0 14px;font-size:16px}.bk .bf input,.bk .bf textarea,.bk .bcalc input{font:inherit;font-weight:400;border:1px solid #d6cbb6;border-radius:9px;background:#fff;padding:10px 12px;width:100%;color:var(--ink)}
 .bk .bcalc{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;background:var(--ts);border-radius:12px;padding:16px}.bk .bcalc .bcr{grid-column:1/-1;margin:0;font-weight:700}
 .bk .bend{background:var(--navy);color:#fff;border-radius:12px;padding:20px 22px;margin:20px 0}.bk .bend b{font-size:21px}.bk .bend p{margin:4px 0 0}
-.bk .bwm{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;color:#0b2545;opacity:.08;font-weight:700;font-size:15px;overflow:hidden}.bk .bwm span{transform:rotate(-24deg);white-space:nowrap}
+.bk .bwm{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;color:#0b2545;opacity:.055;font-weight:700;font-size:15px;overflow:hidden}.bk .bwm span{transform:rotate(-24deg);white-space:nowrap}
 .bk .paid{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.bk .paid input,.bk .paid textarea{user-select:text;-webkit-user-select:text}
 .bk .bgo{background:var(--gn);color:#fff;border:0;border-radius:10px;padding:13px 24px;font:inherit;font-weight:700;cursor:pointer;min-height:48px}.bk .bgo:disabled{opacity:.6}
 .bk .block{max-width:520px;margin:0 auto}.bk .block .pr{font-size:46px;font-weight:800;color:var(--navy);line-height:1.1}.bk .block small{color:var(--mut);font-size:14px;line-height:1.5}.bk .gb{min-height:44px;margin:14px 0}.bk .gb a{display:inline-block;background:var(--gn);color:#fff;text-decoration:none;border-radius:10px;padding:12px 20px;font-weight:700}
@@ -34,7 +34,7 @@
 @media print{.bk{display:none!important}}
 
 /* The book itself: a table, a hard cover, paper, and a leaf that bends when it turns */
-.bk{--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif;--paper:#fbf5e6;--bl:#dccfb2;--gold:#d9b45b;background:#4a3524 radial-gradient(ellipse at 50% 30%,#80603f,#4a3524 60%,#2f2116)}
+.bk{--serif:Inter,"Segoe UI",Roboto,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--ink:#111827;--paper:#fffcf3;--bl:#dccfb2;--gold:#d9b45b;background:#4a3524 radial-gradient(ellipse at 50% 30%,#80603f,#4a3524 60%,#2f2116)}
 .bk .btop{background:#2a1d13}.bk .bbar{background:#2a1d13}.bk .bbar i{background:var(--gold)}
 .bk .btop button.bic{background:none;border:1px solid #ffffff55;color:#fff;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}.bk #bToc{display:block}
 .bk .bside{position:fixed;left:0;top:0;bottom:0;width:min(360px,100%);z-index:60;background:var(--paper);padding:16px 12px;overflow:auto;box-shadow:0 0 50px #000a;visibility:hidden;transform:translateX(-105%);transition:transform .25s,visibility .25s}.bk .bside.open{visibility:visible;transform:none}
@@ -77,3 +77,11 @@
 @media(prefers-reduced-motion:reduce){.bk .bbook,.bk .bside{transition:none}}
 @media print{.bk{display:none!important}}
 @media(max-width:420px){.bk .b2{grid-template-columns:1fr}.bk .bfig{grid-template-columns:1fr 1fr}}
+
+/* Easy reading: a plain, larger font; chapter names in capitals */
+.bk .bpage{font-size:18px;line-height:1.65}.bk .bpage h3{font-weight:800;font-size:21px}
+.bk .bhd em{font-variant:normal;text-transform:uppercase;font-size:15px;font-weight:800;letter-spacing:.16em;color:#8a5f0f}.bk .bhd h2{text-transform:uppercase;font-weight:800;font-size:clamp(27px,5vw,36px);letter-spacing:.01em}.bk .bhd p{font-style:normal;color:#4b5563;font-size:17px}
+.bk .btw table,.bk .bx{font-size:16.5px}.bk .bft{font-style:normal;color:#5b5340}.bk .bside #bList button{text-transform:uppercase;font-weight:600;font-size:14.5px}.bk .bside small{text-transform:none}
+@media(min-width:1100px){.bk .bpage{font-size:17px;line-height:1.5}.bk .bpage h3{font-size:19.5px}.bk .btw table,.bk .bx{font-size:15.5px}.bk .bhd h2{font-size:30px}.bk .bhd p{font-size:16px}}
+@media(max-width:600px){.bk .btw table{font-size:15.5px}.bk .bpage:not(.bcover){padding-left:18px;padding-right:14px}}
+@media(min-width:1100px) and (max-width:1269px){.bk .bpage{--bh:880px}}
