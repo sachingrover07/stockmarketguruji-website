@@ -6,6 +6,7 @@
   const got = new Map([[1, { p: free }]]), N = B.ch.length;
   let user = null, mail = "", at = [0, 0], timer = 0, run = 0, fail = ""; // at = [chapter, page]; chapter 0 is the cover, HOME the page with all chapters
   const own = () => !!user?.book?.on, me0 = S.uid?.() || "", logged = () => !!me0;
+  const LOCK = `<span class="blo" role="img" aria-label="Poori book ke saath khulega">🔒</span>`;
   const HOME = .5, len = n => n < 1 ? 1 : n === 1 || own() ? B.ch[n - 1].p : 1;
   function device() { let d = get("smg_bdev", ""); if (!/^[a-z0-9-]{16,64}$/.test(d)) { d = crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join(""); put("smg_bdev", d); } return d; }
   const devName = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? "Android phone" : /Windows/.test(u) ? "Windows computer" : /Mac/.test(u) ? "Mac" : "Device"; };
@@ -18,7 +19,7 @@
   const nth = (n, k) => B.ch.slice(0, n - 1).reduce((a, c) => a + c.p, 0) + k + 1, ALL = nth(N + 1, -1);
   const paper = (html, paid, side = "", no = "") => `<section class="bpage${paid ? " paid" : ""}${side}"><div class="bin">${html}</div>${paid ? `<div class="bwm" aria-hidden="true">${`<span>${h(mail)}</span>`.repeat(10)}</div>` : ""}<div class="bft"><span>Sirf education ke liye, trading advice nahi</span>${no ? `<b aria-label="Page ${no}">${no}</b>` : ""}</div></section>`;
 
-  const offer = `<h3>Poori book kholo</h3><div class="pr">₹${B.price}</div><p>Ek baar ka payment. Har mahine kuch nahi.</p><ul><li>Saare ${N} chapter, chart, picture aur quiz ke saath</li><li>Aapke 2 device par, jaise phone aur computer</li><li>Sirf website par khulti hai. PDF nahi milti</li></ul>`;
+  const offer = `<h3>Poori book kholo</h3><div class="pr">₹${B.price}</div><p><b>Saare ${N} chapter ek saath.</b> Ek baar ka payment, har chapter ka alag paisa nahi.</p><ul><li>Chart, picture aur quiz ke saath</li><li>Aapke 2 device par, jaise phone aur computer</li><li>Sirf website par khulti hai. PDF nahi milti</li></ul>`;
   function lock(n) {
     const b = user?.book, y = b?.pay, top = head(n), X = "</div>", D = `<div class="block">`;
     if (logged() && !user) return [top, D + (fail ? `<div class="bwait bad">${say(fail)}</div><button class="bgo" type="button" data-go="again">Phir koshish karo</button></div>` : "<p>Aapka account khul raha hai…</p></div>")];
@@ -32,8 +33,8 @@
   // The home page of the book: start or go on, and every chapter to tap
   const homePage = () => {
     const r = resume(), i = (r || [1])[0];
-    return [`<div class="bhm"><em>Home</em><h2>${B.t}</h2><img src="img/book/ch${i}.svg" width="600" height="200" alt=""><p>${r ? `Aap yahan the: <b>Chapter ${i}, page ${nth(...r)}</b>` : "Chapter 1 free hai, login ke bina."}</p><button class="bgo" type="button" data-go="resume">${r ? "Wahin se aage padho" : "Chapter 1 free padho"}</button>${own() ? "" : `<p class="bhp">Poori book <b>₹${B.price}</b>, ek baar ka payment.</p>`}<p class="bhl"><a href="index.html">Website ka home page</a><a href="account.html">Mera account</a></p></div>`,
-      `<div class="bcl"><h3>Kis chapter par jana hai?</h3>${B.ch.map((c, k) => `<button type="button" data-ch="${k + 1}"><img src="img/book/ch${k + 1}.svg" width="600" height="200" alt=""><span><b>${k + 1}. ${c.t}</b></span><small>${own() ? "Page " + nth(k + 1, 0) : k ? "₹" + B.price : "Free"}</small></button>`).join("")}</div>`];
+    return [`<div class="bhm"><em>Home</em><h2>${B.t}</h2><img src="img/book/ch${i}.svg" width="600" height="200" alt=""><p>${r ? `Aap yahan the: <b>Chapter ${i}, page ${nth(...r)}</b>` : "Chapter 1 free hai, login ke bina."}</p><button class="bgo" type="button" data-go="resume">${r ? "Wahin se aage padho" : "Chapter 1 free padho"}</button>${own() ? "" : `<p class="bhp"><b>₹${B.price} mein poori book</b><br>Saare ${N} chapter ek saath khulte hain. Ek baar ka payment, har chapter ka alag paisa nahi.</p>`}<p class="bhl"><a href="index.html">Website ka home page</a><a href="account.html">Mera account</a></p></div>`,
+      `<div class="bcl"><h3>Kis chapter par jana hai?</h3>${own() ? "" : `<p class="bfk">🔒 wale saare chapter ek hi ₹${B.price} mein khulte hain.</p>`}${B.ch.map((c, k) => `<button type="button" data-ch="${k + 1}"><img src="img/book/ch${k + 1}.svg" width="600" height="200" alt=""><span><b>${k + 1}. ${c.t}</b></span><small>${own() ? "Page " + nth(k + 1, 0) : k ? LOCK : "Free"}</small></button>`).join("")}</div>`];
   };
   const devices = (n, list) => [head(n), `<div class="block"><h3>Yeh teesra device hai</h3><p>Book 2 device par chalti hai. Yahan padhne ke liye ek purana device hatao.</p>${list.map(d => `<div class="bdev"><span>${h(d.name)}</span><button class="blk" type="button" data-rm="${h(d.id)}">Hatao</button></div>`).join("")}<p class="bst" id="bSt" role="status"></p><small>30 din mein sirf 2 baar device hata sakte ho.</small></div>`];
 
@@ -115,8 +116,8 @@
   function bar() {
     const [n, k] = at, all = B.ch.reduce((a, c) => a + c.p, 0), done = B.ch.slice(0, Math.max(0, n - 1)).reduce((a, c) => a + c.p, 0) + (n >= 1 ? k + 1 : 0);
     $("bWhere").textContent = n >= 1 ? `Chapter ${n} / ${N}` : n ? "" : "Cover"; $("bBar").style.width = done / all * 100 + "%";
-    $("bHome").classList.toggle("on", n === HOME); n === HOME ? $("bHome").setAttribute("aria-current", "page") : $("bHome").removeAttribute("aria-current"); $("bNo").textContent = n >= 1 ? `Page ${nth(n, k)}${wide.matches && B.ch[n - 1].p > k + 1 ? "–" + nth(n, k + 1) : ""} / ${ALL}` : own() ? "Poori book khuli hai" : `Poori book ₹${B.price}`; $("bPv").hidden = $("bOne").hidden = !n; $("bOne").disabled = n === 1 && !k; $("bNx").textContent = n ? "Next" : "Book kholo"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
-    $("bList").innerHTML = B.ch.map((c, i) => `<button type="button" data-ch="${i + 1}" class="${i + 1 === n ? "on" : ""}"${i + 1 === n ? ' aria-current="true"' : ""}><span class="n">${i + 1}</span>${c.t}<small>${own() ? "Page " + nth(i + 1, 0) : i ? "₹" + B.price : "Free"}</small></button>`).join("");
+    $("bHome").classList.toggle("on", n === HOME); n === HOME ? $("bHome").setAttribute("aria-current", "page") : $("bHome").removeAttribute("aria-current"); $("bNo").textContent = n >= 1 ? `Page ${nth(n, k)}${wide.matches && B.ch[n - 1].p > k + 1 ? "–" + nth(n, k + 1) : ""} / ${ALL}` : own() ? "Poori book khuli hai" : `${N} chapter, sirf ₹${B.price}`; $("bPv").hidden = $("bOne").hidden = !n; $("bOne").disabled = n === 1 && !k; $("bNx").textContent = n ? "Next" : "Book kholo"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
+    $("bList").innerHTML = B.ch.map((c, i) => `<button type="button" data-ch="${i + 1}" class="${i + 1 === n ? "on" : ""}"${i + 1 === n ? ' aria-current="true"' : ""}><span class="n">${i + 1}</span>${c.t}<small>${own() ? "Page " + nth(i + 1, 0) : i ? LOCK : "Free"}</small></button>`).join("");
   }
   const menu = on => { $("bSide").classList.toggle("open", on); $("bToc").setAttribute("aria-expanded", on); document.body.style.overflow = on ? "hidden" : ""; };
   function next(d) { let [n, k] = at; k += wide.matches ? 2 * d : d; if (k >= len(n)) { if (n >= N) return; n += n < 1 ? .5 : 1; k = 0; } else if (k < 0) { if (!n) return; n -= n > 1 ? 1 : .5; k = len(n) - 1; if (wide.matches) k -= k % 2; } return [n, k]; }

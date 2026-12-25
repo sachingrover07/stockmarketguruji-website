@@ -7,7 +7,7 @@ import json as _js
 _bk = _js.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "book_free.json"), encoding="utf-8"))
 _data = _js.dumps({"t": "Trading: Zero Se Discipline Tak", "price": 99, "ch": _bk["toc"]}, ensure_ascii=False).replace("</", "<\\/")
 _list = "".join(f"<li>{c['t']}: {c['s']}</li>" for c in _bk["toc"])
-_book = f'''<link rel="stylesheet" href="assets/book.css?v=6">
+_book = f'''<link rel="stylesheet" href="assets/book.css?v=7">
 <main class="bk" id="book" lang="hi-Latn"><span id="1"></span>
   <div class="btop"><div><button id="bHome" class="bic" type="button">Home</button><button id="bToc" type="button" aria-expanded="false" aria-controls="bSide">Chapters</button><h1>Trading: Zero Se Discipline Tak</h1><span id="bWhere"></span><button class="bic" id="bSnd" type="button" aria-pressed="true">Awaaz</button><button class="bic" id="bFull" type="button" hidden>Poori screen</button></div></div><div class="bbar"><i id="bBar"></i></div>
   <div class="blay"><nav class="bside" id="bSide" aria-label="Chapters"><h2>Chapters<button id="bClose" type="button" aria-label="Band karo">×</button></h2><div id="bList"></div></nav>
@@ -18,4 +18,4 @@ _book = f'''<link rel="stylesheet" href="assets/book.css?v=6">
 <script>window.SMGBOOK = {_data};</script>'''
 page("book.html", "Trading: Zero Se Discipline Tak, 12 chapter Hinglish mein, ₹99 | Stock Market Guru Ji",
      "Share market, candlestick, support resistance, FVG, options aur risk: 12 chapter seedhi Hinglish mein, chart, picture aur quiz ke saath. Chapter 1 free, poori book ₹99 ek baar.",
-     _book, "Courses", quiet=True, tail='<script src="assets/book.js?v=6"></script>\n')
+     _book, "Courses", quiet=True, tail='<script src="assets/book.js?v=7"></script>\n')
