@@ -485,7 +485,7 @@ def home_top(hi):
       {row("2", "g", T("Practise with virtual money", "वर्चुअल पैसे से प्रैक्टिस करें"), T("Place orders and see charges, without risking real money.", "असली पैसा लगाए बिना ऑर्डर लगाएँ और चार्ज देखें।"), "paper-trading.html")}
       {row("3", "a", T("Learn from your own trades", "अपने ट्रेड से सीखें"), T("A journal shows which mistakes cost you the most. Premium, ₹49 a month.", "जर्नल दिखाता है कि कौन सी गलती सबसे महँगी पड़ी। Premium, ₹49 महीना।"), "journal.html")}
     </div>
-    <div class="tls" style="margin-top:12px">{row("book", "g", "Trading ki Kitaab", T("12 chapters in simple Hinglish: charts, options and risk. Chapter 1 is free.", "आसान Hinglish में 12 चैप्टर: चार्ट, ऑप्शन और रिस्क। चैप्टर 1 फ्री।"), L("book.html"), "₹99")}</div>
+    <div class="tls" style="margin-top:12px;grid-template-columns:1fr">{row("book", "g", "Trading ki Kitaab", T("Online book, 12 chapters in simple Hinglish. Chapter 1 is free, the full book is ₹99 one time.", "ऑनलाइन किताब, आसान Hinglish में 12 चैप्टर। चैप्टर 1 फ्री, पूरी किताब ₹99 एक बार।"), L("book.html"))}</div>
   </div>
 </section>
 
