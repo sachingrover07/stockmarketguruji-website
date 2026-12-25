@@ -85,3 +85,19 @@
 @media(min-width:1100px){.bk .bpage{font-size:17px;line-height:1.5}.bk .bpage h3{font-size:19.5px}.bk .btw table,.bk .bx{font-size:15.5px}.bk .bhd h2{font-size:30px}.bk .bhd p{font-size:16px}}
 @media(max-width:600px){.bk .btw table{font-size:15.5px}.bk .bpage:not(.bcover){padding-left:18px;padding-right:14px}}
 @media(min-width:1100px) and (max-width:1269px){.bk .bpage{--bh:880px}}
+
+/* Round corners on the outer side of every page (also while it turns), and the page number in a badge */
+.bk{--r:22px}
+.bk .bpage,.bk .bpage.bcover,.bk .bs.zr>i,.bk .bs.zl>i.k{border-radius:0 var(--r) var(--r) 0}.bk .bs.zl>i,.bk .bs.zr>i.k{border-radius:var(--r) 0 0 var(--r)}
+.bk .bs>i{background:none}.bk .bs>i.e{background:var(--paper)}
+.bk .bbook::before{border-radius:6px calc(var(--r) + 8px) calc(var(--r) + 8px) 6px}
+.bk .bbook::after{left:calc(100% - 30px);width:calc(var(--er,5px) + 30px);border-radius:0 var(--r) var(--r) 0}
+.bk .btw{border-radius:12px 12px 0 0}
+.bk #bPage{z-index:1}
+.bk .bbook::after,.bk .bbook .bstk{bottom:0}
+.bk .bft{align-items:center;bottom:13px}.bk .bft b{margin-left:auto;min-width:34px;height:34px;padding:0 9px;border-radius:17px;background:var(--navy);color:#fff;font-size:16px;font-weight:800;line-height:34px;text-align:center}
+@media(min-width:1100px){.bk .bpage.lf{border-radius:var(--r) 0 0 var(--r)}.bk .lf .bft b{margin:0 auto 0 0}
+.bk .bbook::before{border-radius:calc(var(--r) + 10px)}.bk .bbook.shut::before{border-radius:6px calc(var(--r) + 10px) calc(var(--r) + 10px) 6px}
+.bk .bbook .bstk{right:calc(100% - 30px);width:calc(var(--el,5px) + 30px);border-radius:var(--r) 0 0 var(--r)}
+.bk .bedge.pv{border-radius:var(--r) 0 0 var(--r)}.bk .bedge.nx{border-radius:0 var(--r) var(--r) 0}}
+@media(max-width:1099px){.bk .lf .bft{flex-direction:row}}

@@ -16,7 +16,7 @@
   const resume = () => { const r = get("smg_bk", null); return Array.isArray(r) && r[0] >= 1 && r[0] <= N && (r[0] === 1 || own()) && r[1] < B.ch[r[0] - 1].p ? r : null; };
   const wide = matchMedia("(min-width:1100px)"), calm = matchMedia("(prefers-reduced-motion:reduce)"), book = $("bBook"), root = $("book");
   const nth = (n, k) => B.ch.slice(0, n - 1).reduce((a, c) => a + c.p, 0) + k + 1, ALL = nth(N + 1, -1);
-  const paper = (html, paid, side = "", no = "") => `<section class="bpage${paid ? " paid" : ""}${side}"><div class="bin">${html}</div>${paid ? `<div class="bwm" aria-hidden="true">${`<span>${h(mail)}</span>`.repeat(10)}</div>` : ""}<div class="bft"><span>Sirf padhai ke liye, trading salah nahi</span><b>${no}</b></div></section>`;
+  const paper = (html, paid, side = "", no = "") => `<section class="bpage${paid ? " paid" : ""}${side}"><div class="bin">${html}</div>${paid ? `<div class="bwm" aria-hidden="true">${`<span>${h(mail)}</span>`.repeat(10)}</div>` : ""}<div class="bft"><span>Sirf padhai ke liye, trading salah nahi</span>${no ? `<b aria-label="Page ${no}">${no}</b>` : ""}</div></section>`;
 
   const offer = `<h3>Poori kitaab kholo</h3><div class="pr">₹${B.price}</div><p>Ek baar ka payment. Har mahine kuch nahi.</p><ul><li>Saare ${N} chapter, chart aur sawaal ke saath</li><li>Aapke 2 device par, jaise phone aur computer</li><li>Sirf website par khulti hai. PDF nahi milti</li></ul>`;
   function lock(n) {
@@ -36,7 +36,7 @@
     const [n, k] = at, two = wide.matches; let out;
     if (!n) out = two ? ["<div></div>", cover()] : [cover()];
     else if (v.p) { const f = i => v.p[i] === undefined ? "<div></div>" : paper(v.p[i], n > 1, i % 2 ? "" : " lf", nth(n, i)); out = two ? [f(k), f(k + 1)] : [f(k)]; }
-    else out = two ? [paper(v[0], false, " lf"), paper(v[1])] : [paper(v.join(""))];
+    else out = two ? [paper(v[0], false, " lf", nth(n, 0)), paper(v[1], false, "", nth(n, 1))] : [paper(v.join(""), false, "", nth(n, 0))];
     page.innerHTML = out.join(""); book.classList.toggle("shut", !n);
     const d = n ? (nth(n, k) - 1) / ALL : 0; book.style.setProperty("--el", 3 + d * 12 + "px"); book.style.setProperty("--er", 3 + (1 - d) * 12 + "px");
     if (two) page.querySelectorAll(".bpage:not(.bcover)").forEach(s => { const x = s.firstChild; let z = 1; while (s.scrollHeight > s.clientHeight + 1 && z > .76) x.style.zoom = z -= .02; if (s.scrollHeight > s.clientHeight + 1) s.classList.add("tall"); });
@@ -60,8 +60,8 @@
     const sh = document.createElement("div"); sh.className = "bsh"; sh.style.cssText = `width:${W}px;left:${m > 0 && two ? W : 0}px;background:linear-gradient(${m > 0 ? 90 : 270}deg,#1a0e04aa,transparent 75%)`; layer.append(sh);
     const S_ = []; let host = layer;
     for (let i = 0; i < N_; i++) {
-      const s = document.createElement("div"); s.className = "bs"; s.style.width = sw + "px"; s.style.transformOrigin = m > 0 ? "0 50%" : "100% 50%"; s.style.left = (i ? m * sw : m > 0 ? two ? W : 0 : W - sw) + "px";
-      const face = (pg, x, cl) => { const f = document.createElement("i"); if (cl) f.className = cl; if (pg) { const c = pg.cloneNode(true); c.style.left = -x + .6 + "px"; f.append(c); } f.append(document.createElement("u")); return f; };
+      const s = document.createElement("div"); s.className = "bs" + (i === N_ - 1 ? m > 0 ? " zr" : " zl" : ""); s.style.width = sw + "px"; s.style.transformOrigin = m > 0 ? "0 50%" : "100% 50%"; s.style.left = (i ? m * sw : m > 0 ? two ? W : 0 : W - sw) + "px";
+      const face = (pg, x, cl) => { const f = document.createElement("i"); f.className = cl + (pg ? "" : " e"); if (pg) { const c = pg.cloneNode(true); c.style.left = -x + .6 + "px"; f.append(c); } f.append(document.createElement("u")); return f; };
       s.append(face(front, m > 0 ? i * sw : W - (i + 1) * sw, ""), face(back, m > 0 ? W - (i + 1) * sw : i * sw, "k")); host.append(s); host = s; S_.push(s);
     }
     page.append(layer);
@@ -108,8 +108,8 @@
   function bar() {
     const [n, k] = at, all = B.ch.reduce((a, c) => a + c.p, 0), done = B.ch.slice(0, Math.max(0, n - 1)).reduce((a, c) => a + c.p, 0) + (n ? k + 1 : 0);
     $("bWhere").textContent = n ? `Chapter ${n} / ${N}` : "Cover"; $("bBar").style.width = done / all * 100 + "%";
-    $("bNo").textContent = n ? `Page ${k + 1}${wide.matches && len(n) > k + 1 ? "–" + (k + 2) : ""} / ${len(n)}` : own() ? "Poori kitaab khuli hai" : `Poori kitaab ₹${B.price}`; $("bPv").hidden = !n; $("bNx").textContent = n ? "Next" : resume() ? "Wahin se aage padho" : "Chapter 1 free padho"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
-    $("bList").innerHTML = B.ch.map((c, i) => `<button type="button" data-ch="${i + 1}" class="${i + 1 === n ? "on" : ""}"${i + 1 === n ? ' aria-current="true"' : ""}><span class="n">${i + 1}</span>${c.t}<small>${i ? own() ? "" : "₹" + B.price : "Free"}</small></button>`).join("");
+    $("bNo").textContent = n ? `Page ${nth(n, k)}${wide.matches && B.ch[n - 1].p > k + 1 ? "–" + nth(n, k + 1) : ""} / ${ALL}` : own() ? "Poori kitaab khuli hai" : `Poori kitaab ₹${B.price}`; $("bPv").hidden = !n; $("bNx").textContent = n ? "Next" : resume() ? "Wahin se aage padho" : "Chapter 1 free padho"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
+    $("bList").innerHTML = B.ch.map((c, i) => `<button type="button" data-ch="${i + 1}" class="${i + 1 === n ? "on" : ""}"${i + 1 === n ? ' aria-current="true"' : ""}><span class="n">${i + 1}</span>${c.t}<small>${own() ? "Page " + nth(i + 1, 0) : i ? "₹" + B.price : "Free"}</small></button>`).join("");
   }
   const menu = on => { $("bSide").classList.toggle("open", on); $("bToc").setAttribute("aria-expanded", on); document.body.style.overflow = on ? "hidden" : ""; };
   function next(d) { let [n, k] = at; k += wide.matches ? 2 * d : d; if (k >= len(n)) { if (n >= N) return; n++; k = 0; } else if (k < 0) { if (!n) return; n--; k = len(n) - 1; if (wide.matches) k -= k % 2; } return [n, k]; }
