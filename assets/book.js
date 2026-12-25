@@ -115,7 +115,7 @@
   function bar() {
     const [n, k] = at, all = B.ch.reduce((a, c) => a + c.p, 0), done = B.ch.slice(0, Math.max(0, n - 1)).reduce((a, c) => a + c.p, 0) + (n >= 1 ? k + 1 : 0);
     $("bWhere").textContent = n >= 1 ? `Chapter ${n} / ${N}` : n ? "" : "Cover"; $("bBar").style.width = done / all * 100 + "%";
-    $("bHome").classList.toggle("on", n === HOME); n === HOME ? $("bHome").setAttribute("aria-current", "page") : $("bHome").removeAttribute("aria-current"); $("bNo").textContent = n >= 1 ? `Page ${nth(n, k)}${wide.matches && B.ch[n - 1].p > k + 1 ? "–" + nth(n, k + 1) : ""} / ${ALL}` : own() ? "Poori book khuli hai" : `Poori book ₹${B.price}`; $("bPv").hidden = !n; $("bNx").textContent = n ? "Next" : "Book kholo"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
+    $("bHome").classList.toggle("on", n === HOME); n === HOME ? $("bHome").setAttribute("aria-current", "page") : $("bHome").removeAttribute("aria-current"); $("bNo").textContent = n >= 1 ? `Page ${nth(n, k)}${wide.matches && B.ch[n - 1].p > k + 1 ? "–" + nth(n, k + 1) : ""} / ${ALL}` : own() ? "Poori book khuli hai" : `Poori book ₹${B.price}`; $("bPv").hidden = $("bOne").hidden = !n; $("bOne").disabled = n === 1 && !k; $("bNx").textContent = n ? "Next" : "Book kholo"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
     $("bList").innerHTML = B.ch.map((c, i) => `<button type="button" data-ch="${i + 1}" class="${i + 1 === n ? "on" : ""}"${i + 1 === n ? ' aria-current="true"' : ""}><span class="n">${i + 1}</span>${c.t}<small>${own() ? "Page " + nth(i + 1, 0) : i ? "₹" + B.price : "Free"}</small></button>`).join("");
   }
   const menu = on => { $("bSide").classList.toggle("open", on); $("bToc").setAttribute("aria-expanded", on); document.body.style.overflow = on ? "hidden" : ""; };
@@ -137,7 +137,7 @@
     const o = await S.call("me"); if (o.ok) { const was = JSON.stringify(user?.book); user = o.user; if (JSON.stringify(user.book) !== was) return show(); }
     if (at[0] > 1 && user?.book?.pay?.st === "wait") { clearTimeout(timer); timer = setTimeout(check, 45000); }
   }
-  $("bNx").onclick = () => go(1); $("bHome").onclick = () => at[0] !== HOME && jump([HOME, 0]); $("bPv").onclick = () => go(-1); $("bToc").onclick = () => { menu(true); $("bClose").focus(); }; $("bClose").onclick = () => { menu(false); $("bToc").focus(); };
+  $("bNx").onclick = () => go(1); $("bOne").onclick = () => jump([1, 0]); $("bHome").onclick = () => at[0] !== HOME && jump([HOME, 0]); $("bPv").onclick = () => go(-1); $("bToc").onclick = () => { menu(true); $("bClose").focus(); }; $("bClose").onclick = () => { menu(false); $("bToc").focus(); };
   $("book").addEventListener("click", async e => {
     const t = e.target, c = t.closest("[data-ch]"), g = t.closest("[data-go]"), rm = t.closest("[data-rm]"), q = t.closest(".bq button");
     if (c) { menu(false); return jump([+c.dataset.ch, 0]); }
