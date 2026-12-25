@@ -57,7 +57,7 @@ FOOT_EN = f'''<footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html" aria-label="Stock Market Guru Ji home">{MARK}</a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
-      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="paper-trading.html">Paper trading</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="book.html">Trading ki Kitaab</a><a href="glossary.html">Glossary A–Z</a><a href="market-recap.html">Daily market recap</a><a href="community.html">Community</a></div>
+      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="paper-trading.html">Paper trading</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="book.html">Market Ne Sikhaya</a><a href="glossary.html">Glossary A–Z</a><a href="market-recap.html">Daily market recap</a><a href="community.html">Community</a></div>
       <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
       <div><h4>Connect</h4><a href="contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
@@ -68,7 +68,7 @@ FOOT_HI = f'''<footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="./" aria-label="Stock Market Guru Ji home">{MARK}</a>सीखें · ट्रेड करें · आगे बढ़ें<br>बेहतर कल के लिए शेयर मार्केट की शिक्षा।</div>
-      <div><h4>सीखें</h4><a href="courses.html">कोर्स</a><a href="sip.html">SIP कैलकुलेटर</a><a href="paper-trading.html">पेपर ट्रेडिंग</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="journal.html">ट्रेडिंग जर्नल</a><a href="game.html">बबल गेम</a><a href="learn.html">फ्री लर्निंग</a><a href="../book.html">Trading ki Kitaab</a><a href="glossary.html">शब्दकोश A–Z</a><a href="market-recap.html">डेली मार्केट रिकैप</a><a href="community.html">कम्युनिटी</a></div>
+      <div><h4>सीखें</h4><a href="courses.html">कोर्स</a><a href="sip.html">SIP कैलकुलेटर</a><a href="paper-trading.html">पेपर ट्रेडिंग</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="journal.html">ट्रेडिंग जर्नल</a><a href="game.html">बबल गेम</a><a href="learn.html">फ्री लर्निंग</a><a href="../book.html">Market Ne Sikhaya</a><a href="glossary.html">शब्दकोश A–Z</a><a href="market-recap.html">डेली मार्केट रिकैप</a><a href="community.html">कम्युनिटी</a></div>
       <div><h4>कानूनी</h4><a href="policies.html#terms">उपयोग की शर्तें</a><a href="policies.html#privacy">प्राइवेसी पॉलिसी</a><a href="policies.html#refund">रिफंड पॉलिसी</a><a href="policies.html#disclaimer">डिस्क्लेमर</a></div>
       <div><h4>जुड़ें</h4><a href="contact.html">संपर्क करें</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
@@ -485,7 +485,7 @@ def home_top(hi):
       {row("2", "g", T("Practise with virtual money", "वर्चुअल पैसे से प्रैक्टिस करें"), T("Place orders and see charges, without risking real money.", "असली पैसा लगाए बिना ऑर्डर लगाएँ और चार्ज देखें।"), "paper-trading.html")}
       {row("3", "a", T("Learn from your own trades", "अपने ट्रेड से सीखें"), T("A journal shows which mistakes cost you the most. Premium, ₹49 a month.", "जर्नल दिखाता है कि कौन सी गलती सबसे महँगी पड़ी। Premium, ₹49 महीना।"), "journal.html")}
     </div>
-    <div class="tls" style="margin-top:12px;grid-template-columns:1fr">{row("book", "g", "Trading ki Kitaab", T("Online book, 12 chapters in simple Hinglish. Chapter 1 is free, the full book is ₹99 one time.", "ऑनलाइन किताब, आसान Hinglish में 12 चैप्टर। चैप्टर 1 फ्री, पूरी किताब ₹99 एक बार।"), L("book.html"))}</div>
+    <div class="tls" style="margin-top:12px;grid-template-columns:1fr">{row("book", "g", "Market Ne Sikhaya", T("Online book, 12 chapters in simple Hinglish. Chapter 1 is free, the full book is ₹99 one time.", "ऑनलाइन किताब, आसान Hinglish में 12 चैप्टर। चैप्टर 1 फ्री, पूरी किताब ₹99 एक बार।"), L("book.html"))}</div>
   </div>
 </section>
 

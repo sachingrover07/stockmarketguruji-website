@@ -150,7 +150,7 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - `img/paper-trading.webp` (home page and login box) is a real picture of the terminal with past prices.
 - `/stats` in Telegram: daily totals of steps in the D1 table `counts` (made by `/setup`). The website sends only a word (`SMG.count`), once per visit. Never add anything about the visitor; the Privacy Policy says so.
 
-## Trading ki Kitaab: the paid online book (25 Dec 2026)
+## Market Ne Sikhaya: the paid online book (25 Dec 2026)
 - `book.html` (Hinglish, one page for both languages): made by `_build/book.py`, with `assets/book.js` and `assets/book.css`. ₹99 one time, payment by UPI and UTR like the journal, 2 devices of its own, 2 removals in 30 days, no PDF, the buyer's email faintly on each page. No ads and no chat on this page.
 - **Never put the paid chapters in this repo: it is public.** Here are only chapter 1 (free) and the chapter list, `_build/book_free.json`. The rest is in the Worker's KV (`book`; the version before it in `book:old`). To change it, the owner sends the file `book.json` to the Telegram bot. The owner keeps the source files (`chapters.mjs`, `lib.mjs`, `make.mjs`).
 - Worker: `b:<sub>` = who has the book and on which devices, `/acc/pay` with `plan: "book"`, `/acc/book/read`, `/acc/book/unlink`. Bot: `/book`, `/book EMAIL`, `/book EMAIL OFF`, and the button "Open the book" under a payment. The price is in three places: `BOOK_PRICE` (Worker), `_build/book.py`, and texts in `account.js`, `menu.py`, home page and policies.

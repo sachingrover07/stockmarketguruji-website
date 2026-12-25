@@ -194,7 +194,7 @@
   function bookCard(b) {
     if (!b) return "";
     const [cl, st] = b.on ? ["ok", T("Yours for life", "हमेशा के लिए आपकी")] : b.pay?.st === "wait" ? ["", T("Payment being checked", "पेमेंट की जाँच हो रही है")] : ["", T("₹99, one time", "₹99, एक बार")];
-    return `<div class="card"><span class="acs ${cl}">${st}</span><h2>Trading ki Kitaab</h2><p>${T("12 chapters in simple Hinglish. It opens on this website, on 2 devices.", "आसान Hinglish में 12 चैप्टर। इसी वेबसाइट पर, 2 डिवाइस पर खुलती है।")}</p><a class="btn ${b.on ? "primary" : "ghost"}" href="${HI ? "../" : ""}book.html">${b.on ? T("Open the book", "किताब खोलें") : T("See the book", "किताब देखें")}</a>
+    return `<div class="card"><span class="acs ${cl}">${st}</span><h2>Market Ne Sikhaya</h2><p>${T("12 chapters in simple Hinglish. It opens on this website, on 2 devices.", "आसान Hinglish में 12 चैप्टर। इसी वेबसाइट पर, 2 डिवाइस पर खुलती है।")}</p><a class="btn ${b.on ? "primary" : "ghost"}" href="${HI ? "../" : ""}book.html">${b.on ? T("Open the book", "किताब खोलें") : T("See the book", "किताब देखें")}</a>
       ${b.devices.length ? `<h3>${T("Book devices", "किताब वाले डिवाइस")} (${b.devices.length} / 2)</h3>${b.devices.map(d => `<div class="acr"><span>${h(d.name)}<br><small>${T("since ", "")}${nice(d.at)}${T("", " से")}</small></span><button class="aclk" type="button" data-a="unlink" data-bk="1" data-id="${h(d.id)}">${T("Remove", "हटाएँ")}</button></div>`).join("")}<p class="cf-status bad" id="acErrB" role="status"></p>` : ""}</div>`;
   }
   function draw(u) {
