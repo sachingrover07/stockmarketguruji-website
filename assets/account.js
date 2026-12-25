@@ -164,7 +164,7 @@
 
   // ---------- account page ----------
   const box = $("#acct"); let U = null, timer = 0, open = null;
-  const next = () => { const n = new URLSearchParams(location.search).get("next") || ""; return /^[a-z-]+\.html$/.test(n) ? n : ""; };
+  const next = () => { const n = new URLSearchParams(location.search).get("next") || ""; return /^[a-z0-9-]+\.html$/.test(n) ? n : ""; };
   const profile = (u, first) => `<form class="card form" data-f="profile"><h2>${first ? T("One last step", "बस एक आख़िरी कदम") : T("Edit my details", "मेरी जानकारी बदलें")}</h2>
     <label>${T("Name", "नाम")}<input name="name" maxlength="60" autocomplete="name" value="${h(u.name)}"></label>
     <label>${T("WhatsApp number", "WhatsApp नंबर")}<input name="phone" type="tel" inputmode="tel" maxlength="18" autocomplete="tel" placeholder="98765 43210" value="${h(u.phone)}"></label>
@@ -188,14 +188,16 @@
       ${lost}${wait ? waiting : p?.on ? (p.exp >= "2090" ? "" : `<details class="acm"><summary>${T("Add more months", "और महीने जोड़ें")}</summary>${payForm()}</details>`) : payForm()}
       ${p?.on ? "" : `<details class="acm"><summary>${T("I have an access code", "मेरे पास access code है")}</summary><form class="form" data-f="link"><label>${T("Access code", "Access code")}<input name="code" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="SMG-XXXX-XXXX"></label><button class="btn ghost" type="submit">${T("Add to my account", "मेरे अकाउंट में जोड़ें")}</button><p class="cf-status bad" role="status"></p></form></details>`}
       ${u.devices.length ? `<h3>${T("Journal devices", "जर्नल वाले डिवाइस")} (${u.devices.length} / ${u.max})</h3>${u.devices.map(d => `<div class="acr"><span>${h(d.name)}<br><small>${T("since ", "")}${nice(d.at)}${T("", " से")}</small></span><button class="aclk" type="button" data-a="unlink" data-id="${h(d.id)}">${T("Remove", "हटाएँ")}</button></div>`).join("")}` : ""}<p class="cf-status bad" id="acErr" role="status"></p></div>
-      ${bookCard(u.book)}<div class="card"><h2>${T("My details", "मेरी जानकारी")}</h2>${row(T("Name", "नाम"), h(u.name))}${row(T("Email", "ईमेल"), h(u.email))}${row("WhatsApp", h(u.phone))}${row(T("Lessons on WhatsApp", "WhatsApp पर सीखने की चीज़ें"), u.wa ? T("Yes", "हाँ") : T("No", "नहीं"))}
+      ${bookCard(u)}<div class="card"><h2>${T("My details", "मेरी जानकारी")}</h2>${row(T("Name", "नाम"), h(u.name))}${row(T("Email", "ईमेल"), h(u.email))}${row("WhatsApp", h(u.phone))}${row(T("Lessons on WhatsApp", "WhatsApp पर सीखने की चीज़ें"), u.wa ? T("Yes", "हाँ") : T("No", "नहीं"))}
       <button class="aclk" type="button" data-a="edit">${T("Edit my details", "मेरी जानकारी बदलें")}</button><button class="aclk" type="button" data-a="logout">${T("Log out", "लॉग आउट")}</button><p class="acn">${T('Want your account deleted? Write to us from this email at <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a>.', 'अकाउंट डिलीट करवाना है? इसी ईमेल से हमें <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a> पर लिखें।')}</p></div></div>`;
   }
-  function bookCard(b) {
-    if (!b) return "";
-    const [cl, st] = b.on ? ["ok", T("Yours for life", "हमेशा के लिए आपकी")] : b.pay?.st === "wait" ? ["", T("Payment being checked", "पेमेंट की जाँच हो रही है")] : ["", T("₹99, one time", "₹99, एक बार")];
-    return `<div class="card"><span class="acs ${cl}">${st}</span><h2>Trading: Zero Se Discipline Tak</h2><p>${T("12 chapters in simple Hinglish. It opens on this website, on 2 devices.", "आसान Hinglish में 12 चैप्टर। इसी वेबसाइट पर, 2 डिवाइस पर खुलती है।")}</p><a class="btn ${b.on ? "primary" : "ghost"}" href="${HI ? "../" : ""}book.html">${b.on ? T("Open the book", "किताब खोलें") : T("See the book", "किताब देखें")}</a>
-      ${b.devices.length ? `<h3>${T("Book devices", "किताब वाले डिवाइस")} (${b.devices.length} / 2)</h3>${b.devices.map(d => `<div class="acr"><span>${h(d.name)}<br><small>${T("since ", "")}${nice(d.at)}${T("", " से")}</small></span><button class="aclk" type="button" data-a="unlink" data-bk="1" data-id="${h(d.id)}">${T("Remove", "हटाएँ")}</button></div>`).join("")}<p class="cf-status bad" id="acErrB" role="status"></p>` : ""}</div>`;
+  // The books this member has or paid for, and the way to all of them
+  function bookCard(u) {
+    if (!u.book) return "";
+    const pre = HI ? "../" : "", list = Object.entries({ 1: { t: "Trading: Zero Se Discipline Tak", ...u.book }, ...u.books }).filter(([, b]) => b.on || b.pay?.st === "wait");
+    const one = ([k, b]) => `<div class="acr"><span><b>${h(b.t)}</b><br><small>${b.on ? T("Yours for life", "हमेशा के लिए आपकी") : T("Payment being checked", "पेमेंट की जाँच हो रही है")}</small></span><a class="aclk" href="${pre}${k > 1 ? `book-${k}` : "book"}.html">${b.on ? T("Open", "खोलें") : T("See", "देखें")}</a></div>
+      ${b.on && b.devices.length ? `<details class="acm"><summary>${T("Devices", "डिवाइस")} (${b.devices.length} / 2)</summary>${b.devices.map(d => `<div class="acr"><span>${h(d.name)}<br><small>${T("since ", "")}${nice(d.at)}${T("", " से")}</small></span><button class="aclk" type="button" data-a="unlink" data-bk="${k}" data-id="${h(d.id)}">${T("Remove", "हटाएँ")}</button></div>`).join("")}</details>` : ""}`;
+    return `<div class="card acb"><h2>${T("My books", "मेरी किताबें")}</h2>${list.length ? list.map(one).join("") : `<p>${T("8 trading books in simple Hinglish, ₹99 to ₹199 each, one time. Chapter 1 of every book is free.", "आसान Hinglish में ट्रेडिंग की 8 किताबें, हर एक ₹99 से ₹199, एक बार। हर किताब का चैप्टर 1 फ्री है।")}</p>`}<p class="cf-status bad" id="acErrB" role="status"></p><a class="btn ghost" href="${pre}books.html">${T("See all 8 books", "सभी 8 किताबें देखें")}</a></div>`;
   }
   function draw(u) {
     U = u; clearTimeout(timer);
@@ -224,7 +226,7 @@
       const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a, err = t => { const x = $(b.dataset.bk ? "#acErrB" : "#acErr"); if (x) x.textContent = t; };
       if (a === "home") draw(U);
       if (a === "edit") box.innerHTML = `<div style="max-width:460px">${profile(U, false)}</div>`;
-      if (a === "unlink") { b.disabled = true; const o = await call(b.dataset.bk ? "book/unlink" : "unlink", { id: b.dataset.id }); b.disabled = false; o.ok ? draw(o.user) : err(say(o.error)); }
+      if (a === "unlink") { b.disabled = true; const o = await call(b.dataset.bk ? `book${b.dataset.bk > 1 ? b.dataset.bk : ""}/unlink` : "unlink", { id: b.dataset.id }); b.disabled = false; o.ok ? draw(o.user) : err(say(o.error)); }
       if (a === "logout") { b.disabled = true; logout(); }
     });
     open = () => { if (get()) { box.innerHTML = `<p>${T("Loading your account…", "आपका अकाउंट खुल रहा है…")}</p>`; call("me").then(o => o.ok ? go(o.user) : o.error === "session" || (box.innerHTML = `<p>${say(o.error)}</p>`)); } else draw(null); }; open();

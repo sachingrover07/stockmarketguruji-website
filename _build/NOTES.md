@@ -150,8 +150,14 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - `img/paper-trading.webp` (home page and login box) is a real picture of the terminal with past prices.
 - `/stats` in Telegram: daily totals of steps in the D1 table `counts` (made by `/setup`). The website sends only a word (`SMG.count`), once per visit. Never add anything about the visitor; the Privacy Policy says so.
 
+## The 8 online books (books 2 to 8 added 25 Dec 2026)
+- `books.html` shows all books (`assets/books.css`, `assets/books.js`). Name, price, topic and one line of each: `_build/books.json`. Free chapter 1 and chapter list: `_build/book_free.json` (book 1), `book_free2.json` to `book_free8.json`. `_build/book.py` makes `book.html` and `book-2.html` to `book-8.html`; all use the same `assets/book.js`. Pictures: `img/book/`, `img/book2/` …; covers: `img/book-cover.webp` (book 1) and `img/books/`.
+- **Prices are in two places that must be the same:** `_build/books.json` and `BOOKS` in the Worker. "₹99 to ₹199" is also written in `account.js`, the home page, `menu.py` and the policies.
+- Worker: book 1 keeps its old keys (`book`, `b:<sub>`, `qb:<sub>`); book 3 has `book3`, `b3:<sub>`, `qb3:<sub>`. Payment `plan: "book3"`, reading `/acc/book3/read`. Each book has its own 2 devices. Chapter files: book.json has `smgBook: 1`, book3.json has `smgBook: 3`. Bot: `/book`, `/book EMAIL 3`, `/book EMAIL ALL`, `/book EMAIL 3 OFF`.
+- **Going live, in this order:** the Worker first, then book2.json to book8.json to the bot, then the website. The new website on the old Worker cannot sell books 2 to 8.
+
 ## Trading: Zero Se Discipline Tak: the paid online book (25 Dec 2026)
 - `book.html` (Hinglish, one page for both languages): made by `_build/book.py`, with `assets/book.js` and `assets/book.css`. ₹99 one time, payment by UPI and UTR like the journal, 2 devices of its own, 2 removals in 30 days, no PDF, the buyer's email faintly on each page. No ads and no chat on this page.
 - **Never put the paid chapters in this repo: it is public.** Here are only chapter 1 (free) and the chapter list, `_build/book_free.json`. The rest is in the Worker's KV (`book`; the version before it in `book:old`). To change it, the owner sends the file `book.json` to the Telegram bot. The owner keeps the source files (`chapters.mjs`, `lib.mjs`, `make.mjs`).
-- Worker: `b:<sub>` = who has the book and on which devices, `/acc/pay` with `plan: "book"`, `/acc/book/read`, `/acc/book/unlink`. Bot: `/book`, `/book EMAIL`, `/book EMAIL OFF`, and the button "Open the book" under a payment. The price is in three places: `BOOK_PRICE` (Worker), `_build/book.py`, and texts in `account.js`, `menu.py`, home page and policies.
+- Worker: `b:<sub>` = who has the book and on which devices, `/acc/pay` with `plan: "book"`, `/acc/book/read`, `/acc/book/unlink`. Bot: `/book`, `/book EMAIL`, `/book EMAIL OFF`, and the button "Open the book" under a payment. 
 - Lot sizes are written in chapters 5, 7, 8 and 9: check them when an exchange changes them.

@@ -37,7 +37,7 @@ MENU = [
             ("risk-reward.html", "Risk : reward and win rate", "रिस्क : रिवॉर्ड और विन रेट"), ("trading-psychology.html", "Trading psychology", "ट्रेडिंग साइकोलॉजी")], "")]),
     ("courses.html", "Courses", "Courses", "कोर्स", [
         ("Courses", "कोर्स", [("courses.html", "About our courses", "हमारे कोर्स के बारे में"), ("courses.html#waitlist", "Join the waitlist", "वेटलिस्ट में जुड़ें"), ("learn.html", "Start with free lessons →", "फ्री लेसन से शुरू करें →")], ""),
-        ("Book", "किताब", [("book.html", "Trading: Zero Se Discipline Tak, ₹99", "Trading: Zero Se Discipline Tak, ₹99"), ("book.html#1", "Read chapter 1 free →", "चैप्टर 1 फ्री पढ़ें →")], "")]),
+        ("Books", "किताबें", [("books.html", "All 8 books, from ₹99", "सभी 8 किताबें, ₹99 से"), ("book.html", "Start here: Book 1", "यहाँ से शुरू करें: Book 1"), ("book.html#1", "Read chapter 1 free →", "चैप्टर 1 फ्री पढ़ें →")], "")]),
     (None, "More", "More", "और", [
         ("Stock Market Guru Ji", "Stock Market Guru Ji", [
             ("index.html#about", "About us", "हमारे बारे में"), ("community.html", "Community", "कम्युनिटी"), ("contact.html", "Contact", "संपर्क"), ("policies.html", "Policies", "पॉलिसी")], "")]),

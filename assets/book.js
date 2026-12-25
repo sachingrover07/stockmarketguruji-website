@@ -4,27 +4,29 @@
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const free = [...$("bFree").content.children].map(x => x.innerHTML), page = $("bPage"), S = window.SMG || {};
   const got = new Map([[1, { p: free }]]), N = B.ch.length;
+  const K = B.id || 1, KX = K > 1 ? K : "", PIC = `img/book${KX}/`, FILE = K > 1 ? `book-${K}.html` : "book.html", BK = "smg_bk" + KX, NOTE = "smg_bnote" + KX; // each book has its own place, notes and pictures
+  const mine = () => K > 1 ? user?.books?.[K] : user?.book;
   let user = null, mail = "", at = [0, 0], timer = 0, run = 0, fail = ""; // at = [chapter, page]; chapter 0 is the cover, HOME the page with all chapters
-  const own = () => !!user?.book?.on, me0 = S.uid?.() || "", logged = () => !!me0;
+  const own = () => !!mine()?.on, me0 = S.uid?.() || "", logged = () => !!me0;
   const LOCK = `<span class="blo" role="img" aria-label="Poori book ke saath khulega">🔒</span>`;
   const HOME = .5, len = n => n < 1 ? 1 : n === 1 || own() ? B.ch[n - 1].p : 1;
   function device() { let d = get("smg_bdev", ""); if (!/^[a-z0-9-]{16,64}$/.test(d)) { d = crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join(""); put("smg_bdev", d); } return d; }
   const devName = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? "Android phone" : /Windows/.test(u) ? "Windows computer" : /Mac/.test(u) ? "Mac" : "Device"; };
   const say = e => ({ net: "Internet nahi chal raha. Dekhkar phir koshish karo.", slow: "Bahut baar koshish hui. Thodi der baad phir karo.", session: "Phir se login karo.", utr: "UTR number dekho. Yeh aam taur par 12 ank ka hota hai.", used: "Yeh UTR pehle hi istemaal ho chuka hai.", moves: "30 din mein sirf do baar device hataye ja sakte hain. Madad chahiye to humse sampark karo." })[e] || "Kuch gadbad hui. Thodi der baad phir koshish karo.";
 
-  const head = n => `<div class="bhd"><img src="img/book/ch${n}.svg" width="600" height="200" alt=""><em>Chapter ${n}</em><h2>${B.ch[n - 1].t}</h2><p>${B.ch[n - 1].s}</p></div>`;
-  const cover = () => `<section class="bpage bcover"><img src="${B.cover || "img/book-cover.webp"}" width="1160" height="1640" alt="${B.t}. Beginners ke liye practical trading guide. Stock Market Guru Ji. Yeh sab maine apni trading journey se seekha hai."></section>`;
-  const resume = () => { const r = get("smg_bk", null); return Array.isArray(r) && r[0] >= 1 && r[0] <= N && (r[0] === 1 || own()) && r[1] < B.ch[r[0] - 1].p ? r : null; };
+  const head = n => `<div class="bhd"><img src="${PIC}ch${n}.svg" width="600" height="200" alt=""><em>Chapter ${n}</em><h2>${B.ch[n - 1].t}</h2><p>${B.ch[n - 1].s}</p></div>`;
+  const cover = () => `<section class="bpage bcover"><img src="${B.cover || "img/book-cover.webp"}" width="1160" height="1640" alt="${B.t}. ${B.alt || "Beginners ke liye practical trading guide"}. Stock Market Guru Ji. Yeh sab maine apni trading journey se seekha hai."></section>`;
+  const resume = () => { const r = get(BK, null); return Array.isArray(r) && r[0] >= 1 && r[0] <= N && (r[0] === 1 || own()) && r[1] < B.ch[r[0] - 1].p ? r : null; };
   const wide = matchMedia("(min-width:1100px)"), calm = matchMedia("(prefers-reduced-motion:reduce)"), book = $("bBook"), root = $("book");
   const nth = (n, k) => B.ch.slice(0, n - 1).reduce((a, c) => a + c.p, 0) + k + 1, ALL = nth(N + 1, -1);
   const paper = (html, paid, side = "", no = "") => `<section class="bpage${paid ? " paid" : ""}${side}"><div class="bin">${html}</div>${paid ? `<div class="bwm" aria-hidden="true">${`<span>${h(mail)}</span>`.repeat(10)}</div>` : ""}<div class="bft"><span>Sirf education ke liye, trading advice nahi</span>${no ? `<b aria-label="Page ${no}">${no}</b>` : ""}</div></section>`;
 
   const offer = `<h3>Poori book kholo</h3><div class="pr">₹${B.price}</div><p><b>Saare ${N} chapter ek saath.</b> Ek baar ka payment, har chapter ka alag paisa nahi.</p><ul><li>Chart, picture aur quiz ke saath</li><li>Aapke 2 device par, jaise phone aur computer</li><li>Sirf website par khulti hai. PDF nahi milti</li></ul>`;
   function lock(n) {
-    const b = user?.book, y = b?.pay, top = head(n), X = "</div>", D = `<div class="block">`;
+    const b = mine(), y = b?.pay, top = head(n), X = "</div>", D = `<div class="block">`;
     if (logged() && !user) return [top, D + (fail ? `<div class="bwait bad">${say(fail)}</div><button class="bgo" type="button" data-go="again">Phir koshish karo</button></div>` : "<p>Aapka account khul raha hai…</p></div>")];
     if (!logged()) return [top + D + offer + X, D + `<p><b>Pehle Google se login karo:</b></p><div class="gb" id="bGb"></div><p class="bst" id="bSt" role="status"></p><small>Chapter 1 free hai, login ke bina. Kharidne se pehle use padh lo.</small></div>`];
-    if (!user.done) return [top + D + offer + X, D + `<div class="gb"><a href="account.html?next=book.html">Apni jaankari poori karo</a></div></div>`];
+    if (!user.done) return [top + D + offer + X, D + `<div class="gb"><a href="account.html?next=${FILE}">Apni jaankari poori karo</a></div></div>`];
     if (y?.st === "wait") return [top, D + `<div class="bwait"><b>Payment check ho raha hai</b><br>UTR ${h(y.utr)}. Aam taur par 24 ghante mein, Somvaar se Shanivaar. Yeh page apne aap khul jayega.</div><p>Tab tak <button class="blk" type="button" data-ch="1">Chapter 1 padho</button></p></div>`];
     return [top + D + offer + X, D + (y?.st === "no" ? `<div class="bwait bad">UTR ${h(y.utr)} wala payment nahi mila. Number dekhkar phir bhejo, ya <a href="contact.html">humse sampark karo</a>.</div>` : "") +
       `<div class="bqr"><img src="img/upi-qr.jpg" width="150" height="152" alt="Stock Market Guru Ji ka UPI QR code"><ol><li>Kisi bhi UPI app se scan karke <b>₹${B.price}</b> bhejo.</li><li>Payment ki jaankari se UTR number copy karo.</li><li>Neeche daalo. Hum check karke book khol dete hain.</li></ol></div><a class="blk" href="img/upi-qr.jpg" download="stockmarketguruji-upi-qr.jpg">Phone par ho? QR download karo</a>
@@ -33,8 +35,8 @@
   // The home page of the book: start or go on, and every chapter to tap
   const homePage = () => {
     const r = resume(), i = (r || [1])[0];
-    return [`<div class="bhm"><em>Home</em><h2>${B.t}</h2><img src="img/book/ch${i}.svg" width="600" height="200" alt=""><p>${r ? `Aap yahan the: <b>Chapter ${i}, page ${nth(...r)}</b>` : "Chapter 1 free hai, login ke bina."}</p><button class="bgo" type="button" data-go="resume">${r ? "Wahin se aage padho" : "Chapter 1 free padho"}</button>${own() ? "" : `<p class="bhp"><b>₹${B.price} mein poori book</b><br>Saare ${N} chapter ek saath khulte hain. Ek baar ka payment, har chapter ka alag paisa nahi.</p>`}<p class="bhl"><a href="index.html">Website ka home page</a><a href="account.html">Mera account</a></p></div>`,
-      `<div class="bcl"><h3>Kis chapter par jana hai?</h3>${own() ? "" : `<p class="bfk">🔒 wale saare chapter ek hi ₹${B.price} mein khulte hain.</p>`}${B.ch.map((c, k) => `<button type="button" data-ch="${k + 1}"><img src="img/book/ch${k + 1}.svg" width="600" height="200" alt=""><span><b>${k + 1}. ${c.t}</b></span><small>${own() ? "Page " + nth(k + 1, 0) : k ? LOCK : "Free"}</small></button>`).join("")}</div>`];
+    return [`<div class="bhm"><em>Home</em><h2>${B.t}</h2><img src="${PIC}ch${i}.svg" width="600" height="200" alt=""><p>${r ? `Aap yahan the: <b>Chapter ${i}, page ${nth(...r)}</b>` : "Chapter 1 free hai, login ke bina."}</p><button class="bgo" type="button" data-go="resume">${r ? "Wahin se aage padho" : "Chapter 1 free padho"}</button>${own() ? "" : `<p class="bhp"><b>₹${B.price} mein poori book</b><br>Saare ${N} chapter ek saath khulte hain. Ek baar ka payment, har chapter ka alag paisa nahi.</p>`}<p class="bhl"><a href="books.html">Saari 8 books</a><a href="account.html">Mera account</a></p></div>`,
+      `<div class="bcl"><h3>Kis chapter par jana hai?</h3>${own() ? "" : `<p class="bfk">🔒 wale saare chapter ek hi ₹${B.price} mein khulte hain.</p>`}${B.ch.map((c, k) => `<button type="button" data-ch="${k + 1}"><img src="${PIC}ch${k + 1}.svg" width="600" height="200" alt=""><span><b>${k + 1}. ${c.t}</b></span><small>${own() ? "Page " + nth(k + 1, 0) : k ? LOCK : "Free"}</small></button>`).join("")}</div>`];
   };
   const devices = (n, list) => [head(n), `<div class="block"><h3>Yeh teesra device hai</h3><p>Book 2 device par chalti hai. Yahan padhne ke liye ek purana device hatao.</p>${list.map(d => `<div class="bdev"><span>${h(d.name)}</span><button class="blk" type="button" data-rm="${h(d.id)}">Hatao</button></div>`).join("")}<p class="bst" id="bSt" role="status"></p><small>30 din mein sirf 2 baar device hata sakte ho.</small></div>`];
 
@@ -49,8 +51,8 @@
     const d = n >= 1 ? (nth(n, k) - 1) / ALL : 0; book.style.setProperty("--el", 3 + d * 12 + "px"); book.style.setProperty("--er", 3 + (1 - d) * 12 + "px");
     if (two) page.querySelectorAll(".bpage:not(.bcover)").forEach(s => { const x = s.firstChild; let z = 1; while (s.scrollHeight > s.clientHeight + 1 && z > .76) x.style.zoom = z -= .02; if (s.scrollHeight > s.clientHeight + 1) s.classList.add("tall"); });
     bar(); fill();
-    if (n === 1 || n > 1 && own()) put("smg_bk", at);
-    const g = $("bGb"); if (g) S.login ? S.login(g, $("bSt"), "book.html") : g.textContent = "Login abhi nahi chal raha.";
+    if (n === 1 || n > 1 && own()) put(BK, at);
+    const g = $("bGb"); if (g) S.login ? S.login(g, $("bSt"), FILE) : g.textContent = "Login abhi nahi chal raha.";
   }
   const full = () => document.fullscreenElement === root, topY = () => full() ? 0 : root.getBoundingClientRect().top + scrollY - 68;
   function toTop() { const y = topY(); if (full()) { const d = root.scrollTop; root.scrollTop = 0; return d; } const d = scrollY - y; if (d > 0) { scrollTo({ top: y, behavior: "instant" }); return d; } return 0; }
@@ -93,7 +95,7 @@
     const me = ++run, [n] = at; if (wide.matches) at[1] -= at[1] % 2; clearTimeout(timer); fx?.end();
     const go3 = dir && !calm.matches && page.querySelector(".bpage"), two = wide.matches, was = [...page.children], old = go3 ? (two ? [was[0], was[1]] : [was[0]]).map(copy) : null;
     let v, load = false;
-    if (!n) v = 0; else if (n === HOME) v = homePage(); else if (n > 1 && !own()) { v = lock(n); if (user?.book?.pay?.st === "wait") timer = setTimeout(check, 45000); }
+    if (!n) v = 0; else if (n === HOME) v = homePage(); else if (n > 1 && !own()) { v = lock(n); if (mine()?.pay?.st === "wait") timer = setTimeout(check, 45000); }
     else if (got.has(n)) v = got.get(n); else { v = [head(n), "<p>Chapter khul raha hai…</p>"]; load = true; }
     put2(v); const dy = dir ? toTop() : 0;
     if (go3) { fx = leaf(dir, old, two ? 0 : dy); if (!hold) { rustle(); run2(fx, 1, 850); } }
@@ -102,7 +104,7 @@
   }
   const busy = new Map();
   async function fetch1(n, quiet) {
-    if (!busy.has(n)) busy.set(n, S.call("book/read", { device: device(), name: devName(), ch: n }).finally(() => busy.delete(n)));
+    if (!busy.has(n)) busy.set(n, S.call(`book${KX}/read`, { device: device(), name: devName(), ch: n }).finally(() => busy.delete(n)));
     const o = await busy.get(n);
     if (o.ok) {
       mail = o.email; o.p[0] = o.p[0].replace(/<div class="bhd">[\s\S]*?<\/div>/, () => head(n)); // the title is always the one in the chapter list
@@ -110,7 +112,7 @@
     }
     if (quiet) return;
     if (o.error === "devices") return { v: devices(n, o.devices) };
-    if (o.error === "buy") { user = { ...user, book: { ...user.book, on: false } }; show(); return; }
+    if (o.error === "buy") { user = K > 1 ? { ...user, books: { ...user.books, [K]: { ...mine(), on: false } } } : { ...user, book: { ...user.book, on: false } }; show(); return; }
     return { v: [head(n), `<div class="bwait bad">${o.error === "soon" ? "Yeh chapter jald aa raha hai." : say(o.error)}</div><button class="bgo" type="button" data-go="again">Phir koshish karo</button>`] };
   }
   function bar() {
@@ -125,7 +127,7 @@
   const jump = x => { const d = Math.sign(x[0] - at[0] || x[1] - at[1]); at = x; show(d); };
   // Notes, ticks and the size calculator stay on this device
   function fill() {
-    const v = get("smg_bnote", {}); page.querySelectorAll("[data-k]").forEach(x => x.value = v[x.dataset.k] || "");
+    const v = get(NOTE, {}); page.querySelectorAll("[data-k]").forEach(x => x.value = v[x.dataset.k] || "");
     page.querySelectorAll(".bck input").forEach((x, i) => { x.dataset.t = `${at.join(".")}.${i}`; x.checked = !!v[x.dataset.t]; }); calc();
   }
   function calc() {
@@ -135,8 +137,8 @@
   }
   async function check() {
     if (document.hidden || !logged()) { timer = setTimeout(check, 45000); return; }
-    const o = await S.call("me"); if (o.ok) { const was = JSON.stringify(user?.book); user = o.user; if (JSON.stringify(user.book) !== was) return show(); }
-    if (at[0] > 1 && user?.book?.pay?.st === "wait") { clearTimeout(timer); timer = setTimeout(check, 45000); }
+    const o = await S.call("me"); if (o.ok) { const was = JSON.stringify(mine()); user = o.user; if (JSON.stringify(mine()) !== was) return show(); }
+    if (at[0] > 1 && mine()?.pay?.st === "wait") { clearTimeout(timer); timer = setTimeout(check, 45000); }
   }
   $("bNx").onclick = () => go(1); $("bOne").onclick = () => jump([1, 0]); $("bHome").onclick = () => at[0] !== HOME && jump([HOME, 0]); $("bPv").onclick = () => go(-1); $("bToc").onclick = () => { menu(true); $("bClose").focus(); }; $("bClose").onclick = () => { menu(false); $("bToc").focus(); };
   $("book").addEventListener("click", async e => {
@@ -146,14 +148,14 @@
     if (g && g.dataset.go === "again" && !user && logged()) return account(); if (g) { if (g.dataset.go !== "again") return jump(g.dataset.go === "resume" && resume() || [1, 0]); return show(); }
     if (t.closest(".bcover")) return go(1);
     if (q) { const w = q.parentNode, all = [...w.querySelectorAll("button")], ok = all.indexOf(q) === +w.dataset.a; all.forEach(x => x.className = ""); q.className = ok ? "ok" : "no"; w.querySelector(".bw").textContent = ok ? "Sahi! " + w.dataset.w : "Dobara socho."; }
-    if (rm) { rm.disabled = true; const o = await S.call("book/unlink", { id: rm.dataset.rm }); if (o.ok) { user = o.user; show(); } else { rm.disabled = false; $("bSt").textContent = say(o.error); } }
+    if (rm) { rm.disabled = true; const o = await S.call(`book${KX}/unlink`, { id: rm.dataset.rm }); if (o.ok) { user = o.user; show(); } else { rm.disabled = false; $("bSt").textContent = say(o.error); } }
   });
   page.addEventListener("submit", async e => {
     e.preventDefault(); const f = e.target, b = f.querySelector("button"), st = $("bSt"); b.disabled = true; st.textContent = "";
-    const o = await S.call("pay", { plan: "book", utr: f.utr.value }); b.disabled = false;
+    const o = await S.call("pay", { plan: "book" + KX, utr: f.utr.value }); b.disabled = false;
     if (o.user) { user = o.user; show(); } else st.textContent = say(o.error);
   });
-  page.addEventListener("input", e => { const x = e.target; if (x.dataset.c) return calc(); const k = x.dataset.k || x.dataset.t; if (!k) return; const v = get("smg_bnote", {}); v[k] = x.type === "checkbox" ? x.checked : x.value; put("smg_bnote", v); });
+  page.addEventListener("input", e => { const x = e.target; if (x.dataset.c) return calc(); const k = x.dataset.k || x.dataset.t; if (!k) return; const v = get(NOTE, {}); v[k] = x.type === "checkbox" ? x.checked : x.value; put(NOTE, v); });
   page.addEventListener("contextmenu", e => { if (e.target.closest(".paid") && !e.target.closest("input,textarea")) e.preventDefault(); });
   addEventListener("keydown", e => { if (e.key === "Escape") menu(false); if (e.target.closest?.("input,textarea,dialog") || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
   // The finger lifts the leaf and it follows; let go past a third, or with a flick, and it turns
