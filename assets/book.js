@@ -105,7 +105,7 @@
   function bar() {
     const [n, k] = at, all = B.ch.reduce((a, c) => a + c.p, 0), done = B.ch.slice(0, Math.max(0, n - 1)).reduce((a, c) => a + c.p, 0) + (n ? k + 1 : 0);
     $("bWhere").textContent = n ? `Chapter ${n} / ${N}` : "Cover"; $("bBar").style.width = done / all * 100 + "%";
-    $("bNo").textContent = n ? `Page ${k + 1}${wide.matches && len(n) > k + 1 ? "–" + (k + 2) : ""} / ${len(n)}` : own() ? "Poori kitaab khuli hai" : `Poori kitaab ₹${B.price}`; $("bPv").hidden = !n; $("bNx").textContent = n ? "Agla" : resume() ? "Wahin se aage padho" : "Chapter 1 free padho"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
+    $("bNo").textContent = n ? `Page ${k + 1}${wide.matches && len(n) > k + 1 ? "–" + (k + 2) : ""} / ${len(n)}` : own() ? "Poori kitaab khuli hai" : `Poori kitaab ₹${B.price}`; $("bPv").hidden = !n; $("bNx").textContent = n ? "Next" : resume() ? "Wahin se aage padho" : "Chapter 1 free padho"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
     $("bList").innerHTML = B.ch.map((c, i) => `<button type="button" data-ch="${i + 1}" class="${i + 1 === n ? "on" : ""}"${i + 1 === n ? ' aria-current="true"' : ""}><span class="n">${i + 1}</span>${c.t}<small>${i ? own() ? "" : "₹" + B.price : "Free"}</small></button>`).join("");
   }
   const menu = on => { $("bSide").classList.toggle("open", on); $("bToc").setAttribute("aria-expanded", on); document.body.style.overflow = on ? "hidden" : ""; };
