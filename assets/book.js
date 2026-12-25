@@ -12,7 +12,7 @@
   const say = e => ({ net: "Internet nahi chal raha. Dekhkar phir koshish karo.", slow: "Bahut baar koshish hui. Thodi der baad phir karo.", session: "Phir se login karo.", utr: "UTR number dekho. Yeh aam taur par 12 ank ka hota hai.", used: "Yeh UTR pehle hi istemaal ho chuka hai.", moves: "30 din mein sirf do baar device hataye ja sakte hain. Madad chahiye to humse sampark karo." })[e] || "Kuch gadbad hui. Thodi der baad phir koshish karo.";
 
   const head = n => `<div class="bhd"><em>Chapter ${n}</em><h2>${B.ch[n - 1].t}</h2><p>${B.ch[n - 1].s}</p></div>`;
-  const cover = () => `<section class="bpage bcover">${$("bCover").innerHTML}<div class="bct"><small>${N} sabak, zero se samajh tak</small><h2>Market <span>Ne Sikhaya</span></h2><p class="quo">Yeh sab maine apni trading journey se seekha hai.</p></div><div class="bcb"><p class="by">Stock Market Guru Ji</p><button class="bgo" type="button" data-go="${resume() ? "resume" : "start"}">${resume() ? "Wahin se aage padho" : "Chapter 1 free padho"}</button>${own() ? "" : `<p class="pr1">Poori kitaab ₹${B.price}, ek baar ka payment</p>`}</div></section>`;
+  const cover = () => `<section class="bpage bcover"><img src="${B.cover || "img/book-cover.webp"}" width="1160" height="1640" alt="${B.t}. Beginners ke liye practical trading guide. Stock Market Guru Ji. Yeh sab maine apni trading journey se seekha hai."></section>`;
   const resume = () => { const r = get("smg_bk", null); return Array.isArray(r) && r[0] >= 1 && r[0] <= N && (r[0] === 1 || own()) && r[1] < B.ch[r[0] - 1].p ? r : null; };
   const wide = matchMedia("(min-width:1100px)"), calm = matchMedia("(prefers-reduced-motion:reduce)"), book = $("bBook"), root = $("book");
   const nth = (n, k) => B.ch.slice(0, n - 1).reduce((a, c) => a + c.p, 0) + k + 1, ALL = nth(N + 1, -1);
@@ -105,7 +105,7 @@
   function bar() {
     const [n, k] = at, all = B.ch.reduce((a, c) => a + c.p, 0), done = B.ch.slice(0, Math.max(0, n - 1)).reduce((a, c) => a + c.p, 0) + (n ? k + 1 : 0);
     $("bWhere").textContent = n ? `Chapter ${n} / ${N}` : "Cover"; $("bBar").style.width = done / all * 100 + "%";
-    $("bNo").textContent = n ? `Page ${k + 1}${wide.matches && len(n) > k + 1 ? "–" + (k + 2) : ""} / ${len(n)}` : "Cover"; $("bPv").disabled = !n; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
+    $("bNo").textContent = n ? `Page ${k + 1}${wide.matches && len(n) > k + 1 ? "–" + (k + 2) : ""} / ${len(n)}` : own() ? "Poori kitaab khuli hai" : `Poori kitaab ₹${B.price}`; $("bPv").hidden = !n; $("bNx").textContent = n ? "Agla" : resume() ? "Wahin se aage padho" : "Chapter 1 free padho"; $("bNx").disabled = n === N && k >= len(n) - (wide.matches ? 2 : 1);
     $("bList").innerHTML = B.ch.map((c, i) => `<button type="button" data-ch="${i + 1}" class="${i + 1 === n ? "on" : ""}"${i + 1 === n ? ' aria-current="true"' : ""}><span class="n">${i + 1}</span>${c.t}<small>${i ? own() ? "" : "₹" + B.price : "Free"}</small></button>`).join("");
   }
   const menu = on => { $("bSide").classList.toggle("open", on); $("bToc").setAttribute("aria-expanded", on); document.body.style.overflow = on ? "hidden" : ""; };
@@ -127,7 +127,7 @@
     const o = await S.call("me"); if (o.ok) { const was = JSON.stringify(user?.book); user = o.user; if (JSON.stringify(user.book) !== was) return show(); }
     if (at[0] > 1 && user?.book?.pay?.st === "wait") { clearTimeout(timer); timer = setTimeout(check, 45000); }
   }
-  $("bNx").onclick = () => go(1); $("bPv").onclick = () => go(-1); $("bToc").onclick = () => { menu(true); $("bClose").focus(); }; $("bClose").onclick = () => { menu(false); $("bToc").focus(); };
+  $("bNx").onclick = () => at[0] ? go(1) : jump(resume() || [1, 0]); $("bPv").onclick = () => go(-1); $("bToc").onclick = () => { menu(true); $("bClose").focus(); }; $("bClose").onclick = () => { menu(false); $("bToc").focus(); };
   $("book").addEventListener("click", async e => {
     const t = e.target, c = t.closest("[data-ch]"), g = t.closest("[data-go]"), rm = t.closest("[data-rm]"), q = t.closest(".bq button");
     if (c) { menu(false); return jump([+c.dataset.ch, 0]); }
