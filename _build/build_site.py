@@ -32,6 +32,7 @@ I = {
  "cal": '<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
  "rupee": '<svg class="i" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg>',
 }
+import sale as _sale
 from menu import menu_html  # the top menu lives in _build/menu.py
 from caps import caps  # capital first letters on the English pages
 # Pages that also exist in Hindi under /hi/. The EN | हिंदी button switches between the two.
@@ -108,7 +109,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=27">
+<link rel="stylesheet" href="{P}assets/site.css?v=28">{_sale.HEAD}
 <title>{title}</title>
 {ADS}
 </head>
@@ -127,7 +128,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 {foot}
 <script src="{P}assets/site.js?v=23"></script>
 <script src="{P}assets/account.js?v=15"></script>
-{'<script src="' + P + 'assets/booklang.js?v=1"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=1"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
+{'<script src="' + P + 'assets/booklang.js?v=1"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=2"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
 </body>
 </html>
 '''
@@ -469,10 +470,10 @@ def book_shelf(hi):
     P = "../" if hi else ""
     li = "".join(f'<li data-h="{b["n"]}"><a href="{P}book{"-" + str(b["n"]) if b["n"] > 1 else ""}.html" data-book="{b["n"]}" data-full="{_full(b)}" data-t="{b["t"]}"><img src="{P}img/books/s{b["n"]}.webp" width="464" height="656" alt="{b["t"]}" loading="lazy"><span>{b["topic"]}</span><b>₹{b["price"]}</b></a></li>' for b in _shop)
     return f'''<link rel="stylesheet" href="{P}assets/booklang.css?v=1">
-<section class="hbk" id="books" data-c='{_json.dumps({"p": 799, "all": [b["price"] for b in _shop]})}'><div class="wrap">
+<section class="hbk" id="books" data-c='{_json.dumps(_sale.DATA)}'><div class="wrap">
   <div class="hbk-h"><div><h2>{T("Our Trading Books, <em>from ₹99</em>", "हमारी ट्रेडिंग की किताबें, <em>₹99 से</em>")}</h2><p>{T("8 online books with charts, pictures and quizzes. Chapter 1 of every book is free, in English, Hindi or Hinglish.", "चार्ट, तस्वीरों और क्विज़ के साथ 8 ऑनलाइन किताबें। हर किताब का चैप्टर 1 फ्री, हिंदी, English या Hinglish में।")}</p></div><a class="btn thin" href="{P}books.html">{T("See all books", "सभी किताबें देखें")}</a></div>
   <ul tabindex="0" aria-label="{T("The 8 books", "8 किताबें")}">{li}</ul>
-  <div class="hbk-c"><p>{T("All 8 books together: <b>₹799</b> instead of ₹1,192", "सभी 8 किताबें एक साथ: ₹1,192 की जगह <b>₹799</b>")}</p><div><a class="btn gold" href="{P}combo.html">{T("Buy the combo", "कॉम्बो खरीदें")}</a></div></div>
+  <div class="hbk-c"><p>{T("All 8 books together:", "सभी 8 किताबें एक साथ:")} {_sale.tag}</p><div><a class="btn gold" href="{P}combo.html">{T("Buy the combo", "कॉम्बो खरीदें")}</a></div></div>
 </div></section>
 '''
 
@@ -480,7 +481,7 @@ def home_top(hi):
     T = lambda en, hn: hn if hi else en
     L = hil if hi else (lambda h: h)
     free = T("FREE", "फ्री")
-    return f'''
+    return _sale.new_year(hi) + f'''
 <header class="hero dark" style="position:relative;overflow:hidden">
   <span class="bgblob" style="background:#2563eb;top:-260px;right:-160px;opacity:.25"></span><span class="bgblob" style="background:#22c55e;bottom:-300px;left:-200px;animation-delay:-6s;opacity:.18"></span>
   <div class="wrap" style="position:relative">

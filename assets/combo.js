@@ -1,6 +1,7 @@
 // combo.html: all 8 books in one payment. The payment goes to the Worker (/acc/pay, plan "combo"); the owner checks it and opens the books.
 (async () => {
   const C = window.SMGCOMBO, S = window.SMG || {}, el = document.getElementById("cbPay"), first = el.innerHTML; let timer, user;
+  if (document.documentElement.classList.contains("ny")) C.p = C.s; // the New Year sale (_build/sale.py)
   const h = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";"), inr = n => "₹" + n.toLocaleString("en-IN"), $ = i => document.getElementById(i);
   const say = e => ({ net: "No internet connection. Please check it and try again.", slow: "Too many tries. Please wait a while and try again.", session: "Please log in again.", utr: "Please check the UTR number. It is usually 12 digits.", used: "This UTR has already been used." })[e] || "Something went wrong. Please try again after some time.";
   const has = i => !!(i ? user?.books?.[i + 1] : user?.book)?.on;
@@ -16,6 +17,7 @@
       (y?.st === "no" ? `<p class="cb-w bad">We could not find the payment with UTR ${h(y.utr)}. Check the number and send it again, or <a href="contact.html">contact us</a>.</p>` : "") +
       `<div class="cb-q"><img src="img/upi-qr.jpg" width="150" height="152" alt="UPI QR code of Stock Market Guru Ji"><ol><li>Scan with any UPI app and pay <b>${inr(C.p)}</b>.</li><li>Copy the UTR number from the payment details.</li><li>Enter it below. We check it and open all 8 books for you.</li></ol></div><a class="cb-d" href="img/upi-qr.jpg" download="stockmarketguruji-upi-qr.jpg">On a phone? Download the QR code</a>
       <form class="form" id="cbF"><label>UTR / transaction number<input name="utr" inputmode="numeric" maxlength="26" autocomplete="off" placeholder="12-digit number from your UPI app"></label><button class="btn primary" type="submit">Send for checking</button><p class="cb-e" id="cbE" role="status"></p></form><small>Never tell anyone your UPI PIN or OTP.</small>`;
+    if (n) el.querySelector(".cb-pr").textContent = inr(C.p); // the "% off" is for someone without any of the books
   }
   async function check() {
     if (document.hidden) { timer = setTimeout(check, 45000); return; }

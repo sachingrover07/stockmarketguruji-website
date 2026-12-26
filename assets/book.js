@@ -30,6 +30,7 @@
 
   const offer0 = () => `<h3>Buy the full book</h3><div class="pr">₹${B.price}</div><p><b>All ${N} chapters together.</b> One payment, no separate charge for each chapter.</p><ul><li>${langs()}</li><li>With charts, pictures and quizzes</li><li>Works on 2 of your devices, like a phone and a computer</li><li>Opens only on this website. There is no PDF</li></ul>`;
   // The combo is offered only while it costs less than the books this member does not have yet
+  if (document.documentElement.classList.contains("ny")) if (B.combo) B.combo.p = B.combo.s; // the New Year sale (_build/sale.py)
   const combo = () => { const c = B.combo, own1 = i => i ? user?.books?.[i + 1]?.on : user?.book?.on; return c && c.all.reduce((a, p, i) => a + (own1(i) ? 0 : p), 0) > c.p ? `<a class="bcm" href="combo.html">Or buy all 8 books together: ₹${c.p}</a>` : ""; };
   function lock(n) {
     const b = mine(), y = b?.pay, top = head(n), offer = offer0() + combo(), X = "</div>", D = `<div class="block">`;

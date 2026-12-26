@@ -2,6 +2,7 @@
 
 Items are (link, English, Hindi). A plain (None, English, Hindi) is a line of text, not a link.
 """
+import sale as _sale
 J = "https://journal.stockmarketguruji.co.in/"
 
 # (page, key, English, Hindi, columns); a column is (English heading, Hindi heading, items, extra class)
@@ -38,7 +39,7 @@ MENU = [
     ("courses.html", "Courses", "Courses", "कोर्स", [
         ("Courses", "कोर्स", [("courses.html", "About our courses", "हमारे कोर्स के बारे में"), ("courses.html#waitlist", "Join the waitlist", "वेटलिस्ट में जुड़ें"), ("learn.html", "Start with free lessons →", "फ्री लेसन से शुरू करें →")], "")]),
     ("books.html", "Books", "Books", "किताबें", [
-        ("8 trading books", "ट्रेडिंग की 8 किताबें", [("books.html", "All 8 books, from ₹99", "सभी 8 किताबें, ₹99 से"), ("combo.html", "Combo: all 8 for ₹799", "कॉम्बो: सभी 8 सिर्फ़ ₹799 में"), ("book.html", "Start here: Book 1", "यहाँ से शुरू करें: Book 1"), ("book.html#1", "Read chapter 1 free →", "चैप्टर 1 फ्री पढ़ें →")], "")]),
+        ("8 trading books", "ट्रेडिंग की 8 किताबें", [("books.html", "All 8 books, from ₹99", "सभी 8 किताबें, ₹99 से"), ("combo.html", f"Combo: all 8 for {_sale.price}", f"कॉम्बो: सभी 8 सिर्फ़ {_sale.price} में"), ("book.html", "Start here: Book 1", "यहाँ से शुरू करें: Book 1"), ("book.html#1", "Read chapter 1 free →", "चैप्टर 1 फ्री पढ़ें →")], "")]),
     (None, "More", "More", "और", [
         ("Stock Market Guru Ji", "Stock Market Guru Ji", [
             ("index.html#about", "About us", "हमारे बारे में"), ("community.html", "Community", "कम्युनिटी"), ("contact.html", "Contact", "संपर्क"), ("policies.html", "Policies", "पॉलिसी")], "")]),
