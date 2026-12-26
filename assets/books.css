@@ -43,3 +43,4 @@
 @media (max-width:760px) { .cbs { padding-bottom:24px; margin-bottom:24px; } .cb .wrap { grid-template-columns:1fr; gap:32px; } }
 @media (max-width:420px) { .cb-q { flex-direction:column; align-items:flex-start; } }
 .bs-n { margin:4px 0 0; font-size:15px; color:#166534; font-weight:600; } .cbs-t .nyk { margin-bottom:6px; } .cb-pr .pt { font-size:38px; } @media (max-width:430px) { .cb-pr .pt { font-size:30px; letter-spacing:-.5px; } }
+.bs-p small { display:block; margin-top:3px; font-size:14px; font-weight:600; letter-spacing:0; color:#166534; white-space:nowrap; }
