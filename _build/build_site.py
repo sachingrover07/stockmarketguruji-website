@@ -32,7 +32,7 @@ I = {
  "cal": '<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
  "rupee": '<svg class="i" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg>',
 }
-import sale as _sale
+import sale as _sale, benefits as _ben
 from menu import menu_html  # the top menu lives in _build/menu.py
 from caps import caps  # capital first letters on the English pages
 # Pages that also exist in Hindi under /hi/. The EN | हिंदी button switches between the two.
@@ -94,7 +94,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
     # The account page is not for search engines, and carries no ads or chat scripts.
     ADS = '<meta name="robots" content="noindex">' if private else ADSENSE
     if quiet and not private: ADS = ""  # the book: no ads and no chat button over the text
-    CHAT = "" if private or quiet else f'<script src="{P}assets/chat.js?v=1"></script>\n'
+    CHAT = "" if private or quiet else f'<script src="{P}assets/chat.js?v=2"></script>\n'
     html = f'''<!DOCTYPE html>
 <html lang="{lang}"{alt_attr}>
 <head>
@@ -109,7 +109,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=28">{_sale.HEAD}
+<link rel="stylesheet" href="{P}assets/site.css?v=29">{_sale.HEAD}
 <title>{title}</title>
 {ADS}
 </head>
@@ -128,7 +128,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 {foot}
 <script src="{P}assets/site.js?v=23"></script>
 <script src="{P}assets/account.js?v=15"></script>
-{'<script src="' + P + 'assets/booklang.js?v=1"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=2"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
+{'<script src="' + P + 'assets/booklang.js?v=1"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=3"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
 </body>
 </html>
 '''
@@ -464,15 +464,18 @@ import json as _json
 _shop = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "books.json"), encoding="utf-8"))
 for _b in _shop[1:]: _b["t"] = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"book_free{_b['n']}.json"), encoding="utf-8"))["t"]
 def _full(b): return ",".join(b.get("full", ["hl"]))  # languages in which the whole book is ready: hl (Hinglish), en, hi
+_toc = [c for b in _shop for c in _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"book_free{b['n'] if b['n'] > 1 else ''}.json"), encoding="utf-8"))["toc"]]
+_NCH, _NPG = len(_toc), sum(c["p"] for c in _toc)  # chapters and pages of all 8 books
 def book_shelf(hi):
     """The books on the home page, English and Hindi."""
     T = lambda en, hn: hn if hi else en
     P = "../" if hi else ""
     li = "".join(f'<li data-h="{b["n"]}"><a href="{P}book{"-" + str(b["n"]) if b["n"] > 1 else ""}.html" data-book="{b["n"]}" data-full="{_full(b)}" data-t="{b["t"]}"><img src="{P}img/books/s{b["n"]}.webp" width="464" height="656" alt="{b["t"]}" loading="lazy"><span>{b["topic"]}</span><b>₹{b["price"]}</b></a></li>' for b in _shop)
-    return f'''<link rel="stylesheet" href="{P}assets/booklang.css?v=1">
+    return f'''<link rel="stylesheet" href="{P}assets/booklang.css?v=2">
 <section class="hbk" id="books" data-c='{_json.dumps(_sale.DATA)}'><div class="wrap">
   <div class="hbk-h"><div><h2>{T("Our Trading Books, <em>from ₹99</em>", "हमारी ट्रेडिंग की किताबें, <em>₹99 से</em>")}</h2><p>{T("8 online books with charts, pictures and quizzes. Pay once, lifetime access. Chapter 1 of every book is free, in English, Hindi or Hinglish.", "चार्ट, तस्वीरों और क्विज़ के साथ 8 ऑनलाइन किताबें। एक बार पेमेंट, लाइफ़टाइम एक्सेस। हर किताब का चैप्टर 1 फ्री, हिंदी, English या Hinglish में।")}</p></div><a class="btn thin" href="{P}books.html">{T("See all books", "सभी किताबें देखें")}</a></div>
   <ul tabindex="0" aria-label="{T("The 8 books", "8 किताबें")}">{li}</ul>
+  {_ben.section(hi, _NCH, _NPG)}
   <div class="hbk-c"><p>{T("All 8 books together:", "सभी 8 किताबें एक साथ:")} {_sale.tag}</p><div><a class="btn gold" href="{P}combo.html">{T("Buy the combo", "कॉम्बो खरीदें")}</a></div></div>
 </div></section>
 '''

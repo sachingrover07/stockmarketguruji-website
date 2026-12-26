@@ -19,15 +19,37 @@ def _tag(p):
 tag = both(_tag(COMBO), _tag(SALE))
 
 
+def lights(n=20):
+    bulbs = "".join(f'<i style="left:{(x + .5) * 100 / n}%;--y:{[4, 11, 15, 11][x % 4]}px;--d:{x % 5 * .5}s" class="c{x % 4}"></i>' for x in range(n))
+    return f'<div class="nyl ny1" aria-hidden="true">{bulbs}</div>'
+
+
+def _skyline():
+    """A row of candles along the bottom, rising into the new year."""
+    out, y = [], 96
+    for x in range(48):
+        step = [6, -4, 7, 3, -6, 8, -3, 2][x % 8]
+        o = y; c = max(12, min(98, y - step * 1.3 - .5)); y = c; up = c < o
+        out.append(f'<g class="{"u" if up else "d"}"><path d="M{x * 25 + 12} {min(o, c) - 7:.0f}V{max(o, c) + 8:.0f}"/><rect x="{x * 25 + 5}" y="{min(o, c):.0f}" width="14" height="{max(3, abs(c - o)):.0f}" rx="2"/></g>')
+    return f'<svg class="nyc" viewBox="0 0 1200 110" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">{"".join(out)}</svg>'
+
+
 def new_year(hi):
     """The New Year part on top of the home page. Seen only while the sale is on."""
     T = lambda en, hn: hn if hi else en
     P = "../" if hi else ""
-    bulbs = "".join(f'<i style="left:{x * 5 + 2.5}%;--y:{[4, 11, 15, 11][x % 4]}px;--d:{x % 5 * .5}s" class="c{x % 4}"></i>' for x in range(20))
-    ray = "".join(f'<path d="M0-16V-{54 if a % 2 else 42}" transform="rotate({a * 30})"/>' for a in range(12))
-    fire = "".join(f'<svg class="nyf f{n}" viewBox="-60 -60 120 120" aria-hidden="true"><g>{ray}</g></svg>' for n in (1, 2, 3))
-    return f'''<section class="nyb ny1" id="ny" data-end="{END}"><div class="nyl" aria-hidden="true">{bulbs}</div>{fire}
-<div class="wrap"><div><h2>{T("Happy New Year <em>2027</em>", "नया साल मुबारक <em>2027</em>")}</h2><p>{T("Start the year with learning.", "नए साल की शुरुआत सीखने से करें।")}</p></div>
-<div class="nys" id="nySale"><p><b>{T("New Year Sale", "न्यू ईयर सेल")}</b> {T("All 8 trading books, lifetime access", "ट्रेडिंग की सभी 8 किताबें, लाइफ़टाइम एक्सेस")}</p>{_tag(SALE)}<a class="btn gold" href="{P}combo.html">{T("Get all 8 books", "सभी 8 किताबें लें")}</a><small>{T("Till the end of 1 January", "1 जनवरी की रात 12 बजे तक")}<span id="nyT"></span></small></div></div></section>
-<script>(()=>{{const e=document.getElementById("ny"),t=document.getElementById("nyT"),E=+e.dataset.end;(function f(){{const m=Math.floor((E-Date.now())/6e4);if(m<0)return document.documentElement.classList.remove("ny");const d=Math.floor(m/1440),h=Math.floor(m/60)%24;t.textContent=" · "+{T('(d?d+(d>1?" days ":" day "):"")+h+" h "+m%60+" min left"', '(d?d+" दिन ":"")+h+" घंटे "+m%60+" मिनट बाकी"')};setTimeout(f,3e4)}})()}})()</script>
+    fan = "".join(f'<img src="{P}img/books/s{k}.webp" width="464" height="656" alt="" style="--r:{(k - 4.5) * 5}deg;--x:{(k - 4.5) * 2}px;--u:{abs(k - 4.5) ** 2 * 1.6:.1f}px">' for k in range(1, 9))
+    tick = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>'
+    pts = "".join(f"<li>{tick}{t}</li>" for t in (T("Read charts yourself, without tips", "बिना टिप्स के खुद चार्ट पढ़ना सीखें"), T("Know your risk before every trade", "हर ट्रेड से पहले अपना रिस्क जानें"), T("Practise on 100 charts first", "पहले 100 चार्ट पर प्रैक्टिस करें")))
+    box = "".join(f'<span><b id="ny{k}">0</b>{t}</span>' for k, t in (("D", T("days", "दिन")), ("H", T("hours", "घंटे")), ("M", T("min", "मिनट")), ("S", T("sec", "सेकंड"))))
+    return f'''<section class="nyb ny1" id="ny" data-end="{END}">{_skyline()}<canvas id="nyF" aria-hidden="true"></canvas>{lights()}
+<div class="wrap"><div class="nyi"><p class="nyh2">{T("New year, new skill", "नया साल, नई स्किल")}</p><h2>{T("Happy New Year", "नया साल मुबारक")} <em>2027</em></h2><p>{T("Make 2027 the year you learn trading the right way.", "2027 को वह साल बनाएँ जब आप ट्रेडिंग सही तरीके से सीखें।")}</p><ul class="nyp nyh">{pts}</ul></div>
+<div class="nys nyh" id="nySale"><div class="nyg" aria-hidden="true">{fan}</div><p><b>{T("New Year Sale", "न्यू ईयर सेल")}</b> {T("All 8 books, lifetime access", "सभी 8 किताबें, लाइफ़टाइम एक्सेस")}</p>{_tag(SALE)}<div class="nyt" role="timer" aria-label="{T("The sale ends at the end of 1 January", "सेल 1 जनवरी की रात 12 बजे खत्म होगी")}">{box}</div><a class="btn gold" href="{P}combo.html">{T("Get all 8 books", "सभी 8 किताबें लें")}</a><small>{T("Till the end of 1 January", "1 जनवरी की रात 12 बजे तक")} · <a href="{P}books.html">{T("Read a free chapter first", "पहले फ्री चैप्टर पढ़ें")}</a></small></div></div></section>
+<script>(()=>{{const e=document.getElementById("ny"),$=k=>document.getElementById("ny"+k),E=+e.dataset.end;
+(function f(){{const s=Math.floor((E-Date.now())/1e3);if(s<0)return document.documentElement.classList.remove("ny");$("D").textContent=Math.floor(s/86400);$("H").textContent=Math.floor(s/3600)%24;$("M").textContent=Math.floor(s/60)%60;$("S").textContent=s%60;setTimeout(f,1e3)}})();
+const c=$("F"),x=c.getContext("2d"),C=["#f5c451","#4ade80","#f87171","#60a5fa","#fff"];let P=[],on=0,n=0,last=0;if(!e.clientHeight||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const size=()=>{{c.width=e.clientWidth;c.height=e.clientHeight}};size();addEventListener("resize",size);
+function boom(){{const X=c.width*(.05+Math.random()*.9),Y=c.height*(.15+Math.random()*.45),k=C[Math.random()*5|0],m=c.width<700?26:44;for(let i=0;i<m;i++){{const a=i/m*6.283,v=1.4+Math.random()*1.5;P.push([X,Y,Math.cos(a)*v,Math.sin(a)*v,1,k])}}}}
+function draw(t){{if(!on)return;requestAnimationFrame(draw);if(t-last<30)return;last=t;if(n--<=0){{boom();n=26}}x.clearRect(0,0,c.width,c.height);P=P.filter(p=>p[4]>0);for(const p of P){{p[0]+=p[2];p[1]+=p[3];p[2]*=.97;p[3]=p[3]*.97+.03;p[4]-=.017;x.globalAlpha=Math.max(0,p[4]);x.fillStyle=p[5];x.beginPath();x.arc(p[0],p[1],1.9,0,7);x.fill()}}}}
+new IntersectionObserver(r=>{{const w=on;on=r[0].isIntersecting?1:0;if(on&&!w)requestAnimationFrame(draw)}}).observe(e)}})()</script>
 '''
