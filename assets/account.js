@@ -43,10 +43,19 @@
     catch { return { ok: false, error: "net" }; }
     if (!out.token && (get() || {}).token !== sent) return out.ok ? { ok: false, error: "session" } : out; // another account logged in meanwhile: this answer is not about it
     if (out.error === "session") { if (sharedTok() === sent) share("out"); put(null); if (box) draw(null); }
+    if (out.ok && out.user) keepOwn(out);
     if (out.ok && out.user) put({ token: out.token || sent, name: out.user.name, done: out.user.done, prem: out.user.premium?.on ? out.user.premium.exp : "", at: Date.now() });
     if (out.ok && out.user && (out.token || !shared())) shareMe(get());
     return out;
   }
+  // Which books the member has, kept in this browser (homebooks.js reads it too). Someone with all 8 does not see the combo in the menu.
+  function keepOwn({ user: u, token }) {
+    const me = u.done ? String(token || (get() || {}).token || "").split(".")[0] : ""; if (!me || !u.book) return;
+    const v = { u: me, has: [1, 2, 3, 4, 5, 6, 7, 8].filter(k => (k === 1 ? u.book : u.books?.[k])?.on), wait: u.combo?.st === "wait" };
+    try { localStorage.setItem("smg_own", JSON.stringify(v)); } catch {}
+  }
+  const own = () => { try { const k = JSON.parse(ls("smg_own")); return k && k.u === uid() && Array.isArray(k.has) ? k : null; } catch { return null; } };
+  function comboLink() { const all = own()?.has.length === 8; document.querySelectorAll('.mp a[href$="combo.html"]').forEach(a => { a.style.display = all ? "none" : ""; }); }
   // For the paper trading page: who is logged in, and the member's saved practice (get, put, off)
   const uid = () => { const a = get(); return a && a.done && a.token ? a.token.split(".")[0] : ""; };
   let bound = null; // the member the paper trading page was opened for
@@ -117,6 +126,7 @@
     card.innerHTML = !on ? card.was : `<span class="acs ok">${a.prem >= "2090" ? T("Active: Lifetime", "चालू: हमेशा के लिए") : T("Active Till ", "चालू है, ") + nice(a.prem) + T("", " तक")}</span><h3>${T("You Have Premium", "आपके पास Premium है")}</h3><p>${T("Your journal is ready. It opens with this login.", "आपका जर्नल तैयार है। यह इसी लॉगिन से खुल जाएगा।")}</p><a class="btn go" href="${JOURNAL}">${T("Open My Journal", "मेरा जर्नल खोलें")}</a><p class="member-link"><a href="account.html">${T("Add More Months", "और महीने जोड़ें")}</a></p>`;
   }
   function button() {
+    comboLink();
     const nav = $("nav .wrap"); if (!nav) return premium();
     nav.classList.add("hasin"); let m = $("#smgIn"); if (!m) { m = document.createElement("div"); m.id = "smgIn"; m.className = "inw"; nav.insertBefore(m, $("#menuBtn")); listen(m); }
     const a = get(), li = (href, en, hi) => `<a href="${P + href}">${T(en, hi)}</a>`;
@@ -248,5 +258,5 @@
   document.addEventListener("visibilitychange", look); addEventListener("pageshow", e => { if (e.persisted) look(); }); addEventListener("focus", look);
   addEventListener("storage", e => { if (e.key !== KEY) return; if (bound !== null && uid() !== bound) location.reload(); else button(); });
   // Premium can start or end at any time: ask the server now and then
-  const me = get(); if (me && !box && (me.at === undefined || Date.now() - me.at > (me.prem ? 6 * 36e5 : 6e5))) call("me");
+  const me = get(); if (me && !box && (uid() && !own() || me.at === undefined || Date.now() - me.at > (me.prem ? 6 * 36e5 : 6e5))) call("me");
 })();
