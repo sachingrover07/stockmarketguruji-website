@@ -1,4 +1,4 @@
-"""The top menu: seven tabs, each with a list of what is inside (opens on mouse over, or with the arrow button).
+"""The top menu: eight tabs, each with a list of what is inside (opens on mouse over, or with the arrow button).
 
 Items are (link, English, Hindi). A plain (None, English, Hindi) is a line of text, not a link.
 """
@@ -36,8 +36,9 @@ MENU = [
             ("call-put-options.html", "Call and put options", "कॉल और पुट ऑप्शन"), ("lot-size-premium.html", "Lot size and premium", "लॉट साइज़ और प्रीमियम"), ("position-sizing.html", "Position sizing", "पोज़िशन साइज़िंग"),
             ("risk-reward.html", "Risk : reward and win rate", "रिस्क : रिवॉर्ड और विन रेट"), ("trading-psychology.html", "Trading psychology", "ट्रेडिंग साइकोलॉजी")], "")]),
     ("courses.html", "Courses", "Courses", "कोर्स", [
-        ("Courses", "कोर्स", [("courses.html", "About our courses", "हमारे कोर्स के बारे में"), ("courses.html#waitlist", "Join the waitlist", "वेटलिस्ट में जुड़ें"), ("learn.html", "Start with free lessons →", "फ्री लेसन से शुरू करें →")], ""),
-        ("Books", "किताबें", [("books.html", "All 8 books, from ₹99", "सभी 8 किताबें, ₹99 से"), ("book.html", "Start here: Book 1", "यहाँ से शुरू करें: Book 1"), ("book.html#1", "Read chapter 1 free →", "चैप्टर 1 फ्री पढ़ें →")], "")]),
+        ("Courses", "कोर्स", [("courses.html", "About our courses", "हमारे कोर्स के बारे में"), ("courses.html#waitlist", "Join the waitlist", "वेटलिस्ट में जुड़ें"), ("learn.html", "Start with free lessons →", "फ्री लेसन से शुरू करें →")], "")]),
+    ("books.html", "Books", "Books", "किताबें", [
+        ("8 trading books", "ट्रेडिंग की 8 किताबें", [("books.html", "All 8 books, from ₹99", "सभी 8 किताबें, ₹99 से"), ("combo.html", "Combo: all 8 for ₹799", "कॉम्बो: सभी 8 सिर्फ़ ₹799 में"), ("book.html", "Start here: Book 1", "यहाँ से शुरू करें: Book 1"), ("book.html#1", "Read chapter 1 free →", "चैप्टर 1 फ्री पढ़ें →")], "")]),
     (None, "More", "More", "और", [
         ("Stock Market Guru Ji", "Stock Market Guru Ji", [
             ("index.html#about", "About us", "हमारे बारे में"), ("community.html", "Community", "कम्युनिटी"), ("contact.html", "Contact", "संपर्क"), ("policies.html", "Policies", "पॉलिसी")], "")]),
@@ -59,5 +60,5 @@ def menu_html(active, hi, link):
         for h_en, h_hi, items, cls in cols:
             rows = "".join(f'<a href="{link(h)}"{" class=go" if a.endswith("→") else ""}>{b if hi else a}</a>' if h else f"<span>{b if hi else a}</span>" for h, a, b in items)
             body += f'<div class="mc{" " + cls if cls else ""}"><b>{h_hi if hi else h_en}</b>{rows}</div>'
-        out.append(f'<div class="mi{" on" if on else ""}">{head}{f"<div class=mp><div>{body}</div></div>" if body else ""}</div>')
+        out.append(f'<div class="mi{" on" if on else ""}{" hot" if key == "Books" else ""}">{head}{f"<div class=mp><div>{body}</div></div>" if body else ""}</div>')
     return "".join(out)

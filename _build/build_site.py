@@ -33,6 +33,7 @@ I = {
  "rupee": '<svg class="i" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg>',
 }
 from menu import menu_html  # the top menu lives in _build/menu.py
+from caps import caps  # capital first letters on the English pages
 # Pages that also exist in Hindi under /hi/. The EN | हिंदी button switches between the two.
 HI_PAGES = {"index.html", "tools.html", "holidays.html", "brokerage.html", "courses.html", "sip.html", "journal.html",
             "learn.html", "community.html", "contact.html", "game.html", "policies.html", "paper-trading.html", "account.html",
@@ -107,7 +108,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=26">
+<link rel="stylesheet" href="{P}assets/site.css?v=27">
 <title>{title}</title>
 {ADS}
 </head>
@@ -124,13 +125,14 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 {body}
 {RISK_HI if hi else RISK}
 {foot}
-<script src="{P}assets/site.js?v=22"></script>
-<script src="{P}assets/account.js?v=13"></script>
-{tail}{CHAT}{CF_BEACON}
+<script src="{P}assets/site.js?v=23"></script>
+<script src="{P}assets/account.js?v=14"></script>
+{'<script src="' + P + 'assets/booklang.js?v=1"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{tail}{CHAT}{CF_BEACON}
 </body>
 </html>
 '''
     if hi: os.makedirs(os.path.join(OUT, "hi"), exist_ok=True)
+    else: html = caps(html)
     open(os.path.join(OUT, "hi", fname) if hi else os.path.join(OUT, fname), "w", encoding="utf-8", newline="\n").write(html)
 
 def phead(kicker, h1, p, crumb, hi=False):
@@ -457,6 +459,23 @@ SIPCALC = f'''<section class="wealth" id="sip-calculator">
 def row(ico, cls, h, p, link, tag=""):
     return f'<a class="tl" href="{link}"><span class="ico {cls}">{I.get(ico, ico)}</span><span><b>{h}{f"<em>{tag}</em>" if tag else ""}</b><small>{p}</small></span></a>'
 
+import json as _json
+_shop = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "books.json"), encoding="utf-8"))
+for _b in _shop[1:]: _b["t"] = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"book_free{_b['n']}.json"), encoding="utf-8"))["t"]
+def _full(b): return ",".join(b.get("full", ["hl"]))  # languages in which the whole book is ready: hl (Hinglish), en, hi
+def book_shelf(hi):
+    """The books on the home page, English and Hindi."""
+    T = lambda en, hn: hn if hi else en
+    P = "../" if hi else ""
+    li = "".join(f'<li><a href="{P}book{"-" + str(b["n"]) if b["n"] > 1 else ""}.html" data-book="{b["n"]}" data-full="{_full(b)}" data-t="{b["t"]}"><img src="{P}img/books/s{b["n"]}.webp" width="464" height="656" alt="{b["t"]}" loading="lazy"><span>{b["topic"]}</span><b>₹{b["price"]}</b></a></li>' for b in _shop)
+    return f'''<link rel="stylesheet" href="{P}assets/booklang.css?v=1">
+<section class="hbk" id="books"><div class="wrap">
+  <div class="hbk-h"><div><h2>{T("Our Trading Books, <em>from ₹99</em>", "हमारी ट्रेडिंग की किताबें, <em>₹99 से</em>")}</h2><p>{T("8 online books with charts, pictures and quizzes. Chapter 1 of every book is free, in English, Hindi or Hinglish.", "चार्ट, तस्वीरों और क्विज़ के साथ 8 ऑनलाइन किताबें। हर किताब का चैप्टर 1 फ्री, हिंदी, English या Hinglish में।")}</p></div><a class="btn thin" href="{P}books.html">{T("See all books", "सभी किताबें देखें")}</a></div>
+  <ul tabindex="0" aria-label="{T("The 8 books", "8 किताबें")}">{li}</ul>
+  <div class="hbk-c"><p>{T("All 8 books together: <b>₹799</b> instead of ₹1,192", "सभी 8 किताबें एक साथ: ₹1,192 की जगह <b>₹799</b>")}</p><div><a class="btn gold" href="{P}combo.html">{T("Buy the combo", "कॉम्बो खरीदें")}</a></div></div>
+</div></section>
+'''
+
 def home_top(hi):
     T = lambda en, hn: hn if hi else en
     L = hil if hi else (lambda h: h)
@@ -476,7 +495,7 @@ def home_top(hi):
       <b>{T("Paper Trading Terminal", "पेपर ट्रेडिंग टर्मिनल")}<em>{free}</em></b><small>{T("₹1 lakh of virtual money, past NSE prices (at least 30 days old), option chain, stop loss and target. Free login with Google.", "₹1 लाख वर्चुअल पैसा, NSE के पुराने भाव (कम से कम 30 दिन पुराने), option chain, stop loss और target। Google से फ्री लॉगिन।")}</small></a>
   </div>
 </header>
-
+{book_shelf(hi)}
 <section class="starthere hs">
   <div class="wrap">
     <div class="sh"><h2>{T("New to the market? Three steps", "मार्केट में नए हैं? तीन कदम")}</h2></div>
@@ -485,7 +504,6 @@ def home_top(hi):
       {row("2", "g", T("Practise with virtual money", "वर्चुअल पैसे से प्रैक्टिस करें"), T("Place orders and see charges, without risking real money.", "असली पैसा लगाए बिना ऑर्डर लगाएँ और चार्ज देखें।"), "paper-trading.html")}
       {row("3", "a", T("Learn from your own trades", "अपने ट्रेड से सीखें"), T("A journal shows which mistakes cost you the most. Premium, ₹49 a month.", "जर्नल दिखाता है कि कौन सी गलती सबसे महँगी पड़ी। Premium, ₹49 महीना।"), "journal.html")}
     </div>
-    <div class="tls" style="margin-top:12px;grid-template-columns:1fr">{row("book", "g", T("8 trading books", "ट्रेडिंग की 8 किताबें"), T("Online, in simple Hinglish. Chapter 1 of every book is free, then ₹99 to ₹199 one time, or all 8 for ₹799.", "ऑनलाइन, आसान Hinglish में। हर किताब का चैप्टर 1 फ्री, फिर ₹99 से ₹199 एक बार, या सभी 8 ₹799 में।"), L("books.html"))}</div>
   </div>
 </section>
 

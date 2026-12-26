@@ -51,10 +51,10 @@ const CANDLES = '<svg class="bgc" viewBox="0 0 120 90" aria-hidden="true"><g fil
 
 function courseCard(c, full) {
   const X = HI_PAGE && c.hi ? Object.assign({}, c, c.hi) : c;
-  const chip = c.status === "soon" ? `<span class="chip soon">${T("Launching first · waitlist open", "सबसे पहले · वेटलिस्ट खुली")}</span>` : `<span class="chip plan">${T("Planned · date not set", "योजना में · तारीख़ तय नहीं")}</span>`;
-  const price = c.price ? `<span class="pr">${c.price}</span><span class="chip">${T("Planned launch price", "प्रस्तावित लॉन्च कीमत")}</span>` : `<span class="chip">${T("Price to be announced", "कीमत बाद में बताएँगे")}</span>`;
-  const wl = `<a class="btn ${c.link ? "ghost" : "primary"} sm" href="courses.html?c=${c.id}#waitlist" data-wl="${c.id}">${T("Join waitlist", "वेटलिस्ट में जुड़ें")}</a>`;
-  const btn = c.link ? `<a class="btn primary sm" href="${c.link}">${T("View course", "कोर्स देखें")}</a>${full ? wl : ""}` : wl;
+  const chip = c.status === "soon" ? `<span class="chip soon">${T("Launching First · Waitlist Open", "सबसे पहले · वेटलिस्ट खुली")}</span>` : `<span class="chip plan">${T("Planned · Date Not Set", "योजना में · तारीख़ तय नहीं")}</span>`;
+  const price = c.price ? `<span class="pr">${c.price}</span><span class="chip">${T("Planned Launch Price", "प्रस्तावित लॉन्च कीमत")}</span>` : `<span class="chip">${T("Price to Be Announced", "कीमत बाद में बताएँगे")}</span>`;
+  const wl = `<a class="btn ${c.link ? "ghost" : "primary"} sm" href="courses.html?c=${c.id}#waitlist" data-wl="${c.id}">${T("Join Waitlist", "वेटलिस्ट में जुड़ें")}</a>`;
+  const btn = c.link ? `<a class="btn primary sm" href="${c.link}">${T("View Course", "कोर्स देखें")}</a>${full ? wl : ""}` : wl;
   c = X;
   return `<article class="cc" id="c-${c.id}">
     <div class="th" style="background:linear-gradient(140deg,${c.c1},${c.c2})">${CANDLES}<b>${c.tag}</b><small>${c.sub}</small></div>
@@ -72,7 +72,7 @@ document.querySelectorAll("[data-courses]").forEach(el => {
 const wlForm = document.getElementById("wlForm");
 if (wlForm) {
   const sel = wlForm.querySelector("select[name=course]");
-  sel.innerHTML = COURSES.map(c => `<option value="${c.title}">${c.title}</option>`).join("") + `<option value="Any course">${T("Any course", "कोई भी कोर्स")}</option>`;
+  sel.innerHTML = COURSES.map(c => `<option value="${c.title}">${c.title}</option>`).join("") + `<option value="Any course">${T("Any Course", "कोई भी कोर्स")}</option>`;
   const pick = id => { const c = COURSES.find(x => x.id === id); if (c) sel.value = c.title; };
   pick(new URLSearchParams(location.search).get("c"));
   document.addEventListener("click", e => {
@@ -96,7 +96,7 @@ document.querySelectorAll("[data-videos]").forEach(async el => {
     if (!pick.length) return;
     const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const when = s => new Date(s + "T00:00:00Z").toLocaleDateString(HI_PAGE ? "hi-IN" : "en-IN", { timeZone: "UTC", day: "numeric", month: "short" });
-    el.innerHTML = `<h3 class="vids-h">▶ ${T("Latest videos", "नए वीडियो")}</h3><div class="vids-g">` + pick.map(v =>
+    el.innerHTML = `<h3 class="vids-h">▶ ${T("Latest Videos", "नए वीडियो")}</h3><div class="vids-g">` + pick.map(v =>
       `<a href="https://www.youtube.com/${v.short ? "shorts/" : "watch?v="}${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><span class="vt"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><i>${v.short ? "Shorts" : "▶"}</i></span><b>${esc(v.title)}</b><small>${CH[v.ch]} · ${when(v.date)}</small></a>`).join("") + "</div>";
   } catch (_) { /* no list yet: the channel links below still show */ }
 });
@@ -156,7 +156,7 @@ document.addEventListener("click", e => { const a = e.target.closest && e.target
   if (alt && h.lang === "en" && pref === "hi") location.replace(alt + location.search + location.hash); })();
 const links = document.getElementById("links");
 // Top menu: the lists open on mouse over (wide screens) or with the arrow button (touch and keyboard)
-const wide = matchMedia("(min-width:1181px)"), menuBtn = document.getElementById("menuBtn");
+const wide = matchMedia("(min-width:1301px)"), menuBtn = document.getElementById("menuBtn");
 const openTab = tab => links.querySelectorAll(".mi").forEach(m => { const on = m === tab; m.classList.toggle("op", on); m.querySelector(".mx")?.setAttribute("aria-expanded", on); });
 const showMenu = on => { links.classList.toggle("open", on); menuBtn.setAttribute("aria-expanded", on); if (!on) openTab(null); };
 menuBtn.onclick = () => showMenu(!links.classList.contains("open"));

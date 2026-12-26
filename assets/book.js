@@ -2,8 +2,15 @@
 (() => {
   const B = window.SMGBOOK, $ = i => document.getElementById(i), h = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  const free = [...$("bFree").content.children].map(x => x.innerHTML), page = $("bPage"), S = window.SMG || {};
-  const got = new Map([[1, { p: free }]]), N = B.ch.length;
+  const page = $("bPage"), S = window.SMG || {};
+  // The language: en, hi or hl (Hinglish). Chapter 1 is in the page in all three; a paid chapter that is not ready in a language comes in Hinglish.
+  const X = window.SMGLANG, LN = { en: "English", hi: "Hindi", hl: "Hinglish" }, KL = B.id || 1, HL = B.ch, asked = new URLSearchParams(location.search).get("lang");
+  let lg = X.ok(asked) ? asked : X.get(KL) || "hl", seen = lg; // seen: the language of the chapter that is open now
+  const inL = l => l === "hl" ? HL : HL.map((c, i) => ({ ...c, t: B.lc[l][i][0], s: B.lc[l][i][1] })), ALLG = {};
+  const gotOf = l => ALLG[l] ||= new Map([[1, { p: [...$(l === "hl" ? "bFree" : "bFree-" + l).content.children].map(x => x.innerHTML), l }]]);
+  let got = gotOf(lg); B.ch = inL(lg); const N = B.ch.length;
+  const SAY = { hl: ["Sahi! ", "Dobara socho."], en: ["Correct! ", "Think again."], hi: ["सही! ", "दोबारा सोचो।"] };
+  const langs = () => B.full.length === 3 ? "In English, Hindi and Hinglish: one payment opens all three" : `Full book in ${B.full.map(l => LN[l]).join(" and ")}. In ${Object.keys(LN).filter(l => !B.full.includes(l)).map(l => LN[l]).join(" and ")}, only Chapter 1 is ready now`;
   const K = B.id || 1, KX = K > 1 ? K : "", PIC = `img/book${KX}/`, FILE = K > 1 ? `book-${K}.html` : "book.html", BK = "smg_bk" + KX, NOTE = "smg_bnote" + KX; // each book has its own place, notes and pictures
   const mine = () => K > 1 ? user?.books?.[K] : user?.book;
   let user = null, mail = "", at = [0, 0], timer = 0, run = 0, fail = ""; // at = [chapter, page]; chapter 0 is the cover, HOME the page with all chapters
@@ -14,18 +21,18 @@
   const devName = () => { const u = navigator.userAgent; return /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? "Android phone" : /Windows/.test(u) ? "Windows computer" : /Mac/.test(u) ? "Mac" : "Device"; };
   const say = e => ({ net: "No internet connection. Please check it and try again.", slow: "Too many tries. Please wait a while and try again.", session: "Please log in again.", utr: "Please check the UTR number. It is usually 12 digits.", used: "This UTR has already been used.", moves: "Devices can be removed only twice in 30 days. Please contact us if you need help." })[e] || "Something went wrong. Please try again after some time.";
 
-  const head = n => `<div class="bhd"><img src="${PIC}ch${n}.svg" width="600" height="200" alt=""><em>Chapter ${n}</em><h2>${B.ch[n - 1].t}</h2><p>${B.ch[n - 1].s}</p></div>`;
+  const head = (n, l = lg) => `<div class="bhd"><img src="${PIC}ch${n}.svg" width="600" height="200" alt=""><em>${l === "hi" ? "चैप्टर" : "Chapter"} ${n}</em><h2>${inL(l)[n - 1].t}</h2><p>${inL(l)[n - 1].s}</p></div>`;
   const cover = () => `<section class="bpage bcover"><img src="${B.cover || "img/book-cover.webp"}" width="1160" height="1640" alt="${B.t}. ${B.alt || "A practical trading guide for beginners"}. Stock Market Guru Ji."></section>`;
   const resume = () => { const r = get(BK, null); return Array.isArray(r) && r[0] >= 1 && r[0] <= N && (r[0] === 1 || own()) && r[1] < B.ch[r[0] - 1].p ? r : null; };
   const wide = matchMedia("(min-width:1100px)"), calm = matchMedia("(prefers-reduced-motion:reduce)"), book = $("bBook"), root = $("book");
   const nth = (n, k) => B.ch.slice(0, n - 1).reduce((a, c) => a + c.p, 0) + k + 1, ALL = nth(N + 1, -1);
   const paper = (html, paid, side = "", no = "") => `<section class="bpage${paid ? " paid" : ""}${side}"><div class="bin">${html}</div>${paid ? `<div class="bwm" aria-hidden="true">${`<span>${h(mail)}</span>`.repeat(10)}</div>` : ""}<div class="bft"><span>For education only, not trading advice</span>${no ? `<b aria-label="Page ${no}">${no}</b>` : ""}</div></section>`;
 
-  const offer0 = `<h3>Buy the full book</h3><div class="pr">₹${B.price}</div><p><b>All ${N} chapters together.</b> One payment, no separate charge for each chapter.</p><ul><li>Written in Hinglish, with charts, pictures and quizzes</li><li>Works on 2 of your devices, like a phone and a computer</li><li>Opens only on this website. There is no PDF</li></ul>`;
+  const offer0 = () => `<h3>Buy the full book</h3><div class="pr">₹${B.price}</div><p><b>All ${N} chapters together.</b> One payment, no separate charge for each chapter.</p><ul><li>${langs()}</li><li>With charts, pictures and quizzes</li><li>Works on 2 of your devices, like a phone and a computer</li><li>Opens only on this website. There is no PDF</li></ul>`;
   // The combo is offered only while it costs less than the books this member does not have yet
   const combo = () => { const c = B.combo, own1 = i => i ? user?.books?.[i + 1]?.on : user?.book?.on; return c && c.all.reduce((a, p, i) => a + (own1(i) ? 0 : p), 0) > c.p ? `<a class="bcm" href="combo.html">Or buy all 8 books together: ₹${c.p}</a>` : ""; };
   function lock(n) {
-    const b = mine(), y = b?.pay, top = head(n), offer = offer0 + combo(), X = "</div>", D = `<div class="block">`;
+    const b = mine(), y = b?.pay, top = head(n), offer = offer0() + combo(), X = "</div>", D = `<div class="block">`;
     if (logged() && !user) return [top, D + (fail ? `<div class="bwait bad">${say(fail)}</div><button class="bgo" type="button" data-go="again">Try again</button></div>` : "<p>Opening your account…</p></div>")];
     if (!logged()) return [top + D + offer + X, D + `<p><b>First, log in with Google:</b></p><div class="gb" id="bGb"></div><p class="bst" id="bSt" role="status"></p><small>Chapter 1 is free, without login. Please read it before you buy.</small></div>`];
     if (!user.done) return [top + D + offer + X, D + `<div class="gb"><a href="account.html?next=${FILE}">Finish your details</a></div></div>`];
@@ -44,7 +51,7 @@
 
   // What is on the open pages now: [left, right] on a wide screen, [page] on a phone. html is one chapter page, or the two halves of a message.
   function put2(v) {
-    const [n, k] = at, two = wide.matches; let out;
+    const [n, k] = at, two = wide.matches; let out; seen = v?.l || lg; page.lang = { en: "en", hi: "hi", hl: "hi-Latn" }[seen];
     if (!n) out = two ? ["<div></div>", cover()] : [cover()];
     else if (v.p) { const f = i => v.p[i] === undefined ? "<div></div>" : paper(v.p[i], n > 1, i % 2 ? "" : " lf", nth(n, i)); out = two ? [f(k), f(k + 1)] : [f(k)]; }
     else if (n === HOME) out = two ? [paper(v[0], false, " lf"), paper(v[1])] : [paper(v.join(""))];
@@ -106,11 +113,15 @@
   }
   const busy = new Map();
   async function fetch1(n, quiet) {
-    if (!busy.has(n)) busy.set(n, S.call(`book${KX}/read`, { device: device(), name: devName(), ch: n }).finally(() => busy.delete(n)));
-    const o = await busy.get(n);
+    const want = lg, put1 = gotOf(want), id = want + n; if (!busy.has(id)) busy.set(id, S.call(`book${KX}/read`, { device: device(), name: devName(), ch: n, lang: lg }).finally(() => busy.delete(id)));
+    const o = await busy.get(id);
     if (o.ok) {
-      mail = o.email; o.p[0] = o.p[0].replace(/<div class="bhd">[\s\S]*?<\/div>/, () => head(n)); // the title is always the one in the chapter list
-      got.set(n, o); return o;
+      if (!put1.has(n)) {
+        mail = o.email; o.l = X.ok(o.l) ? o.l : "hl"; // an older server sends no language: then it is Hinglish
+        o.p[0] = o.p[0].replace(/<div class="bhd">[\s\S]*?<\/div>/, () => head(n, o.l) + (o.l === want ? "" : `<div class="bnote" lang="en">This chapter is not ready in ${LN[want]} yet, so you see it in ${LN[o.l]}.</div>`)); // the title is always the one in the chapter list
+        put1.set(n, o);
+      }
+      return put1.get(n);
     }
     if (quiet) return;
     if (o.error === "devices") return { v: devices(n, o.devices) };
@@ -135,6 +146,13 @@
   function calc() {
     const c = page.querySelector(".bcalc"); if (!c) return; const v = k => parseFloat(c.querySelector(`[data-c=${k}]`).value.replace(/,/g, "")), max = v("a") * v("r") / 100, per = Math.abs(v("e") - v("s")), lot = v("l"), rs = x => "₹" + Math.round(x).toLocaleString("en-IN");
     const q = Math.floor(max / (per * lot) + 1e-9), ok = max > 0 && per > 0 && lot >= 1 && Number.isFinite(q);
+    if (seen !== "hl") {
+      const hi = seen === "hi", unit = hi ? lot > 1 ? "लॉट" : "शेयर" : lot > 1 ? "lots" : "shares", big = rs(per * lot), n = q.toLocaleString("en-IN"), r = rs(q * per * lot);
+      c.querySelector(".bcr").textContent = !ok ? hi ? "सारे खाने भरो। एंट्री और स्टॉप-लॉस अलग होने चाहिए।" : "Fill in all the boxes. The entry and the stop-loss must be different."
+        : q < 1 ? hi ? `लिमिट ${rs(max)}, पर एक लॉट का रिस्क ${big}। जवाब: 0। यह ट्रेड आपके लिए बड़ा है।` : `Limit ${rs(max)}, but the risk of one lot is ${big}. Answer: 0. This trade is too big for you.`
+        : hi ? `लिमिट ${rs(max)}। जवाब: ${n} ${unit}, रिस्क ${r}।` : `Limit ${rs(max)}. Answer: ${n} ${unit}, risk ${r}.`;
+      return;
+    }
     c.querySelector(".bcr").textContent = !ok ? "Saare khaane bharo. Entry aur stop-loss alag hone chahiye." : q < 1 ? `Limit ${rs(max)}, par ek lot ka risk ${rs(per * lot)}. Answer: 0. Yeh trade aapke liye bada hai.` : `Limit ${rs(max)}. Answer: ${q.toLocaleString("en-IN")} ${lot > 1 ? "lot" : "share"}, risk ${rs(q * per * lot)}.`;
   }
   async function check() {
@@ -149,7 +167,7 @@
     if (t.closest(".bedge")) return go(t.closest(".pv") ? -1 : 1);
     if (g && g.dataset.go === "again" && !user && logged()) return account(); if (g) { if (g.dataset.go !== "again") return jump(g.dataset.go === "resume" && resume() || [1, 0]); return show(); }
     if (t.closest(".bcover")) return go(1);
-    if (q) { const w = q.parentNode, all = [...w.querySelectorAll("button")], ok = all.indexOf(q) === +w.dataset.a; all.forEach(x => x.className = ""); q.className = ok ? "ok" : "no"; w.querySelector(".bw").textContent = ok ? "Sahi! " + w.dataset.w : "Dobara socho."; }
+    if (q) { const w = q.parentNode, all = [...w.querySelectorAll("button")], ok = all.indexOf(q) === +w.dataset.a; all.forEach(x => x.className = ""); q.className = ok ? "ok" : "no"; w.querySelector(".bw").textContent = ok ? SAY[seen][0] + w.dataset.w : SAY[seen][1]; }
     if (rm) { rm.disabled = true; const o = await S.call(`book${KX}/unlink`, { id: rm.dataset.rm }); if (o.ok) { user = o.user; show(); } else { rm.disabled = false; $("bSt").textContent = say(o.error); } }
   });
   page.addEventListener("submit", async e => {
@@ -186,5 +204,11 @@
   async function account() { fail = ""; const o = await S.call("me"); if (o.ok) user = o.user; else fail = o.error; if (at[0] !== 1) show(); else bar(); }
   const hash = () => { const n = +location.hash.slice(1); if (Number.isInteger(n) && n >= 1 && n <= N) { at = [n, 0]; return true; } };
   addEventListener("hashchange", () => { const [n0, k0] = at; if (hash()) { const x = at; at = [n0, k0]; jump(x); } });
-  hash(); S.count?.("book"); show(); if (logged()) account();
+  // The language tabs above the book. Changing the language keeps the page
+  const tabs = () => $("bLang").querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.lg === lg); b.setAttribute("aria-pressed", b.dataset.lg === lg); });
+  function setLang(l) { if (l !== lg) { lg = l; got = gotOf(l); B.ch = inL(l); show(); } X.put(KL, l); tabs(); }
+  $("bLang").onclick = e => { const b = e.target.closest("[data-lg]"); if (b) setLang(b.dataset.lg); };
+  hash(); S.count?.("book"); tabs(); show(); if (logged()) account();
+  if (X.ok(asked)) { X.put(KL, asked); const u = new URL(location); u.searchParams.delete("lang"); history.replaceState(null, "", u); } // the choice is kept, so a reload does not undo a later one
+  else if (!X.get(KL) && at[0] < 2) X.ask(KL, B.t, B.full, l => l && setLang(l));
 })();

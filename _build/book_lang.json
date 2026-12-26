@@ -1,0 +1,2274 @@
+{
+"Pehle market samjho, phir trade karo": [
+"Understand the market first, then trade",
+"पहले मार्केट समझो, फिर ट्रेड करो"
+],
+"Ek candle mein buyer aur seller ki poori story": [
+"The full story of buyers and sellers in one candle",
+"एक कैंडल में बायर और सेलर की पूरी कहानी"
+],
+"River ke saath tairo, ulta nahi": [
+"Swim with the river, not against it",
+"नदी के साथ तैरो, उल्टा नहीं"
+],
+"Floor aur ceiling, jahan price aksar rukta hai": [
+"The floor and the ceiling where price often stops",
+"फ़र्श और छत, जहाँ प्राइस अक्सर रुकता है"
+],
+"Jahan price tez bhaga aur gap chhod gaya": [
+"Where price ran fast and left a gap",
+"जहाँ प्राइस तेज़ भागा और गैप छोड़ गया"
+],
+"Door khula, ya sirf knock hua?": [
+"Did the door open, or was it only a knock?",
+"दरवाज़ा खुला, या सिर्फ़ दस्तक हुई?"
+],
+"Token dekar kharidne ka right lena": [
+"Paying a token for the right to buy",
+"टोकन देकर खरीदने का हक़ लेना"
+],
+"Ice ka tukda jo roz melt hota hai": [
+"An ice cube that melts a little every day",
+"बर्फ़ का टुकड़ा जो रोज़ पिघलता है"
+],
+"Kitna lena hai, yeh pehle. Kya lena hai, yeh baad mein.": [
+"First decide how much to buy. What to buy comes later.",
+"कितना लेना है, यह पहले। क्या लेना है, यह बाद में।"
+],
+"Aadhe se zyada baar galat hokar bhi bach sakte ho": [
+"You can be wrong more than half the time and still survive",
+"आधे से ज़्यादा बार ग़लत होकर भी बच सकते हो"
+],
+"Sabse mushkil chart aapka mind hai": [
+"The hardest chart is your own mind",
+"सबसे मुश्किल चार्ट आपका मन है"
+],
+"Ab tak padha, ab likho": [
+"You have read enough, now write",
+"अब तक पढ़ा, अब लिखो"
+],
+"<em>Chapter 1</em>": [
+"<em>Chapter 1</em>",
+"<em>चैप्टर 1</em>"
+],
+"How the Market Works": [
+"How the Market Works",
+"मार्केट कैसे काम करता है"
+],
+"Share kya hota hai?": [
+"What is a share?",
+"शेयर क्या होता है?"
+],
+"Maan lo ek company ke <b>1 lakh barabar parts</b> kar diye. Har part ek <span class=\"t\">share</span> hai. Aapke paas 100 share hain, to aap us company ke 0.1% ke maalik ho.": [
+"Imagine a company is divided into <b>1 lakh equal parts</b>. Each part is one <span class=\"t\">share</span>. If you hold 100 shares, you own 0.1% of that company.",
+"मान लो एक कंपनी के <b>1 लाख बराबर हिस्से</b> कर दिए। हर हिस्सा एक <span class=\"t\">शेयर</span> है। आपके पास 100 शेयर हैं, तो आप उस कंपनी के 0.1% के मालिक हो।"
+],
+"Company badhe to share ka rate badh sakta hai. Company weak pade to rate gir bhi sakta hai. <b>Profit pakka nahi hota.</b>": [
+"If the company grows, the share price can rise. If the company gets weaker, the price can fall too. <b>Profit is never certain.</b>",
+"कंपनी बढ़े तो शेयर का रेट बढ़ सकता है। कंपनी कमज़ोर पड़े तो रेट गिर भी सकता है। <b>मुनाफ़ा पक्का नहीं होता।</b>"
+],
+"Aapka order kahan jata hai?": [
+"Where does your order go?",
+"आपका ऑर्डर कहाँ जाता है?"
+],
+"<b>1. Aap</b>order dete ho": [
+"<b>1. You</b>place the order",
+"<b>1. आप</b>ऑर्डर देते हो"
+],
+"<b>2. BROKER</b>order aage bhejta hai": [
+"<b>2. BROKER</b>passes the order on",
+"<b>2. ब्रोकर</b>ऑर्डर आगे भेजता है"
+],
+"<b>3. EXCHANGE</b>buyer aur seller milata hai": [
+"<b>3. EXCHANGE</b>matches buyer and seller",
+"<b>3. एक्सचेंज</b>बायर और सेलर मिलाता है"
+],
+"<b>4. DEMAT</b>share yahan rakhe jate hain": [
+"<b>4. DEMAT</b>your shares are kept here",
+"<b>4. डीमैट</b>शेयर यहाँ रखे जाते हैं"
+],
+"India mein do bade EXCHANGE hain: <b>NSE</b> aur <b>BSE</b>. BROKER aapko unse jodta hai, aur <b>SEBI</b> sab par nazar rakhta hai.": [
+"India has two big EXCHANGES: <b>NSE</b> and <b>BSE</b>. The BROKER connects you to them, and <b>SEBI</b> keeps watch over everyone.",
+"भारत में दो बड़े एक्सचेंज हैं: <b>NSE</b> और <b>BSE</b>। ब्रोकर आपको उनसे जोड़ता है, और <b>SEBI</b> सब पर नज़र रखता है।"
+],
+"Rate upar neeche kyun hota hai?": [
+"Why does the price go up and down?",
+"रेट ऊपर-नीचे क्यों होता है?"
+],
+"Sirf ek reason se: <b>buyer aur seller ki power</b>.": [
+"For one reason only: <b>the power of buyers and sellers</b>.",
+"सिर्फ़ एक वजह से: <b>बायर और सेलर की ताक़त</b>।"
+],
+"Kaun zyada hai": [
+"Who is stronger",
+"कौन ज़्यादा है"
+],
+"Rate": [
+"Price",
+"रेट"
+],
+"Sabzi mandi jaisa example": [
+"Like a vegetable market",
+"सब्ज़ी मंडी जैसा उदाहरण"
+],
+"Buyer": [
+"Buyers",
+"बायर"
+],
+"<span class=\"g\">Upar</span>": [
+"<span class=\"g\">Up</span>",
+"<span class=\"g\">ऊपर</span>"
+],
+"Aam kam, customer zyada": [
+"Few mangoes, many customers",
+"आम कम, ग्राहक ज़्यादा"
+],
+"Seller": [
+"Sellers",
+"सेलर"
+],
+"<span class=\"r\">Neeche</span>": [
+"<span class=\"r\">Down</span>",
+"<span class=\"r\">नीचे</span>"
+],
+"Aam zyada, customer kam": [
+"Many mangoes, few customers",
+"आम ज़्यादा, ग्राहक कम"
+],
+"Dono barabar": [
+"Both equal",
+"दोनों बराबर"
+],
+"Ek range mein": [
+"In a range",
+"एक रेंज में"
+],
+"Rate ek jagah rehta hai": [
+"The price stays in one place",
+"रेट एक जगह रहता है"
+],
+"NIFTY aur SENSEX kya hain?": [
+"What are NIFTY and SENSEX?",
+"NIFTY और SENSEX क्या हैं?"
+],
+"<b>NIFTY 50</b>NSE ki 50 badi companies ka average": [
+"<b>NIFTY 50</b>The average of 50 big companies on NSE",
+"<b>NIFTY 50</b>NSE की 50 बड़ी कंपनियों का औसत"
+],
+"<b>SENSEX</b>BSE ki 30 badi companies ka average": [
+"<b>SENSEX</b>The average of 30 big companies on BSE",
+"<b>SENSEX</b>BSE की 30 बड़ी कंपनियों का औसत"
+],
+"<b>BANK NIFTY</b>Bade bank shares ka average": [
+"<b>BANK NIFTY</b>The average of big bank shares",
+"<b>BANK NIFTY</b>बड़े बैंक शेयरों का औसत"
+],
+"<b>Yaad rakho:</b> NIFTY khud koi share nahi hai. Yeh thermometer jaisa hai, jo market ka mood batata hai.": [
+"<b>Remember:</b> NIFTY itself is not a share. It is like a thermometer that shows the mood of the market.",
+"<b>याद रखो:</b> NIFTY ख़ुद कोई शेयर नहीं है। यह थर्मामीटर जैसा है, जो मार्केट का मूड बताता है।"
+],
+"4 types ke order": [
+"4 types of orders",
+"4 तरह के ऑर्डर"
+],
+"Order": [
+"Order",
+"ऑर्डर"
+],
+"Matlab": [
+"Meaning",
+"मतलब"
+],
+"Kab kaam aata hai": [
+"When it helps",
+"कब काम आता है"
+],
+"Jo rate chal raha hai, usi par": [
+"At whatever the price is right now",
+"जो रेट चल रहा है, उसी पर"
+],
+"Jaldi ho, par rate thoda alag mil sakta hai": [
+"You are in a hurry, but the price may be a little different",
+"जल्दी हो, पर रेट थोड़ा अलग मिल सकता है"
+],
+"Mere bataye rate par ya usse behtar": [
+"At the price I name, or better",
+"मेरे बताए रेट पर या उससे बेहतर"
+],
+"Rate zaroori ho. Order adhoora bhi reh sakta hai": [
+"The price matters. The order may stay partly filled",
+"रेट ज़रूरी हो। ऑर्डर अधूरा भी रह सकता है"
+],
+"Trigger rate aane par limit order lagta hai": [
+"When the trigger price comes, a limit order is placed",
+"ट्रिगर रेट आने पर लिमिट ऑर्डर लगता है"
+],
+"Loss rokne ke liye, par tez fall mein chhoot sakta hai": [
+"To stop a loss, but it can be missed in a fast fall",
+"नुकसान रोकने के लिए, पर तेज़ गिरावट में छूट सकता है"
+],
+"Trigger rate aane par market order lagta hai": [
+"When the trigger price comes, a market order is placed",
+"ट्रिगर रेट आने पर मार्केट ऑर्डर लगता है"
+],
+"Nikalna pakka karna ho, par rate alag mil sakta hai": [
+"You must get out, but the price may be different",
+"निकलना पक्का करना हो, पर रेट अलग मिल सकता है"
+],
+"Har EXCHANGE aur BROKER har order har jagah nahi deta. Apne BROKER ke app mein dekh lo.": [
+"Not every EXCHANGE and BROKER offers every order everywhere. Check in your BROKER's app.",
+"हर एक्सचेंज और ब्रोकर हर ऑर्डर हर जगह नहीं देता। अपने ब्रोकर के ऐप में देख लो।"
+],
+"Demand zyada aur supply kam, isliye rate badhta hai.": [
+"Demand is high and supply is low, so the price rises.",
+"डिमांड ज़्यादा और सप्लाई कम, इसलिए रेट बढ़ता है।"
+],
+"Limit order aapke bataye rate se mehnga nahi kharidta.": [
+"A limit order never buys above the price you set.",
+"लिमिट ऑर्डर आपके बताए रेट से महँगा नहीं खरीदता।"
+],
+"Checklist": [
+"Checklist",
+"चेकलिस्ट"
+],
+"<span>DEMAT aur trading account SEBI-registered BROKER ke paas hai</span>": [
+"<span>My DEMAT and trading account is with a SEBI-registered BROKER</span>",
+"<span>डीमैट और ट्रेडिंग अकाउंट SEBI-रजिस्टर्ड ब्रोकर के पास है</span>"
+],
+"<span>Sirf woh paisa lagaunga jiske bina ghar chal jaye</span>": [
+"<span>I will only use money my home can run without</span>",
+"<span>सिर्फ़ वह पैसा लगाऊँगा जिसके बिना घर चल जाए</span>"
+],
+"<span>Loan lekar trade nahi karunga</span>": [
+"<span>I will not trade with borrowed money</span>",
+"<span>लोन लेकर ट्रेड नहीं करूँगा</span>"
+],
+"<span>Pehle paper trading par practice karunga</span>": [
+"<span>I will practise with Paper Trading first</span>",
+"<span>पहले पेपर ट्रेडिंग पर प्रैक्टिस करूँगा</span>"
+],
+"Khud ko test karo": [
+"Test yourself",
+"ख़ुद को टेस्ट करो"
+],
+"<b>Buyer zyada hon to rate aam taur par?</b>": [
+"<b>When there are more buyers, the price usually…?</b>",
+"<b>बायर ज़्यादा हों तो रेट आम तौर पर?</b>"
+],
+"Girta hai": [
+"Falls",
+"गिरता है"
+],
+"Badhta hai": [
+"Rises",
+"बढ़ता है"
+],
+"Ruk jata hai": [
+"Stops",
+"रुक जाता है"
+],
+"<b>Aapko apne rate se mehnga nahi kharidna. Kaun sa order?</b>": [
+"<b>You do not want to pay more than your price. Which order?</b>",
+"<b>आपको अपने रेट से महँगा नहीं खरीदना। कौन सा ऑर्डर?</b>"
+],
+"Move chala, par kitne log saath the?": [
+"The price moved, but how many people were behind it?",
+"मूव चला, पर कितने लोग साथ थे?"
+],
+"Shor kam karo, direction saaf dekho": [
+"Cut the noise, see the direction clearly",
+"शोर कम करो, दिशा साफ़ देखो"
+],
+"Aaj ka real average rate": [
+"The real average price of today",
+"आज का असली औसत रेट"
+],
+"Gaadi ka speedometer, steering nahi": [
+"A car's speedometer, not its steering wheel",
+"गाड़ी का स्पीडोमीटर, स्टीयरिंग नहीं"
+],
+"Trend aur momentum ek hi jagah": [
+"Trend and momentum in one place",
+"ट्रेंड और मोमेंटम एक ही जगह"
+],
+"Market kitna hil raha hai, yeh naapo": [
+"Measure how much the market is moving",
+"मार्केट कितना हिल रहा है, यह नापो"
+],
+"Ek hi level par do baar fail": [
+"Failing twice at the same level",
+"एक ही लेवल पर दो बार फ़ेल"
+],
+"Teen choti, aur beech wali sabse unchi": [
+"Three peaks, with the middle one the highest",
+"तीन चोटियाँ, और बीच वाली सबसे ऊँची"
+],
+"Spring dab rahi hai, chhootegi kis taraf?": [
+"The spring is being pressed. Which way will it jump?",
+"स्प्रिंग दब रही है, छूटेगी किस तरफ़?"
+],
+"Tez daud, chhota saans, phir daud": [
+"A fast run, a short breath, then another run",
+"तेज़ दौड़, छोटी साँस, फिर दौड़"
+],
+"Zyada indicator nahi, sahi indicator": [
+"Not more indicators, the right indicators",
+"ज़्यादा इंडिकेटर नहीं, सही इंडिकेटर"
+],
+"Pehle purane chart par, phir paise se": [
+"First on old charts, then with money",
+"पहले पुराने चार्ट पर, फिर पैसे से"
+],
+"Breakout ke saath volume": [
+"Breakout with volume",
+"ब्रेकआउट के साथ वॉल्यूम"
+],
+"Volume: The Power Behind a Move": [
+"Volume: The Power Behind a Move",
+"वॉल्यूम: मूव के पीछे की ताक़त"
+],
+"Volume kya hai?": [
+"What is volume?",
+"वॉल्यूम क्या है?"
+],
+"Ek candle ke time mein <b>kitne share ya contract trade hue</b>, wahi <span class=\"t\">volume</span> hai. Price batata hai move kahan gaya. Volume batata hai us move mein <b>kitni power</b> thi.": [
+"<b>The number of shares or contracts traded</b> during one candle is its <span class=\"t\">volume</span>. Price tells you where the move went. Volume tells you <b>how much power</b> was in that move.",
+"एक कैंडल के समय में <b>कितने शेयर या कॉन्ट्रैक्ट ट्रेड हुए</b>, वही <span class=\"t\">वॉल्यूम</span> है। प्राइस बताता है मूव कहाँ गया। वॉल्यूम बताता है उस मूव में <b>कितनी ताक़त</b> थी।"
+],
+"Level": [
+"Level",
+"लेवल"
+],
+"Breakout": [
+"Breakout",
+"ब्रेकआउट"
+],
+"Kam volume": [
+"Low volume",
+"कम वॉल्यूम"
+],
+"Bada volume": [
+"High volume",
+"बड़ा वॉल्यूम"
+],
+"Neeche ki lambi bar dekho. BREAKOUT wali candle par volume baaki sab se kaafi zyada hai. Iska matlab bahut logon ne us move mein hissa liya.": [
+"Look at the tall bar at the bottom. On the BREAKOUT candle the volume is far higher than on all the others. It means many people took part in that move.",
+"नीचे की लंबी बार देखो। ब्रेकआउट वाली कैंडल पर वॉल्यूम बाकी सबसे काफ़ी ज़्यादा है। इसका मतलब बहुत लोगों ने उस मूव में हिस्सा लिया।"
+],
+"Price aur volume ko saath padho": [
+"Read price and volume together",
+"प्राइस और वॉल्यूम को साथ पढ़ो"
+],
+"Price": [
+"Price",
+"प्राइस"
+],
+"Volume": [
+"Volume",
+"वॉल्यूम"
+],
+"Aam matlab": [
+"Usual meaning",
+"आम मतलब"
+],
+"Zyada": [
+"High",
+"ज़्यादा"
+],
+"Move mein power hai": [
+"The move has power",
+"मूव में ताक़त है"
+],
+"Kam": [
+"Low",
+"कम"
+],
+"Move weak ho sakta hai, careful raho": [
+"The move may be weak, be careful",
+"मूव कमज़ोर हो सकता है, सावधान रहो"
+],
+"Selling mein power hai": [
+"The selling has power",
+"बिकवाली में ताक़त है"
+],
+"Sirf chhota pullback ho sakta hai": [
+"It may be only a small pullback",
+"सिर्फ़ छोटा पुलबैक हो सकता है"
+],
+"Yeh signal hai, guarantee nahi. Volume ko hamesha <b>trend aur level ke saath</b> dekho.": [
+"This is a signal, not a guarantee. Always read volume <b>together with the trend and the level</b>.",
+"यह सिग्नल है, गारंटी नहीं। वॉल्यूम को हमेशा <b>ट्रेंड और लेवल के साथ</b> देखो।"
+],
+"Zyada kitna hota hai?": [
+"How much is high?",
+"ज़्यादा कितना होता है?"
+],
+"Volume ko akele mat dekho, uske <b>20 din ke average</b> se compare karo. Ise relative volume kehte hain.": [
+"Do not look at volume alone. Compare it with its <b>20-day average</b>. This is called relative volume.",
+"वॉल्यूम को अकेले मत देखो, उसके <b>20 दिन के औसत</b> से तुलना करो। इसे रिलेटिव वॉल्यूम कहते हैं।"
+],
+"<b>20 din ka average</b>": [
+"<b>20-day average</b>",
+"<b>20 दिन का औसत</b>"
+],
+"share": [
+"shares",
+"शेयर"
+],
+"<b>Aaj ka volume</b>": [
+"<b>Volume today</b>",
+"<b>आज का वॉल्यूम</b>"
+],
+"<b>Relative volume</b>": [
+"<b>Relative volume</b>",
+"<b>रिलेटिव वॉल्यूम</b>"
+],
+"Yeh numbers sirf example hain, real data nahi.": [
+"These numbers are only an example, not real data.",
+"ये नंबर सिर्फ़ उदाहरण हैं, असली डेटा नहीं।"
+],
+"Volume climax": [
+"Volume climax",
+"वॉल्यूम क्लाइमैक्स"
+],
+"Lambe move ke end mein kabhi kabhi volume achanak bahut bada ho jata hai, aur candle ki lambi wick banti hai. Ise <span class=\"t\">climax</span> kehte hain. Aksar iska matlab hota hai ki der se aane wale log bhi aa chuke.": [
+"At the end of a long move, the volume sometimes suddenly becomes very high and the candle grows a long wick. This is called a <span class=\"t\">climax</span>. It often means that even the latecomers have already joined.",
+"लंबे मूव के अंत में कभी-कभी वॉल्यूम अचानक बहुत बड़ा हो जाता है, और कैंडल की लंबी विक बनती है। इसे <span class=\"t\">क्लाइमैक्स</span> कहते हैं। अक्सर इसका मतलब होता है कि देर से आने वाले लोग भी आ चुके।"
+],
+"Move pehle se lamba chal chuka ho.": [
+"The move has already run a long way.",
+"मूव पहले से लंबा चल चुका हो।"
+],
+"Volume average se 2 ya 3 guna ho.": [
+"The volume is 2 or 3 times the average.",
+"वॉल्यूम औसत से 2 या 3 गुना हो।"
+],
+"Candle ka close apni high se door ho.": [
+"The candle closes far from its high.",
+"कैंडल का क्लोज़ अपने हाई से दूर हो।"
+],
+"Agli candle usi taraf aage na badhe.": [
+"The next candle does not go further the same way.",
+"अगली कैंडल उसी तरफ़ आगे न बढ़े।"
+],
+"3 cheezein jo log bhool jate hain": [
+"3 things people forget",
+"3 चीज़ें जो लोग भूल जाते हैं"
+],
+"<b>NIFTY index ka apna volume nahi hota.</b> NIFTY FUTURES ka volume dekho.": [
+"<b>The NIFTY index has no volume of its own.</b> Look at the volume of NIFTY FUTURES.",
+"<b>NIFTY इंडेक्स का अपना वॉल्यूम नहीं होता।</b> NIFTY फ़्यूचर्स का वॉल्यूम देखो।"
+],
+"Subah ke pehle aur din ke last 30 minute mein volume aam taur par zyada hota hai. Isliye same time se compare karo.": [
+"Volume is usually higher in the first and the last 30 minutes of the day. So compare the same time of day.",
+"सुबह के पहले और दिन के आख़िरी 30 मिनट में वॉल्यूम आम तौर पर ज़्यादा होता है। इसलिए उसी समय से तुलना करो।"
+],
+"Result, bonus ya badi news ke din volume waise hi bada hota hai.": [
+"On the day of a result, a bonus or big news, the volume is high anyway.",
+"रिज़ल्ट, बोनस या बड़ी ख़बर के दिन वॉल्यूम वैसे ही बड़ा होता है।"
+],
+"Kam log hissa le rahe hain, isliye careful raho.": [
+"Few people are taking part, so be careful.",
+"कम लोग हिस्सा ले रहे हैं, इसलिए सावधान रहो।"
+],
+"<span>Volume ko 20 din ke average se compare kiya</span>": [
+"<span>I compared the volume with its 20-day average</span>",
+"<span>वॉल्यूम की 20 दिन के औसत से तुलना की</span>"
+],
+"<span>BREAKOUT wali candle par volume zyada hai</span>": [
+"<span>The volume is high on the BREAKOUT candle</span>",
+"<span>ब्रेकआउट वाली कैंडल पर वॉल्यूम ज़्यादा है</span>"
+],
+"<span>News ya result ka din check kiya</span>": [
+"<span>I checked for a news or result day</span>",
+"<span>ख़बर या रिज़ल्ट का दिन चेक किया</span>"
+],
+"<span>Index ke liye FUTURES ka volume dekha</span>": [
+"<span>For an index, I looked at the FUTURES volume</span>",
+"<span>इंडेक्स के लिए फ़्यूचर्स का वॉल्यूम देखा</span>"
+],
+"<b>20 din ka average 40,000 hai, aaj 1,00,000 hua. Relative volume?</b>": [
+"<b>The 20-day average is 40,000 and today it is 1,00,000. What is the relative volume?</b>",
+"<b>20 दिन का औसत 40,000 है, आज 1,00,000 हुआ। रिलेटिव वॉल्यूम?</b>"
+],
+"<b>Price upar ja raha hai par volume lagataar kam ho raha hai. Iska aam matlab?</b>": [
+"<b>The price is going up but the volume keeps falling. What does it usually mean?</b>",
+"<b>प्राइस ऊपर जा रहा है पर वॉल्यूम लगातार कम हो रहा है। इसका आम मतलब?</b>"
+],
+"Move weak ho sakta hai": [
+"The move may be weak",
+"मूव कमज़ोर हो सकता है"
+],
+"Move pakka chalega": [
+"The move will surely go on",
+"मूव पक्का चलेगा"
+],
+"Volume ka koi matlab nahi": [
+"Volume has no meaning",
+"वॉल्यूम का कोई मतलब नहीं"
+],
+"Bade player kaise sochte hain, aur hum kya dekh sakte hain": [
+"How big players think, and what we can see",
+"बड़े प्लेयर कैसे सोचते हैं, और हम क्या देख सकते हैं"
+],
+"Pehle naksha, baad mein entry": [
+"First the map, then the entry",
+"पहले नक्शा, बाद में एंट्री"
+],
+"Trend ne kaha: main abhi zinda hoon": [
+"The trend says: I am still alive",
+"ट्रेंड ने कहा: मैं अभी ज़िंदा हूँ"
+],
+"Trend ka mood badla": [
+"The mood of the trend has changed",
+"ट्रेंड का मूड बदला"
+],
+"Order kahan jama hain?": [
+"Where are the orders waiting?",
+"ऑर्डर कहाँ जमा हैं?"
+],
+"Pehle stop-loss liye, phir chala": [
+"First it took the stop-losses, then it moved",
+"पहले स्टॉप-लॉस लिए, फिर चला"
+],
+"Tez move se pehle ki last ulti candle": [
+"The last opposite candle before a fast move",
+"तेज़ मूव से पहले की आख़िरी उल्टी कैंडल"
+],
+"Gap mila, ab usme se achha chuno": [
+"You found a gap, now choose a good one",
+"गैप मिला, अब उसमें से अच्छा चुनो"
+],
+"Toota hua block bhi kaam aata hai": [
+"A broken block is useful too",
+"टूटा हुआ ब्लॉक भी काम आता है"
+],
+"Sasta khareedo, mehnga nahi": [
+"Buy cheap, not expensive",
+"सस्ता खरीदो, महँगा नहीं"
+],
+"Sahi setup, sahi time par": [
+"The right setup at the right time",
+"सही सेटअप, सही समय पर"
+],
+"Sab ek saath, ek page par": [
+"Everything together, on one page",
+"सब एक साथ, एक पेज पर"
+],
+"What Is Smart Money?": [
+"What Is Smart Money?",
+"स्मार्ट मनी क्या है?"
+],
+"Smart money kaun hai?": [
+"Who is smart money?",
+"स्मार्ट मनी कौन है?"
+],
+"<span class=\"t\">Smart money</span> yaani bade player: mutual fund, foreign fund (FII), insurance company, bank aur badi trading firm. <span class=\"t\">Retail</span> yaani hum jaise chhote trader.": [
+"<span class=\"t\">Smart money</span> means the big players: mutual funds, foreign funds (FII), insurance companies, banks and big trading firms. <span class=\"t\">Retail</span> means small traders like us.",
+"<span class=\"t\">स्मार्ट मनी</span> यानी बड़े प्लेयर: म्यूचुअल फंड, विदेशी फंड (FII), इंश्योरेंस कंपनी, बैंक और बड़ी ट्रेडिंग फ़र्म। <span class=\"t\">रिटेल</span> यानी हम जैसे छोटे ट्रेडर।"
+],
+"Retail": [
+"Retail",
+"रिटेल"
+],
+"Bada player": [
+"Big player",
+"बड़ा प्लेयर"
+],
+"<b>Order</b>": [
+"<b>Order</b>",
+"<b>ऑर्डर</b>"
+],
+"10 ya 100 share": [
+"10 or 100 shares",
+"10 या 100 शेयर"
+],
+"Lakhon share": [
+"Lakhs of shares",
+"लाखों शेयर"
+],
+"<b>Problem</b>": [
+"<b>Problem</b>",
+"<b>दिक्कत</b>"
+],
+"Sahi entry": [
+"The right entry",
+"सही एंट्री"
+],
+"Itna maal bechega kaun?": [
+"Who will sell that much?",
+"इतना माल बेचेगा कौन?"
+],
+"<b>Order kaise</b>": [
+"<b>How they order</b>",
+"<b>ऑर्डर कैसे</b>"
+],
+"Ek click mein": [
+"In one click",
+"एक क्लिक में"
+],
+"Tukdon mein, dheere dheere": [
+"In pieces, slowly",
+"टुकड़ों में, धीरे-धीरे"
+],
+"<b>Rate par asar</b>": [
+"<b>Effect on price</b>",
+"<b>रेट पर असर</b>"
+],
+"Lagbhag zero": [
+"Almost zero",
+"लगभग ज़ीरो"
+],
+"Rate hil jata hai": [
+"The price moves",
+"रेट हिल जाता है"
+],
+"Bade player ko bade order ke liye <b>saamne bahut saare order</b> chahiye. Poori book isi ek baat par khadi hai.": [
+"For a big order, big players need <b>a lot of orders on the other side</b>. This whole book stands on that one idea.",
+"बड़े प्लेयर को बड़े ऑर्डर के लिए <b>सामने बहुत सारे ऑर्डर</b> चाहिए। पूरी किताब इसी एक बात पर खड़ी है।"
+],
+"SMC kya hai?": [
+"What is SMC?",
+"SMC क्या है?"
+],
+"<span class=\"t\">SMC</span> yaani Smart Money Concepts. Yeh chart padhne ka ek tareeka hai. Isme hum dekhte hain ki price ne kahan order uthaye, kahan se tez bhaga, aur kahan wapas aa sakta hai.": [
+"<span class=\"t\">SMC</span> means Smart Money Concepts. It is one way of reading charts. We look at where the price picked up orders, where it ran fast from, and where it may come back to.",
+"<span class=\"t\">SMC</span> यानी Smart Money Concepts। यह चार्ट पढ़ने का एक तरीका है। इसमें हम देखते हैं कि प्राइस ने कहाँ ऑर्डर उठाए, कहाँ से तेज़ भागा, और कहाँ वापस आ सकता है।"
+],
+"Word": [
+"Word",
+"शब्द"
+],
+"Ek line mein": [
+"In one line",
+"एक लाइन में"
+],
+"Trend aage chala, purana high ya low toota": [
+"The trend went on, an old high or low broke",
+"ट्रेंड आगे चला, पुराना हाई या लो टूटा"
+],
+"Trend badalne ka pehla signal": [
+"The first signal that the trend is changing",
+"ट्रेंड बदलने का पहला सिग्नल"
+],
+"Liquidity": [
+"Liquidity",
+"लिक्विडिटी"
+],
+"Jahan bahut saare STOP-LOSS aur order rakhe hain": [
+"Where many STOP-LOSSES and orders are kept",
+"जहाँ बहुत सारे स्टॉप-लॉस और ऑर्डर रखे हैं"
+],
+"Sweep": [
+"Sweep",
+"स्वीप"
+],
+"Wahan jaakar turant wapas aana": [
+"Going there and coming straight back",
+"वहाँ जाकर तुरंत वापस आना"
+],
+"Order block": [
+"Order block",
+"ऑर्डर ब्लॉक"
+],
+"Tez move mein chhoota gap": [
+"A gap left behind in a fast move",
+"तेज़ मूव में छूटा गैप"
+],
+"Yeh sab naye naam hain, par neev purani hai: trend, SUPPORT, RESISTANCE aur risk.": [
+"These are all new names, but the base is old: trend, SUPPORT, RESISTANCE and risk.",
+"ये सब नए नाम हैं, पर नींव पुरानी है: ट्रेंड, सपोर्ट, रेजिस्टेंस और रिस्क।"
+],
+"Sach jo aksar nahi bataya jata": [
+"The truth that is often not told",
+"सच जो अक्सर नहीं बताया जाता"
+],
+"<b>Jhooth</b>\"SMC se bank ka agla kadam pata chal jata hai.\"": [
+"<b>Myth</b>\"SMC tells you the next step of the banks.\"",
+"<b>झूठ</b>\"SMC से बैंक का अगला क़दम पता चल जाता है।\""
+],
+"<b>Sach</b>Chart par kisi ka naam nahi likha hota. Hum sirf andaaza lagate hain.": [
+"<b>Truth</b>No names are written on a chart. We only make a guess.",
+"<b>सच</b>चार्ट पर किसी का नाम नहीं लिखा होता। हम सिर्फ़ अंदाज़ा लगाते हैं।"
+],
+"<b>Jhooth</b>\"Market mera STOP-LOSS dekhkar girta hai.\"": [
+"<b>Myth</b>\"The market falls because it sees my STOP-LOSS.\"",
+"<b>झूठ</b>\"मार्केट मेरा स्टॉप-लॉस देखकर गिरता है।\""
+],
+"<b>Sach</b>Ek chhote trader ko koi nahi dekhta. Par ek hi jagah hazaaron STOP-LOSS ho to wahan order bahut hote hain.": [
+"<b>Truth</b>Nobody watches one small trader. But when thousands of STOP-LOSSES sit in one place, there are many orders there.",
+"<b>सच</b>एक छोटे ट्रेडर को कोई नहीं देखता। पर एक ही जगह हज़ारों स्टॉप-लॉस हों तो वहाँ ऑर्डर बहुत होते हैं।"
+],
+"<b>Jhooth</b>\"Order block kabhi fail nahi hota.\"": [
+"<b>Myth</b>\"An order block never fails.\"",
+"<b>झूठ</b>\"ऑर्डर ब्लॉक कभी फ़ेल नहीं होता।\""
+],
+"<b>Sach</b>Har setup fail hota hai. Isliye STOP-LOSS aur position size zaroori hai.": [
+"<b>Truth</b>Every setup fails sometimes. That is why a STOP-LOSS and position size are a must.",
+"<b>सच</b>हर सेटअप फ़ेल होता है। इसलिए स्टॉप-लॉस और पोज़िशन साइज़ ज़रूरी है।"
+],
+"Jo aapko 90% win rate ka vaada kare, usse door raho. Yeh book <b>process</b> sikhati hai, guarantee nahi.": [
+"Stay away from anyone who promises you a 90% win rate. This book teaches a <b>process</b>, not a guarantee.",
+"जो आपको 90% विन रेट का वादा करे, उससे दूर रहो। यह किताब <b>प्रोसेस</b> सिखाती है, गारंटी नहीं।"
+],
+"Bada order saamne ke saare order kha jata hai aur rate bhaag jata hai.": [
+"A big order eats up all the orders in front of it and the price runs away.",
+"बड़ा ऑर्डर सामने के सारे ऑर्डर खा जाता है और रेट भाग जाता है।"
+],
+"Yeh sirf ek tareeka hai, isliye risk control hamesha chahiye.": [
+"It is only one way of reading, so you always need risk control.",
+"यह सिर्फ़ एक तरीका है, इसलिए रिस्क कंट्रोल हमेशा चाहिए।"
+],
+"<span>Smart money aur retail ka fark samajh aaya</span>": [
+"<span>I understand the difference between smart money and retail</span>",
+"<span>स्मार्ट मनी और रिटेल का फ़र्क समझ आया</span>"
+],
+"<span>Yaad hai ki SMC andaaza hai, pakki khabar nahi</span>": [
+"<span>I remember that SMC is a guess, not certain news</span>",
+"<span>याद है कि SMC अंदाज़ा है, पक्की ख़बर नहीं</span>"
+],
+"<span>Trend aur SUPPORT-RESISTANCE pehle se aata hai</span>": [
+"<span>I already know trend and SUPPORT-RESISTANCE</span>",
+"<span>ट्रेंड और सपोर्ट-रेजिस्टेंस पहले से आता है</span>"
+],
+"<b>Bada player poora order ek saath kyun nahi daalta?</b>": [
+"<b>Why does a big player not place the full order at once?</b>",
+"<b>बड़ा प्लेयर पूरा ऑर्डर एक साथ क्यों नहीं डालता?</b>"
+],
+"Uske paas paisa kam hai": [
+"They have too little money",
+"उसके पास पैसा कम है"
+],
+"Rate usi ke khilaaf hil jayega": [
+"The price would move against them",
+"रेट उसी के ख़िलाफ़ हिल जाएगा"
+],
+"EXCHANGE mana karta hai": [
+"The EXCHANGE does not allow it",
+"एक्सचेंज मना करता है"
+],
+"<b>SMC kya deta hai?</b>": [
+"<b>What does SMC give you?</b>",
+"<b>SMC क्या देता है?</b>"
+],
+"Pakka signal": [
+"A sure signal",
+"पक्का सिग्नल"
+],
+"Chart padhne ka ek tareeka": [
+"One way of reading charts",
+"चार्ट पढ़ने का एक तरीका"
+],
+"Bank ki list": [
+"A list of banks",
+"बैंक की लिस्ट"
+],
+"Buyer ke paas haq, seller ke paas zimmedari": [
+"The buyer has a right, the seller has a duty",
+"बायर के पास हक़, सेलर के पास ज़िम्मेदारी"
+],
+"Ek table, poori market ki kahani": [
+"One table, the story of the whole market",
+"एक टेबल, पूरी मार्केट की कहानी"
+],
+"Kitne contract abhi khule hain?": [
+"How many contracts are still open?",
+"कितने कॉन्ट्रैक्ट अभी खुले हैं?"
+],
+"Option mehnga hai ya sasta?": [
+"Is the option expensive or cheap?",
+"ऑप्शन महँगा है या सस्ता?"
+],
+"NIFTY 1 point hila, premium kitna hilega?": [
+"NIFTY moves 1 point. How much will the premium move?",
+"NIFTY 1 पॉइंट हिला, प्रीमियम कितना हिलेगा?"
+],
+"Time khaata hai, speed deta hai": [
+"Time eats, speed gives",
+"समय खाता है, स्पीड देता है"
+],
+"Chaaro ko ek saath dekho": [
+"Look at all four together",
+"चारों को एक साथ देखो"
+],
+"Direction, time aur strike, teeno sahi": [
+"Direction, time and strike, all three right",
+"दिशा, समय और स्ट्राइक, तीनों सही"
+],
+"Chhota profit baar baar, bada loss ek baar": [
+"A small profit again and again, a big loss once",
+"छोटा मुनाफ़ा बार-बार, बड़ा नुकसान एक बार"
+],
+"Ek kharido, ek becho, loss par taala": [
+"Buy one, sell one, lock the loss",
+"एक खरीदो, एक बेचो, नुकसान पर ताला"
+],
+"Direction nahi, move ka size": [
+"Not the direction, the size of the move",
+"दिशा नहीं, मूव का साइज़"
+],
+"Trade se pehle ka poora page": [
+"The full page before a trade",
+"ट्रेड से पहले का पूरा पेज"
+],
+"Options: Right and Duty": [
+"Options: Right and Duty",
+"ऑप्शन: हक़ और ज़िम्मेदारी"
+],
+"Do side, do alag khel": [
+"Two sides, two different games",
+"दो साइड, दो अलग खेल"
+],
+"Book 1 mein padha: CALL matlab price upar jaye to faayda, PUT matlab neeche jaye to faayda. Ab doosri side bhi dekho. Har option buyer ke saamne ek <span class=\"t\">seller</span> hota hai.": [
+"In Book 1 you read: a CALL gains when the price goes up, a PUT gains when it goes down. Now see the other side too. Across from every option buyer there is a <span class=\"t\">seller</span>.",
+"Book 1 में पढ़ा: कॉल मतलब प्राइस ऊपर जाए तो फ़ायदा, पुट मतलब नीचे जाए तो फ़ायदा। अब दूसरी साइड भी देखो। हर ऑप्शन बायर के सामने एक <span class=\"t\">सेलर</span> होता है।"
+],
+"Seller (writer)": [
+"Seller (writer)",
+"सेलर (राइटर)"
+],
+"<b>PREMIUM</b>": [
+"<b>PREMIUM</b>",
+"<b>प्रीमियम</b>"
+],
+"Deta hai": [
+"Pays it",
+"देता है"
+],
+"Leta hai": [
+"Receives it",
+"लेता है"
+],
+"<b>Milta kya hai</b>": [
+"<b>What they get</b>",
+"<b>मिलता क्या है</b>"
+],
+"Haq, zabardasti nahi": [
+"A right, not a duty",
+"हक़, ज़बरदस्ती नहीं"
+],
+"Zimmedari, nibhani padegi": [
+"A duty that must be kept",
+"ज़िम्मेदारी, निभानी पड़ेगी"
+],
+"<b>Max profit</b>": [
+"<b>Max profit</b>",
+"<b>अधिकतम मुनाफ़ा</b>"
+],
+"Bahut bada ho sakta hai": [
+"Can be very big",
+"बहुत बड़ा हो सकता है"
+],
+"Sirf PREMIUM": [
+"Only the PREMIUM",
+"सिर्फ़ प्रीमियम"
+],
+"<b>Max loss</b>": [
+"<b>Max loss</b>",
+"<b>अधिकतम नुकसान</b>"
+],
+"<b>Time</b>": [
+"<b>Time</b>",
+"<b>समय</b>"
+],
+"Khilaaf": [
+"Works against them",
+"ख़िलाफ़"
+],
+"Saath": [
+"Works for them",
+"साथ"
+],
+"Isliye option buying aur selling <b>do alag business</b> hain. Dono ke rule alag hain.": [
+"So option buying and option selling are <b>two different businesses</b>. Each has its own rules.",
+"इसलिए ऑप्शन बाइंग और सेलिंग <b>दो अलग बिज़नेस</b> हैं। दोनों के नियम अलग हैं।"
+],
+"Call buyer payoff": [
+"Call buyer payoff",
+"कॉल बायर का पेऑफ़"
+],
+"Call seller payoff": [
+"Call seller payoff",
+"कॉल सेलर का पेऑफ़"
+],
+"EXPIRY par profit ka chart": [
+"Profit chart at EXPIRY",
+"एक्सपायरी पर मुनाफ़े का चार्ट"
+],
+"Breakeven 25,166": [
+"Breakeven 25,166",
+"ब्रेकईवन 25,166"
+],
+"Expiry par Nifty": [
+"NIFTY at expiry",
+"एक्सपायरी पर NIFTY"
+],
+"CALL buyer: loss sirf 166, upar profit khula": [
+"CALL buyer: loss only 166, profit open on the upside",
+"कॉल बायर: नुकसान सिर्फ़ 166, ऊपर मुनाफ़ा खुला"
+],
+"CALL seller: profit sirf 166, upar loss khula": [
+"CALL seller: profit only 166, loss open on the upside",
+"कॉल सेलर: मुनाफ़ा सिर्फ़ 166, ऊपर नुकसान खुला"
+],
+"Yeh rate formula se nikale example hain: NIFTY 25,000, EXPIRY 7 din door, IV 12%. Real data nahi.": [
+"These prices are examples worked out with a formula: NIFTY 25,000, 7 days to EXPIRY, IV 12%. Not real data.",
+"ये रेट फ़ॉर्मूला से निकाले उदाहरण हैं: NIFTY 25,000, एक्सपायरी 7 दिन दूर, IV 12%। असली डेटा नहीं।"
+],
+"NIFTY 25,000 par hai.": [
+"NIFTY is at 25,000.",
+"NIFTY 25,000 पर है।"
+],
+"CALL": [
+"CALL",
+"कॉल"
+],
+"Naam": [
+"Name",
+"नाम"
+],
+"Asli": [
+"Real",
+"असली"
+],
+"Time": [
+"Time",
+"समय"
+],
+"<b>Asli value</b> (intrinsic) woh hai jo aaj EXPIRY ho to milegi. Baaki sab <b>time value</b> hai, jo EXPIRY tak zero ho jati hai.": [
+"The <b>real value</b> (intrinsic) is what you would get if EXPIRY were today. All the rest is <b>time value</b>, which goes to zero by EXPIRY.",
+"<b>असली वैल्यू</b> (intrinsic) वह है जो आज एक्सपायरी हो तो मिलेगी। बाकी सब <b>टाइम वैल्यू</b> है, जो एक्सपायरी तक ज़ीरो हो जाती है।"
+],
+"Ek sach pehle jaan lo": [
+"Know one truth first",
+"एक सच पहले जान लो"
+],
+"SEBI ki study ke hisaab se 2025-26 mein <b>lagbhag 88% individual F&O trader loss mein</b> rahe, aur unke loss ka 92% options se aaya.": [
+"According to a SEBI study, in 2025-26 <b>about 88% of individual F&O traders made a loss</b>, and 92% of their losses came from options.",
+"SEBI की स्टडी के हिसाब से 2025-26 में <b>लगभग 88% इंडिविजुअल F&O ट्रेडर नुकसान में</b> रहे, और उनके नुकसान का 92% ऑप्शन से आया।"
+],
+"Yeh book trade karwane ke liye nahi, <b>samajhkar bachne</b> ke liye hai. Pehle paper trading.": [
+"This book is not here to make you trade. It is here so that you <b>understand and stay safe</b>. Paper Trading first.",
+"यह किताब ट्रेड करवाने के लिए नहीं, <b>समझकर बचने</b> के लिए है। पहले पेपर ट्रेडिंग।"
+],
+"Asli value 100, to 160 − 100 = 60.": [
+"The real value is 100, so 160 − 100 = 60.",
+"असली वैल्यू 100, तो 160 − 100 = 60।"
+],
+"Seller ko PREMIUM se zyada kabhi nahi milta.": [
+"The seller never gets more than the PREMIUM.",
+"सेलर को प्रीमियम से ज़्यादा कभी नहीं मिलता।"
+],
+"<span>Buyer aur seller ka fark clear hai</span>": [
+"<span>The difference between buyer and seller is clear</span>",
+"<span>बायर और सेलर का फ़र्क साफ़ है</span>"
+],
+"<span>Time value ka matlab samajh aaya</span>": [
+"<span>I understand what time value means</span>",
+"<span>टाइम वैल्यू का मतलब समझ आया</span>"
+],
+"<span>Paper trading se shuru karunga</span>": [
+"<span>I will start with Paper Trading</span>",
+"<span>पेपर ट्रेडिंग से शुरू करूँगा</span>"
+],
+"<b>NIFTY 25,100. 25,000 CALL ka PREMIUM 160. Time value kitni?</b>": [
+"<b>NIFTY is at 25,100. The PREMIUM of the 25,000 CALL is 160. How much is time value?</b>",
+"<b>NIFTY 25,100। 25,000 कॉल का प्रीमियम 160। टाइम वैल्यू कितनी?</b>"
+],
+"<b>Option seller ka max profit kya hai?</b>": [
+"<b>What is the max profit of an option seller?</b>",
+"<b>ऑप्शन सेलर का अधिकतम मुनाफ़ा क्या है?</b>"
+],
+"Koi limit nahi": [
+"There is no limit",
+"कोई लिमिट नहीं"
+],
+"Sirf liya hua PREMIUM": [
+"Only the PREMIUM received",
+"सिर्फ़ लिया हुआ प्रीमियम"
+],
+"STRIKE price": [
+"The STRIKE price",
+"स्ट्राइक प्राइस"
+],
+"Aaj liya, aaj hi becha": [
+"Bought today, sold today",
+"आज लिया, आज ही बेचा"
+],
+"Trade 9:15 par nahi, 8:30 par shuru hota hai": [
+"A trade starts at 8:30, not at 9:15",
+"ट्रेड 9:15 पर नहीं, 8:30 पर शुरू होता है"
+],
+"Galat share mein sahi setup bhi fail hota hai": [
+"In the wrong share, even the right setup fails",
+"ग़लत शेयर में सही सेटअप भी फ़ेल होता है"
+],
+"Market kal jahan band hua, aaj wahan nahi khula": [
+"The market did not open where it closed yesterday",
+"मार्केट कल जहाँ बंद हुआ, आज वहाँ नहीं खुला"
+],
+"Pehle 15 minute ka box, phir breakout": [
+"First the 15-minute box, then the breakout",
+"पहले 15 मिनट का बॉक्स, फिर ब्रेकआउट"
+],
+"Pehle din pehchano, phir setup chuno": [
+"Know the day first, then choose the setup",
+"पहले दिन पहचानो, फिर सेटअप चुनो"
+],
+"Ek setup, shuru se end tak": [
+"One setup, from start to end",
+"एक सेटअप, शुरू से अंत तक"
+],
+"Kab trade karna hai, kab haath baandhne hain": [
+"When to trade, and when to sit on your hands",
+"कब ट्रेड करना है, कब हाथ बाँधने हैं"
+],
+"Pehle becho, baad mein kharido": [
+"Sell first, buy later",
+"पहले बेचो, बाद में खरीदो"
+],
+"Bachna pehle, kamana baad mein": [
+"Survive first, earn later",
+"बचना पहले, कमाना बाद में"
+],
+"Sahi button, sahi kharcha": [
+"The right button, the right cost",
+"सही बटन, सही ख़र्चा"
+],
+"Ek page jo roz samne rahega": [
+"One page to keep in front of you every day",
+"एक पेज जो रोज़ सामने रहेगा"
+],
+"What Is Intraday?": [
+"What Is Intraday?",
+"इंट्राडे क्या है?"
+],
+"Ek hi din ka kaam": [
+"One day's work",
+"एक ही दिन का काम"
+],
+"<span class=\"t\">Intraday</span> yaani share aaj hi kharida aur aaj hi becha. Raat ko koi position nahi rakhi. Isliye raat ki news ka risk nahi, par <b>time bahut kam</b> hota hai.": [
+"<span class=\"t\">Intraday</span> means you buy a share today and sell it today. You hold no position overnight. So there is no risk from overnight news, but <b>there is very little time</b>.",
+"<span class=\"t\">इंट्राडे</span> यानी शेयर आज ही खरीदा और आज ही बेचा। रात को कोई पोज़िशन नहीं रखी। इसलिए रात की ख़बर का रिस्क नहीं, पर <b>समय बहुत कम</b> होता है।"
+],
+"Intraday": [
+"Intraday",
+"इंट्राडे"
+],
+"Delivery": [
+"Delivery",
+"डिलीवरी"
+],
+"<b>BROKER app mein</b>": [
+"<b>In the BROKER app</b>",
+"<b>ब्रोकर ऐप में</b>"
+],
+"<b>Kitne din</b>": [
+"<b>How many days</b>",
+"<b>कितने दिन</b>"
+],
+"Sirf aaj": [
+"Only today",
+"सिर्फ़ आज"
+],
+"Jab tak chaho": [
+"As long as you like",
+"जब तक चाहो"
+],
+"<b>Paisa</b>": [
+"<b>Money</b>",
+"<b>पैसा</b>"
+],
+"Thoda margin": [
+"A small margin",
+"थोड़ा मार्जिन"
+],
+"Poora": [
+"The full amount",
+"पूरा"
+],
+"<b>Pehle bechna</b>": [
+"<b>Selling first</b>",
+"<b>पहले बेचना</b>"
+],
+"Ho sakta hai": [
+"Possible",
+"हो सकता है"
+],
+"Nahi": [
+"No",
+"नहीं"
+],
+"<b>Raat ka gap</b>": [
+"<b>Overnight gap</b>",
+"<b>रात का गैप</b>"
+],
+"Risk nahi": [
+"No risk",
+"रिस्क नहीं"
+],
+"Risk hai": [
+"There is risk",
+"रिस्क है"
+],
+"MIS aur CNC ka naam har BROKER app mein alag ho sakta hai. Pehla order lagane se pehle <b>product type</b> do baar dekho.": [
+"MIS and CNC can have different names in each BROKER app. Before your first order, check the <b>product type</b> twice.",
+"MIS और CNC का नाम हर ब्रोकर ऐप में अलग हो सकता है। पहला ऑर्डर लगाने से पहले <b>प्रोडक्ट टाइप</b> दो बार देखो।"
+],
+"Pehle sach dekho": [
+"See the truth first",
+"पहले सच देखो"
+],
+"SEBI ne 2022-23 ke intraday trader ka data dekha tha (cash market):": [
+"SEBI studied the data of intraday traders in 2022-23 (cash market):",
+"SEBI ने 2022-23 के इंट्राडे ट्रेडर का डेटा देखा था (कैश मार्केट):"
+],
+"<b>Loss mein</b>": [
+"<b>Made a loss</b>",
+"<b>नुकसान में</b>"
+],
+"10 mein se 7": [
+"7 out of 10",
+"10 में से 7"
+],
+"sab individual intraday trader": [
+"of all individual intraday traders",
+"सब इंडिविजुअल इंट्राडे ट्रेडर"
+],
+"<b>Saal mein 500+ trade wale</b>": [
+"<b>With 500+ trades a year</b>",
+"<b>साल में 500+ ट्रेड वाले</b>"
+],
+"10 mein se 8": [
+"8 out of 10",
+"10 में से 8"
+],
+"zyada trade, zyada loss": [
+"more trades, more losses",
+"ज़्यादा ट्रेड, ज़्यादा नुकसान"
+],
+"Usi study mein loss wale trader ne <b>profit wale se zyada trade</b> kiye the. Aur unke loss ke upar 57% aur paisa charges mein gaya.": [
+"In the same study, the traders with a loss had made <b>more trades than the ones with a profit</b>. And on top of their losses, another 57% went in charges.",
+"उसी स्टडी में नुकसान वाले ट्रेडर ने <b>मुनाफ़े वाले से ज़्यादा ट्रेड</b> किए थे। और उनके नुकसान के ऊपर 57% और पैसा चार्ज में गया।"
+],
+"Is book ka pehla rule isi se nikla hai: <b>kam trade, achhe trade</b>.": [
+"The first rule of this book comes from here: <b>fewer trades, better trades</b>.",
+"इस किताब का पहला नियम इसी से निकला है: <b>कम ट्रेड, अच्छे ट्रेड</b>।"
+],
+"Intraday kiske liye hai?": [
+"Who is intraday for?",
+"इंट्राडे किसके लिए है?"
+],
+"<b>Theek hai agar</b>Market time mein screen dekh sakte ho, rule follow karte ho, aur paper trading ka record hai.": [
+"<b>Fine if</b>You can watch the screen in market hours, you follow rules, and you have a Paper Trading record.",
+"<b>ठीक है अगर</b>मार्केट के समय स्क्रीन देख सकते हो, नियम मानते हो, और पेपर ट्रेडिंग का रिकॉर्ड है।"
+],
+"<b>Abhi nahi agar</b>Naukri ke beech chhupkar trade karte ho, udhaar ka paisa hai, ya roz ki kamai chahiye.": [
+"<b>Not yet if</b>You trade in secret at your job, the money is borrowed, or you need an income every day.",
+"<b>अभी नहीं अगर</b>नौकरी के बीच छुपकर ट्रेड करते हो, उधार का पैसा है, या रोज़ की कमाई चाहिए।"
+],
+"\"Roz ₹1,000 kamana hai\"": [
+"\"I must earn ₹1,000 every day\"",
+"\"रोज़ ₹1,000 कमाना है\""
+],
+"Market roz mauka nahi deta. Roz ka TARGET rakhoge to kharab din mein bhi zabardasti trade karoge. TARGET paise ka nahi, <b>rule follow karne</b> ka rakho.": [
+"The market does not give a chance every day. With a daily TARGET, you will force trades even on a bad day. Do not set a money TARGET, set one for <b>following your rules</b>.",
+"मार्केट रोज़ मौका नहीं देता। रोज़ का टारगेट रखोगे तो ख़राब दिन में भी ज़बरदस्ती ट्रेड करोगे। टारगेट पैसे का नहीं, <b>नियम मानने</b> का रखो।"
+],
+"Usi din band karni hoti hai.": [
+"It has to be closed the same day.",
+"उसी दिन बंद करनी होती है।"
+],
+"Zyada trade karne wale group mein loss aur zyada tha.": [
+"Losses were even more common in the group that traded more.",
+"ज़्यादा ट्रेड करने वाले ग्रुप में नुकसान और ज़्यादा था।"
+],
+"<span>MIS aur CNC ka fark pata hai</span>": [
+"<span>I know the difference between MIS and CNC</span>",
+"<span>MIS और CNC का फ़र्क पता है</span>"
+],
+"<span>Roz kamane ka TARGET nahi rakha</span>": [
+"<span>I have not set a TARGET of daily income</span>",
+"<span>रोज़ कमाने का टारगेट नहीं रखा</span>"
+],
+"<span>Trading ka paisa ghar kharch se alag hai</span>": [
+"<span>My trading money is separate from my home expenses</span>",
+"<span>ट्रेडिंग का पैसा घर ख़र्च से अलग है</span>"
+],
+"<b>Intraday position raat ko rakhi jati hai?</b>": [
+"<b>Is an intraday position held overnight?</b>",
+"<b>इंट्राडे पोज़िशन रात को रखी जाती है?</b>"
+],
+"Haan": [
+"Yes",
+"हाँ"
+],
+"<b>SEBI study mein 500 se zyada trade karne wale kitne loss mein the?</b>": [
+"<b>In the SEBI study, how many of those with more than 500 trades made a loss?</b>",
+"<b>SEBI स्टडी में 500 से ज़्यादा ट्रेड करने वाले कितने नुकसान में थे?</b>"
+],
+"10 mein se 5": [
+"5 out of 10",
+"10 में से 5"
+],
+"Din, hafte ya saal: pehle time chuno": [
+"Days, weeks or years: choose your time first",
+"दिन, हफ़्ते या साल: पहले समय चुनो"
+],
+"5,000 share mein se 10 kaise chunein": [
+"How to pick 10 out of 5,000 shares",
+"5,000 शेयर में से 10 कैसे चुनें"
+],
+"Trend mein thoda rukna, phir wapas chalna": [
+"A short stop in the trend, then it moves again",
+"ट्रेंड में थोड़ा रुकना, फिर वापस चलना"
+],
+"Chupchaap baitha share, phir badi chaal": [
+"A share that sat quietly, then a big move",
+"चुपचाप बैठा शेयर, फिर बड़ी चाल"
+],
+"Entry ke baad ka kaam sabse mushkil hai": [
+"The work after the entry is the hardest",
+"एंट्री के बाद का काम सबसे मुश्किल है"
+],
+"Har 3 mahine ka report card": [
+"A report card every 3 months",
+"हर 3 महीने का रिपोर्ट कार्ड"
+],
+"Profit dikhana aasan hai, cash dikhana mushkil": [
+"Showing a profit is easy, showing cash is hard",
+"मुनाफ़ा दिखाना आसान है, कैश दिखाना मुश्किल"
+],
+"Achhi company bhi mehnge rate par buri kharid": [
+"Even a good company is a bad buy at a high price",
+"अच्छी कंपनी भी महँगे रेट पर बुरी खरीद"
+],
+"Share badhe, paisa badha ya nahi?": [
+"More shares, but did the money grow?",
+"शेयर बढ़े, पैसा बढ़ा या नहीं?"
+],
+"Bina share chune investing": [
+"Investing without picking shares",
+"बिना शेयर चुने इन्वेस्टिंग"
+],
+"Ek share par sab kuch mat lagao": [
+"Do not put everything on one share",
+"एक शेयर पर सब कुछ मत लगाओ"
+],
+"Haath mein kitna aaya, aur aage kya": [
+"How much reached your hand, and what comes next",
+"हाथ में कितना आया, और आगे क्या"
+],
+"Trader or Investor?": [
+"Trader or Investor?",
+"ट्रेडर या इन्वेस्टर?"
+],
+"Teen alag kaam": [
+"Three different jobs",
+"तीन अलग काम"
+],
+"Swing": [
+"Swing",
+"स्विंग"
+],
+"Investing": [
+"Investing",
+"इन्वेस्टिंग"
+],
+"Kuch ghante": [
+"A few hours",
+"कुछ घंटे"
+],
+"Kuch din se kuch hafte": [
+"A few days to a few weeks",
+"कुछ दिन से कुछ हफ़्ते"
+],
+"Kai saal": [
+"Many years",
+"कई साल"
+],
+"<b>Kya dekhte hain</b>": [
+"<b>What you look at</b>",
+"<b>क्या देखते हैं</b>"
+],
+"5 min chart": [
+"5-minute chart",
+"5 मिनट का चार्ट"
+],
+"1 din ka chart": [
+"1-day chart",
+"1 दिन का चार्ट"
+],
+"Company": [
+"The company",
+"कंपनी"
+],
+"<b>Roz ka time</b>": [
+"<b>Time needed</b>",
+"<b>रोज़ का समय</b>"
+],
+"Poora din": [
+"The whole day",
+"पूरा दिन"
+],
+"20 minute": [
+"20 minutes a day",
+"20 मिनट"
+],
+"Mahine mein 1 ghanta": [
+"1 hour a month",
+"महीने में 1 घंटा"
+],
+"<b>Bada risk</b>": [
+"<b>Big risk</b>",
+"<b>बड़ा रिस्क</b>"
+],
+"Zyada trade": [
+"Too many trades",
+"ज़्यादा ट्रेड"
+],
+"Raat ka gap": [
+"Overnight gap",
+"रात का गैप"
+],
+"Galat company": [
+"The wrong company",
+"ग़लत कंपनी"
+],
+"Naukri ya business wale ke liye <b>swing aur investing</b> zyada aasan hai. Din bhar screen dekhni nahi padti.": [
+"With a job or a business, <b>swing and investing</b> are easier. You do not have to watch the screen all day.",
+"नौकरी या बिज़नेस वालों के लिए <b>स्विंग और इन्वेस्टिंग</b> ज़्यादा आसान है। दिन भर स्क्रीन देखनी नहीं पड़ती।"
+],
+"Investing ki power: time": [
+"The power of investing: time",
+"इन्वेस्टिंग की ताक़त: समय"
+],
+"<span class=\"t\">Compounding</span> yaani return par bhi return. ₹1 lakh ek baar lagaya:": [
+"<span class=\"t\">Compounding</span> means a return on your returns too. ₹1 lakh invested once:",
+"<span class=\"t\">कंपाउंडिंग</span> यानी रिटर्न पर भी रिटर्न। ₹1 लाख एक बार लगाया:"
+],
+"Saal": [
+"Years",
+"साल"
+],
+"8% har saal": [
+"8% a year",
+"8% हर साल"
+],
+"12% har saal": [
+"12% a year",
+"12% हर साल"
+],
+"₹1.5 lakh": [
+"₹1.5 lakh",
+"₹1.5 लाख"
+],
+"₹1.8 lakh": [
+"₹1.8 lakh",
+"₹1.8 लाख"
+],
+"₹2.2 lakh": [
+"₹2.2 lakh",
+"₹2.2 लाख"
+],
+"₹3.1 lakh": [
+"₹3.1 lakh",
+"₹3.1 लाख"
+],
+"₹4.7 lakh": [
+"₹4.7 lakh",
+"₹4.7 लाख"
+],
+"₹9.6 lakh": [
+"₹9.6 lakh",
+"₹9.6 लाख"
+],
+"₹10.1 lakh": [
+"₹10.1 lakh",
+"₹10.1 लाख"
+],
+"₹30.0 lakh": [
+"₹30.0 lakh",
+"₹30.0 लाख"
+],
+"Sabse bada badhaav <b>aakhri saalon</b> mein aata hai. Isliye jaldi shuru karna aur beech mein na nikalna, dono zaroori hain.": [
+"The biggest growth comes in the <b>last years</b>. So starting early and not leaving midway both matter.",
+"सबसे बड़ा बढ़ाव <b>आख़िरी सालों</b> में आता है। इसलिए जल्दी शुरू करना और बीच में न निकलना, दोनों ज़रूरी हैं।"
+],
+"Yeh sirf calculation hai. Market har saal same return nahi deta, kai saal loss bhi hota hai.": [
+"This is only a calculation. The market does not give the same return every year, and some years bring a loss.",
+"यह सिर्फ़ कैलकुलेशन है। मार्केट हर साल एक जैसा रिटर्न नहीं देता, कई साल नुकसान भी होता है।"
+],
+"Sabse common galti": [
+"The most common mistake",
+"सबसे आम ग़लती"
+],
+"Swing trade liya. Loss hua. Bola, \"ab yeh meri long term investment hai.\"": [
+"You took a swing trade. It made a loss. You said, \"Now this is my long-term investment.\"",
+"स्विंग ट्रेड लिया। नुकसान हुआ। बोला, \"अब यह मेरी लॉन्ग टर्म इन्वेस्टमेंट है।\""
+],
+"<b>Galat</b>Loss dekhkar trade ka naam badal dena.": [
+"<b>Wrong</b>Changing the name of the trade after seeing a loss.",
+"<b>ग़लत</b>नुकसान देखकर ट्रेड का नाम बदल देना।"
+],
+"<b>Sahi</b>Kharidne se pehle likhna: yeh swing hai ya investment, aur kab niklunga.": [
+"<b>Right</b>Writing it down before you buy: is this a swing or an investment, and when will I get out.",
+"<b>सही</b>खरीदने से पहले लिखना: यह स्विंग है या इन्वेस्टमेंट, और कब निकलूँगा।"
+],
+"Do alag account ki tarah socho": [
+"Think of them as two separate accounts",
+"दो अलग अकाउंट की तरह सोचो"
+],
+"Swing ka paisa": [
+"Swing money",
+"स्विंग का पैसा"
+],
+"Investing ka paisa": [
+"Investing money",
+"इन्वेस्टिंग का पैसा"
+],
+"Nikalne ki wajah": [
+"Reason to get out",
+"निकलने की वजह"
+],
+"STOP-LOSS ya TARGET": [
+"STOP-LOSS or TARGET",
+"स्टॉप-लॉस या टारगेट"
+],
+"Company kharab hui": [
+"The company went bad",
+"कंपनी ख़राब हुई"
+],
+"Loss par": [
+"On a loss",
+"नुकसान पर"
+],
+"Turant niklo": [
+"Get out at once",
+"तुरंत निकलो"
+],
+"Dobara check karo": [
+"Check again",
+"दोबारा चेक करो"
+],
+"Kitna": [
+"How much",
+"कितना"
+],
+"Chhota hissa": [
+"A small part",
+"छोटा हिस्सा"
+],
+"Bada hissa": [
+"A big part",
+"बड़ा हिस्सा"
+],
+"Plan swing ka tha, to swing ke rule se niklo.": [
+"The plan was a swing, so get out by the swing rule.",
+"प्लान स्विंग का था, तो स्विंग के नियम से निकलो।"
+],
+"<span>Har kharid par likha: swing ya investment</span>": [
+"<span>I wrote on every buy: swing or investment</span>",
+"<span>हर खरीद पर लिखा: स्विंग या इन्वेस्टमेंट</span>"
+],
+"<span>6 mahine ka kharcha alag rakha hai</span>": [
+"<span>I have kept 6 months of expenses aside</span>",
+"<span>6 महीने का ख़र्चा अलग रखा है</span>"
+],
+"<span>Udhaar ka paisa nahi lagaya</span>": [
+"<span>I have not used borrowed money</span>",
+"<span>उधार का पैसा नहीं लगाया</span>"
+],
+"<b>Swing trade ka STOP-LOSS laga. Kya karein?</b>": [
+"<b>The STOP-LOSS of a swing trade was hit. What do you do?</b>",
+"<b>स्विंग ट्रेड का स्टॉप-लॉस लगा। क्या करें?</b>"
+],
+"Long term bana do": [
+"Make it long term",
+"लॉन्ग टर्म बना दो"
+],
+"Nikal jao": [
+"Get out",
+"निकल जाओ"
+],
+"<b>₹1 lakh par 10% har saal, 2 saal baad?</b>": [
+"<b>₹1 lakh at 10% a year, after 2 years?</b>",
+"<b>₹1 लाख पर 10% हर साल, 2 साल बाद?</b>"
+],
+"₹1.20 lakh": [
+"₹1.20 lakh",
+"₹1.20 लाख"
+],
+"₹1.21 lakh": [
+"₹1.21 lakh",
+"₹1.21 लाख"
+],
+"Sab pata hai, phir bhi galti kyun?": [
+"You know it all, so why the mistakes?",
+"सब पता है, फिर भी ग़लती क्यों?"
+],
+"Dar signal hai, dushman nahi": [
+"Fear is a signal, not an enemy",
+"डर सिग्नल है, दुश्मन नहीं"
+],
+"\"Thoda aur\" sabse mehnga word hai": [
+"\"A little more\" is the most expensive phrase",
+"\"थोड़ा और\" सबसे महँगा शब्द है"
+],
+"Bus chhoot gayi to peechhe mat bhaago": [
+"If you missed the bus, do not run after it",
+"बस छूट गई तो पीछे मत भागो"
+],
+"Market se badla nahi liya jata": [
+"You cannot take revenge on the market",
+"मार्केट से बदला नहीं लिया जाता"
+],
+"Loss ka dard, jeet ki khushi se bada hota hai": [
+"The pain of a loss is bigger than the joy of a win",
+"नुकसान का दर्द, जीत की ख़ुशी से बड़ा होता है"
+],
+"Jeet ke baad sabse zyada khatra hota hai": [
+"The biggest danger comes after a win",
+"जीत के बाद सबसे ज़्यादा ख़तरा होता है"
+],
+"Ek trade nahi, 100 trade socho": [
+"Think of 100 trades, not one",
+"एक ट्रेड नहीं, 100 ट्रेड सोचो"
+],
+"Kuch na karna bhi ek skill hai": [
+"Doing nothing is a skill too",
+"कुछ न करना भी एक स्किल है"
+],
+"Mann badalta hai, aadat nahi": [
+"Moods change, habits stay",
+"मन बदलता है, आदत नहीं"
+],
+"Trade nahi, trader ko likho": [
+"Write about the trader, not the trade",
+"ट्रेड नहीं, ट्रेडर को लिखो"
+],
+"Ek mahina, ek cheez har din": [
+"One month, one thing every day",
+"एक महीना, एक चीज़ हर दिन"
+],
+"Do trader": [
+"Two traders",
+"दो ट्रेडर"
+],
+"Why the Mind Matters": [
+"Why the Mind Matters",
+"मन क्यों मायने रखता है"
+],
+"Ek hi system, do log": [
+"One system, two people",
+"एक ही सिस्टम, दो लोग"
+],
+"Dono ne wahi 40 trade liye. 17 mein jeet, 23 mein haar. Rule: jeet par +2R, haar par −1R. 1R yaani ek trade ka tay risk.": [
+"Both took the same 40 trades: 17 wins and 23 losses. The rule: +2R on a win, −1R on a loss. 1R is the fixed risk of one trade.",
+"दोनों ने वही 40 ट्रेड लिए। 17 में जीत, 23 में हार। नियम: जीत पर +2R, हार पर −1R। 1R यानी एक ट्रेड का तय रिस्क।"
+],
+"Ravi +11R": [
+"Ravi +11R",
+"रवि +11R"
+],
+"Mohan −20.9R": [
+"Mohan −20.9R",
+"मोहन −20.9R"
+],
+"Ravi ne rule maana. Mohan ne jeet jaldi kaati (+0.8R) aur haar ko lamba kiya (−1.5R).": [
+"Ravi followed the rule. Mohan cut his wins early (+0.8R) and let his losses run (−1.5R).",
+"रवि ने नियम माना। मोहन ने जीत जल्दी काटी (+0.8R) और हार को लंबा किया (−1.5R)।"
+],
+"Fark kahan aaya?": [
+"Where did the difference come from?",
+"फ़र्क कहाँ आया?"
+],
+"Ravi": [
+"Ravi",
+"रवि"
+],
+"Mohan": [
+"Mohan",
+"मोहन"
+],
+"Jeet": [
+"Wins",
+"जीत"
+],
+"Haar": [
+"Losses",
+"हार"
+],
+"<b>Total</b>": [
+"<b>Total</b>",
+"<b>कुल</b>"
+],
+"Chart same, entry same, market same. Fark sirf <b>dimaag</b> ka tha. Isi par yeh poori book hai.": [
+"Same chart, same entry, same market. The only difference was the <b>mind</b>. That is what this whole book is about.",
+"चार्ट वही, एंट्री वही, मार्केट वही। फ़र्क सिर्फ़ <b>दिमाग़</b> का था। इसी पर यह पूरी किताब है।"
+],
+"Dimaag aisa kyun karta hai?": [
+"Why does the mind do this?",
+"दिमाग़ ऐसा क्यों करता है?"
+],
+"Hamara dimaag khatre se bachne ke liye bana hai, trading ke liye nahi.": [
+"Our mind was made to keep us safe from danger, not for trading.",
+"हमारा दिमाग़ ख़तरे से बचने के लिए बना है, ट्रेडिंग के लिए नहीं।"
+],
+"Zindagi mein sahi": [
+"Right in life",
+"ज़िंदगी में सही"
+],
+"Trading mein ulta": [
+"Backwards in trading",
+"ट्रेडिंग में उल्टा"
+],
+"Dard se bhaago": [
+"Run away from pain",
+"दर्द से भागो"
+],
+"Chhota loss lene se bhaagte ho, bada ho jata hai": [
+"You run from a small loss, and it becomes big",
+"छोटा नुकसान लेने से भागते हो, बड़ा हो जाता है"
+],
+"Jo mila use pakad lo": [
+"Grab what you have got",
+"जो मिला उसे पकड़ लो"
+],
+"Profit jaldi kaat dete ho": [
+"You cut your profit too early",
+"मुनाफ़ा जल्दी काट देते हो"
+],
+"Sab jidhar bhaagein udhar bhaago": [
+"Run where everyone is running",
+"सब जिधर भागें उधर भागो"
+],
+"Top par kharidte ho": [
+"You buy at the top",
+"टॉप पर खरीदते हो"
+],
+"Haare to dobara lado": [
+"If you lose, fight again",
+"हारे तो दोबारा लड़ो"
+],
+"Revenge trade karte ho": [
+"You do revenge trading",
+"रिवेंज ट्रेड करते हो"
+],
+"Yeh aapki kamzori nahi, <b>sabke saath</b> hota hai. Isliye ilaaj \"strong bano\" nahi, <b>rule banao</b> hai.": [
+"This is not your weakness, it happens to <b>everyone</b>. So the cure is not \"be strong\", it is <b>make a rule</b>.",
+"यह आपकी कमज़ोरी नहीं, <b>सबके साथ</b> होता है। इसलिए इलाज \"मज़बूत बनो\" नहीं, <b>नियम बनाओ</b> है।"
+],
+"Exit aur size insaan tay karta hai.": [
+"The exit and the size are decided by a person.",
+"एग्ज़िट और साइज़ इंसान तय करता है।"
+],
+"<span>Maana ki mujhse bhi yeh galti hoti hai</span>": [
+"<span>I accept that I make this mistake too</span>",
+"<span>माना कि मुझसे भी यह ग़लती होती है</span>"
+],
+"<span>Apna 1R rupaye mein likha</span>": [
+"<span>I wrote my 1R in rupees</span>",
+"<span>अपना 1R रुपये में लिखा</span>"
+],
+"<span>Is book ke saath ek copy rakhi hai</span>": [
+"<span>I keep a notebook with this book</span>",
+"<span>इस किताब के साथ एक कॉपी रखी है</span>"
+],
+"<b>1R = ₹500. Trade mein +2R mila. Kitna?</b>": [
+"<b>1R = ₹500. A trade made +2R. How much is that?</b>",
+"<b>1R = ₹500। ट्रेड में +2R मिला। कितना?</b>"
+],
+"<b>Do log, same trade, alag result. Aksar wajah?</b>": [
+"<b>Two people, the same trade, a different result. The usual reason?</b>",
+"<b>दो लोग, वही ट्रेड, अलग नतीजा। अक्सर वजह?</b>"
+],
+"BROKER": [
+"The BROKER",
+"ब्रोकर"
+],
+"Rule follow karna ya na karna": [
+"Following the rule or not",
+"नियम मानना या न मानना"
+],
+"10 chart: candle dekho, naam batao": [
+"10 charts: see the candle, name it",
+"10 चार्ट: कैंडल देखो, नाम बताओ"
+],
+"10 chart: upar, neeche ya sideways": [
+"10 charts: up, down or sideways",
+"10 चार्ट: ऊपर, नीचे या साइडवेज़"
+],
+"10 chart: farsh aur chhat dhoondho": [
+"10 charts: find the floor and the ceiling",
+"10 चार्ट: फ़र्श और छत ढूँढो"
+],
+"10 chart: shape pehchano": [
+"10 charts: know the shape",
+"10 चार्ट: शेप पहचानो"
+],
+"10 chart: EMA, RSI, MACD, Bollinger": [
+"10 charts: EMA, RSI, MACD, Bollinger",
+"10 चार्ट: EMA, RSI, MACD, Bollinger"
+],
+"10 chart: sweep, BOS, FVG": [
+"10 charts: sweep, BOS, FVG",
+"10 चार्ट: स्वीप, BOS, FVG"
+],
+"10 chart: kitne log saath hain?": [
+"10 charts: how many people are behind it?",
+"10 चार्ट: कितने लोग साथ हैं?"
+],
+"10 chart: payoff padhna seekho": [
+"10 charts: learn to read a payoff",
+"10 चार्ट: पेऑफ़ पढ़ना सीखो"
+],
+"10 chart: ORB, gap, VWAP, time": [
+"10 charts: ORB, gap, VWAP, time",
+"10 चार्ट: ORB, गैप, VWAP, समय"
+],
+"10 chart: entry, stop-loss, target, quantity": [
+"10 charts: entry, stop-loss, target, quantity",
+"10 चार्ट: एंट्री, स्टॉप-लॉस, टारगेट, क्वांटिटी"
+],
+"20 sawaal, bina chart, 10 minute": [
+"20 questions, no charts, 10 minutes",
+"20 सवाल, बिना चार्ट, 10 मिनट"
+],
+"Kahan strong ho, kahan mehnat chahiye": [
+"Where you are strong, and where you need work",
+"कहाँ मज़बूत हो, कहाँ मेहनत चाहिए"
+],
+"Candle Practice": [
+"Candle Practice",
+"कैंडल प्रैक्टिस"
+],
+"Yeh book kaise use karein?": [
+"How do you use this book?",
+"यह किताब कैसे इस्तेमाल करें?"
+],
+"Chart dekho, 20 second socho.": [
+"Look at the chart and think for 20 seconds.",
+"चार्ट देखो, 20 सेकंड सोचो।"
+],
+"Jawab chuno, phir wajah padho.": [
+"Choose an answer, then read the reason.",
+"जवाब चुनो, फिर वजह पढ़ो।"
+],
+"Galat hua to number copy mein likho.": [
+"If it is wrong, write its number in a notebook.",
+"ग़लत हुआ तो नंबर कॉपी में लिखो।"
+],
+"3 din baad sirf galat wale dobara karo.": [
+"After 3 days, do only the wrong ones again.",
+"3 दिन बाद सिर्फ़ ग़लत वाले दोबारा करो।"
+],
+"Score": [
+"Score",
+"स्कोर"
+],
+"Aage badho": [
+"Move ahead",
+"आगे बढ़ो"
+],
+"Galat wale dobara": [
+"Do the wrong ones again",
+"ग़लत वाले दोबारा"
+],
+"Pehle woh book phir se padho": [
+"Read that book again first",
+"पहले वह किताब फिर से पढ़ो"
+],
+"Sab chart practice ke liye banaye gaye hain, kisi asli share ke nahi. Asli market mein koi pattern <b>100% nahi</b> chalta.": [
+"All the charts are made for practice and do not show any real share. In the real market no pattern works <b>100%</b> of the time.",
+"सब चार्ट प्रैक्टिस के लिए बनाए गए हैं, किसी असली शेयर के नहीं। असली मार्केट में कोई पैटर्न <b>100% नहीं</b> चलता।"
+],
+"Lambi green body, wick na ke barabar. Poore time buyers haavi rahe.": [
+"A long green body with almost no wick. Buyers were in control the whole time.",
+"लंबी हरी बॉडी, विक न के बराबर। पूरे समय बायर हावी रहे।"
+],
+"Practice chart": [
+"Practice chart",
+"प्रैक्टिस चार्ट"
+],
+"Neeche lambi wick, upar chhoti body. Sellers ne giraya, buyers wapas le aaye.": [
+"A long wick below and a small body on top. Sellers pushed it down, buyers brought it back.",
+"नीचे लंबी विक, ऊपर छोटी बॉडी। सेलर ने गिराया, बायर वापस ले आए।"
+],
+"<b>1. Aakhri candle kya batati hai?</b>": [
+"<b>1. What does the last candle tell you?</b>",
+"<b>1. आख़िरी कैंडल क्या बताती है?</b>"
+],
+"Buyers bahut strong": [
+"Buyers are very strong",
+"बायर बहुत मज़बूत"
+],
+"Sellers strong": [
+"Sellers are strong",
+"सेलर मज़बूत"
+],
+"<b>2. Girawat ke baad bani aakhri candle ka naam?</b>": [
+"<b>2. What is the last candle called, after a fall?</b>",
+"<b>2. गिरावट के बाद बनी आख़िरी कैंडल का नाम?</b>"
+],
+"Upar lambi wick: rate upar gaya par tik nahi paya.": [
+"A long wick on top: the price went up but could not stay there.",
+"ऊपर लंबी विक: रेट ऊपर गया पर टिक नहीं पाया।"
+],
+"DOJI: khula aur band lagbhag ek hi rate par. Agli candle disha batayegi.": [
+"DOJI: it opened and closed at almost the same price. The next candle will show the direction.",
+"DOJI: खुला और बंद लगभग एक ही रेट पर। अगली कैंडल दिशा बताएगी।"
+],
+"<b>3. Tezi ke baad bani aakhri candle ka naam?</b>": [
+"<b>3. What is the last candle called, after a rise?</b>",
+"<b>3. तेज़ी के बाद बनी आख़िरी कैंडल का नाम?</b>"
+],
+"<b>4. Aakhri candle ka matlab?</b>": [
+"<b>4. What does the last candle mean?</b>",
+"<b>4. आख़िरी कैंडल का मतलब?</b>"
+],
+"Buyers jeet gaye": [
+"Buyers have won",
+"बायर जीत गए"
+],
+"Sellers jeet gaye": [
+"Sellers have won",
+"सेलर जीत गए"
+],
+"Buyer aur seller barabar": [
+"Buyers and sellers are equal",
+"बायर और सेलर बराबर"
+],
+"Green body ne pichhli red body ko poora dhak liya.": [
+"The green body fully covered the red body before it.",
+"हरी बॉडी ने पिछली लाल बॉडी को पूरा ढक लिया।"
+],
+"Red body ne pichhli green body ko poora dhak liya.": [
+"The red body fully covered the green body before it.",
+"लाल बॉडी ने पिछली हरी बॉडी को पूरा ढक लिया।"
+],
+"<b>5. Aakhri 2 candle ka pattern?</b>": [
+"<b>5. What pattern do the last 2 candles make?</b>",
+"<b>5. आख़िरी 2 कैंडल का पैटर्न?</b>"
+],
+"<b>6. Aakhri 2 candle ka pattern?</b>": [
+"<b>6. What pattern do the last 2 candles make?</b>",
+"<b>6. आख़िरी 2 कैंडल का पैटर्न?</b>"
+],
+"Badi red, chhoti candle, phir badi green jo pehli candle ke beech se upar band hui.": [
+"A big red candle, a small candle, then a big green one that closed above the middle of the first.",
+"बड़ी लाल, छोटी कैंडल, फिर बड़ी हरी जो पहली कैंडल के बीच से ऊपर बंद हुई।"
+],
+"Shape same, jagah alag. Tezi ke upar yeh savdhaani ka sign hai.": [
+"Same shape, different place. After a rise it is a sign to be careful.",
+"शेप वही, जगह अलग। तेज़ी के ऊपर यह सावधानी का निशान है।"
+],
+"<b>7. Aakhri 3 candle ka pattern?</b>": [
+"<b>7. What pattern do the last 3 candles make?</b>",
+"<b>7. आख़िरी 3 कैंडल का पैटर्न?</b>"
+],
+"Teen DOJI": [
+"Three DOJI",
+"तीन DOJI"
+],
+"<b>8. Shape HAMMER jaisi hai, par tezi ke baad bani. Naam?</b>": [
+"<b>8. It has the shape of a HAMMER, but comes after a rise. Its name?</b>",
+"<b>8. शेप HAMMER जैसी है, पर तेज़ी के बाद बनी। नाम?</b>"
+],
+"Inside candle: pichhle high ya low ke tootne ka intezaar karo.": [
+"Inside candle: wait for the high or low before it to break.",
+"इनसाइड कैंडल: पिछले हाई या लो के टूटने का इंतज़ार करो।"
+],
+"HAMMER ki value girawat ke baad, SUPPORT ke paas hoti hai.": [
+"A HAMMER has value after a fall, near SUPPORT.",
+"HAMMER की वैल्यू गिरावट के बाद, सपोर्ट के पास होती है।"
+],
+"Jaise: 7": [
+"Example: 7",
+"जैसे: 7"
+],
+"<b>9. Aakhri candle pichhli candle ke andar hi hai. Matlab?</b>": [
+"<b>9. The last candle is inside the candle before it. What does it mean?</b>",
+"<b>9. आख़िरी कैंडल पिछली कैंडल के अंदर ही है। मतलब?</b>"
+],
+"Trend pakka palat gaya": [
+"The trend has surely turned",
+"ट्रेंड पक्का पलट गया"
+],
+"Rate ruk kar soch raha hai": [
+"The price has stopped to think",
+"रेट रुककर सोच रहा है"
+],
+"BREAKOUT ho gaya": [
+"It is a BREAKOUT",
+"ब्रेकआउट हो गया"
+],
+"<b>10. HAMMER jaisi candle SIDEWAYS ke beech bani. Signal kaisa?</b>": [
+"<b>10. A candle like a HAMMER forms in the middle of a SIDEWAYS market. How good is the signal?</b>",
+"<b>10. HAMMER जैसी कैंडल साइडवेज़ के बीच बनी। सिग्नल कैसा?</b>"
+],
+"Bahut strong": [
+"Very strong",
+"बहुत मज़बूत"
+],
+"Pakka profit": [
+"A sure profit",
+"पक्का मुनाफ़ा"
+],
+"Kamzor, jagah sahi nahi": [
+"Weak, it is not in the right place",
+"कमज़ोर, जगह सही नहीं"
+],
+"10 mein se mera score": [
+"My score out of 10",
+"10 में से मेरा स्कोर"
+],
+"Reading Candlesticks": [
+"Reading Candlesticks",
+"कैंडलस्टिक पढ़ना"
+],
+"Trend and Market Structure": [
+"Trend and Market Structure",
+"ट्रेंड और मार्केट स्ट्रक्चर"
+],
+"Support and Resistance": [
+"Support and Resistance",
+"सपोर्ट और रेजिस्टेंस"
+],
+"Fair Value Gap (FVG)": [
+"Fair Value Gap (FVG)",
+"फ़ेयर वैल्यू गैप (FVG)"
+],
+"Breakouts and False Breakouts": [
+"Breakouts and False Breakouts",
+"ब्रेकआउट और फ़ॉल्स ब्रेकआउट"
+],
+"Call and Put Options": [
+"Call and Put Options",
+"कॉल और पुट ऑप्शन"
+],
+"Premium, Lot Size and Expiry": [
+"Premium, Lot Size and Expiry",
+"प्रीमियम, लॉट साइज़ और एक्सपायरी"
+],
+"Position Sizing": [
+"Position Sizing",
+"पोज़िशन साइज़िंग"
+],
+"Risk and Reward": [
+"Risk and Reward",
+"रिस्क और रिवॉर्ड"
+],
+"Mindset and Journaling": [
+"Mindset and Journaling",
+"माइंडसेट और जर्नलिंग"
+],
+"My Trading Plan": [
+"My Trading Plan",
+"मेरा ट्रेडिंग प्लान"
+],
+"Moving Averages": [
+"Moving Averages",
+"मूविंग एवरेज"
+],
+"VWAP": [
+"VWAP",
+"VWAP"
+],
+"RSI: Speed of the Move": [
+"RSI: Speed of the Move",
+"RSI: मूव की स्पीड"
+],
+"MACD": [
+"MACD",
+"MACD"
+],
+"Bollinger Bands and ATR": [
+"Bollinger Bands and ATR",
+"बोलिंजर बैंड और ATR"
+],
+"Double Top and Double Bottom": [
+"Double Top and Double Bottom",
+"डबल टॉप और डबल बॉटम"
+],
+"Head and Shoulders": [
+"Head and Shoulders",
+"हेड एंड शोल्डर्स"
+],
+"Triangles and Wedges": [
+"Triangles and Wedges",
+"ट्रायंगल और वेज"
+],
+"Flags and Pennants": [
+"Flags and Pennants",
+"फ़्लैग और पेनेंट"
+],
+"Combining the Tools": [
+"Combining the Tools",
+"टूल्स को साथ जोड़ना"
+],
+"Backtest and My System": [
+"Backtest and My System",
+"बैकटेस्ट और मेरा सिस्टम"
+],
+"Market Structure": [
+"Market Structure",
+"मार्केट स्ट्रक्चर"
+],
+"Break of Structure (BOS)": [
+"Break of Structure (BOS)",
+"ब्रेक ऑफ़ स्ट्रक्चर (BOS)"
+],
+"Change of Character (CHOCH)": [
+"Change of Character (CHOCH)",
+"चेंज ऑफ़ कैरेक्टर (CHOCH)"
+],
+"Liquidity Sweep": [
+"Liquidity Sweep",
+"लिक्विडिटी स्वीप"
+],
+"Order Blocks": [
+"Order Blocks",
+"ऑर्डर ब्लॉक"
+],
+"Advanced Fair Value Gap": [
+"Advanced Fair Value Gap",
+"एडवांस्ड फ़ेयर वैल्यू गैप"
+],
+"Breaker and Mitigation Blocks": [
+"Breaker and Mitigation Blocks",
+"ब्रेकर और मिटिगेशन ब्लॉक"
+],
+"Premium and Discount": [
+"Premium and Discount",
+"प्रीमियम और डिस्काउंट"
+],
+"Timeframes and Market Timing": [
+"Timeframes and Market Timing",
+"टाइमफ़्रेम और मार्केट का समय"
+],
+"My SMC Trade Plan": [
+"My SMC Trade Plan",
+"मेरा SMC ट्रेड प्लान"
+],
+"Reading the Option Chain": [
+"Reading the Option Chain",
+"ऑप्शन चेन पढ़ना"
+],
+"Open Interest (OI)": [
+"Open Interest (OI)",
+"ओपन इंटरेस्ट (OI)"
+],
+"Implied Volatility (IV)": [
+"Implied Volatility (IV)",
+"इम्प्लाइड वोलैटिलिटी (IV)"
+],
+"Delta": [
+"Delta",
+"डेल्टा"
+],
+"Theta and Gamma": [
+"Theta and Gamma",
+"थीटा और गामा"
+],
+"Vega and All Greeks Together": [
+"Vega and All Greeks Together",
+"वेगा और सारे ग्रीक्स एक साथ"
+],
+"Buying Options the Right Way": [
+"Buying Options the Right Way",
+"ऑप्शन सही तरीके से खरीदना"
+],
+"Option Selling and Margin": [
+"Option Selling and Margin",
+"ऑप्शन सेलिंग और मार्जिन"
+],
+"Spreads": [
+"Spreads",
+"स्प्रेड"
+],
+"Straddle, Strangle, Iron Condor": [
+"Straddle, Strangle, Iron Condor",
+"स्ट्रैडल, स्ट्रैंगल, आयरन कॉन्डोर"
+],
+"Expiry, Charges and My Plan": [
+"Expiry, Charges and My Plan",
+"एक्सपायरी, चार्ज और मेरा प्लान"
+],
+"The Morning Routine": [
+"The Morning Routine",
+"सुबह का रूटीन"
+],
+"Choosing the Right Stock": [
+"Choosing the Right Stock",
+"सही शेयर चुनना"
+],
+"Gap Up and Gap Down": [
+"Gap Up and Gap Down",
+"गैप अप और गैप डाउन"
+],
+"Opening Range Breakout (ORB)": [
+"Opening Range Breakout (ORB)",
+"ओपनिंग रेंज ब्रेकआउट (ORB)"
+],
+"Trend Day and Range Day": [
+"Trend Day and Range Day",
+"ट्रेंड डे और रेंज डे"
+],
+"The VWAP Pullback Trade": [
+"The VWAP Pullback Trade",
+"VWAP पुलबैक ट्रेड"
+],
+"Time Rules": [
+"Time Rules",
+"समय के नियम"
+],
+"Short Selling": [
+"Short Selling",
+"शॉर्ट सेलिंग"
+],
+"Leverage and Daily Loss Limit": [
+"Leverage and Daily Loss Limit",
+"लेवरेज और डेली लॉस लिमिट"
+],
+"Orders and Charges": [
+"Orders and Charges",
+"ऑर्डर और चार्ज"
+],
+"My Intraday Plan": [
+"My Intraday Plan",
+"मेरा इंट्राडे प्लान"
+],
+"Finding Good Stocks": [
+"Finding Good Stocks",
+"अच्छे शेयर ढूँढना"
+],
+"Swing Setup 1: The Pullback": [
+"Swing Setup 1: The Pullback",
+"स्विंग सेटअप 1: पुलबैक"
+],
+"Swing Setup 2: The Base Breakout": [
+"Swing Setup 2: The Base Breakout",
+"स्विंग सेटअप 2: बेस ब्रेकआउट"
+],
+"Managing the Trade": [
+"Managing the Trade",
+"ट्रेड को सँभालना"
+],
+"Reading Company Results": [
+"Reading Company Results",
+"कंपनी के रिज़ल्ट पढ़ना"
+],
+"Balance Sheet and Cash Flow": [
+"Balance Sheet and Cash Flow",
+"बैलेंस शीट और कैश फ़्लो"
+],
+"PE Ratio and Valuation": [
+"PE Ratio and Valuation",
+"PE रेशियो और वैल्यूएशन"
+],
+"Dividend, Bonus and Split": [
+"Dividend, Bonus and Split",
+"डिविडेंड, बोनस और स्प्लिट"
+],
+"Index Funds and SIP": [
+"Index Funds and SIP",
+"इंडेक्स फंड और SIP"
+],
+"Building a Portfolio": [
+"Building a Portfolio",
+"पोर्टफ़ोलियो बनाना"
+],
+"Taxes, Costs and My Plan": [
+"Taxes, Costs and My Plan",
+"टैक्स, ख़र्च और मेरा प्लान"
+],
+"Fear": [
+"Fear",
+"डर"
+],
+"Greed": [
+"Greed",
+"लालच"
+],
+"FOMO: Fear of Missing Out": [
+"FOMO: Fear of Missing Out",
+"FOMO: छूट जाने का डर"
+],
+"Revenge Trading": [
+"Revenge Trading",
+"रिवेंज ट्रेडिंग"
+],
+"Loss Aversion": [
+"Loss Aversion",
+"नुकसान से बचने की आदत"
+],
+"Overconfidence": [
+"Overconfidence",
+"ओवरकॉन्फ़िडेंस"
+],
+"Thinking in Probability": [
+"Thinking in Probability",
+"संभावना में सोचना"
+],
+"Patience and Boredom": [
+"Patience and Boredom",
+"सब्र और बोरियत"
+],
+"Rules and Habits": [
+"Rules and Habits",
+"नियम और आदतें"
+],
+"The Mind Journal": [
+"The Mind Journal",
+"मन का जर्नल"
+],
+"The 30-Day Discipline Plan": [
+"The 30-Day Discipline Plan",
+"30 दिन का डिसिप्लिन प्लान"
+],
+"Trend Practice": [
+"Trend Practice",
+"ट्रेंड प्रैक्टिस"
+],
+"Support and Resistance Practice": [
+"Support and Resistance Practice",
+"सपोर्ट और रेजिस्टेंस प्रैक्टिस"
+],
+"Chart Pattern Practice": [
+"Chart Pattern Practice",
+"चार्ट पैटर्न प्रैक्टिस"
+],
+"Indicator Practice": [
+"Indicator Practice",
+"इंडिकेटर प्रैक्टिस"
+],
+"Smart Money Practice": [
+"Smart Money Practice",
+"स्मार्ट मनी प्रैक्टिस"
+],
+"Volume Practice": [
+"Volume Practice",
+"वॉल्यूम प्रैक्टिस"
+],
+"Options Practice": [
+"Options Practice",
+"ऑप्शन प्रैक्टिस"
+],
+"Intraday Practice": [
+"Intraday Practice",
+"इंट्राडे प्रैक्टिस"
+],
+"Trade Plan Practice": [
+"Trade Plan Practice",
+"ट्रेड प्लान प्रैक्टिस"
+],
+"Final Test": [
+"Final Test",
+"फ़ाइनल टेस्ट"
+],
+"Score Card and 30-Day Plan": [
+"Score Card and 30-Day Plan",
+"स्कोर कार्ड और 30 दिन का प्लान"
+]
+}

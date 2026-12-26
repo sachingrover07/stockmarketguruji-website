@@ -523,8 +523,10 @@ async function account(env, origin, ip, path, d) {
       b.list.push({ id: dev, name: clean(d.name, 40) || "Device", at: todayIST() });
       await kput(env, bkey, b);
     }
-    const c = (await kget(env, "book" + bno(bn)))?.ch.find(x => x.n === n);
-    return c ? ok({ n, t: c.t, p: c.p, email: u.email }) : no("soon");
+    // The chapter in the language asked for; when it is not there yet, in Hinglish. l says which one it is
+    const l = BOOK_LANGS.includes(d.lang) ? d.lang : "", find = async k => (await kget(env, k))?.ch.find(x => x.n === n), key = "book" + bno(bn);
+    const own = l && await find(`${key}:${l}`), c = own || await find(key);
+    return c ? ok({ n, t: c.t, p: c.p, l: own ? l : "hl", email: u.email }) : no("soon");
   }
   if (path === "/acc/unlink" || bn) {
     const kv = bn ? bkey : "v:" + sub, v = await kget(env, kv), id = String(d.id || "");
@@ -587,7 +589,7 @@ async function tapped(env, q) {
 // ---------- the paid books ----------
 // The chapters are not in this file, because the website's code is public. They sit in KV under "book", "book2" … and go only to buyers, one chapter at a time.
 // The owner changes them by sending the file to the bot. smgBook is the number of the book: {"smgBook": 1, "ch": [{"n": 2, "t": "Title", "p": ["page html", …]}, …]}
-const BOOK_READS_PER_HOUR = 120, BOOK_MAX = 2000000;
+const BOOK_READS_PER_HOUR = 120, BOOK_MAX = 2000000, BOOK_LANGS = ["en", "hi"]; // a file with "lang": "en" or "hi" is that language of the book; without it, Hinglish
 async function giveBook(env, sub, k) {
   const key = `b${bno(k)}:${sub}`, b = (await kget(env, key)) || { list: [], moves: [] };
   if (!b.on) { b.on = true; b.at = todayIST(); await kput(env, key, b); }
@@ -598,13 +600,13 @@ async function bookFile(env, doc) {
   const res = f.ok && await fetch(`https://api.telegram.org/file/bot${env.BOT_TOKEN}/${f.result.file_path}`);
   if (!res || !res.ok) return "⚠️ Telegram did not give me the file. Please send it again. Nothing was changed.";
   let o; try { o = JSON.parse(await res.text()); } catch { o = null; }
-  const good = o && BOOK_NOS.includes(o.smgBook) && Array.isArray(o.ch) && o.ch.length && new Set(o.ch.map(c => c?.n)).size === o.ch.length &&
+  const good = o && BOOK_NOS.includes(o.smgBook) && (o.lang === undefined || BOOK_LANGS.includes(o.lang)) && Array.isArray(o.ch) && o.ch.length && new Set(o.ch.map(c => c?.n)).size === o.ch.length &&
     o.ch.every(c => c && Number.isInteger(c.n) && c.n > 0 && c.n < 100 && typeof c.t === "string" && c.t && Array.isArray(c.p) && c.p.length && c.p.every(x => typeof x === "string" && x));
   if (!good) return "⚠️ This file is not a correct book file. Nothing was changed.";
-  const key = "book" + bno(o.smgBook), old = await env.CODES.get(key);
+  const key = "book" + bno(o.smgBook) + (o.lang ? ":" + o.lang : ""), old = await env.CODES.get(key);
   if (old) await env.CODES.put(key + ":old", old);
   await kput(env, key, { at: todayIST(), ch: o.ch });
-  return `📘 <b>Book ${o.smgBook} saved</b>: ${esc(BOOKS[o.smgBook][0])}\n ${o.ch.length} chapters, ${o.ch.reduce((a, c) => a + c.p.length, 0)} pages.\n\n${o.ch.map(c => `${c.n}. ${esc(c.t)}`).join("\n")}\n\nBuyers see it within about a minute.`;
+  return `📘 <b>Book ${o.smgBook} saved</b> (${{ en: "English", hi: "Hindi" }[o.lang] || "Hinglish"}): ${esc(BOOKS[o.smgBook][0])}\n ${o.ch.length} chapters, ${o.ch.reduce((a, c) => a + c.p.length, 0)} pages.\n\n${o.ch.map(c => `${c.n}. ${esc(c.t)}`).join("\n")}\n\nBuyers see it within about a minute.`;
 }
 async function buyers(env, k) {
   const pre = `b${bno(k)}:`, out = []; let cursor;
