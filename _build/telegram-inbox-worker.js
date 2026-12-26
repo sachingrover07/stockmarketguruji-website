@@ -111,7 +111,12 @@ The code works on one phone only. Please do not share it.
 Stock Market Guru Ji`;
 
 const HELP =
-`<b>Website</b>
+`👇 <b>Everything works with the buttons at the bottom. You do not need to type.</b>
+If you cannot see them, tap the small square icon next to the message box.
+
+The old commands still work too:
+
+<b>Website</b>
 /stats — how many visitors reached each step
 
 <b>Accounts (Google login)</b>
@@ -150,12 +155,16 @@ async function command(env, text) {
   const today = todayIST();
   if (!env.CODES) return "⚠️ The CODES storage is not connected to this Worker yet.";
 
-  if (cmd === "/start" || cmd === "/help") return HELP;
+  if (cmd === "/start" || cmd === "/help" || cmd === "/menu") { await send(env, HELP, MAIN); return; }
 
-  if (cmd === "/stats") return statsCommand(env);
+  // A command without its email or code opens the list, where one tap picks the member or the code
+  const page = { "/users": "ua:" + (parseInt(parts[1], 10) || 1), "/login": "uo:" + (parseInt(parts[1], 10) || 1), "/list": "c:1", "/stats": "st" }[cmd] ||
+    (parts[1] ? "" : { "/user": "ua:1", "/devices": "ua:1", "/device": "ua:1", "/premium": "ua:1", "/stop": "ua:1", "/delete": "ua:1", "/code": "n", "/renew": "c:1", "/off": "c:1", "/reset": "c:1", "/info": "c:1", "/book": "bl", "/paper": "pl" }[cmd]);
+  if (page) { await menu(env, null, page); return; }
+
   if (cmd === "/book") return bookCommand(env, String(parts[1] || "").toLowerCase(), parts.slice(2).map(x => x.toUpperCase()));
   if (cmd === "/paper") return paperCommand(env, String(parts[1] || "").toLowerCase(), parts[2] === "OFF");
-  if (["/users", "/login", "/user", "/devices", "/device", "/premium", "/stop", "/delete"].includes(cmd)) return memberCommand(env, cmd, parts);
+  if (["/user", "/devices", "/device", "/premium", "/stop", "/delete"].includes(cmd)) return memberCommand(env, cmd, parts);
 
   if (cmd === "/code") {
     const m = parsePlan(parts[1] ?? "1");
@@ -193,22 +202,7 @@ async function command(env, text) {
     return `✅ <code>${pretty(n)}</code> renewed. Valid till <b>${nice(rec.exp)}</b>.\n\nYou can tell the customer: "Your Trading Journal is renewed till ${nice(rec.exp)}. Open the app once with internet."`;
   }
 
-  if (cmd === "/list") {
-    const rows = [];
-    let cursor;
-    do {
-      const page = await env.CODES.list({ prefix: "c:", cursor });
-      for (const k of page.keys) rows.push({ n: k.name.slice(2), ...(k.metadata || {}) });
-      cursor = page.list_complete ? null : page.cursor;
-    } while (cursor && rows.length < 500);
-    if (!rows.length) return "No codes yet. Make one with /code 1\n\nLooking for the members who logged in with Google? Send /users";
-    rows.sort((a, b) => (a.exp || "").localeCompare(b.exp || ""));
-    const active = rows.filter(r => r.exp >= today).length;
-    const lines = rows.slice(0, 60).map(r => `${r.exp >= today ? "🟢" : "⚪"} <code>${pretty(r.n)}</code> ${nice(r.exp)}${r.dev ? " 📱" : ""}${r.note ? " · " + esc(r.note) : ""}`);
-    return `<b>${rows.length} codes</b> (${active} active). 📱 = linked to a phone\n\n${lines.join("\n")}${rows.length > 60 ? "\n…" : ""}\n\nMembers who logged in with Google: /users`;
-  }
-
-  return "I did not understand that. Send /help to see the commands.";
+  return "I did not understand that. Send /start to see the buttons.";
 }
 
 // ---------- step counts (D1) ----------
@@ -397,13 +391,6 @@ const when = s => new Date(s).toLocaleString("en-IN", { timeZone: "Asia/Kolkata"
 const contract = s => { const [b, x] = String(s).split("~"), o = b.split("|"); return esc((o.length === 4 ? `${o[0]} ${nice(o[1])} ${o[2]} ${o[3]}` : b) + (x === "I" ? " (intraday)" : "")).slice(0, 80); };
 async function paperCommand(env, email, off) {
   if (!env.DB) return "⚠️ The DB database is not connected to this Worker yet.";
-  if (!email) {
-    const { results } = await env.DB.prepare("SELECT sub, at, json_array_length(data, '$.his') AS n, COUNT(*) OVER () AS total FROM paper ORDER BY at DESC LIMIT 25").all();
-    if (!results.length) return "No member has saved practice yet.";
-    const us = await Promise.all(results.map(x => kget(env, "u:" + x.sub))), seen = results.map((x, i) => [x, us[i]]).filter(([, u]) => u?.pn), hid = results.length - seen.length;
-    return `<b>Practice saved: ${results[0].total} member${results[0].total > 1 ? "s" : ""}</b>\n\n` + seen.map(([x, u]) => `${esc(u.name)} · ${esc(u.email)}\n   ${x.n} orders · saved ${when(x.at)}`).join("\n") +
-      (hid ? `\n\n${hid} more: hidden until they have read the note about it on the paper trading page.` : "") + "\n\nOne member: /paper EMAIL";
-  }
   const sub = await kget(env, "e:" + email), u = sub && await kget(env, "u:" + sub);
   if (!u) return "No member with this email. Send /users to see all members.";
   // A member asked by email not to have practice saved: the copy is deleted and saving stays off until they switch it on themselves
@@ -457,8 +444,8 @@ async function account(env, origin, ip, path, d) {
     await saveUser(env, sub, u);
     const wa = `Lessons and news on WhatsApp: ${u.wa ? "YES" : "NO, do not message"}`;
     if (first) await count(env, "details");
-    if (first) await send(env, `👤 <b>New member</b>\n${whoText(u)}\n${wa}`);
-    else if (waChanged) await send(env, `✏️ <b>Member changed a choice</b>\n${whoText(u)}\n${wa}`);
+    if (first) await send(env, `👤 <b>New member</b>\n${whoText(u)}\n${wa}`, openMember(sub));
+    else if (waChanged) await send(env, `✏️ <b>Member changed a choice</b>\n${whoText(u)}\n${wa}`, openMember(sub));
     return ok({ user: await view(env, sub, u) });
   }
 
@@ -561,14 +548,15 @@ async function dropDevice(env, kv, v, match) {
 async function tapped(env, q) {
   const [, id, what] = /^pay:([A-Z0-9]{12}):(no|book|\d{1,2})$/.exec(q.data || "") || [];
   const answer = t => tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: t });
+  const mn = /^m:([\w:-]{1,60})$/.exec(q.data || ""); if (mn) return menu(env, q, mn[1], answer);
   const bk = /^bk:(\d{5,40}):([1-9]|[OC]Y?|B):(\d{1,3})$/.exec(q.data || ""); if (bk) return boardTap(env, q, bk[1], bk[2], +bk[3], answer);
   const dv = /^d([vx]):(\d{5,40}):([0-8]):(.{10})$/.exec(q.data || ""); if (dv) return deviceTap(env, q, dv[1], dv[2], +dv[3], dv[4], answer);
   const y = id && await kget(env, "y:" + id);
   if (!y) return answer("This payment is too old or was removed.");
   const u = await kget(env, "u:" + y.sub);
   if (!u) return answer("This member deleted their account.");
-  const close = t => tg(env, "editMessageText", { chat_id: env.CHAT_ID, message_id: q.message.message_id, parse_mode: "HTML", disable_web_page_preview: true, text: t });
-  if (y.st !== "wait") return answer(y.st === "ok" ? "Already done." : "Already marked as not found. To give it anyway, use " + (y.book ? "/book " + u.email + " " + String(y.book).toUpperCase() : "/premium " + u.email + " 1"));
+  const close = t => tg(env, "editMessageText", { chat_id: env.CHAT_ID, message_id: q.message.message_id, parse_mode: "HTML", disable_web_page_preview: true, text: t, reply_markup: openMember(y.sub) });
+  if (y.st !== "wait") return answer(y.st === "ok" ? "Already done." : "Already marked as not found. To give it anyway, tap Open member.");
   let line;
   if (what === "no") { y.st = "no"; line = "❌ <b>Payment not found.</b> The member sees this on their account page."; }
   else if (y.book === "all") {
@@ -620,7 +608,7 @@ const boardText = u => `📚 <b>Books of ${esc(u.name)}</b>\n${esc(u.email)}\n\n
 function boardKeys(sub, on, ask) {
   const b = (text, act) => ({ text, callback_data: `bk:${sub}:${act}:${on}` });
   if (ask) return { inline_keyboard: [[b(ask === "O" ? "Yes, open all" : "Yes, close all", ask + "Y")], [b("Back", "B")]] };
-  return { inline_keyboard: [...BOOK_NOS.map((k, i) => [b(`${on >> i & 1 ? "✅" : "❌"} ${k}. ${BOOKS[k][0].replace("Trading: ", "")}`, k)]), [b("Open all", "O"), b("Close all", "C")]] };
+  return { inline_keyboard: [...BOOK_NOS.map((k, i) => [b(`${on >> i & 1 ? "✅" : "❌"} ${k}. ${BOOKS[k][0].replace("Trading: ", "")}`, k)]), [b("Open all", "O"), b("Close all", "C")], [btn("⬅ Member", "u:" + sub)]] };
 }
 async function setBook(env, sub, k, open) {
   if (open) return giveBook(env, sub, k);
@@ -640,15 +628,6 @@ async function boardTap(env, q, sub, act, on, answer) {
   await tg(env, "editMessageText", { chat_id: env.CHAT_ID, message_id: q.message.message_id, parse_mode: "HTML", text: boardText(u) + (ask ? `\n\n<b>${ask === "O" ? "Open" : "Close"} all ${BOOK_NOS.length} books for this member?</b>` : ""), reply_markup: boardKeys(sub, on, ask) });
 }
 async function bookCommand(env, email, more) {
-  if (!email) {
-    const users = new Map(), part = await Promise.all(BOOK_NOS.map(async k => {
-      const [bk, subs] = await Promise.all([kget(env, "book" + bno(k)), buyers(env, k)]);
-      const rows = (await Promise.all(subs.slice(0, 100).map(async s => { if (!users.has(s)) users.set(s, kget(env, "u:" + s)); return [await kget(env, `b${bno(k)}:${s}`), await users.get(s)]; }))).filter(([b, u]) => b?.on && u).sort((a, b) => b[0].at.localeCompare(a[0].at));
-      return `📘 <b>Book ${k}: ${esc(BOOKS[k][0])}</b>, ₹${BOOKS[k][1]}\n${bk ? `${bk.ch.length} chapters saved on ${nice(bk.at)}` : `⚠️ no chapters yet. Send me the file book${bno(k)}.json`}\n<b>${rows.length} member${rows.length === 1 ? " has" : "s have"} it</b>` +
-        rows.map(([b, u]) => `\n${esc(u.name)} · ${esc(u.email)}\n   since ${nice(b.at)} · ${b.list?.length || 0} of ${DEVICES} devices`).join("");
-    }));
-    return `🎁 Combo, all ${BOOK_NOS.length} books: ₹${COMBO}\n\n` + part.join("\n\n");
-  }
   const sub = await kget(env, "e:" + email), u = sub && await kget(env, "u:" + sub);
   if (!u) return `❌ No member with the email ${esc(email)}`;
   const off = more.includes("OFF"), w = more.find(x => x !== "OFF"), ks = w === "ALL" ? BOOK_NOS : BOOKS[w] ? [+w] : null, names = (ks || []).map(k => `Book ${k}: ${esc(BOOKS[k][0])}`).join("\n");
@@ -661,12 +640,13 @@ async function bookCommand(env, email, more) {
 // /devices EMAIL: every device of one member, with a button to remove each. 0 is the journal, 1 to 8 are the books.
 // A removal by the owner does not use up the member's own two in 30 days.
 const devKey = (sub, k) => k ? `b${bno(k)}:${sub}` : "v:" + sub;
-async function deviceBoard(env, sub, u) {
+async function deviceBoard(env, sub, u, q) {
   const all = await Promise.all([0, ...BOOK_NOS].map(async k => devView(await kget(env, devKey(sub, k))).map(d => ({ ...d, k })))), rows = all.flat();
-  if (!rows.length) return `${esc(u.name)} has no devices saved. A device is added when the member opens the journal or a book on it.`;
+  const back = [btn("⬅ Member", "u:" + sub)];
+  if (!rows.length) return show(env, q, `${esc(u.name)} has no devices saved. A device is added when the member opens the journal or a book on it.`, [back]);
   const where = k => k ? "Book " + k : "Journal";
-  await send(env, `📱 <b>Devices of ${esc(u.name)}</b>\n${esc(u.email)}\n\n${rows.map((d, i) => `${i + 1}. <b>${where(d.k)}</b>: ${esc(d.name)}, since ${nice(d.at)}`).join("\n")}\n\nTap a button to remove that device. Its place is then free for a new one. This does not stop Premium or a book.`,
-    { inline_keyboard: rows.map((d, i) => [{ text: `❌ Remove ${i + 1}: ${where(d.k)}, ${d.name}`, callback_data: `dv:${sub}:${d.k}:${d.id}` }]) });
+  await show(env, q, `📱 <b>Devices of ${esc(u.name)}</b>\n${esc(u.email)}\n\n${rows.map((d, i) => `${i + 1}. <b>${where(d.k)}</b>: ${esc(d.name)}, since ${nice(d.at)}`).join("\n")}\n\nTap a button to remove that device. Its place is then free for a new one. This does not stop Premium or a book.`,
+    [...rows.map((d, i) => [{ text: `❌ Remove ${i + 1}: ${where(d.k)}, ${d.name}`, callback_data: `dv:${sub}:${d.k}:${d.id}` }]), back]);
 }
 async function deviceTap(env, q, act, sub, k, id, answer) {
   if (act === "x") return answer("Already removed.");
@@ -681,19 +661,6 @@ async function deviceTap(env, q, act, sub, k, id, answer) {
 }
 async function memberCommand(env, cmd, parts) {
   const today = todayIST();
-  if (cmd === "/users" || cmd === "/login") {
-    const all = async prefix => { const keys = []; let cursor; do { const l = await env.CODES.list({ prefix, cursor }); keys.push(...l.keys); cursor = l.list_complete ? null : l.cursor; } while (cursor && keys.length < 5000); return keys; };
-    // s:<sub>:<hash> is there as long as a browser is logged in: log out deletes it, and it ends by itself after SESSION_DAYS
-    const [us, ss] = await Promise.all([all("u:"), all("s:")]), on = new Set(ss.map(k => k.name.split(":")[1]));
-    const rows = us.map(k => ({ sub: k.name.slice(2), ...(k.metadata || {}) })), now = rows.filter(r => on.has(r.sub)).length;
-    if (!rows.length) return "No members yet. A member shows here after the first login with Google on the website.";
-    const list = (cmd === "/login" ? rows.filter(r => on.has(r.sub)) : rows).sort((a, b) => on.has(b.sub) - on.has(a.sub) || (b.at || "").localeCompare(a.at || ""));
-    const SIZE = 100, pages = Math.max(1, Math.ceil(list.length / SIZE)), page = Math.min(pages, Math.max(1, parseInt(parts[1], 10) || 1)), show = list.slice((page - 1) * SIZE, page * SIZE);
-    const exp = await Promise.all(show.map(r => premiumOf(env, r.sub)));
-    return `<b>${rows.length} member${rows.length > 1 ? "s" : ""}</b> · 🟢 ${now} logged in now · ⚪ ${rows.length - now} logged out\n` +
-      show.map((r, i) => `\n${on.has(r.sub) ? "🟢" : "⚪"} <b>${esc(r.n || "No name")}</b>${exp[i] >= today ? " ⭐ Premium till " + nice(exp[i]) : ""}\n${esc(r.e || "")}\n${r.ph ? esc(r.ph) + (r.wa ? " · WhatsApp YES" : " · do not message") : "Details not finished"} · last login ${nice(r.at || today)}\n`).join("") +
-      (pages > 1 ? `\nPage ${page} of ${pages}.${page < pages ? ` Next: ${cmd} ${page + 1}` : ""}` : "");
-  }
   const email = String(parts[1] || "").toLowerCase();
   if (!email.includes("@")) return `Use: ${cmd} name@example.com${cmd === "/premium" ? " 1" : ""}`;
   const sub = await kget(env, "e:" + email), u = sub && await kget(env, "u:" + sub);
@@ -717,7 +684,126 @@ async function memberCommand(env, cmd, parts) {
   }
   if (cmd === "/devices" || cmd === "/device") return deviceBoard(env, sub, u);
   const x = await view(env, sub, u);
-  return `${whoText(u)}\nWhatsApp messages: ${u.wa ? "YES" : "NO, do not message"}\nPremium: <b>${x.premium ? nice(x.premium.exp) + (x.premium.on ? "" : " (ended)") : "none"}</b>\nDevices: ${x.devices.length} of ${DEVICES}${x.devices.length ? ` (to remove: /devices ${esc(u.email)})` : ""}\nBooks: ${Object.entries({ 1: x.book, ...x.books }).filter(([, b]) => b.on || b.pay?.st === "wait" && !b.pay.combo).map(([k, b]) => `\n   ${k}. ${esc(b.t)}: ${b.on ? `<b>yes</b>, ${b.devices.length} of ${DEVICES} devices` : `payment ${esc(b.pay.utr)} is waiting for you`}`).join("") + (x.combo?.st === "wait" ? `\n   COMBO, all books: payment ${esc(x.combo.utr)} is waiting for you` : "") || "none"}\nJoined: ${nice(u.made)} · last login ${nice(u.at)}${x.pay ? `\nLast payment: ${esc(x.pay.utr)} (${{ wait: "waiting for you", ok: "done", no: "not found" }[x.pay.st]})` : ""}`;
+  return `${whoText(u)}\nWhatsApp messages: ${u.wa ? "YES" : "NO, do not message"}\nPremium: <b>${x.premium ? nice(x.premium.exp) + (x.premium.on ? "" : " (ended)") : "none"}</b>\nDevices: ${x.devices.length} of ${DEVICES}\nBooks: ${Object.entries({ 1: x.book, ...x.books }).filter(([, b]) => b.on || b.pay?.st === "wait" && !b.pay.combo).map(([k, b]) => `\n   ${k}. ${esc(b.t)}: ${b.on ? `<b>yes</b>, ${b.devices.length} of ${DEVICES} devices` : `payment ${esc(b.pay.utr)} is waiting for you`}`).join("") + (x.combo?.st === "wait" ? `\n   COMBO, all books: payment ${esc(x.combo.utr)} is waiting for you` : "") || "none"}\nJoined: ${nice(u.made)} · last login ${nice(u.at)}${x.pay ? `\nLast payment: ${esc(x.pay.utr)} (${{ wait: "waiting for you", ok: "done", no: "not found" }[x.pay.st]})` : ""}`;
+}
+
+// ---------- the bot's buttons ----------
+// Everything can be done by tapping. MAIN stays at the bottom of the chat; the rest are screens that change in place.
+// A button under a message carries "m:" + what it opens (Telegram allows 64 characters): ua uo member lists, u one member, c codes, i one code …
+const btn = (text, act) => ({ text, callback_data: "m:" + act });
+const openMember = sub => ({ inline_keyboard: [[btn("👤 Open member", "u:" + sub)]] });
+const LABELS = { "👥 Members": "ua:1", "🟢 Logged in now": "uo:1", "📚 Books": "bl", "🔑 Access codes": "c:1", "📈 Practice": "pl", "📊 Website visits": "st" };
+const MAIN = { keyboard: Object.keys(LABELS).reduce((a, t, i) => (i % 2 ? a.at(-1).push({ text: t }) : a.push([{ text: t }]), a), []), resize_keyboard: true, is_persistent: true };
+const TERMS = [[1, "1 month"], [3, "3 months"], [6, "6 months"], [12, "12 months"], [0, "Lifetime"]];
+const termRows = f => [TERMS.slice(0, 2), TERMS.slice(2, 4), TERMS.slice(4)].map(r => r.map(([m, t]) => btn(t, f(m))));
+// Changes the tapped message, or sends a new one. A text that is too long for one message goes out in parts, with the buttons below it.
+async function show(env, q, text, rows) {
+  const reply_markup = { inline_keyboard: rows };
+  if (text.length > 3900) { await sendLong(env, text); await send(env, "What next?", reply_markup); return; }
+  if (q) {
+    const res = await tg(env, "editMessageText", { chat_id: env.CHAT_ID, message_id: q.message.message_id, parse_mode: "HTML", disable_web_page_preview: true, text, reply_markup });
+    if (res.ok || /not modified/i.test((await res.json().catch(() => ({}))).description || "")) return;
+  }
+  const res = await send(env, text, reply_markup);
+  if (!res.ok) { const why = await res.json().catch(() => ({})); await tg(env, "sendMessage", { chat_id: env.CHAT_ID, text: "⚠️ Telegram did not accept the answer: " + (why.description || res.status) }); }
+}
+async function allKeys(env, prefix, max = 5000) {
+  const keys = []; let cursor;
+  do { const l = await env.CODES.list({ prefix, cursor }); keys.push(...l.keys); cursor = l.list_complete ? null : l.cursor; } while (cursor && keys.length < max);
+  return keys;
+}
+function pageOf(list, n, size) { const pages = Math.max(1, Math.ceil(list.length / size)), page = Math.min(pages, Math.max(1, +n || 1)); return { pages, page, from: (page - 1) * size, rows: list.slice((page - 1) * size, page * size) }; }
+const pager = (p, f) => p.pages > 1 ? [[...(p.page > 1 ? [btn("◀ Back", f(p.page - 1))] : []), btn(`${p.page} / ${p.pages}`, f(p.page)), ...(p.page < p.pages ? [btn("Next ▶", f(p.page + 1))] : [])]] : [];
+async function membersPage(env, q, only, n) {
+  // s:<sub>:<hash> is there as long as a browser is logged in: log out deletes it, and it ends by itself after SESSION_DAYS
+  const today = todayIST(), [us, ss] = await Promise.all([allKeys(env, "u:"), allKeys(env, "s:")]), on = new Set(ss.map(k => k.name.split(":")[1]));
+  const all = us.map(k => ({ sub: k.name.slice(2), ...(k.metadata || {}) })), now = all.filter(x => on.has(x.sub)).length;
+  if (!all.length) return show(env, q, "No members yet. A member shows here after the first login with Google on the website.", []);
+  const list = (only ? all.filter(x => on.has(x.sub)) : all).sort((a, b) => on.has(b.sub) - on.has(a.sub) || (b.at || "").localeCompare(a.at || "")), p = pageOf(list, n, 8);
+  const exp = await Promise.all(p.rows.map(x => premiumOf(env, x.sub))), dot = x => on.has(x.sub) ? "🟢" : "⚪", star = i => exp[i] >= today;
+  await show(env, q, `<b>${all.length} member${all.length > 1 ? "s" : ""}</b> · 🟢 ${now} logged in now · ⚪ ${all.length - now} logged out\n` +
+    p.rows.map((x, i) => `\n${p.from + i + 1}. ${dot(x)} <b>${esc(x.n || "No name")}</b>${star(i) ? " ⭐ Premium till " + nice(exp[i]) : ""}\n${esc(x.e || "")}\n${x.ph ? esc(x.ph) + (x.wa ? " · WhatsApp YES" : " · do not message") : "Details not finished"} · last login ${nice(x.at || today)}\n`).join("") + (p.rows.length ? "\nTap a member to open them." : "\nNobody is logged in now."),
+    [...p.rows.map((x, i) => [btn(`${p.from + i + 1}. ${dot(x)} ${x.n || x.e || "No name"}${star(i) ? " ⭐" : ""}`, "u:" + x.sub)]), ...pager(p, k => (only ? "uo:" : "ua:") + k)]);
+}
+async function codesPage(env, q, n) {
+  const today = todayIST(), rows = (await allKeys(env, "c:")).map(k => ({ n: k.name.slice(2), ...(k.metadata || {}) })).sort((a, b) => (a.exp || "").localeCompare(b.exp || "")), p = pageOf(rows, n, 10), add = [btn("➕ New code", "n")];
+  if (!rows.length) return show(env, q, "No codes yet.", [add]);
+  const dot = x => x.exp >= today ? "🟢" : "⚪";
+  await show(env, q, `<b>${rows.length} code${rows.length > 1 ? "s" : ""}</b> (${rows.filter(x => x.exp >= today).length} active). 📱 = linked to a phone\n\n${p.rows.map(x => `${dot(x)} <code>${pretty(x.n)}</code> ${nice(x.exp)}${x.dev ? " 📱" : ""}${x.note ? " · " + esc(x.note) : ""}`).join("\n")}\n\nThese codes are for people without a Google login. Tap a code to open it.`,
+    [...p.rows.map(x => [btn(`${dot(x)} ${pretty(x.n)}${x.note ? " · " + x.note : ""}`, "i:" + x.n)]), ...pager(p, k => "c:" + k), add]);
+}
+async function owners(env, k) {
+  return (await Promise.all((await buyers(env, k)).map(async s => ({ sub: s, b: await kget(env, `b${bno(k)}:${s}`), u: await kget(env, "u:" + s) })))).filter(x => x.b?.on && x.u).sort((a, b) => b.b.at.localeCompare(a.b.at));
+}
+async function booksPage(env, q) {
+  const n = await Promise.all(BOOK_NOS.map(async k => (await owners(env, k)).length));
+  await show(env, q, `📚 <b>Books</b>\n\n${BOOK_NOS.map((k, i) => `${k}. ${esc(BOOKS[k][0])}, ₹${BOOKS[k][1]}: <b>${n[i]} member${n[i] === 1 ? "" : "s"}</b>`).join("\n")}\n\n🎁 Combo, all ${BOOK_NOS.length} books: ₹${COMBO}\n\nTap a book to see who has it. To open a book for someone, open the member first.`,
+    [...BOOK_NOS.map((k, i) => [btn(`${k}. ${BOOKS[k][0].replace("Trading: ", "")} (${n[i]})`, `bo:${k}:1`)]), [btn("👥 Members", "ua:1")]]);
+}
+async function bookPage(env, q, k, n) {
+  const [list, ...bk] = await Promise.all([owners(env, k), ...["", ...BOOK_LANGS.map(l => ":" + l)].map(l => env.CODES.get("book" + bno(k) + l))]), p = pageOf(list, n, 10);
+  await show(env, q, `📘 <b>Book ${k}: ${esc(BOOKS[k][0])}</b>, ₹${BOOKS[k][1]}\n${["Hinglish", "English", "Hindi"].map((l, i) => `${l}: ${bk[i] ? "saved on " + nice(/\d{4}-\d\d-\d\d/.exec(bk[i].slice(0, 60))?.[0] || LIFETIME) : "not saved"}`).join("\n")}\n\n<b>${list.length} member${list.length === 1 ? " has" : "s have"} it</b>` +
+    p.rows.map((x, i) => `\n${p.from + i + 1}. ${esc(x.u.name)} · ${esc(x.u.email)}\n   since ${nice(x.b.at)} · ${x.b.list?.length || 0} of ${DEVICES} devices`).join(""),
+    [...p.rows.map((x, i) => [btn(`${p.from + i + 1}. ${x.u.name}`, "u:" + x.sub)]), ...pager(p, j => `bo:${k}:${j}`), [btn("⬅ Books", "bl")]]);
+}
+async function paperPage(env, q) {
+  if (!env.DB) return show(env, q, "⚠️ The DB database is not connected to this Worker yet.", []);
+  const { results } = await env.DB.prepare("SELECT sub, at, json_array_length(data, '$.his') AS n, COUNT(*) OVER () AS total FROM paper ORDER BY at DESC LIMIT 25").all();
+  if (!results.length) return show(env, q, "No member has saved practice yet.", []);
+  const us = await Promise.all(results.map(x => kget(env, "u:" + x.sub))), seen = results.map((x, i) => [x, us[i]]).filter(([, u]) => u?.pn), hid = results.length - seen.length;
+  await show(env, q, `📈 <b>Practice saved: ${results[0].total} member${results[0].total > 1 ? "s" : ""}</b>\n\n` + seen.map(([x, u], i) => `${i + 1}. ${esc(u.name)} · ${esc(u.email)}\n   ${x.n} orders · saved ${when(x.at)}`).join("\n") +
+    (hid ? `\n\n${hid} more: hidden until they have read the note about it on the paper trading page.` : "") + (seen.length ? "\n\nTap a member to see the trades." : ""), seen.map(([x, u], i) => [btn(`${i + 1}. ${u.name}`, "p:" + x.sub)]));
+}
+const taps = new Map(); // the same button tapped twice at once must not make two codes
+async function menu(env, q, data, answer) {
+  const [act, a = "", b = "", c = ""] = data.split(":"), twice = q && Date.now() - (taps.get(q.message.message_id + data) || 0) < 4000;
+  if (q) { taps.set(q.message.message_id + data, Date.now()); if (taps.size > 500) taps.clear(); await answer(""); }
+  if (act === "ua" || act === "uo") return membersPage(env, q, act === "uo", a);
+  if (act === "c") return codesPage(env, q, a);
+  if (act === "bl") return booksPage(env, q);
+  if (act === "bo" && BOOKS[a]) return bookPage(env, q, +a, b);
+  if (act === "pl") return paperPage(env, q);
+  if (act === "st") return show(env, q, await statsCommand(env), [[btn("🔄 Refresh", "st")]]);
+  const term = TERMS.some(([m]) => String(m) === (act === "n" ? a : b)), plan = m => m === "0" ? "life" : m;
+
+  // Access codes
+  if (act === "n") {
+    if (!term) return show(env, q, "➕ <b>New access code</b>\n\nThis is for someone without a Google login. For how long?", [...termRows(m => "n:" + m), [btn("⬅ Codes", "c:1")]]);
+    if (twice) return;
+    await sendLong(env, await command(env, "/code " + plan(a)));
+    return show(env, q, "✅ The new code and the message for the customer are below 👇", [[btn("🔑 Access codes", "c:1")]]);
+  }
+  if (["i", "r", "f", "F", "t", "T"].includes(act)) {
+    const n = norm(a), rec = n.length === 11 && await getCode(env, n), back = [btn("⬅ Code", "i:" + n)], codes = [btn("⬅ Codes", "c:1")];
+    if (!rec) return show(env, q, "This code is not here any more.", [codes]);
+    if (act === "i") return show(env, q, "🔑 " + await command(env, "/info " + n), [[btn("📅 Renew", "r:" + n), btn("📱 New phone", "t:" + n)], [btn("🚫 Switch off", "f:" + n)], codes]);
+    if (act === "r" && !term) return show(env, q, `📅 <b>Renew</b> <code>${pretty(n)}</code>\nValid till ${nice(rec.exp)}\n\nAdd how much?`, [...termRows(m => `r:${n}:${m}:${rec.exp}`), back]);
+    if (act === "r") return show(env, q, c === rec.exp ? await command(env, `/renew ${n} ${plan(b)}`) : `This was already changed. <code>${pretty(n)}</code> is valid till <b>${nice(rec.exp)}</b>.`, [back, codes]);
+    if (act === "t") return show(env, q, `📱 Allow <code>${pretty(n)}</code> on a new phone?\n\nIt then works on the next phone that uses it.`, [[btn("Yes, allow a new phone", "T:" + n)], back]);
+    if (act === "T") return show(env, q, await command(env, "/reset " + n), [back, codes]);
+    if (act === "f") return show(env, q, `🚫 <b>Switch off</b> <code>${pretty(n)}</code>?\n\nThe code is deleted and stops working. This cannot be undone.`, [[btn("Yes, switch it off", "F:" + n)], back]);
+    return show(env, q, await command(env, "/off " + n), [codes]);
+  }
+
+  // One member
+  const u = /^\d{5,40}$/.test(a) && await kget(env, "u:" + a), list = [btn("⬅ Members", "ua:1")], back = [btn("⬅ Member", "u:" + a)];
+  if (!u) return show(env, q, "This member is not here any more.", [list]);
+  const cmd = (name, ...more) => memberCommand(env, name, [name, u.email, ...more]);
+  if (act === "u") return show(env, q, "👤 " + await cmd("/user"), [[btn("⭐ Give Premium", "g:" + a), ...(await kget(env, "p:" + a) ? [btn("🛑 Stop Premium", "s:" + a)] : [])], [btn("📚 Books", "b:" + a), btn("📱 Devices", "d:" + a)], [btn("📈 Practice", "p:" + a), btn("🗑 Delete", "x:" + a)], list]);
+  if (act === "g") {
+    const exp = await premiumOf(env, a);
+    if (!term) return show(env, q, `⭐ <b>Premium for ${esc(u.name)}</b>\n${esc(u.email)}\nNow: ${exp ? "till " + nice(exp) + (exp < todayIST() ? " (ended)" : "") : "none"}\n\nAdd how much?`, [...termRows(m => `g:${a}:${m}:${exp || "none"}`), back]);
+    return show(env, q, c === (exp || "none") ? await cmd("/premium", plan(b)) : `This was already changed. Premium of ${esc(u.name)}: <b>${exp ? "till " + nice(exp) : "none"}</b>.`, [back, list]);
+  }
+  if (act === "s") return show(env, q, `🛑 <b>Stop Premium of ${esc(u.name)}?</b>\n${esc(u.email)}\n\nThe days that are left are lost. The books stay open.`, [[btn("Yes, stop Premium", "S:" + a)], back]);
+  if (act === "S") return show(env, q, await cmd("/stop"), [back, list]);
+  if (act === "x") return show(env, q, (await cmd("/delete")).replace(/\n\nTo delete, send:[\s\S]*$/, ""), [[btn("🗑 Yes, delete everything", "X:" + a)], back]);
+  if (act === "X") return show(env, q, await cmd("/delete", "YES"), [list]);
+  if (act === "b") { const on = (await Promise.all(BOOK_NOS.map(k => kget(env, `b${bno(k)}:${a}`)))).reduce((t, x, i) => t + (x?.on ? 1 << i : 0), 0); return show(env, q, boardText(u), boardKeys(a, on).inline_keyboard); }
+  if (act === "d") return deviceBoard(env, a, u, q);
+  if (act === "p") return show(env, q, await paperCommand(env, u.email), [[btn("🚫 Stop saving and delete the copy", "o:" + a)], [btn("⬅ Practice", "pl"), ...back]]);
+  if (act === "o") return show(env, q, `🚫 <b>Stop saving the practice of ${esc(u.name)}?</b>\n\nThe saved copy is deleted. This cannot be undone. Do this only if the member asked for it.`, [[btn("Yes, stop and delete", "O:" + a)], [btn("⬅ Back", "p:" + a)]]);
+  if (act === "O") return show(env, q, await paperCommand(env, u.email, true), [back, list]);
 }
 
 // ---------- routes ----------
@@ -733,26 +819,16 @@ export default {
     if (path === "/setup" && request.method === "GET") {
       if (env.DB) { await env.DB.prepare(PAPER_TABLE).run(); await env.DB.prepare(JOURNAL_TABLE).run(); await env.DB.prepare(COUNT_TABLE).run(); }
       const res = await (await tg(env, "setWebhook", { url: url.origin + "/tg", secret_token: hookSecret, allowed_updates: ["message", "callback_query"], drop_pending_updates: true })).json();
-      await tg(env, "setMyCommands", { commands: [
-        { command: "users", description: "All members, and who is logged in now" },
-        { command: "login", description: "Only members who are logged in now" },
-        { command: "user", description: "One member: /user EMAIL" },
-        { command: "devices", description: "Remove a device: /devices EMAIL" },
-        { command: "premium", description: "Give Premium: /premium EMAIL 1" },
-        { command: "stop", description: "Stop Premium: /stop EMAIL" },
-        { command: "delete", description: "Delete a member: /delete EMAIL" },
-        { command: "code", description: "New code: /code 1 (or 3, 6, 12, life)" },
-        { command: "renew", description: "Renew: /renew CODE 1" },
-        { command: "off", description: "Switch off: /off CODE" },
-        { command: "reset", description: "New phone: /reset CODE" },
-        { command: "info", description: "Details: /info CODE" },
-        { command: "list", description: "All codes" },
-        { command: "book", description: "Books: who has them. /book EMAIL to open or close" },
-        { command: "stats", description: "How many visitors reached each step" },
-        { command: "paper", description: "Practice trades: /paper or /paper EMAIL" },
-        { command: "help", description: "Help" },
+      await tg(env, "setMyCommands", { commands: [ // only those that need nothing after them: one tap is enough
+        { command: "start", description: "Show the buttons" },
+        { command: "users", description: "All members" },
+        { command: "login", description: "Members who are logged in now" },
+        { command: "book", description: "Books, and who has them" },
+        { command: "list", description: "Access codes" },
+        { command: "paper", description: "Practice trades" },
+        { command: "stats", description: "Website visits" },
       ] });
-      return new Response(res.ok ? "✅ Bot connected. Open your SMG Inbox bot in Telegram and send /help" : "❌ Could not connect: " + (res.description || "unknown error"),
+      return new Response(res.ok ? "✅ Bot connected. Open your SMG Inbox bot in Telegram and tap Start (or send /start)" : "❌ Could not connect: " + (res.description || "unknown error"),
         { headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
 
@@ -764,9 +840,9 @@ export default {
       if (tap && String(tap.from?.id) === String(env.CHAT_ID) && String(tap.message?.chat?.id) === String(env.CHAT_ID)) {
         try { await tapped(env, tap); } catch (e) { await send(env, "⚠️ Error: " + esc(e.message || e)); }
       }
-      if (msg && String(msg.chat?.id) === String(env.CHAT_ID) && typeof msg.text === "string" && msg.text.startsWith("/")) {
+      if (msg && String(msg.chat?.id) === String(env.CHAT_ID) && typeof msg.text === "string" && (msg.text.startsWith("/") || LABELS[msg.text])) {
         let out;
-        try { out = await command(env, msg.text); } catch (e) { out = "⚠️ Error: " + esc(e.message || e); }
+        try { out = LABELS[msg.text] ? await menu(env, null, LABELS[msg.text]) : await command(env, msg.text); } catch (e) { out = "⚠️ Error: " + esc(e.message || e); }
         if (out) await sendLong(env, out);
       }
       if (msg && String(msg.chat?.id) === String(env.CHAT_ID) && msg.document) {
