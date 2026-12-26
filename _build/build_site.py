@@ -128,7 +128,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 {foot}
 <script src="{P}assets/site.js?v=23"></script>
 <script src="{P}assets/account.js?v=15"></script>
-{'<script src="' + P + 'assets/booklang.js?v=1"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=3"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
+{'<script src="' + P + 'assets/booklang.js?v=1"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=4"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
 </body>
 </html>
 '''
@@ -470,8 +470,8 @@ def book_shelf(hi):
     """The books on the home page, English and Hindi."""
     T = lambda en, hn: hn if hi else en
     P = "../" if hi else ""
-    li = "".join(f'<li data-h="{b["n"]}"><a href="{P}book{"-" + str(b["n"]) if b["n"] > 1 else ""}.html" data-book="{b["n"]}" data-full="{_full(b)}" data-t="{b["t"]}"><img src="{P}img/books/s{b["n"]}.webp" width="464" height="656" alt="{b["t"]}" loading="lazy"><span>{b["topic"]}</span><b>₹{b["price"]}</b></a></li>' for b in _shop)
-    return f'''<link rel="stylesheet" href="{P}assets/booklang.css?v=2">
+    li = "".join(f'<li data-h="{b["n"]}"><a href="{P}book{"-" + str(b["n"]) if b["n"] > 1 else ""}.html" data-book="{b["n"]}" data-full="{_full(b)}" data-t="{b["t"]}"><img src="{P}img/books/s{b["n"]}.webp" width="464" height="656" alt="{b["t"]}" loading="lazy"><span>{b["topic"]}</span><b>₹{b["price"]}</b><span class="hbd ny1">{_sale.book_tag(b["price"])}<br>{"सभी 8 लेने पर" if hi else "with all 8 books"}</span></a></li>' for b in _shop)
+    return f'''<link rel="stylesheet" href="{P}assets/booklang.css?v=3">
 <section class="hbk" id="books" data-c='{_json.dumps(_sale.DATA)}'><div class="wrap">
   <div class="hbk-h"><div><h2>{T("Our Trading Books, <em>from ₹99</em>", "हमारी ट्रेडिंग की किताबें, <em>₹99 से</em>")}</h2><p>{T("8 online books with charts, pictures and quizzes. Pay once, lifetime access. Chapter 1 of every book is free, in English, Hindi or Hinglish.", "चार्ट, तस्वीरों और क्विज़ के साथ 8 ऑनलाइन किताबें। एक बार पेमेंट, लाइफ़टाइम एक्सेस। हर किताब का चैप्टर 1 फ्री, हिंदी, English या Hinglish में।")}</p></div><a class="btn thin" href="{P}books.html">{T("See all books", "सभी किताबें देखें")}</a></div>
   <ul tabindex="0" aria-label="{T("The 8 books", "8 किताबें")}">{li}</ul>

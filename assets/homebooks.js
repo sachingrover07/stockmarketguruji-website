@@ -9,6 +9,7 @@
   function draw({ has, wait }) {
     h2.innerHTML = first[0]; text.innerHTML = first[1]; go(btn, first[2], "combo.html");
     box.querySelectorAll("[data-h]").forEach((li, i) => { li.querySelector("b").textContent = has.includes(i + 1) ? T("Read", "पढ़ें") : price[i]; });
+    box.querySelectorAll(".hbd").forEach(e => { e.style.display = has.length || wait ? "none" : ""; }); // the price for each book is for all 8
     const n = C.all.length - has.length, rest = C.all.reduce((a, p, i) => a + (has.includes(i + 1) ? 0 : p), 0); strip.style.display = ""; if (sale) { show("display", wait || rest <= C.p ? "none" : ""); if (has.length) sale.querySelector(".pt").innerHTML = `<b>${inr(C.p)}</b>`; }
     if (!n) { h2.textContent = T("Your Trading Books", "आपकी ट्रेडिंग की किताबें"); text.textContent = T("You have all 8 books.", "आपके पास सभी 8 किताबें हैं।"); go(btn, T("Open My Books", "मेरी किताबें खोलें"), "books.html"); }
     else if (wait) { text.textContent = T("We are checking your payment for the combo.", "हम आपके कॉम्बो की पेमेंट चेक कर रहे हैं।"); go(btn, T("View", "देखें"), "combo.html"); }

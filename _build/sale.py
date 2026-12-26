@@ -17,6 +17,10 @@ def _tag(p):
     off = (ALL - p) * 100 // ALL
     return f'<span class="pt"><span class="pd" role="img" aria-label="{off}% off">↓{off}%</span> <s>{ALL:,}</s> <b>{rs(p)}</b></span>'
 tag = both(_tag(COMBO), _tag(SALE))
+def book_tag(p):
+    """One book's share of the sale combo, beside its own real price. Say next to it that this is for all 8 books."""
+    off = (ALL - SALE) * 100 // ALL
+    return f'<span class="pt"><span class="pd" role="img" aria-label="{off}% off">↓{off}%</span> <s>{p}</s> <strong>{rs(round(p * SALE / ALL))}</strong></span>'
 
 
 def lights(n=20):
