@@ -38,9 +38,10 @@ for _b in BOOKS:
 <template id="bFree">{"".join(f"<div>{p}</div>" for p in _bk["free"])}</template>
 {"".join(f'<template id="bFree-{l}">' + "".join(f"<div>{_tr(p, i)}</div>" for p in _bk["free"]) + "</template>" for i, l in enumerate(("en", "hi")))}
 <script>window.SMGBOOK = {_data};</script>'''
-    page(_b["file"], f"{_T}, {_N} chapters in Hinglish, ₹{_b['price']} | Stock Market Guru Ji",
+    _in3 = "English, Hindi and Hinglish" if len(_full(_b).split(",")) == 3 else ""  # languages of the whole book, for the title and description
+    page(_b["file"], f"{_T}, {_N} chapters in {_in3 or 'Hinglish'}, ₹{_b['price']} | Stock Market Guru Ji",
          ("Share market, candlesticks, support and resistance, FVG, options and risk: 12 chapters in simple Hinglish with charts, pictures and quizzes. Chapter 1 is free, full book ₹99 one time." if _k == 1 else
-          f"{_b['topic']}: {_b['line']} {_N} chapters in simple Hinglish. Chapter 1 is free, full book ₹{_b['price']} one time."),
+          f"{_b['topic']}: {_b['line']} {_N} chapters in {_in3 or 'simple Hinglish'}. Chapter 1 is free, full book ₹{_b['price']} one time."),
          _book, "Books", quiet=True, tail='<script src="assets/book.js?v=11"></script>\n')
 
 # ---------- all the books ----------

@@ -1,6 +1,6 @@
 [
 {"n":1,"price":99,"topic":"Basics","line":"New to the market? Start here: how it works, candlesticks, support and risk.","t":"Trading: Zero Se Discipline Tak"},
-{"n":2,"price":149,"topic":"Technical Analysis","line":"Volume, moving averages, RSI, MACD and chart patterns, and how to read them together."},
+{"n":2,"price":149,"full":["hl","en","hi"],"topic":"Technical Analysis","line":"Volume, moving averages, RSI, MACD and chart patterns, and how to read them together."},
 {"n":3,"price":149,"topic":"Smart Money Concepts","line":"BOS, CHOCH, liquidity sweeps, order blocks and FVG, with simple charts."},
 {"n":4,"price":199,"topic":"Options","line":"Option chain, OI, IV, Greeks, spreads and the real risk of option selling."},
 {"n":5,"price":149,"topic":"Intraday","line":"Morning routine, ORB, gaps, VWAP, time rules and a daily loss limit."},
