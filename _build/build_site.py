@@ -109,7 +109,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=29">{_sale.HEAD}
+<link rel="stylesheet" href="{P}assets/site.css?v=30">{_sale.HEAD}
 <title>{title}</title>
 {ADS}
 </head>
@@ -556,8 +556,9 @@ home = home_top(False) + f'''
 </section>
 
 <section id="about">
-  <div class="wrap about">
-    <div class="badge-wrap"><img class="badge-img" src="img/guruji-badge.jpg" width="1536" height="1024" alt="Stock Market Guru Ji: Learn, Trade, Grow. Stock market education for a better tomorrow." loading="lazy" decoding="async"></div>
+  <div class="wrap abpic"><img src="img/about-us.webp" width="1624" height="968" alt="About us. Trading is a skill. Learn it with clarity, discipline and confidence. Stock Market Guru Ji is a stock market education platform for beginners and traders. What we believe: clarity, discipline, transparency. Our mission: to make stock market education simple, practical and accessible. Learn the market. Respect the risk. Trade with discipline." loading="lazy" decoding="async"></div>
+  <div class="wrap about abtxt">
+    <div class="abph"><img src="img/about-photo.webp" width="503" height="754" alt="Stock Market Guru Ji" loading="lazy" decoding="async"></div>
     <div>
       <div class="kicker">About us</div>
       <h2>Trading is a skill. Learn it with clarity, discipline and confidence.</h2>

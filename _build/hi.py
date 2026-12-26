@@ -46,7 +46,7 @@ home_hi = home_top(True) + f'''
 
 <section id="about">
   <div class="wrap about">
-    <div class="badge-wrap"><img class="badge-img" src="../img/guruji-badge.jpg" width="1536" height="1024" alt="Stock Market Guru Ji: Learn, Trade, Grow." loading="lazy" decoding="async"></div>
+    <div class="abph"><img src="../img/about-photo.webp" width="503" height="754" alt="Stock Market Guru Ji" loading="lazy" decoding="async"></div>
     <div>
       <div class="kicker">हमारे बारे में</div>
       <h2>ट्रेडिंग एक स्किल है। इसे साफ़ समझ, अनुशासन और भरोसे के साथ सीखें।</h2>
