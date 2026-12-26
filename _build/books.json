@@ -5,6 +5,6 @@
 {"n":4,"price":199,"full":["hl","en","hi"],"topic":"Options","line":"Option chain, OI, IV, Greeks, spreads and the real risk of option selling."},
 {"n":5,"price":149,"full":["hl","en","hi"],"topic":"Intraday","line":"Morning routine, ORB, gaps, VWAP, time rules and a daily loss limit."},
 {"n":6,"price":149,"full":["hl","en","hi"],"topic":"Swing and Investing","line":"Pullbacks, breakouts, company results, PE, SIP, portfolio and tax."},
-{"n":7,"price":99,"topic":"Trading Psychology","line":"Fear, greed, FOMO and revenge trading, with a 30-day discipline plan."},
+{"n":7,"price":99,"full":["hl","en","hi"],"topic":"Trading Psychology","line":"Fear, greed, FOMO and revenge trading, with a 30-day discipline plan."},
 {"n":8,"price":199,"topic":"Practice Workbook","line":"100 chart questions with instant answers and reasons, plus a 20-question final test."}
 ]
