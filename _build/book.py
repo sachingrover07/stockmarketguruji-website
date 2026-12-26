@@ -42,7 +42,7 @@ for _b in BOOKS:
     page(_b["file"], f"{_T}, {_N} chapters in {_in3 or 'Hinglish'}, ₹{_b['price']} | Stock Market Guru Ji",
          ("Share market, candlesticks, support and resistance, FVG, options and risk: 12 chapters in simple Hinglish with charts, pictures and quizzes. Chapter 1 is free, full book ₹99 one time." if _k == 1 else
           f"{_b['topic']}: {_b['line']} {_N} chapters in {_in3 or 'simple Hinglish'}. Chapter 1 is free, full book ₹{_b['price']} one time."),
-         _book, "Books", quiet=True, tail='<script src="assets/book.js?v=11"></script>\n')
+         _book, "Books", quiet=True, tail='<script src="assets/book.js?v=12"></script>\n')
 
 # ---------- all the books ----------
 _ltext = ("The full books are in Hinglish. Chapter 1 is also in English and Hindi." if not any(len(b.get("full", [])) > 1 for b in BOOKS)
