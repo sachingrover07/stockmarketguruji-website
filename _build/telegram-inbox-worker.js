@@ -118,6 +118,7 @@ const HELP =
 /users — all members, and who is logged in now
 /login — only the members who are logged in now
 /user EMAIL — one member's details
+/devices EMAIL — a member's devices, with a button to remove each one
 /premium EMAIL 1 — add 1 month of Premium (or 3, 6, 12, life)
 /stop EMAIL — stop Premium
 /delete EMAIL — delete a member who asked for it by email
@@ -139,7 +140,7 @@ New chapters: send the file book.json, book2.json … here, in this chat
 /code 1 C-001 — same, with a short note
 /renew CODE 1 — add 1 month to a code
 /off CODE — switch a code off
-/reset CODE — allow the code on a new phone
+/reset CODE — allow the code on a new phone (for Google members use /devices)
 /info CODE — see a code's details
 /list — all codes
 /add CODE life — add an existing code (for example your own)`;
@@ -154,7 +155,7 @@ async function command(env, text) {
   if (cmd === "/stats") return statsCommand(env);
   if (cmd === "/book") return bookCommand(env, String(parts[1] || "").toLowerCase(), parts.slice(2).map(x => x.toUpperCase()));
   if (cmd === "/paper") return paperCommand(env, String(parts[1] || "").toLowerCase(), parts[2] === "OFF");
-  if (["/users", "/login", "/user", "/premium", "/stop", "/delete"].includes(cmd)) return memberCommand(env, cmd, parts);
+  if (["/users", "/login", "/user", "/devices", "/device", "/premium", "/stop", "/delete"].includes(cmd)) return memberCommand(env, cmd, parts);
 
   if (cmd === "/code") {
     const m = parsePlan(parts[1] ?? "1");
@@ -561,6 +562,7 @@ async function tapped(env, q) {
   const [, id, what] = /^pay:([A-Z0-9]{12}):(no|book|\d{1,2})$/.exec(q.data || "") || [];
   const answer = t => tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: t });
   const bk = /^bk:(\d{5,40}):([1-9]|[OC]Y?|B):(\d{1,3})$/.exec(q.data || ""); if (bk) return boardTap(env, q, bk[1], bk[2], +bk[3], answer);
+  const dv = /^d([vx]):(\d{5,40}):([0-8]):(.{10})$/.exec(q.data || ""); if (dv) return deviceTap(env, q, dv[1], dv[2], +dv[3], dv[4], answer);
   const y = id && await kget(env, "y:" + id);
   if (!y) return answer("This payment is too old or was removed.");
   const u = await kget(env, "u:" + y.sub);
@@ -656,6 +658,27 @@ async function bookCommand(env, email, more) {
   for (const k of ks) { const key = `b${bno(k)}:${sub}`, b = await kget(env, key); if (b?.on) { b.on = false; await kput(env, key, b); n++; } }
   return n ? `🚫 Closed for ${esc(u.name)}:\n${names}` : `${esc(u.name)} does not have ${ks.length > 1 ? "any book" : "this book"}.`;
 }
+// /devices EMAIL: every device of one member, with a button to remove each. 0 is the journal, 1 to 8 are the books.
+// A removal by the owner does not use up the member's own two in 30 days.
+const devKey = (sub, k) => k ? `b${bno(k)}:${sub}` : "v:" + sub;
+async function deviceBoard(env, sub, u) {
+  const all = await Promise.all([0, ...BOOK_NOS].map(async k => devView(await kget(env, devKey(sub, k))).map(d => ({ ...d, k })))), rows = all.flat();
+  if (!rows.length) return `${esc(u.name)} has no devices saved. A device is added when the member opens the journal or a book on it.`;
+  const where = k => k ? "Book " + k : "Journal";
+  await send(env, `📱 <b>Devices of ${esc(u.name)}</b>\n${esc(u.email)}\n\n${rows.map((d, i) => `${i + 1}. <b>${where(d.k)}</b>: ${esc(d.name)}, since ${nice(d.at)}`).join("\n")}\n\nTap a button to remove that device. Its place is then free for a new one. This does not stop Premium or a book.`,
+    { inline_keyboard: rows.map((d, i) => [{ text: `❌ Remove ${i + 1}: ${where(d.k)}, ${d.name}`, callback_data: `dv:${sub}:${d.k}:${d.id}` }]) });
+}
+async function deviceTap(env, q, act, sub, k, id, answer) {
+  if (act === "x") return answer("Already removed.");
+  if (!(await kget(env, "u:" + sub))) return answer("This member deleted their account.");
+  const key = devKey(sub, k), v = await kget(env, key), keys = q.message.reply_markup?.inline_keyboard || [];
+  // KV can be a minute behind: devices removed with this same message just now must not come back with this save
+  const just = Date.now() / 1000 - (q.message.edit_date || 0) < 120 ? keys.flat().map(b => b.callback_data || "").filter(c => c.startsWith(`dx:${sub}:${k}:`)).map(c => c.slice(-10)) : [];
+  const gone = new Set([id, ...just]), had = v?.list?.some(x => x.id.slice(0, 10) === id);
+  if (had) { v.list = v.list.filter(x => !gone.has(x.id.slice(0, 10))); await kput(env, key, v); }
+  await answer(had ? "Device removed" : "This device was already removed.");
+  await tg(env, "editMessageReplyMarkup", { chat_id: env.CHAT_ID, message_id: q.message.message_id, reply_markup: { inline_keyboard: keys.map(r => r.map(b => b.callback_data === q.data ? { text: b.text.replace("❌ Remove", "✅ Removed"), callback_data: "dx" + q.data.slice(2) } : b)) } });
+}
 async function memberCommand(env, cmd, parts) {
   const today = todayIST();
   if (cmd === "/users" || cmd === "/login") {
@@ -692,8 +715,9 @@ async function memberCommand(env, cmd, parts) {
     try { await removeMember(env, sub, u); } catch { return "⚠️ The member could not be deleted completely. Please send the same command again in a minute."; }
     return `🗑 Deleted: ${esc(email)}\nPlease delete their chat and number too, and do not message them.`;
   }
+  if (cmd === "/devices" || cmd === "/device") return deviceBoard(env, sub, u);
   const x = await view(env, sub, u);
-  return `${whoText(u)}\nWhatsApp messages: ${u.wa ? "YES" : "NO, do not message"}\nPremium: <b>${x.premium ? nice(x.premium.exp) + (x.premium.on ? "" : " (ended)") : "none"}</b>\nDevices: ${x.devices.length} of ${DEVICES}\nBooks: ${Object.entries({ 1: x.book, ...x.books }).filter(([, b]) => b.on || b.pay?.st === "wait" && !b.pay.combo).map(([k, b]) => `\n   ${k}. ${esc(b.t)}: ${b.on ? `<b>yes</b>, ${b.devices.length} of ${DEVICES} devices` : `payment ${esc(b.pay.utr)} is waiting for you`}`).join("") + (x.combo?.st === "wait" ? `\n   COMBO, all books: payment ${esc(x.combo.utr)} is waiting for you` : "") || "none"}\nJoined: ${nice(u.made)} · last login ${nice(u.at)}${x.pay ? `\nLast payment: ${esc(x.pay.utr)} (${{ wait: "waiting for you", ok: "done", no: "not found" }[x.pay.st]})` : ""}`;
+  return `${whoText(u)}\nWhatsApp messages: ${u.wa ? "YES" : "NO, do not message"}\nPremium: <b>${x.premium ? nice(x.premium.exp) + (x.premium.on ? "" : " (ended)") : "none"}</b>\nDevices: ${x.devices.length} of ${DEVICES}${x.devices.length ? ` (to remove: /devices ${esc(u.email)})` : ""}\nBooks: ${Object.entries({ 1: x.book, ...x.books }).filter(([, b]) => b.on || b.pay?.st === "wait" && !b.pay.combo).map(([k, b]) => `\n   ${k}. ${esc(b.t)}: ${b.on ? `<b>yes</b>, ${b.devices.length} of ${DEVICES} devices` : `payment ${esc(b.pay.utr)} is waiting for you`}`).join("") + (x.combo?.st === "wait" ? `\n   COMBO, all books: payment ${esc(x.combo.utr)} is waiting for you` : "") || "none"}\nJoined: ${nice(u.made)} · last login ${nice(u.at)}${x.pay ? `\nLast payment: ${esc(x.pay.utr)} (${{ wait: "waiting for you", ok: "done", no: "not found" }[x.pay.st]})` : ""}`;
 }
 
 // ---------- routes ----------
@@ -713,6 +737,7 @@ export default {
         { command: "users", description: "All members, and who is logged in now" },
         { command: "login", description: "Only members who are logged in now" },
         { command: "user", description: "One member: /user EMAIL" },
+        { command: "devices", description: "Remove a device: /devices EMAIL" },
         { command: "premium", description: "Give Premium: /premium EMAIL 1" },
         { command: "stop", description: "Stop Premium: /stop EMAIL" },
         { command: "delete", description: "Delete a member: /delete EMAIL" },
