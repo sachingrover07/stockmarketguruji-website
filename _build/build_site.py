@@ -6,7 +6,7 @@ in the website folder. policies.html, assets/site.css and assets/site.js are edi
 Course cards come from COURSES in assets/site.js.
 Folders starting with "_" are not published by GitHub Pages, so this file stays private to the repo.
 """
-import os, sys
+import os, re, sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 J = "https://journal.stockmarketguruji.co.in/"
 ICO = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2545'/><rect x='7' y='17' width='4.5' height='8' rx='1.2' fill='%2322c55e'/><rect x='13.75' y='12' width='4.5' height='10' rx='1.2' fill='%2322c55e'/><rect x='20.5' y='7' width='4.5' height='9' rx='1.2' fill='%2322c55e'/></svg>"
@@ -34,12 +34,17 @@ I = {
 }
 import sale as _sale, benefits as _ben
 from menu import menu_html  # the top menu lives in _build/menu.py
+from pa_words import to_pa  # the Punjabi pages
 from caps import caps  # capital first letters on the English pages
 # Pages that also exist in Hindi under /hi/. The EN | हिंदी button switches between the two.
 HI_PAGES = {"index.html", "tools.html", "holidays.html", "brokerage.html", "courses.html", "sip.html", "journal.html",
-            "learn.html", "community.html", "contact.html", "game.html", "policies.html", "paper-trading.html", "account.html",
+            "learn.html", "community.html", "contact.html", "game.html", "policies.html", "paper-trading.html", "account.html", "market-recap.html", "glossary.html", "iv-calculator.html",
             # the free lessons (lessons.py)
             "what-is-stock-market.html", "order-types.html", "candlestick.html", "support-resistance.html", "call-put-options.html", "lot-size-premium.html", "position-sizing.html", "risk-reward.html", "trading-psychology.html"}
+PA_PAGES = {"index.html", "learn.html"}  # also in Punjabi under /pa/; the lessons are added with LFILE below
+def pa_links(s):
+    """Links on a Punjabi page: a page without a Punjabi one opens in Hindi."""
+    return re.sub(r'href="([a-z0-9-]+\.html)(?=["#?])', lambda m: m[0] if m[1] in PA_PAGES or m[1] not in HI_PAGES else f'href="../hi/{m[1]}', s)
 def hil(h):
     """A link written for an English page, as seen from a page in /hi/."""
     if h.startswith(("http", "mailto:", "#", "../", "data:", "tel:")): return h
@@ -78,31 +83,39 @@ FOOT_HI = f'''<footer>
   </div>
 </footer>'''
 
-def share_img(fname, hi=False):
+def share_img(fname, lang="en"):
     """The picture shown with a shared link: img/share/, made by _build/share.py. A page without its own one gets that of the home page."""
     for n in (fname, "index.html"):
-        p = "img/share/" + ("hi-" if hi else "") + n.replace(".html", ".jpg")
+        p = "img/share/" + ("" if lang == "en" else lang + "-") + n.replace(".html", ".jpg")
         if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", p)): break
     u = "https://stockmarketguruji.co.in/" + p
     return f'<meta property="og:image" content="{u}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:site_name" content="Stock Market Guru Ji">'
 
 def page(fname, title, desc, body, active, lang="en", private=False, quiet=False, tail="", ld=""):
-    hi = lang == "hi"; P = "../" if hi else ""; L = hil if hi else (lambda h: h)
-    links = menu_html(active, hi, L)
+    pa = lang == "pa"; hi = lang != "en"; P = "../" if hi else ""; L = hil if hi else (lambda h: h)  # a Punjabi page starts as the Hindi one, see pa_words.py
+    X = (lambda s: pa_links(to_pa(s))) if pa else (lambda s: s)
+    links = X(menu_html(active, hi, L)); body = X(body)
     SITE = "https://stockmarketguruji.co.in/"; slug = "" if fname == "index.html" else fname
-    canon = SITE + ("hi/" if hi else "") + slug
-    both = fname in HI_PAGES
+    canon = SITE + (lang + "/" if hi else "") + slug
+    both = fname in HI_PAGES; three = fname in PA_PAGES
     alt = (("../" + slug) or "../") if hi else (("hi/" + slug) if both else None)
     if hi and not slug: alt = "../"
-    alt_attr = f' data-alt="{alt}"' if both else ""
-    hreflang = (f'<link rel="alternate" hreflang="en" href="{SITE}{slug}">\n<link rel="alternate" hreflang="hi" href="{SITE}hi/{slug}">\n<link rel="alternate" hreflang="x-default" href="{SITE}{slug}">\n') if both else ""
+    alt_attr = f' data-alt="{alt}"' if both and not pa else ""
+    if three and not pa: alt_attr += f' data-pa="{"../" if hi else ""}pa/{slug}"'
+    PAL = f'<link rel="alternate" hreflang="pa" href="{SITE}pa/{slug}">\n' if three else ""
+    hreflang = (f'<link rel="alternate" hreflang="en" href="{SITE}{slug}">\n<link rel="alternate" hreflang="hi" href="{SITE}hi/{slug}">\n{PAL}<link rel="alternate" hreflang="x-default" href="{SITE}{slug}">\n') if both else ""
     lbtn = (f'<a class="langbtn" href="{alt}" hreflang="en" lang="en" data-lang="en" aria-label="Read this page in English">EN</a>' if hi
             else f'<a class="langbtn" href="{alt or "hi/"}" hreflang="hi" lang="hi" data-lang="hi" aria-label="हिंदी में पढ़ें">हिंदी</a>')
-    foot = FOOT_HI if hi else FOOT_EN
+    # EN | हिंदी | ਪੰਜਾਬੀ: the other languages of this page. Small screens show the short name.
+    two = lambda href, l, name, short, say: f'<a class="langbtn" href="{href}" hreflang="{l}" lang="{l}" data-lang="{l}" aria-label="{say}"><span class="lf">{name}</span><span class="ls">{short}</span></a>'
+    if three:
+        bt = {"en": two(alt, "en", "EN", "EN", "Read this page in English"), "hi": two(("../hi/" if pa else "hi/") + slug, "hi", "हिंदी", "हिं", "हिंदी में पढ़ें"), "pa": two(("../pa/" if hi else "pa/") + slug, "pa", "ਪੰਜਾਬੀ", "ਪੰ", "ਪੰਜਾਬੀ ਵਿੱਚ ਪੜ੍ਹੋ")}
+        lbtn = '<span class="langs">' + "".join(b for l, b in bt.items() if l != lang) + "</span>"
+    foot = X(FOOT_HI) if hi else FOOT_EN
     # The account page is not for search engines, and carries no ads or chat scripts.
     ADS = '<meta name="robots" content="noindex">' if private else ADSENSE
     if quiet and not private: ADS = ""  # the book: no ads and no chat button over the text
-    CHAT = "" if private or quiet else f'<script src="{P}assets/chat.js?v=2"></script>\n'
+    CHAT = "" if private or quiet else f'<script src="{P}assets/chat.js?v=3"></script>\n'
     html = f'''<!DOCTYPE html>
 <html lang="{lang}"{alt_attr}>
 <head>
@@ -113,11 +126,11 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
-{share_img(fname, hi)}
+{share_img(fname, lang)}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=30">{_sale.HEAD}
+<link rel="stylesheet" href="{P}assets/site.css?v=31">{_sale.HEAD}
 <title>{title}</title>
 {ld}{ADS}
 </head>
@@ -132,17 +145,17 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
   </div>
 </nav>
 {body}
-{RISK_HI if hi else RISK}
+{X(RISK_HI) if hi else RISK}
 {foot}
-<script src="{P}assets/site.js?v=23"></script>
-<script src="{P}assets/account.js?v=15"></script>
-{'<script src="' + P + 'assets/booklang.js?v=1"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=4"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
+<script src="{P}assets/site.js?v=24"></script>
+<script src="{P}assets/account.js?v=16"></script>
+{'<script src="' + P + 'assets/booklang.js?v=2"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=5"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
 </body>
 </html>
 '''
-    if hi: os.makedirs(os.path.join(OUT, "hi"), exist_ok=True)
+    if hi: os.makedirs(os.path.join(OUT, lang), exist_ok=True)
     else: html = caps(html)
-    open(os.path.join(OUT, "hi", fname) if hi else os.path.join(OUT, fname), "w", encoding="utf-8", newline="\n").write(html)
+    open(os.path.join(OUT, lang, fname) if hi else os.path.join(OUT, fname), "w", encoding="utf-8", newline="\n").write(html)
 
 def phead(kicker, h1, p, crumb, hi=False):
     return f'''<header class="phead"><span class="bgblob" style="background:#22c55e;bottom:-300px;left:-200px;opacity:.18"></span><div class="wrap intro" style="position:relative">
@@ -872,6 +885,7 @@ page("tools.html", "Trading Tools Center | Stock Market Guru Ji", "Free position
 PROG = lambda hi: f'<div class="lprog" id="lprog" hidden><b></b><span class="lbar"><i></i></span><small>{"सिर्फ़ इसी डिवाइस पर सेव है।" if hi else "Saved on this device only."}</small></div>'  # filled by assets/lessons.js
 LREG = []
 LFILE = {"market": "what-is-stock-market.html", "orders": "order-types.html", "candles": "candlestick.html", "sr": "support-resistance.html", "options": "call-put-options.html", "lots": "lot-size-premium.html", "sizing": "position-sizing.html", "rr": "risk-reward.html", "psych": "trading-psychology.html"}
+PA_PAGES.update(LFILE.values())
 def lesson(lid, n, title, sub, body):
     LREG.append((lid, title, sub, body)) # the text goes on the lesson's own page, see lessons.py
     return f'<a class="lesson ln" id="l-{lid}" href="{LFILE[lid]}" data-les="{lid}"><span class="n">{n}</span><span><b>{title}</b><small>{sub}</small></span></a>'
@@ -915,7 +929,7 @@ learn = phead("Free Learning", "Learn the basics, free", "Short, simple lessons 
     <div class="soc" data-social></div>
   </div>
 </section>'''
-page("learn.html", "Free Stock Market Course for Beginners: 9 Short Lessons with Quizzes | Stock Market Guru Ji", "Free lessons on the stock market, candlesticks, options, position sizing, risk : reward and trading psychology.", learn.replace("<!--progress-->", PROG(False)) + '<script src="assets/lessons.js?v=1"></script>', "Free Learning")
+page("learn.html", "Free Stock Market Course for Beginners: 9 Short Lessons with Quizzes | Stock Market Guru Ji", "Free lessons on the stock market, candlesticks, options, position sizing, risk : reward and trading psychology.", learn.replace("<!--progress-->", PROG(False)) + '<script src="assets/lessons.js?v=2"></script>', "Free Learning")
 
 # ---------------- COMMUNITY ----------------
 community = phead("Guru Ji Community", "Learn together. Discuss openly. Grow responsibly.", "Join thousands of learners on our free YouTube and Instagram channels in Hindi and Punjabi.".replace("Join thousands of learners on", "Follow"), "Community") + f'''
@@ -1285,7 +1299,7 @@ page("brokerage.html", "Brokerage Calculator: STT, GST & All Charges (Intraday, 
      "Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.", brokerage_body, "Trading Tools")
 
 # ---------------- HINDI PAGES ----------------
-for _f in ("hi.py", "hi2.py", "extra.py", "iv.py", "paper.py", "lessons.py", "book.py"):
+for _f in ("hi.py", "hi2.py", "pa.py", "extra.py", "iv.py", "paper.py", "lessons.py", "book.py"):
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), encoding="utf-8").read())
 
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------
@@ -1300,7 +1314,7 @@ _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "
           ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly"),
           ("market-recap.html", "0.9", "daily"), ("hi/market-recap.html", "0.8", "daily"), ("glossary.html", "0.8", "monthly"), ("hi/glossary.html", "0.8", "monthly"),
           ("paper-trading.html", "0.9", "weekly"), ("hi/paper-trading.html", "0.9", "weekly"),
-          ("iv-calculator.html", "0.8", "monthly"), ("hi/iv-calculator.html", "0.8", "monthly")] + [(h + LFILE[k], "0.8", "monthly") for h in ("", "hi/") for k in LFILE]
+          ("iv-calculator.html", "0.8", "monthly"), ("hi/iv-calculator.html", "0.8", "monthly")] + [(h + LFILE[k], "0.8", "monthly") for h in ("", "hi/", "pa/") for k in LFILE] + [("pa/", "0.9", "weekly"), ("pa/learn.html", "0.8", "weekly")]
 _urls = "".join(f"  <url><loc>https://stockmarketguruji.co.in/{u}</loc><lastmod>{_today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in _pages)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + _urls + "</urlset>\n")

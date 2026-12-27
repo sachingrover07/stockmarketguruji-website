@@ -1,6 +1,6 @@
-"""Makes the picture that WhatsApp, Telegram, Facebook and Google show for a link: img/share/<page>.jpg (Hindi: hi-<page>.jpg), 1200 x 630.
+"""Makes the picture that WhatsApp, Telegram, Facebook and Google show for a link: img/share/<page>.jpg (Hindi: hi-<page>.jpg, Punjabi: pa-<page>.jpg), 1200 x 630.
 
-Run by hand after a new page or a changed heading:  python _build/share.py  [page ...]   (needs Google Chrome and Pillow), then build_site.py.
+Run by hand after a new page or a changed heading:  python _build/share.py  [page ... or pa for the Punjabi ones]   (needs Google Chrome and Pillow), then build_site.py.
 page() in build_site.py uses the picture of a page when the file is there, and the one of the home page when not.
 No price in a picture: apps keep an old picture for weeks. Charts here are drawings: no real symbols, no signals.
 """
@@ -48,19 +48,19 @@ def v_orders(hi):
     row = lambda y, t, c: ln(40, y, 440, y, c, 4, DASH) + rc(300, y - 25, 140, 50, c, 10) + tx(370, y + 9, t, 25, "#0b1b33")
     return svg(panel + candles([300, 260, 280, 225, 250, 215], 50, 46, 26) + row(110, "Limit", Y) + row(235, "Market", "#93c5fd") + row(375, "Stop loss", "#f87171"))
 def v_lot(hi):
-    T = "असली रिस्क" if hi else "Your real risk"
+    T = "ਅਸਲੀ risk" if hi == "pa" else "असली रिस्क" if hi else "Your real risk"
     b = lambda x, t, s: rc(x, 110, 160, 130, "#0b2545", 18) + tx(x + 80, 185, t, 40) + tx(x + 80, 220, s, 20, "#9fb6d6", w=600)
     return svg(panel + b(40, "Lot", "Quantity") + tx(240, 190, "×", 48, Y) + b(280, "₹", "Premium") + tx(240, 292, "=", 48, Y) + rc(60, 315, 360, 100, R, 18) + tx(240, 378, T, 38))
 def v_one(hi):
-    T = "एक ट्रेड का रिस्क" if hi else "Risk in one trade"
+    T = "ਇੱਕ trade ਦਾ risk" if hi == "pa" else "एक ट्रेड का रिस्क" if hi else "Risk in one trade"
     return svg(panel + f'<circle cx="240" cy="210" r="135" stroke="#1d4570" stroke-width="40" fill="none"/><circle cx="240" cy="210" r="135" stroke="{Y}" stroke-width="40" fill="none" stroke-dasharray="26 900" transform="rotate(-92 240 210)"/>' + tx(240, 242, "1%", 92) + tx(240, 430, T, 30, "#cbd9ec"))
 def v_rr(hi):
     return svg(panel + rc(95, 60, 290, 230, "#22c55e44", 10) + rc(95, 296, 290, 115, "#ef444455", 10) + ln(70, 293, 410, 293, "#fff", 5) + tx(240, 170, "Reward 2", 40, "#86efac") + tx(240, 367, "Risk 1", 40, "#fca5a5") + tx(240, 446, "1 : 2", 26, Y))
 def v_mind(hi):
-    a, b = ("डर", "लालच") if hi else ("Fear", "Greed")
+    a, b = ("ਡਰ", "ਲਾਲਚ") if hi == "pa" else ("डर", "लालच") if hi else ("Fear", "Greed")
     arc = lambda d, c: f'<path d="{d}" stroke="{c}" stroke-width="44" fill="none"/>'
     return svg(panel + arc("M80 290A160 160 0 0 1 160 151", R) + arc("M166 148A160 160 0 0 1 314 148", G) + arc("M320 151A160 160 0 0 1 400 290", R) + ln(240, 290, 240, 175, "#fff", 10) + '<circle cx="240" cy="290" r="20" fill="#fff"/>'
-               + tx(95, 350, a, 34, "#fca5a5") + tx(385, 350, b, 34, "#fca5a5") + tx(240, 415, "अनुशासन" if hi else "Discipline", 38, "#86efac"))
+               + tx(95, 350, a, 34, "#fca5a5") + tx(385, 350, b, 34, "#fca5a5") + tx(240, 415, "ਅਨੁਸ਼ਾਸਨ" if hi == "pa" else "अनुशासन" if hi else "Discipline", 38, "#86efac"))
 def v_bill(hi):
     r = "".join(tx(75, 118 + i * 58, t, 29, "#0b2545", "start", 700) + ln(290, 109 + i * 58, 405, 109 + i * 58, "#c5d0de", 10) for i, t in enumerate(("Brokerage", "STT", "GST", "Stamp duty")))
     return svg(f'<path d="M45 30H435V430L402 455L370 430L337 455L305 430L272 455L240 430L207 455L175 430L142 455L110 430L77 455L45 430Z" fill="#fff"/>' + r + ln(75, 325, 405, 325, "#94a3b8", 3, DASH) + tx(240, 385, "असली मुनाफ़ा" if hi else "Your real profit", 36, "#15803d"))
@@ -90,7 +90,7 @@ def v_journal(hi):
     rows = "".join(rc(135, 262 + i * 50, 210, 38, "#0f2f57", 8) + rc(147, 275 + i * 50, 80, 12, "#9fb6d6", 6) + rc(275, 275 + i * 50, 56, 12, c, 6) for i, c in enumerate((G, R, G)))
     return svg(rc(110, 5, 260, 470, "#050d1c", 38, 'stroke="#5b7aa5" stroke-width="5"') + rc(205, 20, 70, 12, "#24405f", 6) + tx(240, 78, "जर्नल" if hi else "My Journal", 30) + rc(135, 98, 210, 145, "#0f2f57", 12) + f'<path d="M150 215L185 190L212 203L245 160L272 175L328 118" stroke="{G}" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>' + rows)
 def v_learn(hi):
-    t = ["मार्केट", "कैंडल", "ऑप्शन", "रिस्क", "साइकोलॉजी"] if hi else ["Market", "Candles", "Options", "Risk", "Psychology"]
+    t = ["मार्केट", "कैंडल", "ऑप्शन", "रिस्क", "साइकोलॉजी"] if hi and hi != "pa" else ["Market", "Candles", "Options", "Risk", "Psychology"]
     return svg(panel + "".join(rc(40, 40 + i * 82, 400, 68, "#0b2545", 14) + f'<circle cx="82" cy="{74 + i * 82}" r="21" fill="{G}"/><path d="M72 {74 + i * 82}l8 8 14-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' + tx(122, 84 + i * 82, x, 30, "#fff", "start", 700) for i, x in enumerate(t)))
 def v_course(hi):
     return svg(panel + "".join(rc(45 + i * 100, 370 - i * 85, 90, 65 + i * 85, c, 10) for i, c in enumerate(("#1d4ed8", "#2563eb", "#16a34a", G))) + f'<path d="M100 135L190 95L280 135L190 175Z" fill="{Y}"/><path d="M145 160V195C165 215 215 215 235 195V160" fill="none" stroke="{Y}" stroke-width="10"/>')
@@ -130,6 +130,20 @@ C = {
  "risk-reward": (v_rr, ["Free lesson", "Risk : Reward and Win Rate", "Why both numbers matter together"], ["फ्री लेसन", "Risk : Reward और Win Rate", "दोनों को साथ में देखना क्यों ज़रूरी है"]),
  "trading-psychology": (v_mind, ["Free lesson", "Fear, Greed and Revenge Trading", "Simple rules for a calm mind"], ["फ्री लेसन", "डर, लालच और Revenge Trading", "शांत दिमाग के आसान नियम"]),
 }
+# The pages that are also in Punjabi. The picture is the one in C; hi is "pa" there.
+PA = {
+ "index": ["Stock Market Guru Ji", "Trading ਸਿੱਖੋ, ਸਹੀ ਤਰੀਕੇ ਨਾਲ", "ਫ੍ਰੀ lessons, ਫ੍ਰੀ tools ਤੇ virtual ਪੈਸੇ ਨਾਲ practice"],
+ "learn": ["ਫ੍ਰੀ", "9 ਛੋਟੇ lessons, quiz ਦੇ ਨਾਲ", "Share market ਵਿੱਚ ਨਵੇਂ ਹੋ? ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ"],
+ "what-is-stock-market": ["ਫ੍ਰੀ lesson", "Share market ਕੀ ਹੈ?", "NSE, BSE, SEBI ਤੇ Demat ਸੌਖੀ ਪੰਜਾਬੀ ਵਿੱਚ"],
+ "order-types": ["ਫ੍ਰੀ lesson", "Market, Limit ਤੇ Stop Loss Order", "ਕਿਹੜਾ order ਕੀ ਕਰਦਾ ਹੈ, ਉਦਾਹਰਣ ਦੇ ਨਾਲ"],
+ "candlestick": ["ਫ੍ਰੀ lesson", "Candlestick ਕਿਵੇਂ ਪੜ੍ਹੀਏ", "Open, high, low ਤੇ close ਇੱਕੋ ਤਸਵੀਰ ਵਿੱਚ"],
+ "support-resistance": ["ਫ੍ਰੀ lesson", "Support ਤੇ Resistance", "Chart 'ਤੇ level ਕਿਵੇਂ mark ਕਰੀਏ"],
+ "call-put-options": ["ਫ੍ਰੀ lesson", "Call ਤੇ Put Option", "Strike, premium, expiry ਤੇ ਅਸਲੀ risk"],
+ "lot-size-premium": ["ਫ੍ਰੀ lesson", "Lot Size ਤੇ Premium", "ਅਸਲੀ risk ਰੁਪਏ ਵਿੱਚ ਕੱਢੋ"],
+ "position-sizing": ["ਫ੍ਰੀ lesson", "Position Sizing: 1% ਦਾ ਨਿਯਮ", "ਤਾਂ ਜੋ ਇੱਕ ਮਾੜਾ trade ਜ਼ਿਆਦਾ ਨੁਕਸਾਨ ਨਾ ਕਰੇ"],
+ "risk-reward": ["ਫ੍ਰੀ lesson", "Risk : Reward ਤੇ Win Rate", "ਦੋਵਾਂ ਨੂੰ ਇਕੱਠੇ ਦੇਖਣਾ ਕਿਉਂ ਜ਼ਰੂਰੀ ਹੈ"],
+ "trading-psychology": ["ਫ੍ਰੀ lesson", "ਡਰ, ਲਾਲਚ ਤੇ Revenge Trading", "ਸ਼ਾਂਤ ਮਨ ਦੇ ਸੌਖੇ ਨਿਯਮ"],
+}
 for b in json.loads((HERE / "books.json").read_text(encoding="utf-8")):
     n = b["n"]
     t = b.get("t") or json.loads((HERE / f"book_free{n}.json").read_text(encoding="utf-8"))["t"]
@@ -155,15 +169,15 @@ p{text-wrap:balance;max-width:570px;font-size:30px;line-height:1.35;color:#d3dfe
 
 def card(v, text, hi):
     k, h, s = text
-    return (f'<div class="c{" hi" if hi else ""}" lang="{"hi" if hi else "en"}"><div class="t"><div class="b"><img src="{(ROOT / "logo-icon.svg").as_uri()}"><span>STOCK MARKET <i>GURU JI</i></span></div>'
-            f'<div class="m"><span class="k">{k}</span><h1>{h}</h1><p>{s}</p></div><div class="f"><b>stockmarketguruji.co.in</b><span>{"सिर्फ़ शिक्षा के लिए" if hi else "Education only"}</span></div></div><div class="v">{v(hi)}</div></div>')
+    return (f'<div class="c{" hi" if hi else ""}" lang="{"pa" if hi == "pa" else "hi" if hi else "en"}"><div class="t"><div class="b"><img src="{(ROOT / "logo-icon.svg").as_uri()}"><span>STOCK MARKET <i>GURU JI</i></span></div>'
+            f'<div class="m"><span class="k">{k}</span><h1>{h}</h1><p>{s}</p></div><div class="f"><b>stockmarketguruji.co.in</b><span>{"ਸਿਰਫ਼ ਸਿੱਖਿਆ ਲਈ" if hi == "pa" else "सिर्फ़ शिक्षा के लिए" if hi else "Education only"}</span></div></div><div class="v">{v(hi)}</div></div>')
 
 
 def main():
     from PIL import Image
     chrome = next(p for p in (r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe") if os.path.exists(p))
     want = set(sys.argv[1:])
-    jobs = [((("hi-" if hi else "") + k), card(v, t, hi)) for k, (v, en, hn) in C.items() for hi, t in ((False, en), (True, hn)) if t and (not want or k in want)]
+    jobs = [((("pa-" if hi == "pa" else "hi-" if hi else "") + k), card(v, t, hi)) for k, (v, en, hn) in C.items() for hi, t in ((False, en), (True, hn), ("pa", PA.get(k))) if t and (not want or k in want or hi == "pa" and "pa" in want)]
     out = ROOT / "img" / "share"; out.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         def sheet(a):

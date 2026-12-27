@@ -155,19 +155,21 @@ LES = {
    ("नुकसान के बाद सबसे ज़्यादा क्या काम आता है?", ["थोड़ा रुकना और रोज़ की नुकसान सीमा", "तुरंत बड़ा ट्रेड", "Stop loss हटाना"], 0, "रुकना और तय सीमा आपके मन और पूँजी, दोनों को बचाते हैं।")])}),
 }
 
-LES_JS = '<script src="{r}assets/lessons.js?v=1"></script>'
+_LANGS = ("en", "hi", "pa")  # the order of LREG
+LES_JS = '<script src="{r}assets/lessons.js?v=2"></script>'
 
-def lesson_page(hi, i):
+def lesson_page(lang, i):
+    hi = lang != "en"  # the labels of a Punjabi page: Hindi here, changed by to_pa() in page()
     T = lambda en, hn: hn if hi else en
     ids = list(LES); lid = ids[i]; n = len(ids)
     fname, tool, both = LES[lid]
-    name, title, desc, tlabel, more, quiz = both["hi" if hi else "en"]
-    _, _, sub, body = LREG[i + (n if hi else 0)]
-    assert LREG[i + (n if hi else 0)][0] == lid, lid
+    name, title, desc, tlabel, more, quiz = (LES_PA[lid] if lang == "pa" else both[lang])
+    _, _, sub, body = LREG[i + n * _LANGS.index(lang)]
+    assert LREG[i + n * _LANGS.index(lang)][0] == lid, lid
     fix = hil if hi else (lambda h: h)
     body = body.replace('href="tools.html"', f'href="{fix("tools.html")}"')
-    site = "https://stockmarketguruji.co.in/" + ("hi/" if hi else "")
-    ld = json.dumps([{"@context": "https://schema.org", "@type": "LearningResource", "name": name, "description": desc, "url": site + fname, "inLanguage": "hi" if hi else "en",
+    site = "https://stockmarketguruji.co.in/" + (lang + "/" if hi else "")
+    ld = json.dumps([{"@context": "https://schema.org", "@type": "LearningResource", "name": name, "description": desc, "url": site + fname, "inLanguage": lang,
                       "isAccessibleForFree": True, "learningResourceType": "Lesson", "educationalLevel": "Beginner", "provider": {"@type": "Organization", "name": "Stock Market Guru Ji", "url": "https://stockmarketguruji.co.in/"}},
                      {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": T("Free Learning", "फ्री लर्निंग"), "item": site + "learn.html"},
                       {"@type": "ListItem", "position": 2, "name": name, "item": site + fname}]}], ensure_ascii=False)
@@ -175,7 +177,7 @@ def lesson_page(hi, i):
                  for k, (q, opts, a, why) in enumerate(quiz, 1))
     def near(j, word, cls):
         if not 0 <= j < n: return "<span></span>"
-        return f'<a class="{cls}" href="{LES[ids[j]][0]}"><small>{word}</small><b>{LES[ids[j]][2]["hi" if hi else "en"][0]}</b></a>'
+        return f'<a class="{cls}" href="{LES[ids[j]][0]}"><small>{word}</small><b>{(LES_PA[ids[j]] if lang == "pa" else LES[ids[j]][2][lang])[0]}</b></a>'
     last = i == n - 1
     nxt = f'<a class="nx" href="paper-trading.html"><small>{T("All lessons read? Now practise", "सारे लेसन पढ़ लिए? अब प्रैक्टिस")}</small><b>{T("Paper trading with virtual money", "वर्चुअल पैसे से पेपर ट्रेडिंग")}</b></a>' if last else near(i + 1, T("Next lesson", "अगला लेसन"), "nx")
     html = phead(T(f"Lesson {i+1} of {n} · {sub}", f"लेसन {i+1} / {n} · {sub}"), name, desc, f'<a href="learn.html">{T("Free Learning", "फ्री लर्निंग")}</a> / {T("Lesson", "लेसन")} {i+1}', hi=hi) + f'''
@@ -191,8 +193,8 @@ def lesson_page(hi, i):
 </section>
 <script type="application/ld+json">{ld}</script>
 {LES_JS.format(r="../" if hi else "")}'''
-    page(fname, title.replace("&", "&amp;") + " | Stock Market Guru Ji", desc.replace('"', "&quot;"), html, "Free Learning", lang="hi" if hi else "en")
+    page(fname, title.replace("&", "&amp;") + " | Stock Market Guru Ji", desc.replace('"', "&quot;"), html, "Free Learning", lang=lang)
 
-assert [x[0] for x in LREG] == list(LES) * 2, "lesson lists do not match"
-for _hi in (False, True):
-    for _i in range(len(LES)): lesson_page(_hi, _i)
+assert [x[0] for x in LREG] == list(LES) * 3 and list(LES_PA) == list(LES), "lesson lists do not match"
+for _l in _LANGS:
+    for _i in range(len(LES)): lesson_page(_l, _i)

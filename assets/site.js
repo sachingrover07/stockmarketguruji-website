@@ -1,15 +1,16 @@
 // Stock Market Guru Ji: shared site script (menu, data, motion)
 const EMAIL = "infocmstech24@gmail.com";
-const HI_PAGE = document.documentElement.lang === "hi", T = (en, hi) => HI_PAGE ? hi : en;
+const HI_PAGE = document.documentElement.lang === "hi", PA_PAGE = document.documentElement.lang === "pa", T = (en, hi, pa) => HI_PAGE ? hi : PA_PAGE && pa || en;
 const mail = (subject, body) => "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + (body ? "&body=" + encodeURIComponent(body) : "");
 
 // Social links: [type, label, handle, url]
 const SOCIAL = [
-  ["yt", T("YouTube · Hindi", "YouTube · हिंदी"), "@stockmarketguruji07", "https://www.youtube.com/@stockmarketguruji07"],
-  ["ig", T("Instagram · Hindi", "Instagram · हिंदी"), "@stockmarketguruji", "https://www.instagram.com/stockmarketguruji/"],
-  ["yt", T("YouTube · Punjabi", "YouTube · पंजाबी"), "@sptraderpunjabi", "https://www.youtube.com/@sptraderpunjabi"],
-  ["ig", T("Instagram · Punjabi", "Instagram · पंजाबी"), "@sptraderpunjabi", "https://www.instagram.com/sptraderpunjabi/"]
+  ["yt", T("YouTube · Hindi", "YouTube · हिंदी", "YouTube · ਹਿੰਦੀ"), "@stockmarketguruji07", "https://www.youtube.com/@stockmarketguruji07"],
+  ["ig", T("Instagram · Hindi", "Instagram · हिंदी", "Instagram · ਹਿੰਦੀ"), "@stockmarketguruji", "https://www.instagram.com/stockmarketguruji/"],
+  ["yt", T("YouTube · Punjabi", "YouTube · पंजाबी", "YouTube · ਪੰਜਾਬੀ"), "@sptraderpunjabi", "https://www.youtube.com/@sptraderpunjabi"],
+  ["ig", T("Instagram · Punjabi", "Instagram · पंजाबी", "Instagram · ਪੰਜਾਬੀ"), "@sptraderpunjabi", "https://www.instagram.com/sptraderpunjabi/"]
 ];
+if (PA_PAGE) SOCIAL.push(...SOCIAL.splice(0, 2)); // the Punjabi channels first
 const ICON = {
   yt: '<path d="M9.5 8.5v7l6-3.5z"/>',
   ig: '<path d="M12 8.2a3.8 3.8 0 100 7.6 3.8 3.8 0 000-7.6zm0 6.2a2.4 2.4 0 110-4.8 2.4 2.4 0 010 4.8zM16.1 7a.9.9 0 100 1.8.9.9 0 000-1.8zM12 4c-2.2 0-2.5 0-3.3.1C6 4.2 4.2 6 4.1 8.7 4 9.5 4 9.8 4 12s0 2.5.1 3.3c.1 2.7 1.9 4.5 4.6 4.6.8.1 1.1.1 3.3.1s2.5 0 3.3-.1c2.7-.1 4.5-1.9 4.6-4.6.1-.8.1-1.1.1-3.3s0-2.5-.1-3.3C19.8 6 18 4.2 15.3 4.1 14.5 4 14.2 4 12 4zm0 1.4c2.1 0 2.4 0 3.2.1 2 .1 3.2 1.3 3.3 3.3.1.8.1 1.1.1 3.2s0 2.4-.1 3.2c-.1 2-1.3 3.2-3.3 3.3-.8.1-1.1.1-3.2.1s-2.4 0-3.2-.1c-2-.1-3.2-1.3-3.3-3.3-.1-.8-.1-1.1-.1-3.2s0-2.4.1-3.2c.1-2 1.3-3.2 3.3-3.3.8-.1 1.1-.1 3.2-.1z"/>'
@@ -90,13 +91,13 @@ document.querySelectorAll("[data-social]").forEach(el => {
 document.querySelectorAll("[data-videos]").forEach(async el => {
   try {
     const r = await fetch("https://raw.githubusercontent.com/sachingrover07/trading-journal/videos-data/videos.json?t=" + Math.floor(Date.now() / 1800000));
-    const d = await r.json(), CH = { hi: T("Hindi", "हिंदी"), pa: T("Punjabi", "पंजाबी") };
+    const d = await r.json(), CH = { hi: T("Hindi", "हिंदी", "ਹਿੰਦੀ"), pa: T("Punjabi", "पंजाबी", "ਪੰਜਾਬੀ") };
     const all = d.channels.flatMap(c => c.videos.map(v => Object.assign({ ch: c.ch }, v)));
-    const pick = all.filter(v => v.ch === "hi").slice(0, 3).concat(all.filter(v => v.ch === "pa").slice(0, 1));
+    const main = PA_PAGE ? "pa" : "hi", pick = all.filter(v => v.ch === main).slice(0, 3).concat(all.filter(v => v.ch !== main).slice(0, 1));
     if (!pick.length) return;
     const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const when = s => new Date(s + "T00:00:00Z").toLocaleDateString(HI_PAGE ? "hi-IN" : "en-IN", { timeZone: "UTC", day: "numeric", month: "short" });
-    el.innerHTML = `<h3 class="vids-h">▶ ${T("Latest Videos", "नए वीडियो")}</h3><div class="vids-g">` + pick.map(v =>
+    el.innerHTML = `<h3 class="vids-h">▶ ${T("Latest Videos", "नए वीडियो", "ਨਵੇਂ videos")}</h3><div class="vids-g">` + pick.map(v =>
       `<a href="https://www.youtube.com/${v.short ? "shorts/" : "watch?v="}${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><span class="vt"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><i>${v.short ? "Shorts" : "▶"}</i></span><b>${esc(v.title)}</b><small>${CH[v.ch]} · ${when(v.date)}</small></a>`).join("") + "</div>";
   } catch (_) { /* no list yet: the channel links below still show */ }
 });
@@ -150,10 +151,11 @@ document.querySelectorAll("form[data-inbox]").forEach(form => {
 
 // Menu, footer year
 const yr = document.getElementById("yr"); if (yr) yr.textContent = new Date().getFullYear();
-// Language choice (EN | हिंदी). Only a visitor who picked Hindi is moved; search engines see each page as it is.
+// Language choice (EN | हिंदी | ਪੰਜਾਬੀ). Only a visitor who picked Hindi or Punjabi is moved; search engines see each page as it is.
 document.addEventListener("click", e => { const a = e.target.closest && e.target.closest(".langbtn"); if (a) try { localStorage.setItem("smg_lang", a.dataset.lang); } catch (_) {} });
 (() => { const h = document.documentElement, alt = h.dataset.alt; let pref = null; try { pref = localStorage.getItem("smg_lang"); } catch (_) {}
-  if (alt && h.lang === "en" && pref === "hi") location.replace(alt + location.search + location.hash); })();
+  const to = pref === "pa" ? h.dataset.pa : h.lang === "en" && pref === "hi" ? alt : ""; // data-pa: only on pages that have a Punjabi one
+  if (to) location.replace(to + location.search + location.hash); })();
 const links = document.getElementById("links");
 // Top menu: the lists open on mouse over (wide screens) or with the arrow button (touch and keyboard)
 const wide = matchMedia("(min-width:1301px)"), menuBtn = document.getElementById("menuBtn");

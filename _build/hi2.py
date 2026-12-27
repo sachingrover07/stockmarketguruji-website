@@ -258,7 +258,7 @@ learn_hi = phead("फ्री लर्निंग", "बेसिक सी�
   </div>
 </section>'''
 page("learn.html", "शेयर मार्केट फ्री लेसन हिंदी में – Share market kya hai, option trading kaise sikhe | Stock Market Guru Ji",
-     "हिंदी में फ्री लेसन: शेयर मार्केट क्या है, कैंडलस्टिक, call और put ऑप्शन, position sizing, risk reward और ट्रेडिंग साइकोलॉजी।", learn_hi + '<script src="../assets/lessons.js?v=1"></script>', "Free Learning", lang="hi")
+     "हिंदी में फ्री लेसन: शेयर मार्केट क्या है, कैंडलस्टिक, call और put ऑप्शन, position sizing, risk reward और ट्रेडिंग साइकोलॉजी।", learn_hi + '<script src="../assets/lessons.js?v=2"></script>', "Free Learning", lang="hi")
 
 # ---------------- COMMUNITY (hi) ----------------
 community_hi = phead("Guru Ji कम्युनिटी", "साथ सीखें. खुलकर चर्चा करें. ज़िम्मेदारी से आगे बढ़ें.", "हिंदी और पंजाबी में हमारे फ्री YouTube और Instagram चैनल फ़ॉलो करें।", "कम्युनिटी", hi=True) + f'''

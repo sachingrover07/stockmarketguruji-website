@@ -175,3 +175,11 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - Every page has its own picture for WhatsApp, Telegram and Facebook: `img/share/<page>.jpg`, Hindi `hi-<page>.jpg`, 1200 x 630. Headings and drawings are in `_build/share.py`. After a new page or heading: `python _build/share.py page` (needs Chrome and Pillow), then `build_site.py`. A page without a picture gets that of the home page (`share_img()`).
 - Never write a price in these pictures: apps keep an old picture for weeks.
 - The book pages, books.html and combo.html carry schema.org data (`_ldj` in `_build/book.py`), with prices from `books.json` and `sale.py`. No ratings or reviews there unless real ones are shown on the page.
+
+## Punjabi pages (27 Dec 2026)
+- `/pa/`: home, `learn.html` and the 9 lessons, in Gurmukhi. Trading words stay in English letters (the owner's rule). `PA_PAGES` in `build_site.py` lists them.
+- Home page, menu, footer and risk notice are the Hindi ones, changed text by text by `to_pa()` in `_build/pa_words.py`. **After a changed or new Hindi text there, add the Punjabi one:** the build stops and shows what is missing. Lessons: `_build/pa_lessons.py`; learn page: `_build/pa.py`.
+- A link to a page without a Punjabi one opens the Hindi page (`pa_links()`); the books and the combo open in English. The 8 books are not in Punjabi: never say so.
+- Scripts: `T(en, hi, pa)`; without a third text a Punjabi page shows English. The Punjabi YouTube and Instagram come first there.
+- Pages in three languages show two language buttons (short names on phones). The choice `pa` (`smg_lang`) moves a visitor from the English or Hindi page through `data-pa`.
+- Pictures: `python _build/share.py pa`, texts in `PA` in `share.py`.

@@ -5,7 +5,7 @@
   const LOCAL = location.hostname === "localhost", ls = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const GID = (LOCAL && ls("smg_gid")) || "645916742137-nrre4a85v9i30sak9kidju2rgqc4r54d.apps.googleusercontent.com";
   const API = (LOCAL && ls("smg_api")) || "https://smg-inbox.stockmarketguruji.workers.dev", KEY = "smg_acct";
-  const HI = document.documentElement.lang === "hi", T = (en, hi) => HI ? hi : en;
+  const HI = document.documentElement.lang === "hi", PA = document.documentElement.lang === "pa", T = (en, hi, pa) => HI ? hi : PA && pa || en;
   const $ = (q, el = document) => el.querySelector(q), h = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const get = () => { try { return JSON.parse(ls(KEY) || "null"); } catch { return null; } };
   const put = v => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch {} button(); document.dispatchEvent(new CustomEvent("smg-user", { detail: uid() })); };
@@ -65,15 +65,15 @@
   SMG.call = call;
   SMG.login = (el, note, to = "paper-trading.html") => {
     const next = accountUrl + "?next=" + to, a = get();
-    if (a && !a.done) { el.innerHTML = `<a href="${next}">${T("Finish Your Details", "अपनी जानकारी पूरी करें")}</a>`; return; }
+    if (a && !a.done) { el.innerHTML = `<a href="${next}">${T("Finish Your Details", "अपनी जानकारी पूरी करें", "ਆਪਣੀ ਜਾਣਕਾਰੀ ਪੂਰੀ ਕਰੋ")}</a>`; return; }
     return gButton(el, note, u => { if (u.done) location.reload(); else location.href = next; });
   };
   SMG.paper = async (what, body, opt) => bound !== null && uid() !== bound ? { ok: false, error: "net" } : call("paper/" + what, body, opt); // never save one member's practice in another account
   const say = e => ({
-    net: T("No connection. Please check your internet and try again.", "कनेक्शन नहीं है। इंटरनेट देखकर फिर कोशिश करें।"),
-    slow: T("Too many tries. Please wait a while and try again.", "बहुत बार कोशिश हुई। थोड़ी देर बाद फिर करें।"),
-    login: T("Google login did not work. Please try again.", "Google लॉगिन नहीं हुआ। फिर कोशिश करें।"),
-    session: T("Please log in again.", "कृपया फिर से लॉगिन करें।"),
+    net: T("No connection. Please check your internet and try again.", "कनेक्शन नहीं है। इंटरनेट देखकर फिर कोशिश करें।", "Connection ਨਹੀਂ ਹੈ। Internet ਦੇਖ ਕੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"),
+    slow: T("Too many tries. Please wait a while and try again.", "बहुत बार कोशिश हुई। थोड़ी देर बाद फिर करें।", "ਬਹੁਤ ਵਾਰ ਕੋਸ਼ਿਸ਼ ਹੋਈ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕਰੋ।"),
+    login: T("Google login did not work. Please try again.", "Google लॉगिन नहीं हुआ। फिर कोशिश करें।", "Google login ਨਹੀਂ ਹੋਇਆ। ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"),
+    session: T("Please log in again.", "कृपया फिर से लॉगिन करें।", "ਕਿਰਪਾ ਕਰਕੇ ਫਿਰ login ਕਰੋ।"),
     name: T("Please enter your name.", "कृपया अपना नाम लिखें।"),
     phone: T("Please enter a valid WhatsApp number, for example 98765 43210.", "कृपया सही WhatsApp नंबर लिखें, जैसे 98765 43210।"),
     agree: T("Please tick the box to agree.", "कृपया सहमति वाले डिब्बे पर टिक करें।"),
@@ -82,7 +82,7 @@
     code: T("This code is not valid, or it is already in another account.", "यह कोड सही नहीं है, या किसी और अकाउंट में जुड़ा है।"),
     expired: T("This code has ended.", "यह कोड खत्म हो चुका है।"),
     moves: T("Devices can be removed only twice in 30 days. Please contact us if you need help.", "30 दिन में सिर्फ़ दो बार डिवाइस हटाए जा सकते हैं। मदद चाहिए तो संपर्क करें।"),
-  })[e] || T("Something went wrong. Please try again later.", "कुछ गड़बड़ हुई। बाद में फिर कोशिश करें।");
+  })[e] || T("Something went wrong. Please try again later.", "कुछ गड़बड़ हुई। बाद में फिर कोशिश करें।", "ਕੁਝ ਗੜਬੜ ਹੋਈ। ਬਾਅਦ ਵਿੱਚ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।");
 
   // ---------- Google button ----------
   let gsi;
@@ -92,17 +92,17 @@
   });
   const inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|; wv\)/.test(navigator.userAgent);
   async function gButton(el, note, after) {
-    if (inApp) note.textContent = T("Google does not allow login inside this app. Open this page in Chrome or Safari to log in.", "Google इस ऐप के अंदर लॉगिन नहीं करने देता। लॉगिन के लिए यह पेज Chrome या Safari में खोलें।");
+    if (inApp) note.textContent = T("Google does not allow login inside this app. Open this page in Chrome or Safari to log in.", "Google इस ऐप के अंदर लॉगिन नहीं करने देता। लॉगिन के लिए यह पेज Chrome या Safari में खोलें।", "Google ਇਸ app ਦੇ ਅੰਦਰ login ਨਹੀਂ ਕਰਨ ਦਿੰਦਾ। Login ਲਈ ਇਹ page Chrome ਜਾਂ Safari ਵਿੱਚ ਖੋਲ੍ਹੋ।");
     try { await google(); } catch { note.textContent = say("net"); return; }
     google_init(after, note);
     // Size medium: on a large button Google shows the last account's name, even after a log out, and it looks as if no other account can be used
     const w = Math.min(340, Math.max(220, el.clientWidth || 300)), b = document.createElement("div"), p = document.createElement("p");
-    p.className = "acn"; p.textContent = T("Want another Gmail? Choose it in the Google window, or tap “Use another account” there.", "दूसरे Gmail से लॉगिन करना है? Google की विंडो में उसे चुनें, या वहाँ “Use another account” दबाएँ।");
+    p.className = "acn"; p.textContent = T("Want another Gmail? Choose it in the Google window, or tap “Use another account” there.", "दूसरे Gmail से लॉगिन करना है? Google की विंडो में उसे चुनें, या वहाँ “Use another account” दबाएँ।", "ਦੂਜੇ Gmail ਨਾਲ login ਕਰਨਾ ਹੈ? Google ਦੀ window ਵਿੱਚ ਉਸਨੂੰ ਚੁਣੋ, ਜਾਂ ਉੱਥੇ “Use another account” ਦਬਾਓ।");
     el.replaceChildren(b, p); window.google.accounts.id.renderButton(b, { theme: "outline", size: "medium", text: "continue_with", shape: "rectangular", width: w, locale: HI ? "hi" : "en" });
   }
   function google_init(after, note) {
     window.google.accounts.id.initialize({ client_id: GID, ux_mode: "popup", auto_select: false, callback: async r => {
-      note.textContent = T("Logging in…", "लॉगिन हो रहा है…");
+      note.textContent = T("Logging in…", "लॉगिन हो रहा है…", "Login ਹੋ ਰਿਹਾ ਹੈ…");
       const o = await call("login", { credential: r.credential });
       if (!o.ok) { note.textContent = say(o.error === "setup" ? "" : o.error); return; }
       note.textContent = ""; after(o.user);
@@ -110,14 +110,14 @@
   }
 
   // ---------- header button and login box ----------
-  const P = HI && !/\/hi\//.test(location.pathname) ? "hi/" : "", accountUrl = P + "account.html";
+  const P = PA ? "../hi/" : HI && !/\/hi\//.test(location.pathname) ? "hi/" : "", accountUrl = P + "account.html";
   // Members with Premium go straight to the journal, not to the page that sells it
   const JHOME = (LOCAL && ls("smg_journal")) || "https://journal.stockmarketguruji.co.in", JOURNAL = JHOME + "/#add";
   function premium() {
     const a = get(), day = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10), on = !!(a && a.prem && a.prem >= day);
     document.documentElement.classList.toggle("prem", on);
     document.querySelectorAll("a[href]").forEach(x => {
-      if (on && /(^|\/)journal\.html$/.test(x.getAttribute("href")) && !x.classList.contains("langbtn")) { x.dataset.was = x.getAttribute("href"); x.href = JOURNAL; if (/→\s*$/.test(x.textContent)) { x.dataset.txt = x.textContent; x.textContent = T("Open My Journal →", "मेरा जर्नल खोलें →"); } }
+      if (on && /(^|\/)journal\.html$/.test(x.getAttribute("href")) && !x.classList.contains("langbtn")) { x.dataset.was = x.getAttribute("href"); x.href = JOURNAL; if (/→\s*$/.test(x.textContent)) { x.dataset.txt = x.textContent; x.textContent = T("Open My Journal →", "मेरा जर्नल खोलें →", "ਮੇਰਾ journal ਖੋਲ੍ਹੋ →"); } }
       else if (!on && x.dataset.was) { x.setAttribute("href", x.dataset.was); delete x.dataset.was; if (x.dataset.txt) { x.textContent = x.dataset.txt; delete x.dataset.txt; } }
     });
     const card = $(".price-card"), pay = $("#pay"); if (!card || !pay) return; // the journal page itself
@@ -129,10 +129,10 @@
     comboLink();
     const nav = $("nav .wrap"); if (!nav) return premium();
     nav.classList.add("hasin"); let m = $("#smgIn"); if (!m) { m = document.createElement("div"); m.id = "smgIn"; m.className = "inw"; nav.insertBefore(m, $("#menuBtn")); listen(m); }
-    const a = get(), li = (href, en, hi) => `<a href="${P + href}">${T(en, hi)}</a>`;
-    const html = !a ? `<a class="inb" href="${accountUrl}" aria-label="${T("Login or Sign Up", "लॉगिन या साइन अप")}">${T("Login", "लॉगिन")}</a>`
-      : `<button class="inb me" type="button" aria-expanded="false" aria-label="${T("My Account: Show the List", "मेरा अकाउंट: लिस्ट खोलें")}"><span class="av">${h([...(a.name || "?")][0].toUpperCase())}</span><span class="mt">${T("My Account", "मेरा अकाउंट")}</span></button>
-        <div class="inp"><div><b>${h(a.name || T("My Account", "मेरा अकाउंट"))}</b>${a.done ? li("account.html", "My account", "मेरा अकाउंट") + li("paper-trading.html", "Paper Trading", "पेपर ट्रेडिंग") + li("journal.html", "Trading Journal", "ट्रेडिंग जर्नल") : li("account.html", "Finish your details", "अपनी जानकारी पूरी करें")}<button type="button" data-out>${T("Log Out", "लॉग आउट")}</button></div></div>`;
+    const a = get(), li = (href, en, hi, pa) => `<a href="${P + href}">${T(en, hi, pa)}</a>`;
+    const html = !a ? `<a class="inb" href="${accountUrl}" aria-label="${T("Login or Sign Up", "लॉगिन या साइन अप", "Login ਜਾਂ sign up")}">${T("Login", "लॉगिन", "Login")}</a>`
+      : `<button class="inb me" type="button" aria-expanded="false" aria-label="${T("My Account: Show the List", "मेरा अकाउंट: लिस्ट खोलें", "ਮੇਰਾ account: list ਖੋਲ੍ਹੋ")}"><span class="av">${h([...(a.name || "?")][0].toUpperCase())}</span><span class="mt">${T("My Account", "मेरा अकाउंट", "ਮੇਰਾ account")}</span></button>
+        <div class="inp"><div><b>${h(a.name || T("My Account", "मेरा अकाउंट", "ਮੇਰਾ account"))}</b>${a.done ? li("account.html", "My account", "मेरा अकाउंट", "ਮੇਰਾ account") + li("paper-trading.html", "Paper Trading", "पेपर ट्रेडिंग") + li("journal.html", "Trading Journal", "ट्रेडिंग जर्नल") : li("account.html", "Finish your details", "अपनी जानकारी पूरी करें", "ਆਪਣੀ ਜਾਣਕਾਰੀ ਪੂਰੀ ਕਰੋ")}<button type="button" data-out>${T("Log Out", "लॉग आउट", "Log out")}</button></div></div>`;
     if (m.was !== html) { m.was = html; m.innerHTML = html; show(m, false); }
     premium();
   }
@@ -172,7 +172,7 @@
   function openLogin(journal) {
     let d = $("#smgDlg");
     if (!d) { d = document.createElement("dialog"); d.id = "smgDlg"; d.className = "acd"; document.body.append(d); d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-x]")) d.close(); }); }
-    d.innerHTML = `<button class="acx" data-x type="button" aria-label="${T("Close", "बंद करें")}">×</button><h2>${T("Log in or Sign Up", "लॉगिन या साइन अप")}</h2><p>${T("One button for both. New here? Your account is made the first time.", "दोनों के लिए एक ही बटन। नए हैं? पहली बार में अकाउंट बन जाएगा।")}</p>${signIn()}${journal ? `<p class="acn"><a href="${journal}" data-code="1">${T("I use an access code, not an account", "मेरे पास अकाउंट नहीं, access code है")}</a></p>` : ""}`;
+    d.innerHTML = `<button class="acx" data-x type="button" aria-label="${T("Close", "बंद करें", "ਬੰਦ ਕਰੋ")}">×</button><h2>${T("Log in or Sign Up", "लॉगिन या साइन अप", "Login ਜਾਂ sign up")}</h2><p>${T("One button for both. New here? Your account is made the first time.", "दोनों के लिए एक ही बटन। नए हैं? पहली बार में अकाउंट बन जाएगा।", "ਦੋਵਾਂ ਲਈ ਇੱਕੋ button। ਨਵੇਂ ਹੋ? ਪਹਿਲੀ ਵਾਰ ਵਿੱਚ account ਬਣ ਜਾਵੇਗਾ।")}</p>${signIn()}${journal ? `<p class="acn"><a href="${journal}" data-code="1">${T("I use an access code, not an account", "मेरे पास अकाउंट नहीं, access code है", "ਮੇਰੇ ਕੋਲ account ਨਹੀਂ, access code ਹੈ")}</a></p>` : ""}`;
     d.showModal(); gButton($(".gb", d), $(".cf-status", d), u => { d.close(); if (!u.done || journal && !u.premium?.on) location.href = accountUrl; else if (journal) location.href = journal; });
   }
 
@@ -203,7 +203,7 @@
       ${p?.on ? "" : `<details class="acm"><summary>${T("I Have an Access Code", "मेरे पास access code है")}</summary><form class="form" data-f="link"><label>${T("Access Code", "Access code")}<input name="code" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="SMG-XXXX-XXXX"></label><button class="btn ghost" type="submit">${T("Add to My Account", "मेरे अकाउंट में जोड़ें")}</button><p class="cf-status bad" role="status"></p></form></details>`}
       ${u.devices.length ? `<h3>${T("Journal Devices", "जर्नल वाले डिवाइस")} (${u.devices.length} / ${u.max})</h3>${u.devices.map(d => `<div class="acr"><span>${h(d.name)}<br><small>${T("Since ", "")}${nice(d.at)}${T("", " से")}</small></span><button class="aclk" type="button" data-a="unlink" data-id="${h(d.id)}">${T("Remove", "हटाएँ")}</button></div>`).join("")}` : ""}<p class="cf-status bad" id="acErr" role="status"></p></div>
       ${bookCard(u)}<div class="card"><h2>${T("My Details", "मेरी जानकारी")}</h2>${row(T("Name", "नाम"), h(u.name))}${row(T("Email", "ईमेल"), h(u.email))}${row("WhatsApp", h(u.phone))}${row(T("Lessons on WhatsApp", "WhatsApp पर सीखने की चीज़ें"), u.wa ? T("Yes", "हाँ") : T("No", "नहीं"))}
-      <button class="aclk" type="button" data-a="edit">${T("Edit My Details", "मेरी जानकारी बदलें")}</button><button class="aclk" type="button" data-a="logout">${T("Log Out", "लॉग आउट")}</button><p class="acn">${T('Want your account deleted? Write to us from this email at <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a>.', 'अकाउंट डिलीट करवाना है? इसी ईमेल से हमें <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a> पर लिखें।')}</p></div></div>`;
+      <button class="aclk" type="button" data-a="edit">${T("Edit My Details", "मेरी जानकारी बदलें")}</button><button class="aclk" type="button" data-a="logout">${T("Log Out", "लॉग आउट", "Log out")}</button><p class="acn">${T('Want your account deleted? Write to us from this email at <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a>.', 'अकाउंट डिलीट करवाना है? इसी ईमेल से हमें <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a> पर लिखें।')}</p></div></div>`;
   }
   // The books this member has or paid for, and the way to all of them
   function bookCard(u) {
@@ -216,7 +216,7 @@
   }
   function draw(u) {
     U = u; clearTimeout(timer);
-    if (!u) { box.innerHTML = `<div class="card" style="max-width:420px"><h2>${T("Log in or Sign Up", "लॉगिन या साइन अप")}</h2><p>${T("One button for both. New here? Your account is made the first time.", "दोनों के लिए एक ही बटन। नए हैं? पहली बार में अकाउंट बन जाएगा।")}</p>${signIn()}</div>`; gButton($(".gb", box), $(".cf-status", box), go); return; }
+    if (!u) { box.innerHTML = `<div class="card" style="max-width:420px"><h2>${T("Log in or Sign Up", "लॉगिन या साइन अप", "Login ਜਾਂ sign up")}</h2><p>${T("One button for both. New here? Your account is made the first time.", "दोनों के लिए एक ही बटन। नए हैं? पहली बार में अकाउंट बन जाएगा।", "ਦੋਵਾਂ ਲਈ ਇੱਕੋ button। ਨਵੇਂ ਹੋ? ਪਹਿਲੀ ਵਾਰ ਵਿੱਚ account ਬਣ ਜਾਵੇਗਾ।")}</p>${signIn()}</div>`; gButton($(".gb", box), $(".cf-status", box), go); return; }
     box.innerHTML = u.done ? home(u) : `<div style="max-width:460px">${profile(u, true)}</div>`;
     if (u.pay?.st === "wait") timer = setTimeout(refresh, 45000);
   }

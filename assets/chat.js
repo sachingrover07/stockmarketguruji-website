@@ -22,7 +22,7 @@
   css.textContent = ".smgchat{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;width:50px;height:50px;border:0;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 6px 18px rgba(2,12,27,.35);cursor:pointer}.smgchat[hidden]{display:none}.smgchat svg{width:25px;height:25px}.smgchat.wait{opacity:.65}.smgchat i{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:10px;background:#dc2626;font:700 12px/20px system-ui,sans-serif;text-align:center}.smgchat i:empty{display:none}";
   document.head.appendChild(css);
   const btn = document.createElement("button");
-  btn.type = "button"; btn.className = "smgchat"; btn.setAttribute("aria-label", HI ? "हमसे चैट करें" : "Chat with us");
+  btn.type = "button"; btn.className = "smgchat"; btn.setAttribute("aria-label", HI ? "हमसे चैट करें" : document.documentElement.lang === "pa" ? "ਸਾਡੇ ਨਾਲ chat ਕਰੋ" : "Chat with us");
   btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.5A8 8 0 1 1 21 12Z"/><path d="M9 11h8M9 14h5"/></svg><i></i>';
   document.body.appendChild(btn);
   const badge = btn.querySelector("i");
