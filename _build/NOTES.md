@@ -183,3 +183,6 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - Scripts: `T(en, hi, pa)`; without a third text a Punjabi page shows English. The Punjabi YouTube and Instagram come first there.
 - Pages in three languages show two language buttons (short names on phones). The choice `pa` (`smg_lang`) moves a visitor from the English or Hindi page through `data-pa`.
 - Pictures: `python _build/share.py pa`, texts in `PA` in `share.py`.
+
+## School ERP demo (27 Dec 2026)
+- `/school-erp/` is a demo of a separate product, with made-up data, running only in the visitor's browser. Not in the menu or the sitemap; noindex. The files are built in the private repo (`npm run build:demo`, then copy `dist-demo/`): never edit them here. To take it down, delete the folder.
