@@ -39,7 +39,7 @@ Always `git pull --rebase --autostash` before committing. Another Claude session
   It rewrites index, courses, tools, learn, community and contact.
 - Hand-edited files: `policies.html`, `assets/site.css`, `assets/site.js` (COURSES, SOCIAL, contact form, animations).
 - When CSS/JS changes, bump `?v=` in `build_site.py` (`site.css?v=3`, `site.js?v=3`) and rebuild.
-- Logo: `logo.svg`, `logo-icon.svg`; brand badge photo `img/guruji-badge.jpg` (About section and link previews).
+- Logo: `logo.svg`, `logo-icon.svg`; brand badge photo `img/guruji-badge.jpg` (About section).
 - Colours: navy #0b2545 / #0b1b33, green #16a34a / #22c55e, blue #1d4ed8.
 - Social links: YouTube @stockmarketguruji07 and @sptraderpunjabi, Instagram stockmarketguruji and sptraderpunjabi.
   **No Telegram links anywhere on the site** (owner's request).
@@ -170,3 +170,8 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - **Never put the paid chapters in this repo: it is public.** Here are only chapter 1 (free) and the chapter list, `_build/book_free.json`. The rest is in the Worker's KV (`book`; the version before it in `book:old`). To change it, the owner sends the file `book.json` to the Telegram bot. The owner keeps the source files (`chapters.mjs`, `lib.mjs`, `make.mjs`).
 - Worker: `b:<sub>` = who has the book and on which devices, `/acc/pay` with `plan: "book"`, `/acc/book/read`, `/acc/book/unlink`. Bot: `/book`, `/book EMAIL`, `/book EMAIL OFF`, and the button "Open the book" under a payment. 
 - Lot sizes are written in chapters 5, 7, 8 and 9: check them when an exchange changes them.
+
+## Pictures of shared links and what Google reads about the books (27 Dec 2026)
+- Every page has its own picture for WhatsApp, Telegram and Facebook: `img/share/<page>.jpg`, Hindi `hi-<page>.jpg`, 1200 x 630. Headings and drawings are in `_build/share.py`. After a new page or heading: `python _build/share.py page` (needs Chrome and Pillow), then `build_site.py`. A page without a picture gets that of the home page (`share_img()`).
+- Never write a price in these pictures: apps keep an old picture for weeks.
+- The book pages, books.html and combo.html carry schema.org data (`_ldj` in `_build/book.py`), with prices from `books.json` and `sale.py`. No ratings or reviews there unless real ones are shown on the page.

@@ -18,6 +18,13 @@ import sale as _sale  # the price of the combo, on combo.html, and the sale
 COMBO, _combo = _sale.COMBO, _sale.DATA
 _in = lambda x: f"₹{x:,}"  # up to 99,999
 _sum = sum(_combo["all"]); _save = _sale.both(_in(_sum - COMBO), _in(_sum - _sale.SALE))
+# What Google reads about a book (schema.org). The prices come from books.json and sale.py; nothing here may differ from what the page shows.
+_S = "https://stockmarketguruji.co.in/"; _ORG = {"@type": "Organization", "name": "Stock Market Guru Ji", "url": _S}
+def _offer(price, url): return {"@type": "Offer", "price": price, "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": url, "seller": _ORG}
+def _ldj(*things): return "".join('<script type="application/ld+json">' + _js.dumps({"@context": "https://schema.org", **t}, ensure_ascii=False).replace("</", "<\\/") + "</script>\n" for t in things)
+def _crumb(*steps): return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": _S + u} for i, (n, u) in enumerate((("Home", ""), *steps), 1)]}
+def _cover(k): return _S + ("img/book-cover.webp" if k == 1 else f"img/books/cover{k}.webp")
+_lang = lambda b: [{"hl": "hi-Latn"}.get(x, x) for x in b.get("full", ["hl"])]
 for _b in BOOKS:
     _k = _b["n"]; _x = str(_k) if _k > 1 else ""
     _bk = _rd(f"book_free{_x}.json"); _b.setdefault("t", _bk.get("t")); _b["toc"] = _bk["toc"]
@@ -42,7 +49,10 @@ for _b in BOOKS:
     page(_b["file"], f"{_T}, {_N} chapters in {_in3 or 'Hinglish'}, ₹{_b['price']} | Stock Market Guru Ji",
          ("Share market, candlesticks, support and resistance, FVG, options and risk: 12 chapters in simple Hinglish with charts, pictures and quizzes. Chapter 1 is free, full book ₹99 one time." if _k == 1 else
           f"{_b['topic']}: {_b['line']} {_N} chapters in {_in3 or 'simple Hinglish'}. Chapter 1 is free, full book ₹{_b['price']} one time."),
-         _book, "Books", quiet=True, tail='<script src="assets/book.js?v=15"></script>\n')
+         _book, "Books", quiet=True, tail='<script src="assets/book.js?v=15"></script>\n',
+         ld=_ldj({"@type": ["Product", "Book"], "name": _T, "description": f"{_b['topic']}: {_b['line']}", "image": [_cover(_k), _S + f"img/share/{_b['file'][:-5]}.jpg"], "url": _S + _b["file"], "sku": f"smg-book-{_k}",
+                  "brand": {"@type": "Brand", "name": "Stock Market Guru Ji"}, "publisher": _ORG, "bookFormat": "https://schema.org/EBook", "inLanguage": _lang(_b), "numberOfPages": _b["pages"], "about": _b["topic"],
+                  "offers": _offer(_b["price"], _S + _b["file"])}, _crumb(("Books", "books.html"), (_T, _b["file"]))))
 
 # ---------- all the books ----------
 _ltext = ("The full books are in Hinglish. Chapter 1 is also in English and Hindi." if not any(len(b.get("full", [])) > 1 for b in BOOKS)
@@ -56,8 +66,8 @@ _cards = "".join(f'''<li class="bs-b" data-b="{b["n"]}"><a class="bs-c" href="{b
 ''' for b in BOOKS)
 _strip = f'''<div class="cbs" id="combo" data-c='{_js.dumps(_combo)}'><div class="cbs-c" aria-hidden="true">{"".join(f'<img src="img/books/s{b["n"]}.webp" width="464" height="656" alt="">' for b in BOOKS)}</div>
 <div class="cbs-t"><b class="nyk ny1">New Year Sale, till 1 January</b><h2>Combo: all 8 books together</h2><p>One by one they cost {_in(_sum)}. You save {_save}. Pay once, lifetime access.</p></div><span class="bs-p">{_sale.tag}</span><a class="btn primary" href="combo.html">Buy the combo</a></div>'''
-page("books.html", f"8 trading books in Hinglish, from ₹{_lo} | Stock Market Guru Ji",
-     f"Basics, technical analysis, smart money, options, intraday, swing, psychology and practice with 100 charts: 8 online books in simple Hinglish. Chapter 1 of every book is free, then ₹{_lo} to ₹{_hi} one time.",
+page("books.html", f"8 trading books in English, Hindi and Hinglish, from ₹{_lo} | Stock Market Guru Ji",
+     f"Basics, technical analysis, smart money, options, intraday, swing, psychology and practice with 100 charts: 8 online books in English, Hindi and Hinglish. Chapter 1 of every book is free, then ₹{_lo} to ₹{_hi} one time.",
      f'''<link rel="stylesheet" href="assets/books.css?v=7">
 <link rel="stylesheet" href="assets/booklang.css?v=3">
 <main>{_sale.lights()}{phead("Books", "8 trading books, in simple words", "Chapter 1 of every book is free, without login, in English, Hindi or Hinglish. Buy a book only if you like it. Pay once, lifetime access.", "Books")}
@@ -67,12 +77,13 @@ page("books.html", f"8 trading books in Hinglish, from ₹{_lo} | Stock Market G
 <dl><dt>You are completely new</dt><dd>Book 1, then Book 7</dd><dt>You know the basics and want to read charts</dt><dd>Book 2, then Book 3</dd><dt>You trade options</dt><dd>Book 4</dd><dt>You trade within the day</dt><dd>Book 5</dd><dt>You have a job and cannot watch the screen</dt><dd>Book 6</dd><dt>You have read enough and want practice</dt><dd>Book 8</dd></dl></div>
 <div><h2>Before you buy</h2>
 <ul><li><b>Lifetime access:</b> you pay once, and the book does not expire. There is no monthly fee.</li><li>{_ltext}</li><li>They open on this website. There is no PDF.</li><li>Each book works on 2 of your devices, like a phone and a computer.</li><li>Pay by UPI and send us the UTR number. We check it and open the book, usually within 24 hours, Monday to Saturday.</li><li>Payments are non-refundable (<a href="policies.html#refund">Refund Policy</a>), so please read the free chapter first.</li><li>This is education only. No book promises any profit.</li></ul></div></div></section></main>''',
-     "Books", quiet=True, tail='<script src="assets/books.js?v=6"></script>\n')
+     "Books", quiet=True, tail='<script src="assets/books.js?v=6"></script>\n',
+     ld=_ldj({"@type": "ItemList", "name": "Trading books", "numberOfItems": len(BOOKS), "itemListElement": [{"@type": "ListItem", "position": b["n"], "name": b["t"], "url": _S + b["file"]} for b in BOOKS]}, _crumb(("Books", "books.html"))))
 
 # ---------- all 8 books in one payment ----------
 _rows = "".join(f'<li data-b="{b["n"]}"><img src="img/books/s{b["n"]}.webp" width="464" height="656" alt=""><a href="{b["file"]}" {_dk(b)}>{b["t"]}<small>Book {b["n"]} · {b["topic"]}</small><small class="cb-b">{_ben.BOOK[b["n"]][0]}</small></a><b>₹{b["price"]}</b></li>' for b in BOOKS)
 page("combo.html", f"Combo: all 8 trading books, one payment | Stock Market Guru Ji",
-     f"All 8 trading books in Hinglish with one payment. One by one they cost {_in(_sum)}. Chapter 1 of every book is free.",
+     f"All 8 trading books in English, Hindi and Hinglish with one payment. One by one they cost {_in(_sum)}. Chapter 1 of every book is free.",
      f'''<link rel="stylesheet" href="assets/books.css?v=7">
 <link rel="stylesheet" href="assets/booklang.css?v=3">
 <main>{_sale.lights()}{phead("Combo", "All 8 books, one payment", f"Get all 8 books for {_sale.price}. One by one they cost {_in(_sum)}.", "Combo")}
@@ -82,5 +93,9 @@ page("combo.html", f"Combo: all 8 trading books, one payment | Stock Market Guru
 <ul class="cb-n"><li><b>Lifetime access:</b> you pay once, and the books do not expire. There is no monthly fee.</li><li>{_ltext}</li><li>They open on this website. There is no PDF.</li><li>Each book works on 2 of your devices, like a phone and a computer.</li><li>Payments are non-refundable (<a href="policies.html#refund">Refund Policy</a>), so please read a free chapter first.</li><li>This is education only. No book promises any profit.</li></ul></div></div></section>
 <section class="bnw"><div class="wrap">{_ben.section(False, _NCH, _NPG)}</div></section></main>
 <script>window.SMGCOMBO = {_js.dumps(_combo)};</script>''',
-     "Books", quiet=True, tail='<script src="assets/combo.js?v=3"></script>\n')
+     "Books", quiet=True, tail='<script src="assets/combo.js?v=3"></script>\n',
+     # The normal price stands in the page; while a sale is on, the script puts in the sale price, as on the page itself.
+     ld=_ldj({"@type": "Product", "name": "Combo: all 8 trading books", "description": "All 8 online trading books in English, Hindi and Hinglish with one payment.", "image": [_S + "img/share/combo.jpg"], "url": _S + "combo.html", "sku": "smg-combo",
+              "brand": {"@type": "Brand", "name": "Stock Market Guru Ji"}, "offers": _offer(COMBO, _S + "combo.html")}, _crumb(("Books", "books.html"), ("Combo", "combo.html")))
+     + f'<script>if(Date.now()<{_sale.END}){{const e=document.querySelector("script[type=\'application/ld+json\']"),d=JSON.parse(e.textContent);d.offers.price={_sale.SALE};d.offers.priceValidUntil=new Date({_sale.END}).toISOString();e.textContent=JSON.stringify(d)}}</script>\n')
 

@@ -78,7 +78,15 @@ FOOT_HI = f'''<footer>
   </div>
 </footer>'''
 
-def page(fname, title, desc, body, active, lang="en", private=False, quiet=False, tail=""):
+def share_img(fname, hi=False):
+    """The picture shown with a shared link: img/share/, made by _build/share.py. A page without its own one gets that of the home page."""
+    for n in (fname, "index.html"):
+        p = "img/share/" + ("hi-" if hi else "") + n.replace(".html", ".jpg")
+        if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", p)): break
+    u = "https://stockmarketguruji.co.in/" + p
+    return f'<meta property="og:image" content="{u}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:site_name" content="Stock Market Guru Ji">'
+
+def page(fname, title, desc, body, active, lang="en", private=False, quiet=False, tail="", ld=""):
     hi = lang == "hi"; P = "../" if hi else ""; L = hil if hi else (lambda h: h)
     links = menu_html(active, hi, L)
     SITE = "https://stockmarketguruji.co.in/"; slug = "" if fname == "index.html" else fname
@@ -105,13 +113,13 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="https://stockmarketguruji.co.in/img/guruji-badge.jpg">
+{share_img(fname, hi)}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
 <link rel="stylesheet" href="{P}assets/site.css?v=30">{_sale.HEAD}
 <title>{title}</title>
-{ADS}
+{ld}{ADS}
 </head>
 <body>
 

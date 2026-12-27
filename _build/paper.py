@@ -236,7 +236,7 @@ def paper_page(hi):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{site}img/guruji-badge.jpg">
+{share_img(name, hi)}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="en" href="{site}{name}">
