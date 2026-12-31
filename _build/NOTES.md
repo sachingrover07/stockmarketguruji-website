@@ -199,3 +199,9 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - `discipline-challenge.html` in EN / HI / PA: texts in `_build/challenge.py`, behaviour in `assets/challenge.js` (raise `?v=` in challenge.py when the script changes).
 - One day opens per date; a missed date does not reset. Ticks and notes stay in the browser (localStorage `smg_c21`), nothing is sent.
 - No market data, stock names or tips on this page. Linked from the menu (Free Learning), the home page and the lessons page.
+
+## Chart practice game (31 Dec 2026)
+- `chart-game.html` in EN / HI / PA: page texts in `_build/chart_game.py`; charts, questions and answers in `assets/chart-game.js` (raise `?v=` in chart_game.py when the script changes).
+- Every chart is made up with random numbers; no market data. The next 8 candles go up or down at random on purpose, and no question asks to guess the direction.
+- In Node, `require('assets/chart-game.js')(random)` gives `{ q, round }` without the page, to check answers on many charts.
+- Best score only in the browser (localStorage `smg_cg`).

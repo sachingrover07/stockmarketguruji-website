@@ -7,6 +7,8 @@ Trading words stay in English letters (trade, stop loss, premium, chart): the ow
 import re
 
 W = {
+# chart game (menu and home)
+"चार्ट प्रैक्टिस गेम": "Chart Practice Game", "10 बनाए हुए चार्ट पढ़ें": "10 ਬਣਾਏ ਹੋਏ chart ਪੜ੍ਹੋ",
 # 21-day challenge (menu and home)
 "21 दिन का डिसिप्लिन चैलेंज": "21 ਦਿਨਾਂ ਦਾ discipline challenge", "रोज़ एक छोटा काम, करीब 10 मिनट। ट्रेड करना ज़रूरी नहीं।": "ਰੋਜ਼ ਇੱਕ ਛੋਟਾ ਕੰਮ, ਕਰੀਬ 10 ਮਿੰਟ। Trade ਕਰਨਾ ਜ਼ਰੂਰੀ ਨਹੀਂ।", "पहला दिन शुरू करें": "ਪਹਿਲਾ ਦਿਨ ਸ਼ੁਰੂ ਕਰੋ",
 # menu

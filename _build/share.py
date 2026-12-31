@@ -95,6 +95,9 @@ def v_learn(hi):
 def v_days(hi):
     sq = lambda i: rc(40 + i % 5 * 82, 40 + i // 5 * 82, 72, 72, G if i < 8 else "#0b2545", 14) + (f'<path d="M{58 + i % 5 * 82} {77 + i // 5 * 82}l12 12 24-26" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' if i < 8 else tx(76 + i % 5 * 82, 87 + i // 5 * 82, str(i + 1), 30, Y if i == 20 else "#9fb6d6"))
     return svg(panel + "".join(sq(i) for i in range(21)))
+def v_quiz(hi):
+    q = "?" 
+    return svg(panel + candles([360, 300, 325, 250, 280, 205, 232], 40, 44, 26) + rc(316, 70, 126, 300, "#0b2545", 16, 'stroke="#f5c451" stroke-width="4" stroke-dasharray="12 10"') + tx(379, 262, q, 120, Y) + "".join(rc(40 + i * 138, 400, 124, 46, c, 12) + tx(102 + i * 138, 433, "ABC"[i], 28, "#0b1b33") for i, c in enumerate((Y, "#93c5fd", G))))
 def v_course(hi):
     return svg(panel + "".join(rc(45 + i * 100, 370 - i * 85, 90, 65 + i * 85, c, 10) for i, c in enumerate(("#1d4ed8", "#2563eb", "#16a34a", G))) + f'<path d="M100 135L190 95L280 135L190 175Z" fill="{Y}"/><path d="M145 160V195C165 215 215 215 235 195V160" fill="none" stroke="{Y}" stroke-width="10"/>')
 def v_chat(hi):
@@ -119,6 +122,7 @@ C = {
  "game": (v_game, ["Free game", "Pop the Right Bubbles", "Learn market words in 60 seconds"], ["फ्री गेम", "सही बबल फोड़ें", "60 सेकंड में मार्केट के शब्द सीखें"]),
  "journal": (v_journal, ["Premium", "Trading Journal on Your Phone", "Log trades, see your win rate and your costly mistakes"], ["Premium", "ट्रेडिंग जर्नल, आपके फ़ोन पर", "ट्रेड लिखें, win rate और अपनी गलतियाँ देखें"]),
  "learn": (v_learn, ["Free", "9 Short Lessons with Quizzes", "Start here if you are new to the stock market"], ["फ्री", "9 छोटे लेसन, क्विज़ के साथ", "शेयर मार्केट में नए हैं? यहाँ से शुरू करें"]),
+ "chart-game": (v_quiz, ["Free game", "Chart Practice Game", "Read 10 charts, then see what happened next"], ["फ्री गेम", "चार्ट प्रैक्टिस गेम", "10 चार्ट पढ़ें, फिर देखें आगे क्या हुआ"]),
  "discipline-challenge": (v_days, ["Free", "21-Day Discipline Challenge", "One small task a day. No trade needed"], ["फ्री", "21 दिन का डिसिप्लिन चैलेंज", "रोज़ एक छोटा काम। ट्रेड करना ज़रूरी नहीं"]),
  "courses": (v_course, ["Opening later", "Courses That Build Real Skill", "Join the free waitlist. No payment now"], ["जल्द आएगा", "कोर्स जो असली स्किल बनाएँ", "फ्री वेटलिस्ट से जुड़ें। अभी कोई पेमेंट नहीं"]),
  "community": (v_chat, ["Community", "Learn Together, Every Day", "Free videos and chart studies in Hindi and Punjabi"], ["कम्युनिटी", "साथ सीखें, हर दिन", "हिंदी और पंजाबी में फ्री वीडियो और चार्ट स्टडी"]),
@@ -138,6 +142,7 @@ C = {
 PA = {
  "index": ["Stock Market Guru Ji", "Trading ਸਿੱਖੋ, ਸਹੀ ਤਰੀਕੇ ਨਾਲ", "ਫ੍ਰੀ lessons ਤੇ ਫ੍ਰੀ tools"],
  "learn": ["ਫ੍ਰੀ", "9 ਛੋਟੇ lessons, quiz ਦੇ ਨਾਲ", "Share market ਵਿੱਚ ਨਵੇਂ ਹੋ? ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ"],
+ "chart-game": ["ਫ੍ਰੀ game", "Chart Practice Game", "10 chart ਪੜ੍ਹੋ, ਫਿਰ ਦੇਖੋ ਅੱਗੇ ਕੀ ਹੋਇਆ"],
  "discipline-challenge": ["ਫ੍ਰੀ", "21 ਦਿਨਾਂ ਦਾ Discipline Challenge", "ਰੋਜ਼ ਇੱਕ ਛੋਟਾ ਕੰਮ। Trade ਕਰਨਾ ਜ਼ਰੂਰੀ ਨਹੀਂ"],
  "what-is-stock-market": ["ਫ੍ਰੀ lesson", "Share market ਕੀ ਹੈ?", "NSE, BSE, SEBI ਤੇ Demat ਸੌਖੀ ਪੰਜਾਬੀ ਵਿੱਚ"],
  "order-types": ["ਫ੍ਰੀ lesson", "Market, Limit ਤੇ Stop Loss Order", "ਕਿਹੜਾ order ਕੀ ਕਰਦਾ ਹੈ, ਉਦਾਹਰਣ ਦੇ ਨਾਲ"],

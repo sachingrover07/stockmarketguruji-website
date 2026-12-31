@@ -17,7 +17,7 @@ MENU = [
             (J + "#em", "Expected move", "Expected move"), (J + "#atr", "ATR stop loss", "ATR स्टॉप लॉस"), (J + "#pcr", "Put Call Ratio (PCR)", "Put Call Ratio (PCR)")], ""),
         ("More", "और भी", [
             ("holidays.html", "Holidays and expiry", "छुट्टियाँ और एक्सपायरी"), ("glossary.html", "Glossary A to Z", "शब्दावली A से Z"),
-            ("game.html", "Market Bubble Pop game", "Market Bubble Pop गेम"), ("tools.html", "See all tools →", "सभी टूल्स देखें →")], "")]),
+            ("chart-game.html", "Chart Practice Game", "चार्ट प्रैक्टिस गेम"), ("game.html", "Market Bubble Pop game", "Market Bubble Pop गेम"), ("tools.html", "See all tools →", "सभी टूल्स देखें →")], "")]),
     ("journal.html", "Trading Journal", "Trading Journal", "ट्रेडिंग जर्नल", [
         ("Premium, ₹49 a month", "Premium, ₹49 महीना", [
             ("journal.html", "What you get", "क्या मिलेगा"), ("journal.html#pay", "Plans and payment", "प्लान और पेमेंट"), ("journal.html#your-data", "Is my data safe?", "क्या मेरा डेटा सुरक्षित है?"),
