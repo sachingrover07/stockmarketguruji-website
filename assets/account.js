@@ -63,7 +63,7 @@
   // The login box of the paper trading page: afterwards the page opens again, or the member finishes their details first
   // The book page uses the same box, and SMG.call for its own requests
   SMG.call = call;
-  SMG.login = (el, note, to = "paper-trading.html") => {
+  SMG.login = (el, note, to = "account.html") => {
     const next = accountUrl + "?next=" + to, a = get();
     if (a && !a.done) { el.innerHTML = `<a href="${next}">${T("Finish Your Details", "अपनी जानकारी पूरी करें", "ਆਪਣੀ ਜਾਣਕਾਰੀ ਪੂਰੀ ਕਰੋ")}</a>`; return; }
     return gButton(el, note, u => { if (u.done) location.reload(); else location.href = next; });
@@ -132,7 +132,7 @@
     const a = get(), li = (href, en, hi, pa) => `<a href="${P + href}">${T(en, hi, pa)}</a>`;
     const html = !a ? `<a class="inb" href="${accountUrl}" aria-label="${T("Login or Sign Up", "लॉगिन या साइन अप", "Login ਜਾਂ sign up")}">${T("Login", "लॉगिन", "Login")}</a>`
       : `<button class="inb me" type="button" aria-expanded="false" aria-label="${T("My Account: Show the List", "मेरा अकाउंट: लिस्ट खोलें", "ਮੇਰਾ account: list ਖੋਲ੍ਹੋ")}"><span class="av">${h([...(a.name || "?")][0].toUpperCase())}</span><span class="mt">${T("My Account", "मेरा अकाउंट", "ਮੇਰਾ account")}</span></button>
-        <div class="inp"><div><b>${h(a.name || T("My Account", "मेरा अकाउंट", "ਮੇਰਾ account"))}</b>${a.done ? li("account.html", "My account", "मेरा अकाउंट", "ਮੇਰਾ account") + li("paper-trading.html", "Paper Trading", "पेपर ट्रेडिंग") + li("journal.html", "Trading Journal", "ट्रेडिंग जर्नल") : li("account.html", "Finish your details", "अपनी जानकारी पूरी करें", "ਆਪਣੀ ਜਾਣਕਾਰੀ ਪੂਰੀ ਕਰੋ")}<button type="button" data-out>${T("Log Out", "लॉग आउट", "Log out")}</button></div></div>`;
+        <div class="inp"><div><b>${h(a.name || T("My Account", "मेरा अकाउंट", "ਮੇਰਾ account"))}</b>${a.done ? li("account.html", "My account", "मेरा अकाउंट", "ਮੇਰਾ account") + li("journal.html", "Trading Journal", "ट्रेडिंग जर्नल") : li("account.html", "Finish your details", "अपनी जानकारी पूरी करें", "ਆਪਣੀ ਜਾਣਕਾਰੀ ਪੂਰੀ ਕਰੋ")}<button type="button" data-out>${T("Log Out", "लॉग आउट", "Log out")}</button></div></div>`;
     if (m.was !== html) { m.was = html; m.innerHTML = html; show(m, false); }
     premium();
   }
@@ -167,7 +167,7 @@
     document.addEventListener("pointerdown", e => { if (!m.contains(e.target)) show(m, false); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && m.classList.contains("op")) { if (m.contains(document.activeElement)) $(".inb", m).focus(); show(m, false); } });
   }
-  const legal = () => `<p class="acn">${T('Login is needed only for paper trading and Premium. Google gives us only your name and email, never your password. <a href="policies.html#privacy">Privacy Policy</a>', 'लॉगिन सिर्फ़ पेपर ट्रेडिंग और Premium के लिए ज़रूरी है। Google से हमें सिर्फ़ आपका नाम और ईमेल मिलता है, पासवर्ड कभी नहीं। <a href="policies.html#privacy">प्राइवेसी पॉलिसी</a>')}</p>`;
+  const legal = () => `<p class="acn">${T('Login is needed only for Premium and paid books. Google gives us only your name and email, never your password. <a href="policies.html#privacy">Privacy Policy</a>', 'लॉगिन सिर्फ़ Premium और ख़रीदी हुई किताबों के लिए ज़रूरी है। Google से हमें सिर्फ़ आपका नाम और ईमेल मिलता है, पासवर्ड कभी नहीं। <a href="policies.html#privacy">प्राइवेसी पॉलिसी</a>')}</p>`;
   const signIn = () => `<div class="gb"></div><p class="cf-status bad" role="status"></p>${legal()}`;
   function openLogin(journal) {
     let d = $("#smgDlg");

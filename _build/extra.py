@@ -50,8 +50,7 @@ def recap_body(hi):
   </div>
   <div class="wrap" style="margin-top:22px">
     <p class="rc-note">{T("End-of-day data from NSE's public daily files, built automatically every weekday evening (around 7:30 PM IST). Not live, and it can be delayed or contain errors. Index values are the closing values in NSE's F&amp;O file. For education only: this is not a recommendation to buy or sell anything.",
-      "NSE की सार्वजनिक daily files से end-of-day डेटा, हर कार्यदिवस की शाम (लगभग 7:30 PM IST) अपने आप बनता है। यह लाइव नहीं है, इसमें देरी या गलती हो सकती है। इंडेक्स की वैल्यू NSE की F&amp;O फ़ाइल से closing वैल्यू हैं। सिर्फ़ शिक्षा के लिए: यह कुछ भी खरीदने या बेचने की सलाह नहीं है।")}
-      <a href="{J}#scr">{T("Explore all stocks in the free screener →", "फ्री स्क्रीनर में सभी स्टॉक देखें →")}</a></p>
+      "NSE की सार्वजनिक daily files से end-of-day डेटा, हर कार्यदिवस की शाम (लगभग 7:30 PM IST) अपने आप बनता है। यह लाइव नहीं है, इसमें देरी या गलती हो सकती है। इंडेक्स की वैल्यू NSE की F&amp;O फ़ाइल से closing वैल्यू हैं। सिर्फ़ शिक्षा के लिए: यह कुछ भी खरीदने या बेचने की सलाह नहीं है।")}</p>
   </div>
 </section>
 """ + r"""<script>

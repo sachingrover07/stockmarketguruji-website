@@ -102,11 +102,11 @@ def v_shield(hi): return svg(f'<path d="M240 20L430 95V230C430 350 350 430 240 4
 
 # page: (picture, [English small line, heading, line below], [the same in Hindi])
 C = {
- "index": (v_home, ["Stock Market Guru Ji", "Learn Trading the Right Way", "Free lessons, free tools and practice with virtual money"], ["Stock Market Guru Ji", "ट्रेडिंग सीखें, सही तरीके से", "फ्री लेसन, फ्री टूल्स और वर्चुअल पैसे से प्रैक्टिस"]),
+ "index": (v_home, ["Stock Market Guru Ji", "Learn Trading the Right Way", "Free lessons and free trading tools"], ["Stock Market Guru Ji", "ट्रेडिंग सीखें, सही तरीके से", "फ्री लेसन और फ्री ट्रेडिंग टूल्स"]),
  "books": (v_fan, ["Online books", "8 Trading Books in Simple Words", "English, Hindi and Hinglish. Chapter 1 of every book is free"], None),
  "combo": (v_fan, ["Combo", "All 8 Books, One Payment", "Lifetime access in English, Hindi and Hinglish"], None),
  "paper-trading": (v_paper, ["Free", "Paper Trading Terminal", "Practise shares and options with ₹1 lakh of virtual money"], ["फ्री", "पेपर ट्रेडिंग टर्मिनल", "₹1 लाख वर्चुअल पैसे से शेयर और ऑप्शन की प्रैक्टिस"]),
- "tools": (v_tools, ["Free, no sign-up", "Trading Tools and Calculators", "Position size, risk : reward, PCR, screener and more"], ["फ्री, बिना साइन-अप", "ट्रेडिंग टूल्स और कैलकुलेटर", "Position size, risk : reward, PCR, स्क्रीनर और भी"]),
+ "tools": (v_tools, ["Free, no sign-up", "Trading Tools and Calculators", "Position size, risk : reward, PCR and more"], ["फ्री, बिना साइन-अप", "ट्रेडिंग टूल्स और कैलकुलेटर", "Position size, risk : reward, PCR और भी"]),
  "sip": (v_sip, ["Free calculator", "SIP, Lump Sum and Step-up SIP", "See how a monthly amount can add up, year by year"], ["फ्री कैलकुलेटर", "SIP, Lump Sum और Step-up SIP", "हर महीने की रकम साल दर साल कैसे जुड़ती है"]),
  "brokerage": (v_bill, ["Free calculator", "Brokerage and Charges", "Intraday, delivery, futures and options: all costs in one place"], ["फ्री कैलकुलेटर", "ब्रोकरेज और सारे चार्ज", "इंट्राडे, डिलीवरी, फ्यूचर और ऑप्शन: सारा खर्च एक जगह"]),
  "iv-calculator": (v_iv, ["Free calculator", "Implied Volatility and Option Greeks", "Delta, theta, gamma and vega from the premium"], ["फ्री कैलकुलेटर", "IV और Option Greeks", "प्रीमियम से delta, theta, gamma और vega निकालें"]),
@@ -132,7 +132,7 @@ C = {
 }
 # The pages that are also in Punjabi. The picture is the one in C; hi is "pa" there.
 PA = {
- "index": ["Stock Market Guru Ji", "Trading ਸਿੱਖੋ, ਸਹੀ ਤਰੀਕੇ ਨਾਲ", "ਫ੍ਰੀ lessons, ਫ੍ਰੀ tools ਤੇ virtual ਪੈਸੇ ਨਾਲ practice"],
+ "index": ["Stock Market Guru Ji", "Trading ਸਿੱਖੋ, ਸਹੀ ਤਰੀਕੇ ਨਾਲ", "ਫ੍ਰੀ lessons ਤੇ ਫ੍ਰੀ tools"],
  "learn": ["ਫ੍ਰੀ", "9 ਛੋਟੇ lessons, quiz ਦੇ ਨਾਲ", "Share market ਵਿੱਚ ਨਵੇਂ ਹੋ? ਇੱਥੋਂ ਸ਼ੁਰੂ ਕਰੋ"],
  "what-is-stock-market": ["ਫ੍ਰੀ lesson", "Share market ਕੀ ਹੈ?", "NSE, BSE, SEBI ਤੇ Demat ਸੌਖੀ ਪੰਜਾਬੀ ਵਿੱਚ"],
  "order-types": ["ਫ੍ਰੀ lesson", "Market, Limit ਤੇ Stop Loss Order", "ਕਿਹੜਾ order ਕੀ ਕਰਦਾ ਹੈ, ਉਦਾਹਰਣ ਦੇ ਨਾਲ"],

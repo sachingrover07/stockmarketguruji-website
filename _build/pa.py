@@ -3,8 +3,8 @@
 from pa_lessons import LP, LES_PA
 
 page("index.html", "Stock Market Guru Ji | Share Market ਸਿੱਖੋ ਪੰਜਾਬੀ ਵਿੱਚ – Share market kiven sikhiye",
-     "Share market ਤੇ option trading ਸੌਖੀ ਪੰਜਾਬੀ ਵਿੱਚ ਸਿੱਖੋ: 9 ਫ੍ਰੀ lessons, ਫ੍ਰੀ trading tools ਤੇ virtual ਪੈਸੇ ਨਾਲ practice। Share market ki hai, Punjabi vich. ਸਿਰਫ਼ ਸਿੱਖਿਆ, ਨਿਵੇਸ਼ ਦੀ ਸਲਾਹ ਨਹੀਂ।",
-     home_hi, "Home", lang="pa")
+     "Share market ਤੇ option trading ਸੌਖੀ ਪੰਜਾਬੀ ਵਿੱਚ ਸਿੱਖੋ: 9 ਫ੍ਰੀ lessons ਤੇ ਫ੍ਰੀ trading tools। Share market ki hai, Punjabi vich. ਸਿਰਫ਼ ਸਿੱਖਿਆ, ਨਿਵੇਸ਼ ਦੀ ਸਲਾਹ ਨਹੀਂ।",
+     home_hi.replace("hi-learn.jpg", "pa-learn.jpg"), "Home", lang="pa")
 
 _ids = list(LFILE); _n = 0; _html = ""
 for _cat, _part in (("Market ਦੀਆਂ ਬੁਨਿਆਦੀ ਗੱਲਾਂ", _ids[:4]), ("Options", _ids[4:6]), ("Risk ਤੇ psychology", _ids[6:])):

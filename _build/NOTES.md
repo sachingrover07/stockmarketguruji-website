@@ -186,3 +186,10 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 
 ## School ERP demo (27 Dec 2026)
 - `/school-erp/` is a demo of a separate product, with made-up data, running only in the visitor's browser. Not in the menu or the sitemap; noindex. The files are built in the private repo (`npm run build:demo`, then copy `dist-demo/`): never edit them here. To take it down, delete the folder.
+
+## Paper Trading and the stock screener are OFF (31 Dec 2026, owner's decision)
+- Why: NSE's data policy (clause 7.4) and website terms do not allow NSE data for virtual trading or simulation, and showing NSE data on a website, end of day too, needs NSE's written permission. Do not bring either back, and do not add an index rate strip, without that permission.
+- `paper-trading.html` is now a short noindex page made by `_build/paper_closed.py`. The terminal is kept, not built: `_build/paper.py`, `paper_trading.html`, `paper_data.py`, `img/paper-trading.webp`. The Action "Paper trading data" is disabled; the branch `paper-data` still exists.
+- Members' saved practice stays in D1 (table `paper`); the Worker and the Telegram buttons were not changed.
+- Journal app: the screener view, its tile and its code are removed. `screener.json` is still built, because Pivot points, ATR stop loss and the Daily Market Recap read it, and `pcr.json` for PCR. These also use NSE data: the owner has been told.
+- Full backup on the owner's PC: `E:\stockmarketguruji-backup\2026-12-31 Paper Trading + Stock Screener`. To bring them back: revert the removal commit in each repo and enable the Action.

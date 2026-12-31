@@ -64,7 +64,7 @@ FOOT_EN = f'''<footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html" aria-label="Stock Market Guru Ji home">{MARK}</a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
-      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="paper-trading.html">Paper trading</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="books.html">Books</a><a href="glossary.html">Glossary A–Z</a><a href="market-recap.html">Daily market recap</a><a href="community.html">Community</a></div>
+      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="books.html">Books</a><a href="glossary.html">Glossary A–Z</a><a href="market-recap.html">Daily market recap</a><a href="community.html">Community</a></div>
       <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
       <div><h4>Connect</h4><a href="contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
@@ -75,7 +75,7 @@ FOOT_HI = f'''<footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="./" aria-label="Stock Market Guru Ji home">{MARK}</a>सीखें · ट्रेड करें · आगे बढ़ें<br>बेहतर कल के लिए शेयर मार्केट की शिक्षा।</div>
-      <div><h4>सीखें</h4><a href="courses.html">कोर्स</a><a href="sip.html">SIP कैलकुलेटर</a><a href="paper-trading.html">पेपर ट्रेडिंग</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="journal.html">ट्रेडिंग जर्नल</a><a href="game.html">बबल गेम</a><a href="learn.html">फ्री लर्निंग</a><a href="../books.html">किताबें</a><a href="glossary.html">शब्दकोश A–Z</a><a href="market-recap.html">डेली मार्केट रिकैप</a><a href="community.html">कम्युनिटी</a></div>
+      <div><h4>सीखें</h4><a href="courses.html">कोर्स</a><a href="sip.html">SIP कैलकुलेटर</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="journal.html">ट्रेडिंग जर्नल</a><a href="game.html">बबल गेम</a><a href="learn.html">फ्री लर्निंग</a><a href="../books.html">किताबें</a><a href="glossary.html">शब्दकोश A–Z</a><a href="market-recap.html">डेली मार्केट रिकैप</a><a href="community.html">कम्युनिटी</a></div>
       <div><h4>कानूनी</h4><a href="policies.html#terms">उपयोग की शर्तें</a><a href="policies.html#privacy">प्राइवेसी पॉलिसी</a><a href="policies.html#refund">रिफंड पॉलिसी</a><a href="policies.html#disclaimer">डिस्क्लेमर</a></div>
       <div><h4>जुड़ें</h4><a href="contact.html">संपर्क करें</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
@@ -148,7 +148,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 {X(RISK_HI) if hi else RISK}
 {foot}
 <script src="{P}assets/site.js?v=24"></script>
-<script src="{P}assets/account.js?v=16"></script>
+<script src="{P}assets/account.js?v=17"></script>
 {'<script src="' + P + 'assets/booklang.js?v=2"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=5"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
 </body>
 </html>
@@ -512,12 +512,12 @@ def home_top(hi):
     <div class="intro">
       <span class="tag">STOCK MARKET GURU JI</span>
       <h1>{T("Learn. Analyze.<br>Connect. <em>Grow.</em>", "सीखें. समझें.<br>जुड़ें. <em>आगे बढ़ें.</em>")}</h1>
-      <p class="lead">{T("Read short free lessons, then practise shares and options with virtual money. Education first: no tips, no shortcuts.", "छोटे फ्री लेसन पढ़ें, फिर वर्चुअल पैसे से शेयर और ऑप्शन की प्रैक्टिस करें। पहले शिक्षा: कोई टिप्स नहीं, कोई शॉर्टकट नहीं।")}</p>
-      <div class="ctas"><a class="btn go" href="paper-trading.html">{T("Practise with virtual money", "वर्चुअल पैसे से प्रैक्टिस करें")}</a><a class="btn line" href="learn.html">{T("New here? Free lessons", "नए हैं? फ्री लेसन")}</a></div>
+      <p class="lead">{T("Read short free lessons, then plan your risk with free calculators. Education first: no tips, no shortcuts.", "छोटे फ्री लेसन पढ़ें, फिर फ्री कैलकुलेटर से अपना रिस्क प्लान करें। पहले शिक्षा: कोई टिप्स नहीं, कोई शॉर्टकट नहीं।")}</p>
+      <div class="ctas"><a class="btn go" href="learn.html">{T("New here? Free lessons", "नए हैं? फ्री लेसन")}</a><a class="btn line" href="tools.html">{T("Free tools", "फ्री टूल्स")}</a></div>
       <div class="points"><span>{TICK}{T("Beginner friendly", "नए लोगों के लिए आसान")}</span><span>{TICK}{T("Risk-first approach", "पहले रिस्क, फिर ट्रेड")}</span><span>{TICK}{T("Hindi &amp; Punjabi", "हिंदी और पंजाबी")}</span></div>
     </div>
-    <a class="ptp" href="paper-trading.html"><span class="ptw"><img src="{T("", "../")}img/paper-trading.webp" width="1280" height="736" alt="{T("Paper trading terminal with a chart and an option chain", "चार्ट और option chain वाला पेपर ट्रेडिंग टर्मिनल")}" fetchpriority="high"></span>
-      <b>{T("Paper Trading Terminal", "पेपर ट्रेडिंग टर्मिनल")}<em>{free}</em></b><small>{T("₹1 lakh of virtual money, past NSE prices (at least 30 days old), option chain, stop loss and target. Free login with Google.", "₹1 लाख वर्चुअल पैसा, NSE के पुराने भाव (कम से कम 30 दिन पुराने), option chain, stop loss और target। Google से फ्री लॉगिन।")}</small></a>
+    <a class="ptp" href="learn.html"><span class="ptw"><img src="{T("img/share/learn.jpg", "../img/share/hi-learn.jpg")}" width="1200" height="630" alt="" fetchpriority="high"></span>
+      <b>{T("9 Free Lessons", "9 फ्री लेसन")}<em>{free}</em></b><small>{T("Market basics, options and risk. Each with a short quiz.", "मार्केट, ऑप्शन और रिस्क। हर लेसन के साथ छोटा क्विज़।")}</small></a>
   </div>
 </header>
 {book_shelf(hi)}
@@ -526,7 +526,7 @@ def home_top(hi):
     <div class="sh"><h2>{T("New to the market? Three steps", "मार्केट में नए हैं? तीन कदम")}</h2></div>
     <div class="tls t3">
       {row("1", "", T("Read 9 free lessons", "9 फ्री लेसन पढ़ें"), T("Market basics, options and risk. Each with a short quiz.", "मार्केट, ऑप्शन और रिस्क। हर लेसन के साथ छोटा क्विज़।"), "learn.html")}
-      {row("2", "g", T("Practise with virtual money", "वर्चुअल पैसे से प्रैक्टिस करें"), T("Place orders and see charges, without risking real money.", "असली पैसा लगाए बिना ऑर्डर लगाएँ और चार्ज देखें।"), "paper-trading.html")}
+      {row("2", "g", T("Plan your risk", "अपना रिस्क प्लान करें"), T("Free calculators for quantity, risk and charges.", "Quantity, रिस्क और चार्ज के फ्री कैलकुलेटर।"), "tools.html")}
       {row("3", "a", T("Learn from your own trades", "अपने ट्रेड से सीखें"), T("A journal shows which mistakes cost you the most. Premium, ₹49 a month.", "जर्नल दिखाता है कि कौन सी गलती सबसे महँगी पड़ी। Premium, ₹49 महीना।"), "journal.html")}
     </div>
   </div>
@@ -537,7 +537,6 @@ def home_top(hi):
     <div class="sh"><h2>{T("Popular tools", "लोकप्रिय टूल्स")}</h2><p>{T("Free, and no sign-up needed.", "फ्री, और कोई साइन-अप नहीं।")}</p></div>
     <div class="tls">
       {row("target", "", T("Position size", "Position size"), T("The right quantity for your risk", "आपके रिस्क के हिसाब से सही quantity"), J + "#pos")}
-      {row("search", "g", T("Stock screener", "स्टॉक स्क्रीनर"), T("52-week highs, breakouts, RSI. End of day", "52-week high, ब्रेकआउट, RSI। End of day"), J + "#scr")}
       {row("chart", "g", T("Put Call Ratio (PCR)", "Put Call Ratio (PCR)"), T("NIFTY and BANKNIFTY PCR, OI, max pain", "NIFTY और BANKNIFTY का PCR, OI, max pain"), J + "#pcr")}
       {row("scale", "a", T("IV and Greeks", "IV और Greeks"), T("Delta, theta, vega from the premium", "प्रीमियम से delta, theta, vega"), L("iv-calculator.html"))}
       {row("rupee", "", T("Brokerage and charges", "ब्रोकरेज और चार्ज"), T("Your real profit after all costs", "सारे ख़र्च के बाद असली मुनाफ़ा"), "brokerage.html")}
@@ -605,7 +604,7 @@ home = home_top(False) + f'''
     <div class="faq">
       <details><summary>Do you provide stock tips or trading calls?</summary><p>No. Our courses, lessons and tools are for education only. We do not recommend buying or selling any security.</p></details>
       <details><summary>I am a complete beginner. Is this for me?</summary><p>Yes. Start with the free lessons and tools, then move to a course when you are ready.</p></details>
-      <details><summary>Are the tools really free?</summary><p>Yes. There is no fee, and the calculators and screener need no sign-up. Paper trading is free too, but you need to log in with Google. What you enter in the tools is saved only on your own device. Your paper trading is also saved in your account, and our team can see it to help you learn.</p></details>
+      <details><summary>Are the tools really free?</summary><p>Yes. There is no fee, and the calculators need no sign-up. What you enter in the tools is saved only on your own device.</p></details>
       <details><summary>When will the courses launch?</summary><p>Options Trading Foundations opens first. The date is not fixed yet. Join the free waitlist on the courses page and we will tell you the date and the final price before enrollment opens.</p></details>
       <details><summary>What language are the lessons in?</summary><p>Simple Hindi with English trading terms. We also share learning content in Punjabi.</p></details>
       <details><summary>Can I get a refund?</summary><p>Trading Journal Premium (₹49 by UPI) is non-refundable. For courses, once they open, refunds are possible within 7 days under the conditions in our <a href="policies.html#refund" style="color:var(--blue)">Refund Policy</a>.</p></details>
@@ -658,7 +657,7 @@ courses = phead("Courses", "Courses that build real skill", "Step-by-step course
     <div class="grid3">
       <div class="card"><div class="ico">{I["cap"]}</div><h3>Video lessons</h3><p>Recorded, lesson-wise chapters you can watch at your own pace.</p></div>
       <div class="card"><div class="ico g">{I["book"]}</div><h3>Notes &amp; resources</h3><p>PDF notes and cheat sheets to revise the key ideas.</p></div>
-      <div class="card"><div class="ico a">{I["target"]}</div><h3>Practice &amp; quizzes</h3><p>Short quizzes and paper-trading exercises after each module.</p></div>
+      <div class="card"><div class="ico a">{I["target"]}</div><h3>Practice &amp; quizzes</h3><p>Short quizzes and practice exercises after each module.</p></div>
     </div>
   </div>
 </section>
@@ -830,7 +829,7 @@ page("journal.html", "Trading Journal (Premium) | Stock Market Guru Ji", "A trad
 # ---------------- ACCOUNT ----------------
 for _hi in (False, True):
     page("account.html", ("मेरा अकाउंट" if _hi else "My account") + " | Stock Market Guru Ji", "Log in to your Stock Market Guru Ji account.",
-         phead("अकाउंट" if _hi else "Account", "मेरा अकाउंट" if _hi else "My account", "एक लॉगिन से पेपर ट्रेडिंग और ट्रेडिंग जर्नल Premium।" if _hi else "One login for paper trading and Trading Journal Premium.", "मेरा अकाउंट" if _hi else "My account", hi=_hi)
+         phead("अकाउंट" if _hi else "Account", "मेरा अकाउंट" if _hi else "My account", "एक लॉगिन से ट्रेडिंग जर्नल Premium और आपकी किताबें।" if _hi else "One login for Trading Journal Premium and your books.", "मेरा अकाउंट" if _hi else "My account", hi=_hi)
          + '<section class="acp"><div class="wrap" id="acct"></div></section>', "", "hi" if _hi else "en", private=True)
 
 # ---------------- TOOLS ----------------
@@ -840,13 +839,9 @@ def tool(icon, cls, name, desc, link, steps, chip='<span class="chip free">Free<
     return f'''<div class="card tool"><div class="ico {cls}">{I[icon]}</div><h3>{name}</h3><p>{desc}</p>
 <div class="acts">{chip}{btn}</div><details class="how"><summary>{"कैसे इस्तेमाल करें" if hi else "How to use"}</summary><ol>{ol}</ol></details></div>'''
 
-tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calculators, a free stock screener, pivot points, Fibonacci, expected move and ATR stop loss. They work on your phone, with no sign-up.", "Trading Tools") + f'''
+tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calculators, pivot points, Fibonacci, expected move and ATR stop loss. They work on your phone, with no sign-up.", "Trading Tools") + f'''
 <section>
   <div class="wrap">
-    <div class="tgroup"><h2>Practice</h2><p>Learn from mistakes without losing real money.</p>
-      <div class="grid3">
-        {tool("grow","g","Paper Trading Terminal","Practise NIFTY 50 shares and index options with virtual money. The market replays day by day on past NSE prices, at least 30 days old.","paper-trading.html",["Pick a share, or open F&amp;O for the option chain.","Enter the quantity, add a stop loss and target, and place the order.","Press Next day or Play and watch your P&amp;L."])}
-      </div></div>
     <div class="tgroup"><h2>Calculators</h2><p>Know your risk before you enter.</p>
       <div class="grid3">
         {tool("target","","Position Size Calculator","Find the right quantity so a single trade never risks more than you planned.",J+"#pos",["Enter your capital and the % you are willing to risk (for example 1%).","Enter your entry price and stop loss.","Choose the index (NIFTY, BANKNIFTY, SENSEX...) and the lot size fills in. For stocks choose Stock / other. The tool shows your quantity, lots and the loss if the stop is hit."])}
@@ -866,9 +861,8 @@ tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calcula
         {tool("target","g","Market Bubble Pop (game)","A fun 60-second game. Pop only the INDEX, STOCK, CALL (CE) or PUT (PE) bubbles and beat your best score.","game.html",["Tap Start game.","Look at the target at the top, for example CALL (CE).","Pop only the matching bubbles. Right +10, wrong −5."],'<span class="chip free">Free game</span>')}
       </div>
     </div>
-    <div class="tgroup"><h2>Screener &amp; analysis</h2><p>Study the market with end-of-day data and classic levels.</p>
+    <div class="tgroup"><h2>Analysis</h2><p>Study the market with end-of-day data and classic levels.</p>
       <div class="grid3">
-        {tool("search","g","Stock Screener","Filter NSE stocks: near 52-week high, 20-day breakouts, volume spikes, RSI, 200 DMA and more. End-of-day data, updated every weekday evening.",J+"#scr",["Pick NIFTY 50, NIFTY 500 or all NSE stocks.","Tap ready-made scans such as 'Near 52-week high' or 'Volume 2x average'.","Tap a stock to see its 52-week range, DMAs, ATR and delivery %."])}
         {tool("target","a","Pivot Points &amp; CPR","Today's support, resistance and Central Pivot Range from yesterday's high, low and close. Classic, Fibonacci and Camarilla.",J+"#piv",["Type a stock name to fill yesterday's prices, or enter them yourself.","Pick the method.","See R1–R3, S1–S3 and the CPR, with a note on CPR width."])}
         {tool("chart","","Fibonacci Levels","Retracement (23.6% to 78.6%) and extension levels for any swing.",J+"#fib",["Enter the swing high and swing low.","Pick an up move or a down move.","See the levels; 50% and 61.8% are the most watched."])}
         {tool("grow","g","Expected Move","The likely range of a stock or index by expiry, from implied volatility (IV).",J+"#em",["Enter the price, IV % and days to expiry.","Add the strike step to round the levels (50 for NIFTY).","See the 1 SD (about 68%) and 2 SD (about 95%) range."])}
@@ -876,7 +870,7 @@ tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calcula
         {tool("chart","g","Put Call Ratio (PCR)","NIFTY, BANKNIFTY, FINNIFTY and MIDCPNIFTY PCR with a trend chart, open interest by strike and max pain. Plus a PCR calculator for any option chain.",J+"#pcr",["Pick the index to see its end-of-day PCR and what it usually means.","Check the PCR trend and the strikes with the highest put and call OI.","Or open the calculator and enter total put OI and call OI yourself."])}
       </div>
     </div>
-    <p style="color:var(--muted);font-size:14px;margin:0">These tools are for learning and planning only. They do not recommend any trade. Calculator results depend on the numbers you enter. Screener and PCR data is end of day from NSE's public daily files, not live, and can be delayed or contain errors.</p>
+    <p style="color:var(--muted);font-size:14px;margin:0">These tools are for learning and planning only. They do not recommend any trade. Calculator results depend on the numbers you enter. Stock prices and PCR data are end of day from NSE's public daily files, not live, and can be delayed or contain errors.</p>
   </div>
 </section>'''
 page("tools.html", "Trading Tools Center | Stock Market Guru Ji", "Free position size, risk : reward and option P&L calculators for traders. No sign-up.", tools, "Trading Tools")
@@ -1299,7 +1293,7 @@ page("brokerage.html", "Brokerage Calculator: STT, GST & All Charges (Intraday, 
      "Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.", brokerage_body, "Trading Tools")
 
 # ---------------- HINDI PAGES ----------------
-for _f in ("hi.py", "hi2.py", "pa.py", "extra.py", "iv.py", "paper.py", "lessons.py", "book.py"):
+for _f in ("hi.py", "hi2.py", "pa.py", "extra.py", "iv.py", "paper_closed.py", "lessons.py", "book.py"):
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), encoding="utf-8").read())
 
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------
@@ -1313,7 +1307,6 @@ _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "
           ("hi/courses.html", "0.6", "monthly"), ("hi/sip.html", "0.8", "monthly"), ("hi/journal.html", "0.7", "monthly"), ("hi/learn.html", "0.8", "weekly"),
           ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly"),
           ("market-recap.html", "0.9", "daily"), ("hi/market-recap.html", "0.8", "daily"), ("glossary.html", "0.8", "monthly"), ("hi/glossary.html", "0.8", "monthly"),
-          ("paper-trading.html", "0.9", "weekly"), ("hi/paper-trading.html", "0.9", "weekly"),
           ("iv-calculator.html", "0.8", "monthly"), ("hi/iv-calculator.html", "0.8", "monthly")] + [(h + LFILE[k], "0.8", "monthly") for h in ("", "hi/", "pa/") for k in LFILE] + [("pa/", "0.9", "weekly"), ("pa/learn.html", "0.8", "weekly")]
 _urls = "".join(f"  <url><loc>https://stockmarketguruji.co.in/{u}</loc><lastmod>{_today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in _pages)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:

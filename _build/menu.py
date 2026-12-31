@@ -13,15 +13,11 @@ MENU = [
             (J + "#pos", "Position size", "पोज़िशन साइज़"), (J + "#rr", "Risk : reward", "रिस्क : रिवॉर्ड"), (J + "#opt", "Option P&amp;L", "ऑप्शन P&amp;L"),
             ("iv-calculator.html", "IV and Greeks", "IV और Greeks"), ("brokerage.html", "Brokerage and charges", "ब्रोकरेज और चार्ज"), ("sip.html", "SIP, lump sum, step-up", "SIP, एकमुश्त, स्टेप-अप")], ""),
         ("Analysis", "एनालिसिस", [
-            (J + "#scr", "Stock screener", "स्टॉक स्क्रीनर"), (J + "#piv", "Pivot points and CPR", "पिवट पॉइंट और CPR"), (J + "#fib", "Fibonacci levels", "फिबोनाची लेवल"),
+            (J + "#piv", "Pivot points and CPR", "पिवट पॉइंट और CPR"), (J + "#fib", "Fibonacci levels", "फिबोनाची लेवल"),
             (J + "#em", "Expected move", "Expected move"), (J + "#atr", "ATR stop loss", "ATR स्टॉप लॉस"), (J + "#pcr", "Put Call Ratio (PCR)", "Put Call Ratio (PCR)")], ""),
         ("More", "और भी", [
             ("market-recap.html", "Daily market recap", "रोज़ का मार्केट रीकैप"), ("holidays.html", "Holidays and expiry", "छुट्टियाँ और एक्सपायरी"), ("glossary.html", "Glossary A to Z", "शब्दावली A से Z"),
             ("game.html", "Market Bubble Pop game", "Market Bubble Pop गेम"), ("tools.html", "See all tools →", "सभी टूल्स देखें →")], "")]),
-    ("paper-trading.html", "Paper Trading", "Paper Trading", "पेपर ट्रेडिंग", [
-        ("What is inside", "अंदर क्या है", [
-            (None, "₹1 lakh of virtual money", "₹1 लाख वर्चुअल पैसा"), (None, "Stocks, options and F&amp;O margin", "शेयर, ऑप्शन और F&amp;O मार्जिन"), (None, "Charts with drawing tools", "ड्रॉइंग टूल वाले चार्ट"),
-            (None, "Option chain and scalper", "ऑप्शन चेन और स्कैल्पर"), (None, "Replay of past market days", "पुराने मार्केट दिनों का रीप्ले"), ("paper-trading.html", "Start practising →", "प्रैक्टिस शुरू करें →")], "")]),
     ("journal.html", "Trading Journal", "Trading Journal", "ट्रेडिंग जर्नल", [
         ("Premium, ₹49 a month", "Premium, ₹49 महीना", [
             ("journal.html", "What you get", "क्या मिलेगा"), ("journal.html#pay", "Plans and payment", "प्लान और पेमेंट"), ("journal.html#your-data", "Is my data safe?", "क्या मेरा डेटा सुरक्षित है?"),
