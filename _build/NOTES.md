@@ -205,3 +205,9 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - Every chart is made up with random numbers; no market data. The next 8 candles go up or down at random on purpose, and no question asks to guess the direction.
 - In Node, `require('assets/chart-game.js')(random)` gives `{ q, round }` without the page, to check answers on many charts.
 - Best score only in the browser (localStorage `smg_cg`).
+
+## Backup of members (31 Dec 2026)
+- Bot button 💾 Backup (or `/backup`): members.csv, payments.csv and backup.json to the owner's chat. Code: `backup()` in the Worker.
+- Not in it, on purpose: logins (`s:`), book chapters, and paper/journal trades (the Privacy Policy says we do not go through the journal). The policy names this backup; keep both the same.
+- Put back: `wrangler kv bulk put backup-DATE.json --namespace-id <id of CODES> --remote`. This overwrites newer records, so only into an empty or broken store, and first remove rows whose `expiration` is in the past.
+- Never put these files in this public repo.

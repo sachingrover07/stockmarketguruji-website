@@ -118,6 +118,7 @@ The old commands still work too:
 
 <b>Website</b>
 /stats — how many visitors reached each step
+/backup — files with all members, payments and codes
 
 <b>Accounts (Google login)</b>
 /users — all members, and who is logged in now
@@ -158,7 +159,7 @@ async function command(env, text) {
   if (cmd === "/start" || cmd === "/help" || cmd === "/menu") { await send(env, HELP, MAIN); return; }
 
   // A command without its email or code opens the list, where one tap picks the member or the code
-  const page = { "/users": "ua:" + (parseInt(parts[1], 10) || 1), "/login": "uo:" + (parseInt(parts[1], 10) || 1), "/list": "c:1", "/stats": "st" }[cmd] ||
+  const page = { "/users": "ua:" + (parseInt(parts[1], 10) || 1), "/login": "uo:" + (parseInt(parts[1], 10) || 1), "/list": "c:1", "/stats": "st", "/backup": "bu" }[cmd] ||
     (parts[1] ? "" : { "/user": "ua:1", "/devices": "ua:1", "/device": "ua:1", "/premium": "ua:1", "/stop": "ua:1", "/delete": "ua:1", "/code": "n", "/renew": "c:1", "/off": "c:1", "/reset": "c:1", "/info": "c:1", "/book": "bl", "/paper": "pl" }[cmd]);
   if (page) { await menu(env, null, page); return; }
 
@@ -694,7 +695,7 @@ async function memberCommand(env, cmd, parts) {
 // A button under a message carries "m:" + what it opens (Telegram allows 64 characters): ua uo member lists, u one member, c codes, i one code …
 const btn = (text, act) => ({ text, callback_data: "m:" + act });
 const openMember = sub => ({ inline_keyboard: [[btn("👤 Open member", "u:" + sub)]] });
-const LABELS = { "👥 Members": "ua:1", "🟢 Logged in now": "uo:1", "📚 Books": "bl", "🔑 Access codes": "c:1", "📈 Practice": "pl", "📊 Website visits": "st" };
+const LABELS = { "👥 Members": "ua:1", "🟢 Logged in now": "uo:1", "📚 Books": "bl", "🔑 Access codes": "c:1", "📈 Practice": "pl", "📊 Website visits": "st", "💾 Backup": "bu" };
 const MAIN = { keyboard: Object.keys(LABELS).reduce((a, t, i) => (i % 2 ? a.at(-1).push({ text: t }) : a.push([{ text: t }]), a), []), resize_keyboard: true, is_persistent: true };
 const TERMS = [[1, "1 month"], [3, "3 months"], [6, "6 months"], [12, "12 months"], [0, "Lifetime"]];
 const termRows = f => [TERMS.slice(0, 2), TERMS.slice(2, 4), TERMS.slice(4)].map(r => r.map(([m, t]) => btn(t, f(m))));
@@ -765,6 +766,7 @@ async function menu(env, q, data, answer) {
   if (act === "bl") return booksPage(env, q);
   if (act === "bo" && BOOKS[a]) return bookPage(env, q, +a, b);
   if (act === "pl") return paperPage(env, q);
+  if (act === "bu") return backup(env);
   if (act === "st") return show(env, q, await statsCommand(env), [[btn("🔄 Refresh", "st")]]);
   const term = TERMS.some(([m]) => String(m) === (act === "n" ? a : b)), plan = m => m === "0" ? "life" : m;
 
@@ -808,6 +810,41 @@ async function menu(env, q, data, answer) {
   if (act === "O") return show(env, q, await paperCommand(env, u.email, true), [back, list]);
 }
 
+// ---------- backup ----------
+// Three files to your own chat: members.csv and payments.csv to read in Excel, and backup.json to put everything back
+// (a list for "wrangler kv bulk put"). Left out on purpose: logins (s:), the chapters of the books, and every trade in D1:
+// the Privacy Policy tells members that we do not go through their journal.
+const inBackup = k => !k.startsWith("s:") && !/^book\d?(:|$)/.test(k);
+async function getMany(env, names) { // 100 keys in one read
+  const parts = [];
+  for (let i = 0; i < names.length; i += 100) parts.push(env.CODES.get(names.slice(i, i + 100)));
+  return new Map((await Promise.all(parts)).flatMap(m => [...m]).filter(([, v]) => v !== null));
+}
+// Text from a member must not run as a formula in Excel
+const cell = v => { const t = String(v ?? "").replace(/\s+/g, " ").trim(); return '"' + (/^[=+\-@]/.test(t) ? "'" + t : t).replace(/"/g, '""') + '"'; };
+const csv = rows => "\uFEFF" + rows.map(r => r.map(cell).join(",")).join("\r\n") + "\r\n";
+async function sendFile(env, name, type, text, caption) {
+  const f = new FormData();
+  f.append("chat_id", String(env.CHAT_ID)); f.append("caption", caption); f.append("document", new Blob([text], { type }), name);
+  const res = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendDocument`, { method: "POST", body: f });
+  if (!res.ok) throw new Error(`${name} was not sent: ` + ((await res.json().catch(() => ({}))).description || res.status));
+}
+async function backup(env) {
+  const keys = (await allKeys(env, "", Infinity)).filter(k => inBackup(k.name)), all = await getMany(env, keys.map(k => k.name)), today = todayIST();
+  const get = k => all.has(k) ? JSON.parse(all.get(k)) : null, of = p => [...all.keys()].filter(k => k.startsWith(p)).map(k => k.slice(p.length));
+  const subs = of("u:").sort((a, b) => (get("u:" + a).made || "").localeCompare(get("u:" + b).made || "")), phone = u => (u?.phone || "").replace(/^\+91(\d{5})(\d{5})$/, "91 $1 $2").replace(/^\+/, "tel ");
+  const till = s => { const p = get("p:" + s), c = p?.code && get("c:" + p.code), e = [p?.exp || "", c && c.sub === s ? c.exp : ""].sort().pop(); return e >= LIFETIME ? "lifetime" : e; };
+  const books = s => BOOK_NOS.filter(k => get(`b${bno(k)}:${s}`)?.on);
+  const members = [["Name", "Email", "Phone", "WhatsApp messages", "Joined", "Last login", "Premium till", "Books"], ...subs.map(s => { const u = get("u:" + s); return [u.name, u.email, phone(u), u.wa ? "YES" : "NO", u.made, u.at, till(s), books(s).join(" ")]; })];
+  const pays = of("y:").map(i => get("y:" + i)).sort((a, b) => (a.at || "").localeCompare(b.at || ""));
+  const payments = [["Date", "Name", "Email", "Phone", "For", "UTR", "Result"], ...pays.map(y => { const u = get("u:" + y.sub); return [y.at, u ? u.name : "(account deleted)", u?.email, phone(u), y.book === "all" ? "Combo, all books" : y.book ? "Book " + y.book : `Premium ${y.months} month${y.months > 1 ? "s" : ""}`, "UTR " + y.utr, { wait: "waiting for you", ok: "approved", no: "not found" }[y.st] || y.st]; })];
+  const raw = keys.filter(k => all.has(k.name)).map(k => ({ key: k.name, value: all.get(k.name), ...(k.metadata ? { metadata: k.metadata } : {}), ...(k.expiration ? { expiration: k.expiration } : {}) }));
+  await sendFile(env, `members-${today}.csv`, "text/csv", csv(members), `👥 ${subs.length} members. Opens in Excel.`);
+  await sendFile(env, `payments-${today}.csv`, "text/csv", csv(payments), `💳 ${pays.length} payments. Opens in Excel.`);
+  await sendFile(env, `backup-${today}.json`, "application/json", JSON.stringify(raw), "🗄 For putting everything back. Do not change this file.");
+  await send(env, `💾 <b>Backup of ${nice(today)} is ready</b>\n${subs.length} members · ${pays.length} payments · ${of("c:").length} access codes\n\nSave the 3 files above on your PC, then delete them from this chat. They have names, phone numbers and emails: do not send them to anyone.\n\nWhen you make a new backup, delete the old one, so that members who left are not kept.\n\nNot in it: the trades of members and the text of the books.`);
+}
+
 // ---------- routes ----------
 export default {
   async fetch(request, env) {
@@ -829,6 +866,7 @@ export default {
         { command: "list", description: "Access codes" },
         { command: "paper", description: "Practice trades" },
         { command: "stats", description: "Website visits" },
+        { command: "backup", description: "Files with members and payments" },
       ] });
       return new Response(res.ok ? "✅ Bot connected. Open your SMG Inbox bot in Telegram and tap Start (or send /start)" : "❌ Could not connect: " + (res.description || "unknown error"),
         { headers: { "Content-Type": "text/plain; charset=utf-8" } });
