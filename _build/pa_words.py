@@ -7,6 +7,8 @@ Trading words stay in English letters (trade, stop loss, premium, chart): the ow
 import re
 
 W = {
+# 21-day challenge (menu and home)
+"21 दिन का डिसिप्लिन चैलेंज": "21 ਦਿਨਾਂ ਦਾ discipline challenge", "रोज़ एक छोटा काम, करीब 10 मिनट। ट्रेड करना ज़रूरी नहीं।": "ਰੋਜ਼ ਇੱਕ ਛੋਟਾ ਕੰਮ, ਕਰੀਬ 10 ਮਿੰਟ। Trade ਕਰਨਾ ਜ਼ਰੂਰੀ ਨਹੀਂ।", "पहला दिन शुरू करें": "ਪਹਿਲਾ ਦਿਨ ਸ਼ੁਰੂ ਕਰੋ",
 # menu
 "सूची दिखाएँ": "list ਦਿਖਾਓ", "होम": "Home", "ट्रेडिंग टूल्स": "Trading Tools", "कैलकुलेटर": "Calculators", "पोज़िशन साइज़": "Position size", "रिस्क : रिवॉर्ड": "Risk : reward",
 "ऑप्शन P&amp;L": "Option P&amp;L", "IV और Greeks": "IV ਤੇ Greeks", "ब्रोकरेज और चार्ज": "Brokerage ਤੇ charges", "SIP, एकमुश्त, स्टेप-अप": "SIP, lump sum, step-up", "एनालिसिस": "Analysis",

@@ -38,10 +38,10 @@ from pa_words import to_pa  # the Punjabi pages
 from caps import caps  # capital first letters on the English pages
 # Pages that also exist in Hindi under /hi/. The EN | हिंदी button switches between the two.
 HI_PAGES = {"index.html", "tools.html", "holidays.html", "brokerage.html", "courses.html", "sip.html", "journal.html",
-            "learn.html", "community.html", "contact.html", "game.html", "policies.html", "paper-trading.html", "account.html", "market-recap.html", "glossary.html", "iv-calculator.html",
+            "learn.html", "community.html", "contact.html", "game.html", "policies.html", "paper-trading.html", "account.html", "market-recap.html", "glossary.html", "iv-calculator.html", "discipline-challenge.html",
             # the free lessons (lessons.py)
             "what-is-stock-market.html", "order-types.html", "candlestick.html", "support-resistance.html", "call-put-options.html", "lot-size-premium.html", "position-sizing.html", "risk-reward.html", "trading-psychology.html"}
-PA_PAGES = {"index.html", "learn.html"}  # also in Punjabi under /pa/; the lessons are added with LFILE below
+PA_PAGES = {"index.html", "learn.html", "discipline-challenge.html"}  # also in Punjabi under /pa/; the lessons are added with LFILE below
 def pa_links(s):
     """Links on a Punjabi page: a page without a Punjabi one opens in Hindi."""
     return re.sub(r'href="([a-z0-9-]+\.html)(?=["#?])', lambda m: m[0] if m[1] in PA_PAGES or m[1] not in HI_PAGES else f'href="../hi/{m[1]}', s)
@@ -532,6 +532,10 @@ def home_top(hi):
   </div>
 </section>
 
+<section class="hs" style="padding-top:0">
+  <div class="wrap"><div class="wls"><div><h2>{T("21-Day Discipline Challenge", "21 दिन का डिसिप्लिन चैलेंज")}</h2><p>{T("One small task a day, about 10 minutes. No trade needed.", "रोज़ एक छोटा काम, करीब 10 मिनट। ट्रेड करना ज़रूरी नहीं।")}</p></div><a class="btn primary" href="discipline-challenge.html">{T("Start day 1", "पहला दिन शुरू करें")}</a></div></div>
+</section>
+
 <section id="tools" class="hs">
   <div class="wrap">
     <div class="sh"><h2>{T("Popular tools", "लोकप्रिय टूल्स")}</h2><p>{T("Free, and no sign-up needed.", "फ्री, और कोई साइन-अप नहीं।")}</p></div>
@@ -912,6 +916,7 @@ learn = phead("Free Learning", "Learn the basics, free", "Short, simple lessons 
 <section style="padding-top:40px">
   <div class="wrap">
     <p style="margin:0 0 18px"><a class="btn ghost" href="glossary.html">📖 Stock market glossary A–Z (100+ words) →</a></p>
+    <div class="wls" style="margin:0 0 22px"><div><h2>21-Day Discipline Challenge</h2><p>One small task a day, about 10 minutes. No trade needed.</p></div><a class="btn primary" href="discipline-challenge.html">Start day 1</a></div>
     <!--progress-->{lessons_html}
   </div>
 </section>
@@ -1291,7 +1296,7 @@ page("brokerage.html", "Brokerage Calculator: STT, GST & All Charges (Intraday, 
      "Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.", brokerage_body, "Trading Tools")
 
 # ---------------- HINDI PAGES ----------------
-for _f in ("hi.py", "hi2.py", "pa.py", "extra.py", "iv.py", "paper_closed.py", "lessons.py", "book.py"):
+for _f in ("hi.py", "hi2.py", "pa.py", "extra.py", "iv.py", "paper_closed.py", "challenge.py", "lessons.py", "book.py"):
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), encoding="utf-8").read())
 
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------
@@ -1305,7 +1310,7 @@ _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "
           ("hi/courses.html", "0.6", "monthly"), ("hi/sip.html", "0.8", "monthly"), ("hi/journal.html", "0.7", "monthly"), ("hi/learn.html", "0.8", "weekly"),
           ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly"),
           ("glossary.html", "0.8", "monthly"), ("hi/glossary.html", "0.8", "monthly"),
-          ("iv-calculator.html", "0.8", "monthly"), ("hi/iv-calculator.html", "0.8", "monthly")] + [(h + LFILE[k], "0.8", "monthly") for h in ("", "hi/", "pa/") for k in LFILE] + [("pa/", "0.9", "weekly"), ("pa/learn.html", "0.8", "weekly")]
+          ("iv-calculator.html", "0.8", "monthly"), ("hi/iv-calculator.html", "0.8", "monthly")] + [(h + LFILE[k], "0.8", "monthly") for h in ("", "hi/", "pa/") for k in LFILE] + [("pa/", "0.9", "weekly"), ("pa/learn.html", "0.8", "weekly")] + [(h + "discipline-challenge.html", "0.8", "monthly") for h in ("", "hi/", "pa/")]
 _urls = "".join(f"  <url><loc>https://stockmarketguruji.co.in/{u}</loc><lastmod>{_today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in _pages)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + _urls + "</urlset>\n")

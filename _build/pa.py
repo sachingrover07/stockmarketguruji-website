@@ -15,6 +15,7 @@ learn_pa = phead("Free Learning", "Basics ਸਿੱਖੋ, ਬਿਲਕੁਲ �
 <section style="padding-top:40px">
   <div class="wrap">
     <p style="margin:0 0 18px"><a class="btn ghost" href="glossary.html">📖 Share market ਦੇ 100+ ਸ਼ਬਦ, A–Z (ਹਿੰਦੀ ਵਿੱਚ) →</a></p>
+    <div class="wls" style="margin:0 0 22px"><div><h2>21 ਦਿਨਾਂ ਦਾ discipline challenge</h2><p>ਰੋਜ਼ ਇੱਕ ਛੋਟਾ ਕੰਮ, ਕਰੀਬ 10 ਮਿੰਟ। Trade ਕਰਨਾ ਜ਼ਰੂਰੀ ਨਹੀਂ।</p></div><a class="btn primary" href="discipline-challenge.html">ਪਹਿਲਾ ਦਿਨ ਸ਼ੁਰੂ ਕਰੋ</a></div>
     {PROG(True)}{_html}
   </div>
 </section>

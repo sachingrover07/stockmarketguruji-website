@@ -194,3 +194,8 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - Also closed the same day: Daily Market Recap (its address shows the same notice), the index PCR data, and the prices that filled Pivot points and ATR stop loss. Those three tools are now calculators only: the visitor types the numbers. No page of the site or the journal app loads NSE prices any more.
 - The Action "Screener data" in `trading-journal` is disabled; the branch `screener-data` still exists, and so do `tools/screener_data.py` and `tools/pcr_data.py`. Older sections of these notes describe how all this worked.
 - Full backup on the owner's PC: `E:\stockmarketguruji-backup\2026-12-31 Paper Trading + Stock Screener`. To bring them back: revert the removal commit in each repo and enable the Action.
+
+## 21-day discipline challenge (31 Dec 2026)
+- `discipline-challenge.html` in EN / HI / PA: texts in `_build/challenge.py`, behaviour in `assets/challenge.js` (raise `?v=` in challenge.py when the script changes).
+- One day opens per date; a missed date does not reset. Ticks and notes stay in the browser (localStorage `smg_c21`), nothing is sent.
+- No market data, stock names or tips on this page. Linked from the menu (Free Learning), the home page and the lessons page.

@@ -31,7 +31,7 @@ MENU = [
             ("support-resistance.html", "Support and resistance", "सपोर्ट और रेजिस्टेंस"), ("glossary.html", "Glossary A to Z", "शब्दावली A से Z")], ""),
         ("Options and risk", "ऑप्शन और रिस्क", [
             ("call-put-options.html", "Call and put options", "कॉल और पुट ऑप्शन"), ("lot-size-premium.html", "Lot size and premium", "लॉट साइज़ और प्रीमियम"), ("position-sizing.html", "Position sizing", "पोज़िशन साइज़िंग"),
-            ("risk-reward.html", "Risk : reward and win rate", "रिस्क : रिवॉर्ड और विन रेट"), ("trading-psychology.html", "Trading psychology", "ट्रेडिंग साइकोलॉजी")], "")]),
+            ("risk-reward.html", "Risk : reward and win rate", "रिस्क : रिवॉर्ड और विन रेट"), ("trading-psychology.html", "Trading psychology", "ट्रेडिंग साइकोलॉजी"), ("discipline-challenge.html", "21-Day Discipline Challenge", "21 दिन का डिसिप्लिन चैलेंज")], "")]),
     ("courses.html", "Courses", "Courses", "कोर्स", [
         ("Courses", "कोर्स", [("courses.html", "About our courses", "हमारे कोर्स के बारे में"), ("courses.html#waitlist", "Join the waitlist", "वेटलिस्ट में जुड़ें"), ("learn.html", "Start with free lessons →", "फ्री लेसन से शुरू करें →")], "")]),
     ("books.html", "Books", "Books", "किताबें", [

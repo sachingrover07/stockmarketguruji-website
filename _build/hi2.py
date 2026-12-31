@@ -248,6 +248,7 @@ learn_hi = phead("फ्री लर्निंग", "बेसिक सी�
 <section style="padding-top:40px">
   <div class="wrap">
     <p style="margin:0 0 18px"><a class="btn ghost" href="glossary.html">📖 शेयर मार्केट शब्दकोश A–Z (100+ शब्द) →</a></p>
+    <div class="wls" style="margin:0 0 22px"><div><h2>21 दिन का डिसिप्लिन चैलेंज</h2><p>रोज़ एक छोटा काम, करीब 10 मिनट। ट्रेड करना ज़रूरी नहीं।</p></div><a class="btn primary" href="discipline-challenge.html">पहला दिन शुरू करें</a></div>
     {PROG(True)}{lessons_hi}
   </div>
 </section>
