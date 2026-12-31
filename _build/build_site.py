@@ -64,7 +64,7 @@ FOOT_EN = f'''<footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="index.html" aria-label="Stock Market Guru Ji home">{MARK}</a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
-      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="books.html">Books</a><a href="glossary.html">Glossary A–Z</a><a href="market-recap.html">Daily market recap</a><a href="community.html">Community</a></div>
+      <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="books.html">Books</a><a href="glossary.html">Glossary A–Z</a><a href="community.html">Community</a></div>
       <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
       <div><h4>Connect</h4><a href="contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
@@ -75,7 +75,7 @@ FOOT_HI = f'''<footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="brand" href="./" aria-label="Stock Market Guru Ji home">{MARK}</a>सीखें · ट्रेड करें · आगे बढ़ें<br>बेहतर कल के लिए शेयर मार्केट की शिक्षा।</div>
-      <div><h4>सीखें</h4><a href="courses.html">कोर्स</a><a href="sip.html">SIP कैलकुलेटर</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="journal.html">ट्रेडिंग जर्नल</a><a href="game.html">बबल गेम</a><a href="learn.html">फ्री लर्निंग</a><a href="../books.html">किताबें</a><a href="glossary.html">शब्दकोश A–Z</a><a href="market-recap.html">डेली मार्केट रिकैप</a><a href="community.html">कम्युनिटी</a></div>
+      <div><h4>सीखें</h4><a href="courses.html">कोर्स</a><a href="sip.html">SIP कैलकुलेटर</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="journal.html">ट्रेडिंग जर्नल</a><a href="game.html">बबल गेम</a><a href="learn.html">फ्री लर्निंग</a><a href="../books.html">किताबें</a><a href="glossary.html">शब्दकोश A–Z</a><a href="community.html">कम्युनिटी</a></div>
       <div><h4>कानूनी</h4><a href="policies.html#terms">उपयोग की शर्तें</a><a href="policies.html#privacy">प्राइवेसी पॉलिसी</a><a href="policies.html#refund">रिफंड पॉलिसी</a><a href="policies.html#disclaimer">डिस्क्लेमर</a></div>
       <div><h4>जुड़ें</h4><a href="contact.html">संपर्क करें</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
@@ -537,11 +537,10 @@ def home_top(hi):
     <div class="sh"><h2>{T("Popular tools", "लोकप्रिय टूल्स")}</h2><p>{T("Free, and no sign-up needed.", "फ्री, और कोई साइन-अप नहीं।")}</p></div>
     <div class="tls">
       {row("target", "", T("Position size", "Position size"), T("The right quantity for your risk", "आपके रिस्क के हिसाब से सही quantity"), J + "#pos")}
-      {row("chart", "g", T("Put Call Ratio (PCR)", "Put Call Ratio (PCR)"), T("NIFTY and BANKNIFTY PCR, OI, max pain", "NIFTY और BANKNIFTY का PCR, OI, max pain"), J + "#pcr")}
+      {row("chart", "g", T("Put Call Ratio (PCR)", "Put Call Ratio (PCR)"), T("Work it out from put and call OI", "Put और call OI से खुद निकालें"), J + "#pcr")}
       {row("scale", "a", T("IV and Greeks", "IV और Greeks"), T("Delta, theta, vega from the premium", "प्रीमियम से delta, theta, vega"), L("iv-calculator.html"))}
       {row("rupee", "", T("Brokerage and charges", "ब्रोकरेज और चार्ज"), T("Your real profit after all costs", "सारे ख़र्च के बाद असली मुनाफ़ा"), "brokerage.html")}
       {row("grow", "g", T("SIP calculator", "SIP कैलकुलेटर"), T("Monthly, lump sum and step-up SIP", "मंथली, एकमुश्त और step-up SIP"), "sip.html")}
-      {row("chart", "", T("Daily market recap", "डेली मार्केट रिकैप"), T("How the market closed today", "आज मार्केट कैसे बंद हुआ"), L("market-recap.html"))}
       {row("cal", "a", T("Holidays and expiry", "छुट्टियाँ और एक्सपायरी"), T("Is the market open today?", "क्या आज मार्केट खुला है?"), "holidays.html")}
       {row("🎈", "g", T("Bubble Pop game", "Bubble Pop गेम"), T("Learn market words in 60 seconds", "60 सेकंड में मार्केट के शब्द सीखें"), "game.html")}
     </div>
@@ -853,7 +852,6 @@ tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calcula
     </div>
     <div class="tgroup"><h2>More tools</h2><p>Planning your investments, or reviewing your own trades?</p>
       <div class="grid3">
-        {tool("chart","","Daily Market Recap","How the market closed today: NIFTY and BANKNIFTY, top NIFTY 50 gainers and losers, market breadth, 52-week highs and lows, and PCR.","market-recap.html",["Open the page after 7:30 PM IST on a weekday.","See the index closes and the top movers.","Check breadth and PCR to understand the day."],'<span class="chip free">Free · New</span>')}
         {tool("book","g","Glossary A–Z","More than 100 stock market and option words explained in simple English, with Hindi meanings.","glossary.html",["Type a word in the search box, or tap a letter.","Read the meaning in English and Hindi.","Share the link to a single word with a friend."],'<span class="chip free">Free · New</span>')}
         {tool("cal","a","Market Holidays &amp; Expiry Calendar","Is the market open today? Upcoming NSE holidays and every NIFTY, SENSEX and monthly F&amp;O expiry date.","holidays.html",["See if the market is open today and the next trading day.","Check the next weekly and monthly expiry.","Scroll the month-by-month expiry table."],'<span class="chip free">Free · New</span>')}
         {tool("grow","g","SIP, Lump Sum &amp; Step-up SIP","Three investment calculators with sliders, charts and a year-by-year table.","sip.html",["Open the SIP Calculator page.","Pick SIP, Lump sum or Step-up SIP.","Move the sliders to see how the money could grow."])}
@@ -861,16 +859,16 @@ tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calcula
         {tool("target","g","Market Bubble Pop (game)","A fun 60-second game. Pop only the INDEX, STOCK, CALL (CE) or PUT (PE) bubbles and beat your best score.","game.html",["Tap Start game.","Look at the target at the top, for example CALL (CE).","Pop only the matching bubbles. Right +10, wrong −5."],'<span class="chip free">Free game</span>')}
       </div>
     </div>
-    <div class="tgroup"><h2>Analysis</h2><p>Study the market with end-of-day data and classic levels.</p>
+    <div class="tgroup"><h2>Analysis</h2><p>Work out classic levels from the prices you enter.</p>
       <div class="grid3">
-        {tool("target","a","Pivot Points &amp; CPR","Today's support, resistance and Central Pivot Range from yesterday's high, low and close. Classic, Fibonacci and Camarilla.",J+"#piv",["Type a stock name to fill yesterday's prices, or enter them yourself.","Pick the method.","See R1–R3, S1–S3 and the CPR, with a note on CPR width."])}
+        {tool("target","a","Pivot Points &amp; CPR","Today's support, resistance and Central Pivot Range from yesterday's high, low and close. Classic, Fibonacci and Camarilla.",J+"#piv",["Enter yesterday's high, low and close.","Pick the method.","See R1–R3, S1–S3 and the CPR, with a note on CPR width."])}
         {tool("chart","","Fibonacci Levels","Retracement (23.6% to 78.6%) and extension levels for any swing.",J+"#fib",["Enter the swing high and swing low.","Pick an up move or a down move.","See the levels; 50% and 61.8% are the most watched."])}
         {tool("grow","g","Expected Move","The likely range of a stock or index by expiry, from implied volatility (IV).",J+"#em",["Enter the price, IV % and days to expiry.","Add the strike step to round the levels (50 for NIFTY).","See the 1 SD (about 68%) and 2 SD (about 95%) range."])}
-        {tool("scale","a","ATR Stop Loss","A volatility-based stop loss and quantity using the Average True Range.",J+"#atr",["Type a stock name to fill the price and ATR, or enter them yourself.","Choose the ATR multiple (1.5 is common) and your risk %.","See the stop loss, a 1 : 2 target and the quantity."])}
-        {tool("chart","g","Put Call Ratio (PCR)","NIFTY, BANKNIFTY, FINNIFTY and MIDCPNIFTY PCR with a trend chart, open interest by strike and max pain. Plus a PCR calculator for any option chain.",J+"#pcr",["Pick the index to see its end-of-day PCR and what it usually means.","Check the PCR trend and the strikes with the highest put and call OI.","Or open the calculator and enter total put OI and call OI yourself."])}
+        {tool("scale","a","ATR Stop Loss","A volatility-based stop loss and quantity using the Average True Range.",J+"#atr",["Enter your entry price and the ATR shown on your chart.","Choose the ATR multiple (1.5 is common) and your risk %.","See the stop loss, a 1 : 2 target and the quantity."])}
+        {tool("chart","g","Put Call Ratio (PCR)","Work out the PCR of any option chain from its total put and call open interest.",J+"#pcr",["Open the option chain in your broker app.","Enter total put OI and total call OI.","See the ratio and how traders often read it."])}
       </div>
     </div>
-    <p style="color:var(--muted);font-size:14px;margin:0">These tools are for learning and planning only. They do not recommend any trade. Calculator results depend on the numbers you enter. Stock prices and PCR data are end of day from NSE's public daily files, not live, and can be delayed or contain errors.</p>
+    <p style="color:var(--muted);font-size:14px;margin:0">These tools are for learning and planning only. They do not recommend any trade. Calculator results depend on the numbers you enter.</p>
   </div>
 </section>'''
 page("tools.html", "Trading Tools Center | Stock Market Guru Ji", "Free position size, risk : reward and option P&L calculators for traders. No sign-up.", tools, "Trading Tools")
@@ -1306,7 +1304,7 @@ _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "
           ("hi/", "0.9", "weekly"), ("hi/tools.html", "0.8", "weekly"), ("hi/holidays.html", "0.8", "weekly"), ("hi/brokerage.html", "0.8", "monthly"),
           ("hi/courses.html", "0.6", "monthly"), ("hi/sip.html", "0.8", "monthly"), ("hi/journal.html", "0.7", "monthly"), ("hi/learn.html", "0.8", "weekly"),
           ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly"),
-          ("market-recap.html", "0.9", "daily"), ("hi/market-recap.html", "0.8", "daily"), ("glossary.html", "0.8", "monthly"), ("hi/glossary.html", "0.8", "monthly"),
+          ("glossary.html", "0.8", "monthly"), ("hi/glossary.html", "0.8", "monthly"),
           ("iv-calculator.html", "0.8", "monthly"), ("hi/iv-calculator.html", "0.8", "monthly")] + [(h + LFILE[k], "0.8", "monthly") for h in ("", "hi/", "pa/") for k in LFILE] + [("pa/", "0.9", "weekly"), ("pa/learn.html", "0.8", "weekly")]
 _urls = "".join(f"  <url><loc>https://stockmarketguruji.co.in/{u}</loc><lastmod>{_today}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for u, pr, f in _pages)
 with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:

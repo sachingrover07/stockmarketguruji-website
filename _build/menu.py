@@ -16,7 +16,7 @@ MENU = [
             (J + "#piv", "Pivot points and CPR", "पिवट पॉइंट और CPR"), (J + "#fib", "Fibonacci levels", "फिबोनाची लेवल"),
             (J + "#em", "Expected move", "Expected move"), (J + "#atr", "ATR stop loss", "ATR स्टॉप लॉस"), (J + "#pcr", "Put Call Ratio (PCR)", "Put Call Ratio (PCR)")], ""),
         ("More", "और भी", [
-            ("market-recap.html", "Daily market recap", "रोज़ का मार्केट रीकैप"), ("holidays.html", "Holidays and expiry", "छुट्टियाँ और एक्सपायरी"), ("glossary.html", "Glossary A to Z", "शब्दावली A से Z"),
+            ("holidays.html", "Holidays and expiry", "छुट्टियाँ और एक्सपायरी"), ("glossary.html", "Glossary A to Z", "शब्दावली A से Z"),
             ("game.html", "Market Bubble Pop game", "Market Bubble Pop गेम"), ("tools.html", "See all tools →", "सभी टूल्स देखें →")], "")]),
     ("journal.html", "Trading Journal", "Trading Journal", "ट्रेडिंग जर्नल", [
         ("Premium, ₹49 a month", "Premium, ₹49 महीना", [

@@ -100,7 +100,6 @@ tools_hi = phead("ट्रेडिंग टूल्स सेंटर", "�
     </div>
     <div class="tgroup"><h2>और टूल्स</h2><p>निवेश की प्लानिंग कर रहे हैं, या अपने ट्रेड का हिसाब देख रहे हैं?</p>
       <div class="grid3">
-        {tool_hi("chart","","डेली मार्केट रिकैप","आज मार्केट कैसे बंद हुआ: NIFTY और BANKNIFTY, NIFTY 50 के टॉप गेनर और लूज़र, मार्केट ब्रेड्थ, 52-week high/low और PCR।","market-recap.html",["कार्यदिवस पर 7:30 PM IST के बाद पेज खोलें।","इंडेक्स का close और सबसे ज़्यादा चलने वाले स्टॉक देखें।","दिन समझने के लिए ब्रेड्थ और PCR देखें।"],'<span class="chip free">फ्री · नया</span>')}
         {tool_hi("book","g","शब्दकोश A–Z","शेयर मार्केट और ऑप्शन के 100 से ज़्यादा शब्द आसान हिंदी में, साथ में अंग्रेज़ी मतलब।","glossary.html",["सर्च बॉक्स में शब्द लिखें, या कोई अक्षर दबाएँ।","हिंदी और अंग्रेज़ी में मतलब पढ़ें।","किसी एक शब्द का लिंक दोस्त को भेजें।"],'<span class="chip free">फ्री · नया</span>')}
         {tool_hi("cal","a","मार्केट छुट्टियाँ और एक्सपायरी कैलेंडर","क्या आज मार्केट खुला है? NSE की आने वाली छुट्टियाँ और हर NIFTY, SENSEX और मंथली F&amp;O एक्सपायरी।","holidays.html",["देखें कि आज मार्केट खुला है या नहीं, और अगला ट्रेडिंग दिन।","अगली वीकली और मंथली एक्सपायरी देखें।","महीने-दर-महीने एक्सपायरी टेबल देखें।"],'<span class="chip free">फ्री · नया</span>')}
         {tool_hi("grow","g","SIP, Lump Sum और Step-up SIP","स्लाइडर, चार्ट और साल-दर-साल टेबल वाले तीन निवेश कैलकुलेटर।","sip.html",["SIP Calculator पेज खोलें।","SIP, Lump sum या Step-up SIP चुनें।","स्लाइडर खिसकाकर देखें कि पैसा कैसे बढ़ सकता है।"])}
@@ -108,16 +107,16 @@ tools_hi = phead("ट्रेडिंग टूल्स सेंटर", "�
         {tool_hi("target","g","Market Bubble Pop (गेम)","60 सेकंड का मज़ेदार गेम। सिर्फ़ INDEX, STOCK, CALL (CE) या PUT (PE) वाले बबल फोड़ें और बेस्ट स्कोर तोड़ें।","game.html",["गेम शुरू करें।","ऊपर का target देखें, जैसे CALL (CE)।","सिर्फ़ मिलते-जुलते बबल फोड़ें। सही +10, गलत −5।"],'<span class="chip free">फ्री गेम</span>')}
       </div>
     </div>
-    <div class="tgroup"><h2>एनालिसिस</h2><p>End-of-day डेटा और जाने-माने लेवल से मार्केट को समझें।</p>
+    <div class="tgroup"><h2>एनालिसिस</h2><p>अपने डाले हुए भाव से जाने-माने लेवल निकालें।</p>
       <div class="grid3">
-        {tool_hi("target","a","Pivot Points और CPR","कल के high, low और close से आज के support, resistance और Central Pivot Range। Classic, Fibonacci और Camarilla।",J+"#piv",["स्टॉक का नाम लिखें ताकि कल के भाव भर जाएँ, या खुद डालें।","तरीका चुनें।","R1–R3, S1–S3 और CPR देखें, साथ में CPR की चौड़ाई पर नोट।"])}
+        {tool_hi("target","a","Pivot Points और CPR","कल के high, low और close से आज के support, resistance और Central Pivot Range। Classic, Fibonacci और Camarilla।",J+"#piv",["कल का high, low और close डालें।","तरीका चुनें।","R1–R3, S1–S3 और CPR देखें, साथ में CPR की चौड़ाई पर नोट।"])}
         {tool_hi("chart","","Fibonacci लेवल","किसी भी swing के retracement (23.6% से 78.6%) और extension लेवल।",J+"#fib",["Swing high और swing low डालें।","ऊपर की चाल या नीचे की चाल चुनें।","लेवल देखें; 50% और 61.8% सबसे ज़्यादा देखे जाते हैं।"])}
         {tool_hi("grow","g","Expected Move","Implied volatility (IV) से एक्सपायरी तक स्टॉक या इंडेक्स की संभावित रेंज।",J+"#em",["भाव, IV % और एक्सपायरी तक के दिन डालें।","लेवल गोल करने के लिए strike step डालें (NIFTY के लिए 50)।","1 SD (लगभग 68%) और 2 SD (लगभग 95%) की रेंज देखें।"])}
-        {tool_hi("scale","a","ATR Stop Loss","Average True Range से volatility के हिसाब से stop loss और quantity।",J+"#atr",["स्टॉक का नाम लिखें ताकि भाव और ATR भर जाएँ, या खुद डालें।","ATR multiple (आमतौर पर 1.5) और अपना रिस्क % चुनें।","Stop loss, 1 : 2 target और quantity देखें।"])}
-        {tool_hi("chart","g","Put Call Ratio (PCR)","NIFTY, BANKNIFTY, FINNIFTY और MIDCPNIFTY का PCR, ट्रेंड चार्ट, स्ट्राइक के हिसाब से OI और max pain। साथ में किसी भी option chain के लिए PCR कैलकुलेटर।",J+"#pcr",["इंडेक्स चुनें और उसका end-of-day PCR और उसका आम मतलब देखें।","PCR ट्रेंड और सबसे ज़्यादा put व call OI वाली स्ट्राइक देखें।","या कैलकुलेटर खोलकर कुल put OI और call OI खुद डालें।"])}
+        {tool_hi("scale","a","ATR Stop Loss","Average True Range से volatility के हिसाब से stop loss और quantity।",J+"#atr",["अपना entry भाव और चार्ट पर दिखने वाला ATR डालें।","ATR multiple (आमतौर पर 1.5) और अपना रिस्क % चुनें।","Stop loss, 1 : 2 target और quantity देखें।"])}
+        {tool_hi("chart","g","Put Call Ratio (PCR)","किसी भी option chain के कुल put और call open interest से PCR निकालें।",J+"#pcr",["अपने ब्रोकर ऐप में option chain खोलें।","कुल put OI और कुल call OI डालें।","अनुपात और उसका आम मतलब देखें।"])}
       </div>
     </div>
-    <p style="color:var(--muted);font-size:14px;margin:0">ये टूल्स सिर्फ़ सीखने और प्लानिंग के लिए हैं। ये किसी ट्रेड की सलाह नहीं देते। कैलकुलेटर का नतीजा आपके डाले गए नंबरों पर निर्भर है। शेयर के भाव और PCR का डेटा NSE की सार्वजनिक daily files से end of day है, लाइव नहीं, और इसमें देरी या गलती हो सकती है। कुछ टूल्स (जैसे pivot points और जर्नल ऐप) अभी अंग्रेज़ी में हैं।</p>
+    <p style="color:var(--muted);font-size:14px;margin:0">ये टूल्स सिर्फ़ सीखने और प्लानिंग के लिए हैं। ये किसी ट्रेड की सलाह नहीं देते। कैलकुलेटर का नतीजा आपके डाले गए नंबरों पर निर्भर है। कुछ टूल्स (जैसे pivot points और जर्नल ऐप) अभी अंग्रेज़ी में हैं।</p>
   </div>
 </section>'''
 page("tools.html", "ट्रेडिंग टूल्स और कैलकुलेटर हिंदी में – Trading calculator, position size | Stock Market Guru Ji",
