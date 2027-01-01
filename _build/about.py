@@ -1,8 +1,12 @@
 # The About page in three languages (1 Jan 2027). Run from build_site.py with exec(), after hi2.py and pa.py.
-# Only facts the owner has confirmed. No years of experience, results or number of students unless the owner gives them.
+# Only facts the owner has confirmed. "My story": the owner's own words of 1 Jan 2027 (since 2012, self-taught, profits and losses). No other results or number of students unless the owner gives them.
 ABOUT = {
 "en": ("About Us", "Who runs Stock Market Guru Ji, what we teach, how the website earns, and what we never do.", "About Us: Who We Are and How We Teach | Stock Market Guru Ji", """<h2>Who we are</h2>
 <p>Stock Market Guru Ji is a stock market education platform run by <b>Sachin Grover</b> from Mohali, Punjab. It is a brand of CMS Tech Services. We teach on this website and on YouTube and Instagram, in simple Hindi, Punjabi and English.</p>
+<h2>My story, in my own words</h2>
+<p>I have been trading and investing since <b>2012</b>. I have no formal degree or course in the stock market. What I know, I learned from my own experience.</p>
+<p>In these years I have made profits, and I have also taken many losses. First I learned how the market works. Then I had to learn discipline, and that came from my own mistakes. Now I teach the same things to others.</p>
+<p><b>Sachin Grover</b></p>
 <h2>Why this website exists</h2>
 <p>Many people open a trading account before they know what a stop loss is. They follow a tip, lose money, and then look for a bigger tip. We want to turn that order around: first understand, then practise, and only then think about real money.</p>
 <p>So our lessons start with the question a beginner really has. They use rupee examples you can check with a pen, and they say clearly what can go wrong.</p>
@@ -20,6 +24,10 @@ ABOUT = {
 <p>Email: <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><br>CMS Tech Services, Mohali, Punjab 160059, India<br>Monday to Saturday, 10 AM to 6 PM IST</p>"""),
 "hi": ("हमारे बारे में", "Stock Market Guru Ji कौन चलाता है, हम क्या सिखाते हैं, वेबसाइट की कमाई कैसे होती है, और हम क्या कभी नहीं करते।", "हमारे बारे में: हम कौन हैं और कैसे सिखाते हैं | Stock Market Guru Ji", """<h2>हम कौन हैं</h2>
 <p>Stock Market Guru Ji शेयर मार्केट की शिक्षा का प्लेटफ़ॉर्म है, जिसे <b>Sachin Grover</b> मोहाली, पंजाब से चलाते हैं। यह CMS Tech Services का ब्रांड है। हम इस वेबसाइट पर, और YouTube व Instagram पर, आसान हिंदी, पंजाबी और अंग्रेज़ी में सिखाते हैं।</p>
+<h2>मेरी कहानी, मेरे शब्दों में</h2>
+<p>मैं <b>2012</b> से ट्रेडिंग और निवेश कर रहा हूँ। मैंने स्टॉक मार्केट की कोई पढ़ाई या कोर्स नहीं किया। जो जानता हूँ, वो अपने अनुभव से सीखा है।</p>
+<p>इतने सालों में मैंने मुनाफ़ा भी किया और नुकसान भी बहुत किया। पहले मार्केट को समझा, फिर अपनी गलतियों से अनुशासन सीखा। अब वही सब लोगों को सिखा रहा हूँ।</p>
+<p><b>Sachin Grover</b></p>
 <h2>यह वेबसाइट क्यों है</h2>
 <p>बहुत से लोग ट्रेडिंग अकाउंट पहले खोल लेते हैं, और stop loss क्या है यह बाद में जानते हैं। वो किसी टिप पर चलते हैं, पैसा गँवाते हैं, और फिर उससे बड़ी टिप ढूँढते हैं। हम यह क्रम बदलना चाहते हैं: पहले समझें, फिर अभ्यास करें, और उसके बाद ही असली पैसे के बारे में सोचें।</p>
 <p>इसलिए हमारे लेसन उस सवाल से शुरू होते हैं जो नए व्यक्ति के मन में सच में होता है। उदाहरण रुपये में होते हैं, जिन्हें आप ख़ुद पेन से जाँच सकते हैं, और साफ़ बताया जाता है कि क्या ग़लत हो सकता है।</p>
@@ -37,6 +45,10 @@ ABOUT = {
 <p>ईमेल: <a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><br>CMS Tech Services, मोहाली, पंजाब 160059, भारत<br>सोमवार से शनिवार, सुबह 10 से शाम 6 बजे</p>"""),
 "pa": ("ਸਾਡੇ ਬਾਰੇ", "Stock Market Guru Ji ਕੌਣ ਚਲਾਉਂਦਾ ਹੈ, ਅਸੀਂ ਕੀ ਸਿਖਾਉਂਦੇ ਹਾਂ, website ਦੀ ਕਮਾਈ ਕਿਵੇਂ ਹੁੰਦੀ ਹੈ, ਤੇ ਅਸੀਂ ਕੀ ਕਦੇ ਨਹੀਂ ਕਰਦੇ।", "ਸਾਡੇ ਬਾਰੇ: ਅਸੀਂ ਕੌਣ ਹਾਂ ਤੇ ਕਿਵੇਂ ਸਿਖਾਉਂਦੇ ਹਾਂ | Stock Market Guru Ji", """<h2>ਅਸੀਂ ਕੌਣ ਹਾਂ</h2>
 <p>Stock Market Guru Ji share market ਦੀ ਸਿੱਖਿਆ ਦਾ platform ਹੈ, ਜਿਸਨੂੰ <b>Sachin Grover</b> ਮੋਹਾਲੀ, ਪੰਜਾਬ ਤੋਂ ਚਲਾਉਂਦੇ ਹਨ। ਇਹ CMS Tech Services ਦਾ brand ਹੈ। ਅਸੀਂ ਇਸ website 'ਤੇ, ਤੇ YouTube ਤੇ Instagram 'ਤੇ, ਸੌਖੀ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਤੇ English ਵਿੱਚ ਸਿਖਾਉਂਦੇ ਹਾਂ।</p>
+<h2>ਮੇਰੀ ਕਹਾਣੀ, ਮੇਰੇ ਸ਼ਬਦਾਂ ਵਿੱਚ</h2>
+<p>ਮੈਂ <b>2012</b> ਤੋਂ trading ਤੇ investing ਕਰ ਰਿਹਾ ਹਾਂ। ਮੈਂ stock market ਦੀ ਕੋਈ ਪੜ੍ਹਾਈ ਜਾਂ course ਨਹੀਂ ਕੀਤਾ। ਜੋ ਜਾਣਦਾ ਹਾਂ, ਉਹ ਆਪਣੇ ਤਜਰਬੇ ਤੋਂ ਸਿੱਖਿਆ ਹੈ।</p>
+<p>ਇੰਨੇ ਸਾਲਾਂ ਵਿੱਚ ਮੈਂ ਮੁਨਾਫ਼ਾ ਵੀ ਕੀਤਾ ਤੇ ਨੁਕਸਾਨ ਵੀ ਬਹੁਤ ਕੀਤਾ। ਪਹਿਲਾਂ market ਨੂੰ ਸਮਝਿਆ, ਫਿਰ ਆਪਣੀਆਂ ਗ਼ਲਤੀਆਂ ਤੋਂ ਅਨੁਸ਼ਾਸਨ ਸਿੱਖਿਆ। ਹੁਣ ਉਹੀ ਸਭ ਲੋਕਾਂ ਨੂੰ ਸਿਖਾ ਰਿਹਾ ਹਾਂ।</p>
+<p><b>Sachin Grover</b></p>
 <h2>ਇਹ website ਕਿਉਂ ਹੈ</h2>
 <p>ਬਹੁਤ ਸਾਰੇ ਲੋਕ trading account ਪਹਿਲਾਂ ਖੋਲ੍ਹ ਲੈਂਦੇ ਹਨ, ਤੇ stop loss ਕੀ ਹੈ ਇਹ ਬਾਅਦ ਵਿੱਚ ਜਾਣਦੇ ਹਨ। ਉਹ ਕਿਸੇ tip 'ਤੇ ਚੱਲਦੇ ਹਨ, ਪੈਸਾ ਗੁਆਉਂਦੇ ਹਨ, ਤੇ ਫਿਰ ਉਸ ਤੋਂ ਵੱਡੀ tip ਲੱਭਦੇ ਹਨ। ਅਸੀਂ ਇਹ ਤਰਤੀਬ ਬਦਲਣਾ ਚਾਹੁੰਦੇ ਹਾਂ: ਪਹਿਲਾਂ ਸਮਝੋ, ਫਿਰ ਅਭਿਆਸ ਕਰੋ, ਤੇ ਉਸ ਤੋਂ ਬਾਅਦ ਹੀ ਅਸਲੀ ਪੈਸੇ ਬਾਰੇ ਸੋਚੋ।</p>
 <p>ਇਸ ਲਈ ਸਾਡੇ lessons ਉਸ ਸਵਾਲ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ ਜੋ ਨਵੇਂ ਬੰਦੇ ਦੇ ਮਨ ਵਿੱਚ ਸੱਚਮੁੱਚ ਹੁੰਦਾ ਹੈ। ਉਦਾਹਰਣਾਂ ਰੁਪਇਆਂ ਵਿੱਚ ਹੁੰਦੀਆਂ ਹਨ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਤੁਸੀਂ ਆਪ ਪੈੱਨ ਨਾਲ ਜਾਂਚ ਸਕਦੇ ਹੋ, ਤੇ ਸਾਫ਼ ਦੱਸਿਆ ਜਾਂਦਾ ਹੈ ਕਿ ਕੀ ਗ਼ਲਤ ਹੋ ਸਕਦਾ ਹੈ।</p>
