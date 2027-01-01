@@ -163,6 +163,29 @@ for _l in ("en", "hi", "pa"):
 _LANGS = ("en", "hi", "pa")  # the order of LREG
 LES_JS = '<script src="{r}assets/lessons.js?v=2"></script>'
 
+# The book shown at the end of each lesson: one that goes further than the free lesson. Only what is really in the book, never a promise of profit.
+LES_BOOK = {
+    "market": (1, "Next come trend, breakouts and a trading plan you write yourself.", "इसके आगे: ट्रेंड, ब्रेकआउट और अपना लिखा हुआ ट्रेडिंग प्लान।", "ਇਸ ਤੋਂ ਅੱਗੇ: trend, breakout ਤੇ ਆਪਣਾ ਲਿਖਿਆ ਹੋਇਆ trading plan।"),
+    "orders": (5, "See a full intraday day: morning routine, gaps, VWAP and a daily loss limit.", "इंट्राडे का पूरा दिन देखें: सुबह का रूटीन, gap, VWAP और दिन की loss limit।", "Intraday ਦਾ ਪੂਰਾ ਦਿਨ ਦੇਖੋ: ਸਵੇਰ ਦਾ routine, gap, VWAP ਤੇ ਦਿਨ ਦੀ loss limit।"),
+    "candles": (2, "Read candles together with volume, RSI, MACD and chart patterns.", "कैंडल को volume, RSI, MACD और चार्ट पैटर्न के साथ पढ़ना सीखें।", "Candle ਨੂੰ volume, RSI, MACD ਤੇ chart pattern ਦੇ ਨਾਲ ਪੜ੍ਹਨਾ ਸਿੱਖੋ।"),
+    "sr": (8, "Practise on 100 charts and see the answer and the reason at once.", "100 चार्ट पर अभ्यास करें, जवाब और वजह तुरंत देखें।", "100 chart 'ਤੇ ਅਭਿਆਸ ਕਰੋ, ਜਵਾਬ ਤੇ ਕਾਰਨ ਤੁਰੰਤ ਦੇਖੋ।"),
+    "options": (4, "Go further: option chain, OI, IV, Greeks and spreads, step by step.", "आगे सीखें: option chain, OI, IV, Greeks और spreads, एक-एक कदम करके।", "ਅੱਗੇ ਸਿੱਖੋ: option chain, OI, IV, Greeks ਤੇ spreads, ਇੱਕ-ਇੱਕ ਕਦਮ ਕਰਕੇ।"),
+    "lots": (4, "Why a premium falls with time, and how spreads limit the loss.", "समय के साथ प्रीमियम क्यों गिरता है, और spreads नुकसान को कैसे सीमित करते हैं।", "ਸਮੇਂ ਨਾਲ premium ਕਿਉਂ ਡਿੱਗਦਾ ਹੈ, ਤੇ spreads ਨੁਕਸਾਨ ਨੂੰ ਕਿਵੇਂ ਸੀਮਤ ਕਰਦੇ ਹਨ।"),
+    "sizing": (5, "Use position size in a real trading day, with time rules and a daily loss limit.", "Position size को ट्रेडिंग के दिन में लगाना सीखें, समय के नियम और दिन की loss limit के साथ।", "Position size ਨੂੰ trading ਦੇ ਦਿਨ ਵਿੱਚ ਲਾਉਣਾ ਸਿੱਖੋ, ਸਮੇਂ ਦੇ ਨਿਯਮ ਤੇ ਦਿਨ ਦੀ loss limit ਨਾਲ।"),
+    "rr": (6, "Pullbacks, breakouts, company results, portfolio and tax for longer trades.", "लंबे ट्रेड के लिए pullback, breakout, कंपनी के नतीजे, portfolio और टैक्स।", "ਲੰਬੇ trade ਲਈ pullback, breakout, company ਦੇ ਨਤੀਜੇ, portfolio ਤੇ tax।"),
+    "psych": (7, "A full book on fear, greed and FOMO, with a 30-day discipline plan.", "डर, लालच और FOMO पर पूरी किताब, 30 दिन के डिसिप्लिन प्लान के साथ।", "ਡਰ, ਲਾਲਚ ਤੇ FOMO 'ਤੇ ਪੂਰੀ ਕਿਤਾਬ, 30 ਦਿਨਾਂ ਦੇ discipline plan ਨਾਲ।"),
+}
+assert list(LES_BOOK) == list(LES), "a lesson has no book"
+
+def book_box(lang, lid):
+    k = _LANGS.index(lang); n, line = LES_BOOK[lid][0], LES_BOOK[lid][1 + k]
+    b = next(x for x in _shop if x["n"] == n); P = "" if lang == "en" else "../"
+    url = f'{P}book{"-" + str(n) if n > 1 else ""}.html'
+    top = ("Want to go further?", "और आगे सीखना है?", "ਹੋਰ ਅੱਗੇ ਸਿੱਖਣਾ ਹੈ?")[k]
+    info = (f'₹{b["price"]} once, lifetime access. In English, Hindi and Hinglish.', f'₹{b["price"]} एक बार, लाइफ़टाइम एक्सेस। हिंदी, Hinglish और अंग्रेज़ी में।', f'₹{b["price"]} ਇੱਕ ਵਾਰ, lifetime access। ਕਿਤਾਬ ਹਿੰਦੀ, Hinglish ਤੇ English ਵਿੱਚ ਹੈ।')[k]
+    btn = ("Read chapter 1 free", "चैप्टर 1 फ्री पढ़ें", "Chapter 1 ਫ੍ਰੀ ਪੜ੍ਹੋ")[k]
+    return f'<aside class="lbook"><a href="{url}" tabindex="-1" aria-hidden="true"><img src="{P}img/books/s{n}.webp" width="464" height="656" alt="" loading="lazy"></a><div><small>{top}</small><b>{b["t"]}</b><p>{line}</p><p class="lb-i">{info}</p><a class="btn go" href="{url}">{btn} →</a></div></aside>'
+
 def lesson_page(lang, i):
     hi = lang != "en"  # the labels of a Punjabi page: Hindi here, changed by to_pa() in page()
     T = lambda en, hn: hn if hi else en
@@ -193,6 +216,7 @@ def lesson_page(lang, i):
     {MORE.get(lang, {}).get(lid, "")}
     <p><a class="btn ghost" href="{fix(tool)}">{tlabel} →</a></p>
     <div class="quiz" id="quiz"><h2>{T("Check yourself: 3 questions", "ख़ुद को परखें: 3 सवाल")}</h2>{qs}<p class="qres" id="qres" role="status" hidden></p></div>
+    {book_box(lang, lid)}
     <div class="lnav" role="navigation" aria-label="{T("Lessons", "लेसन")}">{near(i - 1, T("Previous lesson", "पिछला लेसन"), "pv")}{nxt}</div>
     <p class="lall"><a href="learn.html">{T("All lessons", "सभी लेसन")}</a></p>
   </article></div>

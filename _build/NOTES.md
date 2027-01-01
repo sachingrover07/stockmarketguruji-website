@@ -217,3 +217,4 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - `about.html` in three languages: `_build/about.py`. Only facts the owner confirmed; no years of experience or results there unless the owner gives them.
 - `NO_ADS` in `build_site.py`: pages with little text carry no AdSense code. The home page must keep it (AdSense checks it).
 - After going live, wait until Google has read the new pages (Search Console), then ask for the review in AdSense > Sites.
+- Each lesson ends with a box for one book (`LES_BOOK` in `_build/lessons.py`): a book that goes further than the free lesson. Price and name come from `books.json`.

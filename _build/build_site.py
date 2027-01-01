@@ -132,7 +132,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=32">{_sale.HEAD}
+<link rel="stylesheet" href="{P}assets/site.css?v=33">{_sale.HEAD}
 <title>{title}</title>
 {ld}{ADS}
 </head>
