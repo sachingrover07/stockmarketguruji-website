@@ -38,7 +38,7 @@ MENU = [
         ("8 trading books", "ट्रेडिंग की 8 किताबें", [("books.html", "All 8 books, from ₹99", "सभी 8 किताबें, ₹99 से"), ("combo.html", f"Combo: all 8 for {_sale.price}", f"कॉम्बो: सभी 8 सिर्फ़ {_sale.price} में"), ("book.html", "Start here: Book 1", "यहाँ से शुरू करें: Book 1"), ("book.html#1", "Read chapter 1 free →", "चैप्टर 1 फ्री पढ़ें →")], "")]),
     (None, "More", "More", "और", [
         ("Stock Market Guru Ji", "Stock Market Guru Ji", [
-            ("index.html#about", "About us", "हमारे बारे में"), ("community.html", "Community", "कम्युनिटी"), ("contact.html", "Contact", "संपर्क"), ("policies.html", "Policies", "पॉलिसी")], "")]),
+            ("about.html", "About us", "हमारे बारे में"), ("community.html", "Community", "कम्युनिटी"), ("contact.html", "Contact", "संपर्क"), ("policies.html", "Policies", "पॉलिसी")], "")]),
 ]
 UNDER = {"SIP Calculator": "Trading Tools", "Community": "More", "About": "More", "Contact": "More"}
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'

@@ -211,3 +211,9 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - Not in it, on purpose: logins (`s:`), book chapters, and paper/journal trades (the Privacy Policy says we do not go through the journal). The policy names this backup; keep both the same.
 - Put back: `wrangler kv bulk put backup-DATE.json --namespace-id <id of CODES> --remote`. This overwrites newer records, so only into an empty or broken store, and first remove rows whose `expiration` is in the past.
 - Never put these files in this public repo.
+
+## Longer lessons, About page, fewer pages with ads (1 Jan 2027)
+- AdSense refused the site on 31 Dec 2026: "Low value content". Each lesson now has 1,000+ words in all three languages: the extra text is in `_build/more/en.txt`, `hi.txt`, `pa.txt` (simple marks, explained in `_build/more/__init__.py`), the drawings are code in the same file. Change a text in all three languages: the build stops if the blocks do not match.
+- `about.html` in three languages: `_build/about.py`. Only facts the owner confirmed; no years of experience or results there unless the owner gives them.
+- `NO_ADS` in `build_site.py`: pages with little text carry no AdSense code. The home page must keep it (AdSense checks it).
+- After going live, wait until Google has read the new pages (Search Console), then ask for the review in AdSense > Sites.

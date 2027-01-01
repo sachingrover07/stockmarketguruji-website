@@ -1,0 +1,346 @@
+=== market
+## How one order travels
+You press Buy in your broker's app. What happens next takes less than a second, but it helps to know the steps.
+1. Your broker checks that you have enough money or margin.
+2. The order goes to the exchange, which looks for a seller at a matching price.
+3. When the prices match, a trade is made. You see it in the order book of your app.
+4. On the next working day (called **T+1**), the shares reach your demat account and the seller gets the money.
+!flow|The path of a buy order, from your phone to your demat account.
+## Primary market and secondary market
+When a company sells shares to the public for the first time, it is called an **IPO**. This is the primary market, and the money goes to the company or to its old owners. After listing, people buy and sell those shares among themselves. That is the secondary market, and it is what we see on the screen every day. When you buy a listed share from another person, the company does not receive your money.
+## Why a price moves: a small example
+> A share trades at ₹100. Good results come out. Now 5,000 shares are wanted at ₹100, but only 1,000 are for sale at that price. Buyers who do not want to wait offer ₹101, then ₹102. The price rises until enough holders agree to sell.
+The same thing works in reverse when many people want to sell. Nobody "sets" the price. It is simply the last point where a buyer and a seller agreed.
+## Price is not the same as size
+To know how big a company is, multiply the share price by the number of shares. This is its **market capitalisation**.
+| Company | Share price | Number of shares | Market value
+| A | ₹50 | 100 crore | ₹5,000 crore
+| B | ₹5,000 | 10 lakh | ₹500 crore
+Company A has the "cheap" share, yet it is ten times bigger than B. A share split shows the same idea: 10 shares of ₹1,000 can become 50 shares of ₹200. You still hold ₹10,000 worth.
+## Investor or trader?
+| | Investor | Trader
+| Time | Years | Minutes to weeks
+| Looks at | Business, profit, debt | Price, volume, risk per trade
+| Main risk | A weak business | Large size and no stop loss
+Neither is better. Trouble starts when a person mixes them: a short trade goes wrong, and it is suddenly called a "long-term investment".
+## Before you put in real money
+- Use only a SEBI-registered broker. You can check the name on SEBI's website.
+- Never share your password or OTP, and never let another person trade in your account.
+- Be careful with groups that promise fixed or guaranteed returns. No one can promise that in the market.
+- Keep your emergency savings away from the market, and do not trade with borrowed money.
+- Read the contract note your broker sends after every trading day. It lists each trade and each charge.
+## Questions beginners ask
+? How much money do I need to start? :: There is no fixed minimum for shares. You can buy a single share. Learning with a small amount is better than starting big.
+? Can I lose more than I put in? :: If you buy shares with your own money, the most you can lose is what you paid. With futures, option selling or borrowed margin, the loss can be larger than your deposit.
+? What happens to my shares if my broker closes? :: Your shares are held with the depository (NSDL or CDSL) in your name, not by the broker. You can move them to another broker.
+=== orders
+## What the order book looks like
+Every share has a queue of buyers and a queue of sellers. The best buying price is the **bid**, and the best selling price is the **ask**. The gap between them is the **spread**.
+!book|Buyers wait on the left, sellers on the right. The gap in the middle is the spread.
+## How a market order really fills
+> The sell side shows 200 shares at ₹100.10, 300 at ₹100.20 and 500 at ₹100.50. You send a market order for 600 shares.
+> You get 200 at ₹100.10, 300 at ₹100.20 and 100 at ₹100.50.
+> Average price: **₹100.22**, not the ₹100.10 you saw on the screen.
+In a large, active share this difference is tiny. In a small share, or a far option strike, it can be painful. A limit order at ₹100.20 would have bought 500 shares and left 100 waiting.
+## Two kinds of stop-loss order
+| Type | When the trigger is hit | Weak point
+| SL-M (stop-loss market) | Sells at the best price available | The price can be worse than the trigger
+| SL (stop-loss limit) | Places a limit order at your price | It may not fill, and the loss can grow
+Some order types are not offered for every product. For example, many brokers do not accept SL-M orders on options. Check this in your app before you need it.
+> Stop-loss limit, with numbers: you bought at ₹200. Trigger ₹190, limit ₹188. If the price falls to ₹190, a sell order at ₹188 or better is sent. In a normal fall you exit near ₹190. If the price jumps straight from ₹191 to ₹185, the order waits at ₹188 and you are still holding.
+## Intraday or delivery
+You also choose a product type. **Intraday** (often shown as MIS) must be closed the same day, and the broker closes it for you if you forget, sometimes for a fee. **Delivery** (often shown as CNC) goes to your demat account, and you can hold it as long as you like. Choosing the wrong one is a very common first-week mistake.
+## Validity: how long the order lives
+- **Day:** the order is cancelled at the end of the day if it does not fill.
+- **IOC (immediate or cancel):** whatever can fill at once is filled, and the rest is cancelled.
+- **GTT (good till triggered):** some brokers keep the order saved for many days until your price comes.
+So a stop loss placed as a Day order is **gone the next morning**. If you hold a position overnight, place it again or use a GTT.
+## A 20-second check before you press the button
+1. Is it Buy or Sell? People do press the wrong one.
+2. Is the quantity right? Look for an extra zero.
+3. Market or limit?
+4. Intraday or delivery?
+5. Where is the stop loss, and is it placed in the system, not only in your head?
+## Questions beginners ask
+? Why did my limit order not fill when the price touched it? :: Orders at the same price are filled in the order they arrived. Others were ahead of you in the queue, and the price moved away before your turn.
+? Should I always use limit orders? :: No. When getting out matters more than the exact price, a market order does that job. When the price matters more, use a limit.
+? Can the stop loss be seen and "hunted"? :: A stop order waits with the exchange until its trigger comes. Prices often visit obvious levels because many people place stops there. It is not about your order alone. Placing the stop a little beyond the obvious zone, with a smaller quantity, is a calmer answer.
+=== candles
+## The parts of a candle
+!anatomy|A green candle and a red candle. The body runs from open to close. The wicks reach the high and the low.
+## How small candles become one big candle
+This small exercise makes candles clear for good. Here are three 5-minute candles, one after the other.
+| Candle | Open | High | Low | Close
+| 1 | 100 | 103 | 99 | 102
+| 2 | 102 | 106 | 101 | 105
+| 3 | 105 | 105.50 | 100 | 101
+Now make one 15-minute candle from them. The open is the first open, **100**. The close is the last close, **101**. The high is the highest of all, **106**. The low is the lowest of all, **99**.
+> The 15-minute candle: open 100, high 106, low 99, close 101.
+> It has a tiny green body and a long upper wick. The 5-minute chart showed a strong rise and a sharp fall. The 15-minute chart shows only the result: buyers tried and could not hold.
+## Common shapes and what they say
+!shapes|Four shapes you will see often. Each one describes the past, not the future.
+| Shape | What happened | What it does not say
+| Long body, almost no wicks | One side led from start to end | That the move will go on
+| Doji | Open and close were almost equal | That the trend will turn
+| Long lower wick (hammer) | Sellers pushed down, buyers brought it back | That the bottom is in
+| Long upper wick (shooting star) | Buyers pushed up, sellers brought it back | That a fall has to follow
+## The place matters more than the shape
+A hammer in the middle of a sideways range means very little. The same hammer on a support zone that has held twice before is worth a look. Ask three questions in this order:
+1. What is the trend on the bigger time frame?
+2. Is this candle at an important zone, or in the middle of nowhere?
+3. Was the volume higher than usual?
+Only then look at the shape.
+## Mistakes to avoid
+- **Acting before the candle closes.** A candle can look like a hammer at 10:10 and be a plain red candle at 10:15.
+- **Learning fifty pattern names.** If you can say who was in control and where, you do not need the names.
+- **Changing the time frame until you see what you want.** Choose your time frame first and stay with it.
+- **Forgetting the gap.** A candle may open far from the last close because of overnight news. That space is a part of the story too.
+## Practise it
+Open any daily chart and cover the right side with your hand. Read the last visible candle aloud: who started strong, who finished strong, and where it happened. Then uncover the next candle. Do this ten times. You will often be wrong about what comes next, and that is the lesson. You can also try our <a href="chart-game.html" style="color:var(--blue)">Chart Practice Game</a>.
+## Questions beginners ask
+? Which time frame is best for a beginner? :: The daily chart is the easiest to learn on. It has less noise, and you have time to think.
+? Why does my candle look different from my friend's? :: Check the time frame, the exchange (NSE or BSE) and the contract. Different data makes different candles.
+? Are the colours always green and red? :: No. Colours can be changed in any charting app. Some use white and black. Look at the open and the close, not only the colour.
+=== sr
+## See it on a chart
+!levels|A made-up chart. The price turns up from the green zone three times and is stopped at the red zone twice.
+The zones are drawn through the **crowded area** of the turns, not through the single lowest or highest point. One long wick outside the zone does not spoil it.
+## When a level changes its role
+!flip|The price breaks above the old resistance, comes back to it, and the same zone now works as support.
+Why does this happen? Think of people, not lines. Some sold at the old resistance and now regret it, so they want to buy back at the same price. Some missed the breakout and are waiting for a second chance. Their orders meet at the old level. It does not work every time, but it explains why the old price still matters.
+## How strong is a zone?
+| Question | Stronger | Weaker
+| How many clear turns? | Two or three | One
+| How fast did the price leave? | Quickly, with large candles | Slowly, sideways
+| Which time frame? | Daily or weekly | 5-minute
+| How recent is it? | The last few months | Many years ago
+One warning: a zone that is tested again and again in a short time can become weaker. Each visit uses up some of the waiting orders.
+## Other places where orders gather
+- **Round numbers,** such as ₹500 or 25,000, because people like to think in them.
+- **Yesterday's high, low and close,** which day traders watch.
+- **Old gaps** on the chart.
+- **Calculated levels,** such as pivot points, which many people work out with the same formula.
+## Use a zone to plan risk, not to predict
+> The support zone is ₹480 to ₹484 and the price is ₹486. Your idea is wrong if the price closes well below the zone, so the stop is at ₹477. The risk is ₹9 a share.
+> The next resistance is near ₹510. The possible reward is ₹24 a share, so the plan is about **1 : 2.7**.
+> Now imagine the price is already ₹498. The stop is still ₹477, so the risk is ₹21 and the reward only ₹12. Same zone, same chart, but a poor plan.
+This is the real use of levels. They tell you where your idea is proved wrong, and whether the trade is worth its risk from **here**. The numbers are only for learning.
+## Mistakes to avoid
+- Drawing ten lines, so that the price is always "at a level".
+- Moving a line after the trade to make the trade look right.
+- Placing the stop exactly on the line, where the price visits most often.
+- Calling it a breakout while the candle is still open. Wait for the close on your time frame.
+- Buying at support in a strong fall only because "it has to stop here". It does not have to.
+## Questions beginners ask
+? Should I draw from the wicks or from the bodies? :: Use both. Let the zone start near the bodies and end near the wicks. That is why a zone is better than a line.
+? How many levels should be on my chart? :: Two or three near the current price are enough. If you cannot see the candles clearly, there are too many.
+? Do levels work on options charts? :: Mark them on the index or the share, not on the option. An option's price also falls with time, so its old levels lose meaning quickly.
+=== options
+## A daily-life example
+You like a plot of land priced at ₹20 lakh. You pay the owner ₹20,000 to keep this price fixed for you for three months. If the price goes to ₹25 lakh, you can still buy at ₹20 lakh. If the price falls, you walk away and lose only the ₹20,000. That is close to how a **call option** works: ₹20 lakh is the strike, ₹20,000 is the premium, and three months is the expiry.
+A **put option** is closer to insurance. You pay a small amount so that you can still sell at a fixed price, even if the market falls.
+## The same call at different prices
+Here is the 25,000 call bought at ₹100, at expiry, for one unit and before charges.
+| Index at expiry | Value of the call | Your result
+| 24,800 | ₹0 | −₹100
+| 25,000 | ₹0 | −₹100
+| 25,050 | ₹50 | −₹50
+| 25,100 | ₹100 | ₹0 (break-even)
+| 25,250 | ₹250 | +₹150
+| 25,400 | ₹400 | +₹300
+!payoff|The buyer's result at expiry. The loss stops at the premium. Profit starts only after 25,100.
+Look at the third row. The index went up, the buyer was right about the direction, and still lost half the money.
+## Now a put, with numbers
+> The index is at 25,000. You buy a 25,000 put at ₹90. Break-even at expiry is 25,000 − 90 = **24,910**.
+> If the index ends at 24,700, the put is worth ₹300 and the gain is ₹210 a unit. If it ends at 25,000 or higher, the put is worth ₹0 and the full ₹90 is lost.
+## What is inside a premium
+**Premium = intrinsic value + time value.**
+> The index is at 25,080. The 25,000 call costs ₹140.
+> Intrinsic value: 25,080 − 25,000 = ₹80. Time value: 140 − 80 = **₹60**.
+> If the index is still at 25,080 at expiry, the call is worth ₹80. The ₹60 is gone, though the price never moved against you.
+Time value does not fall at an even speed. For a strike near the market price it falls faster in the last days before expiry.
+## Four things that move a premium
+| What changes | Call | Put
+| Price of the index or share goes up | Rises | Falls
+| A day passes | Falls | Falls
+| Volatility (IV) goes up | Rises | Rises
+| Volatility (IV) drops after an event | Falls | Falls
+The last row surprises many people. Before a big event, such as a budget or results, premiums are costly because everyone expects a large move. When the event is over, IV can drop at once. The price may move your way and the option may still lose value.
+## Buyer and seller are not equal
+| | Buyer | Seller
+| Pays or receives | Pays the premium | Receives the premium
+| Largest loss | The premium | Can be very large
+| Time decay | Works against | Works in favour
+| Money needed | The premium | A much larger margin
+A seller may win many small amounts and then lose them all in one large move. Small, regular gains can hide a big risk.
+## Good to know in India
+- You can sell an option you bought on any trading day before expiry. You do not have to wait.
+- Index options are settled in cash. **Stock options are settled by delivery of shares**, so holding one in the money till expiry can need a large amount of money.
+- Expiry days can change because of holidays or new rules. See our <a href="holidays.html" style="color:var(--blue)">holidays and expiry calendar</a>.
+## Questions beginners ask
+? Why did my call fall when the market went up? :: Most often it is time decay, a fall in IV, or a strike that is too far away. The rise was not large or fast enough.
+? Is buying options safe because the loss is limited? :: Limited does not mean small. Losing the full premium is common, and it can happen many times in a row.
+? What should I learn next? :: Learn how lot size turns these per-unit numbers into real rupees. That is the next lesson.
+=== lots
+## One point is not one rupee
+On a lot of 65, each point of premium is worth ₹65. This table shows what a fall in the premium costs on one lot, and how much of a ₹50,000 account it takes.
+| Premium falls by | Loss on one lot | Part of ₹50,000
+| 5 points | ₹325 | 0.65%
+| 10 points | ₹650 | 1.3%
+| 20 points | ₹1,300 | 2.6%
+| 40 points | ₹2,600 | 5.2%
+!lotbars|The same four falls, in rupees. A move that looks small on the chart grows with the lot.
+Premiums can move 20 points within minutes. That is why an option trade feels so much faster than a share trade.
+## How many lots fit your rule?
+**Lots = risk allowed ÷ (stop in points × lot size)**, always rounded down.
+> Capital ₹3,00,000, risk 1% = ₹3,000. Entry premium ₹110, stop ₹90, so the stop is 20 points.
+> Risk on one lot: 20 × 65 = ₹1,300.
+> ₹3,000 ÷ ₹1,300 = 2.3, so at most **2 lots**. The planned risk is ₹2,600.
+Many people do it the other way round: "I have ₹20,000, one lot costs ₹7,150, so I can buy two." That tells you what you can **afford**, not what you can afford to **lose**.
+## The hidden cost: the spread
+> An option shows a buying price of ₹118 and a selling price of ₹120. You buy at ₹120. If you sell at once, you get ₹118.
+> That is 2 points × 65 = **₹130 lost on one lot**, and the market has not moved at all.
+Far strikes and far expiries often have wider spreads. Look at both prices before you enter, and prefer a limit order.
+## Charges: small alone, large together
+Every trade has two sides, a buy and a sell, and both carry charges. Suppose a round trip costs you about ₹60 and you take five trades a day. That is ₹300 a day, or about ₹6,000 in a month of 20 trading days. On a ₹50,000 account it is **12% of your capital** before any profit or loss. The ₹60 is only an example. Put your own broker's numbers into our <a href="brokerage.html" style="color:var(--blue)">brokerage calculator</a>.
+## When the exchange changes the lot size
+Lot sizes are reviewed from time to time, so that one contract stays within a value range set by the rules. If the lot grows from 50 to 65, the same 20-point stop costs ₹1,300 instead of ₹1,000. Your old habit of "two lots" is now 30% more risk. Check the lot size in the contract details of your app, and work out the lots again after every change.
+## Averaging down: the quiet account killer
+> You buy one lot at ₹120. It falls to ₹80, and you buy another "to bring the average to ₹100".
+> If the option now goes to ₹50, one lot would have lost 70 × 65 = ₹4,550. Two lots lose 50 × 130 = **₹6,500**.
+An option also has an expiry. A share may recover next year. An option that is out of time cannot.
+## Write this card before each trade
+- Lot size today: ____
+- Cost of the trade: premium × lot size × lots = ₹____
+- Loss at my stop: ₹____, which is ____% of my capital
+- Loss if it goes to zero: ₹____
+- Charges for the round trip: about ₹____
+If the third line is above your limit, the trade is over before it begins, and that is a good result.
+## Questions beginners ask
+? Can I buy half a lot? :: No. Options and futures trade only in full lots. If one lot is too big for your rule, wait until your capital and skill have grown.
+? Is a ₹10 option safer than a ₹200 option? :: The amount at risk may be smaller, but the chance of losing all of it is usually higher. Compare the loss in rupees and the distance to the strike.
+? Does a stop loss fix my risk exactly? :: No. Gaps and thin trading can take you out at a worse price. Keep some room in your limit for that.
+=== sizing
+## Size it step by step
+1. **Capital:** the money in your trading account, not your total savings.
+2. **Risk per trade:** for example 1% of it, in rupees.
+3. **Stop loss:** the price where your idea is wrong, taken from the chart.
+4. **Risk per share:** entry minus stop.
+5. **Quantity:** step 2 divided by step 4, rounded down.
+The order matters. The chart gives you the stop, and the stop gives you the quantity.
+## Same risk, three different quantities
+With ₹1,000 of risk, look at how the quantity changes with the distance to the stop. The entry is ₹500 each time.
+| Stop loss | Risk per share | Quantity | Loss if the stop is hit
+| ₹495 | ₹5 | 200 | ₹1,000
+| ₹480 | ₹20 | 50 | ₹1,000
+| ₹460 | ₹40 | 25 | ₹1,000
+!sizebars|A wider stop needs a smaller quantity. The loss in rupees stays the same.
+A wide stop is not "more risky" and a close stop is not "safer". If the size is right, all three lose the same. But a very close stop is hit more often by normal movement.
+## Check the money needed too
+The first row needs 200 × ₹500 = ₹1,00,000, which is the whole account. So there are two limits: the risk limit and the money you have. **Use the smaller quantity of the two.** Many people also set a third limit, such as not more than 20% to 25% of the capital in one share, because a bad overnight gap can jump past any stop.
+> Capital ₹1,00,000. Risk limit gives 200 shares. A 25% limit gives ₹25,000 ÷ ₹500 = 50 shares. The answer is **50 shares**, and the risk is now only ₹250.
+## Your size should breathe with your account
+Work out 1% from your **current** capital, not from the day you started.
+> The account falls from ₹1,00,000 to ₹90,000. 1% is now ₹900, so you trade a little smaller. If it grows to ₹1,20,000, 1% is ₹1,200.
+You slow down when things go badly and grow only after the account has grown. Most people do the opposite: they double up to recover.
+## Five trades can be one trade
+If you hold five bank shares with 1% risk in each, one bad piece of news for banks can hit all five stops together. That is a 5% loss on one idea. So also set a limit for the **total open risk**, for example 3% at any time, and count similar trades as one.
+## How deep is the hole?
+| Account falls by | Gain needed to get back
+| 10% | 11.1%
+| 20% | 25%
+| 30% | 42.9%
+| 50% | 100%
+The deeper the loss, the steeper the climb. This table is the real reason for position sizing. It is not about making more on good trades. It is about staying in the game after bad ones.
+## When the answer is zero
+> Capital ₹40,000, risk 1% = ₹400. A futures or options lot would lose ₹1,500 at your stop.
+> ₹400 ÷ ₹1,500 is less than one. The right quantity is **zero**.
+Zero is a proper answer. You can look for a trade with a closer and still sensible stop, choose shares where you can buy any quantity, or simply wait.
+## Questions beginners ask
+? Is 1% too little for a small account? :: It feels slow, but a small account is where habits are formed. Someone who cannot follow 1% on ₹20,000 will not follow it on ₹20 lakh.
+? Should I risk more on a trade I am very sure about? :: Being sure does not change what the market does. Keep the size equal, at least until your written record over many trades shows a real difference.
+? Do I include charges in the risk? :: Yes, if they are large compared with the risk. If you risk ₹500 and the charges are ₹60, the true loss is ₹560.
+=== rr
+## See it on a chart
+!rrbox|Entry ₹200, stop ₹190, target ₹220. The red box is what you risk, and the green box is what you aim for.
+The ratio is fixed **before** you enter. After that you can only follow the plan or break it.
+## Expectancy: the one number that joins both
+Win rate alone says little, and the ratio alone says little. Together they give the average result of one trade:
+**Expectancy = (win rate × average win) − (loss rate × average loss)**
+> Win rate 40%, average win ₹2,000, average loss ₹1,000.
+> (0.40 × 2,000) − (0.60 × 1,000) = 800 − 600 = **+₹200 per trade**.
+> If the charges are ₹60 a trade, ₹140 is left.
+It is an average, not a promise. Any single trade still gives +₹2,000 or −₹1,000, and past numbers can change.
+## What charges do to small targets
+> You risk ₹500 to make ₹500, a 1 : 1 plan. Charges are ₹50 a trade.
+> A win gives ₹450. A loss costs ₹550.
+> Win rate needed: 550 ÷ (450 + 550) = **55%**, not 50%.
+The smaller the target, the bigger this effect. This is why very short trades with tiny targets are so hard to make work.
+## Your real ratio is not your planned ratio
+Many people plan 1 : 2 and exit at the first small profit because they are afraid to lose it. Let us count in **R**, where 1R is the amount you risked.
+| With a 45% win rate | Average win | Average loss | Result per trade
+| Plan followed | 2R | 1R | +0.35R
+| Profit booked early | 1R | 1R | −0.10R
+| Stop moved once in a while | 2R | 1.7R | −0.04R
+The same person, the same entries and the same win rate. Only the exits changed, and a good plan turned into a losing one. So write down the **real** win and loss of each trade, not the planned one.
+## Losing streaks are normal
+With a 40% win rate, the chance that any five trades in a row all lose is 0.6 × 0.6 × 0.6 × 0.6 × 0.6, which is about **8%**. Over a hundred trades you should expect to meet such a streak. It does not prove that the plan is broken. It does prove that your size must be small enough to survive it.
+## How to find a sensible target
+1. Mark the stop first, where the idea is wrong.
+2. Find the next clear zone in the direction of the trade. That is a fair target.
+3. Work out the ratio from these two prices.
+4. If it is too low for your win rate, skip the trade. Do not stretch the target and do not squeeze the stop.
+## How many trades before I can judge?
+Ten trades tell you almost nothing. Luck is too large a part. Look at 30 to 50 trades of the **same kind**, with the same rules. Use a notebook, a sheet or our <a href="journal.html" style="color:var(--blue)">Trading Journal</a>, and note the entry, stop, target, exit and R for each one.
+## Questions beginners ask
+? Is 1 : 2 the best ratio? :: There is no best ratio. A 1 : 1 plan with a 60% win rate and a 1 : 3 plan with a 30% win rate can both work before charges. What matters is that the pair fits together.
+? Can I move my stop to the entry price after a small profit? :: You can, if it is a written part of your plan. But it also takes you out of trades that dip first and then work, so count its effect over many trades.
+? Why do I win often and still lose money? :: Almost always because the losses are bigger than the wins. Check your average win and average loss first.
+=== psych
+## Why a calm person breaks rules in the market
+Most of us are careful with money in a shop. In the market the same person can lose a month's savings in an hour. Three things make the difference: the result comes in seconds, there is always another trade, and a loss feels personal. Losing ₹1,000 usually hurts more than winning ₹1,000 feels good. So people hold losing trades in hope, and close winning trades in fear. That is the exact opposite of what most plans say.
+## What one angry day can cost
+> The plan: risk ₹500 a trade, and stop after two losses. Worst planned day: **−₹1,000**.
+> The angry version: after two losses the size is doubled, and it loses ₹1,000. Then it is doubled again and loses ₹2,000.
+> Total: 500 + 500 + 1,000 + 2,000 = **−₹4,000**. One day has used up four days of the planned limit.
+!angry|The same bad morning. The left bar stops at the limit. The right bars show what happens without one.
+The first two losses were a part of trading. The other ₹3,000 was not. It was the price of not stopping.
+## The circle, and where to break it
+1. A normal loss.
+2. "I have to win it back today."
+3. A bigger trade with no setup.
+4. A bigger loss.
+5. Back to step 2, with more anger.
+It is hard to break the circle at step 3, when you are already angry. It is easy at step 1, if the rule was written in the morning. That is the whole secret: **decide when you are calm, and only obey when you are not.**
+## Turn feelings into rules
+| Problem | A rule you can follow
+| FOMO | If the price has moved away from my entry, I do not chase. I write "missed" and wait.
+| Greed | The target is fixed before entry. I may not move it during the trade.
+| Revenge | After two losses the app is closed until tomorrow.
+| Fear of exit | The stop is placed in the system at the same time as the entry.
+| Boredom | No setup by 11 am means no trade. I read my notes instead.
+A good rule can be checked with yes or no. "I will be disciplined" is not a rule. "I take at most three trades a day" is.
+## Check yourself before you start
+Answer these honestly, before the market opens:
+- Did I sleep well?
+- Am I angry or worried about something else today?
+- Do I **need** to make money today?
+- Did I write my plan?
+If the third answer is yes, do not trade. Money that is needed for rent or fees makes every small move frightening, and frightened people do not follow plans.
+## A journal page that works
+Keep it short, or you will stop after a week.
+| Column | Example
+| Setup | Support zone, daily chart
+| Plan followed? | Yes / No
+| Result in R | −1R
+| Feeling before entry | Calm / Hurried / Angry
+| One line | "Entered late because of a message in a group"
+After 30 trades, add up the results of the "No" rows alone. For many people this one total explains most of their loss.
+## The phone and the crowd
+Groups, tips and profit screenshots make FOMO worse. You see the winning trade and never the ten losing ones. During market hours, mute the groups and keep only your chart and your plan open. If you trade because someone else is sure, you will not know when to exit, as the idea was never yours.
+## When to take a longer break
+Stop for a week or more if you hide losses from your family, borrow to trade, or cannot think of anything else. This is not weakness. The market will be open next month too. Please talk to someone you trust, or to a doctor or counsellor.
+## Questions beginners ask
+? Can I remove my emotions completely? :: No, and you do not have to. You only need rules that keep working on the days when you are emotional.
+? How long does discipline take? :: There is no fixed time. Start with one rule and follow it for 21 days. Our free <a href="discipline-challenge.html" style="color:var(--blue)">21-Day Discipline Challenge</a> gives you one small task a day.
+? Does practice without money help? :: It helps you learn the steps. The feelings come only with real money, so when you begin, keep the amount very small.

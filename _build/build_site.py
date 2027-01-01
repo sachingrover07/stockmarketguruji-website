@@ -38,10 +38,10 @@ from pa_words import to_pa  # the Punjabi pages
 from caps import caps  # capital first letters on the English pages
 # Pages that also exist in Hindi under /hi/. The EN | हिंदी button switches between the two.
 HI_PAGES = {"index.html", "tools.html", "holidays.html", "brokerage.html", "courses.html", "sip.html", "journal.html",
-            "learn.html", "community.html", "contact.html", "game.html", "policies.html", "paper-trading.html", "account.html", "market-recap.html", "glossary.html", "iv-calculator.html", "discipline-challenge.html", "chart-game.html",
+            "learn.html", "community.html", "contact.html", "game.html", "about.html", "policies.html", "paper-trading.html", "account.html", "market-recap.html", "glossary.html", "iv-calculator.html", "discipline-challenge.html", "chart-game.html",
             # the free lessons (lessons.py)
             "what-is-stock-market.html", "order-types.html", "candlestick.html", "support-resistance.html", "call-put-options.html", "lot-size-premium.html", "position-sizing.html", "risk-reward.html", "trading-psychology.html"}
-PA_PAGES = {"index.html", "learn.html", "discipline-challenge.html", "chart-game.html"}  # also in Punjabi under /pa/; the lessons are added with LFILE below
+PA_PAGES = {"index.html", "about.html", "learn.html", "discipline-challenge.html", "chart-game.html"}  # also in Punjabi under /pa/; the lessons are added with LFILE below
 def pa_links(s):
     """Links on a Punjabi page: a page without a Punjabi one opens in Hindi."""
     return re.sub(r'href="([a-z0-9-]+\.html)(?=["#?])', lambda m: m[0] if m[1] in PA_PAGES or m[1] not in HI_PAGES else f'href="../hi/{m[1]}', s)
@@ -66,7 +66,7 @@ FOOT_EN = f'''<footer>
       <div><a class="brand" href="index.html" aria-label="Stock Market Guru Ji home">{MARK}</a>Learn · Trade · Grow<br>Stock market education for a better tomorrow.</div>
       <div><h4>Learn</h4><a href="courses.html">Courses</a><a href="sip.html">SIP calculator</a><a href="tools.html">Trading tools</a><a href="journal.html">Trading journal</a><a href="game.html">Bubble game</a><a href="learn.html">Free learning</a><a href="books.html">Books</a><a href="glossary.html">Glossary A–Z</a><a href="community.html">Community</a></div>
       <div><h4>Legal</h4><a href="policies.html#terms">Terms of Use</a><a href="policies.html#privacy">Privacy Policy</a><a href="policies.html#refund">Refund Policy</a><a href="policies.html#disclaimer">Disclaimer</a></div>
-      <div><h4>Connect</h4><a href="contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
+      <div><h4>Connect</h4><a href="about.html">About us</a><a href="contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved. For educational purposes only. Not investment advice.</div>
   </div>
@@ -77,7 +77,7 @@ FOOT_HI = f'''<footer>
       <div><a class="brand" href="./" aria-label="Stock Market Guru Ji home">{MARK}</a>सीखें · ट्रेड करें · आगे बढ़ें<br>बेहतर कल के लिए शेयर मार्केट की शिक्षा।</div>
       <div><h4>सीखें</h4><a href="courses.html">कोर्स</a><a href="sip.html">SIP कैलकुलेटर</a><a href="tools.html">ट्रेडिंग टूल्स</a><a href="journal.html">ट्रेडिंग जर्नल</a><a href="game.html">बबल गेम</a><a href="learn.html">फ्री लर्निंग</a><a href="../books.html">किताबें</a><a href="glossary.html">शब्दकोश A–Z</a><a href="community.html">कम्युनिटी</a></div>
       <div><h4>कानूनी</h4><a href="policies.html#terms">उपयोग की शर्तें</a><a href="policies.html#privacy">प्राइवेसी पॉलिसी</a><a href="policies.html#refund">रिफंड पॉलिसी</a><a href="policies.html#disclaimer">डिस्क्लेमर</a></div>
-      <div><h4>जुड़ें</h4><a href="contact.html">संपर्क करें</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
+      <div><h4>जुड़ें</h4><a href="about.html">हमारे बारे में</a><a href="contact.html">संपर्क करें</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a><a href="https://www.youtube.com/@stockmarketguruji07">YouTube</a><a href="https://www.instagram.com/stockmarketguruji/">Instagram</a></div>
     </div>
     <div class="legal">© <span id="yr"></span> Stock Market Guru Ji, CMS Tech Services, मोहाली का ब्रांड। सर्वाधिकार सुरक्षित। सिर्फ़ शिक्षा के लिए। निवेश की सलाह नहीं।</div>
   </div>
@@ -91,6 +91,7 @@ def share_img(fname, lang="en"):
     u = "https://stockmarketguruji.co.in/" + p
     return f'<meta property="og:image" content="{u}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:site_name" content="Stock Market Guru Ji">'
 
+NO_ADS = {"game.html", "chart-game.html", "contact.html", "community.html", "about.html"}  # little text: AdSense refused the site for "Low value content" on 31 Dec 2026
 def page(fname, title, desc, body, active, lang="en", private=False, quiet=False, tail="", ld=""):
     pa = lang == "pa"; hi = lang != "en"; P = "../" if hi else ""; L = hil if hi else (lambda h: h)  # a Punjabi page starts as the Hindi one, see pa_words.py
     X = (lambda s: pa_links(to_pa(s))) if pa else (lambda s: s)
@@ -114,6 +115,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
     foot = X(FOOT_HI) if hi else FOOT_EN
     # The account page is not for search engines, and carries no ads or chat scripts.
     ADS = '<meta name="robots" content="noindex">' if private else ADSENSE
+    if fname in NO_ADS and not private: ADS = ""
     if quiet and not private: ADS = ""  # the book: no ads and no chat button over the text
     CHAT = "" if private or quiet else f'<script src="{P}assets/chat.js?v=3"></script>\n'
     html = f'''<!DOCTYPE html>
@@ -130,7 +132,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=31">{_sale.HEAD}
+<link rel="stylesheet" href="{P}assets/site.css?v=32">{_sale.HEAD}
 <title>{title}</title>
 {ld}{ADS}
 </head>
@@ -890,27 +892,27 @@ def lesson(lid, n, title, sub, body):
 
 L = []
 L.append(('<div class="cat">Market basics</div>', [
- lesson("market", 1, "What is the stock market?", "3 min read",
+ lesson("market", 1, "What is the stock market?", "6 min read",
   "<p>A stock market is where shares of listed companies are bought and sold. In India the two main exchanges are the <b>NSE</b> and the <b>BSE</b>, and the market is regulated by <b>SEBI</b>.</p><p>To trade you need a trading account with a broker and a demat account, where your shares are held electronically. When you buy a share, you own a small part of that company.</p><p>Prices move because of supply and demand: news, results, the wider economy and the mood of traders all play a part.</p>"),
- lesson("orders", 2, "Order types: market, limit and stop loss", "4 min read",
+ lesson("orders", 2, "Order types: market, limit and stop loss", "7 min read",
   "<ul><li><b>Market order:</b> buys or sells immediately at the best available price. Fast, but the price is not guaranteed.</li><li><b>Limit order:</b> buys or sells only at your price or better. The price is controlled, but the order may not fill.</li><li><b>Stop-loss order:</b> becomes active when the price reaches your trigger level and is used to limit a loss.</li></ul><div class=\"ex\">Example: you buy at ₹200 and place a stop loss at ₹190. If the price falls to ₹190, your order is triggered to exit and cap the loss.</div><p>Always know where your stop loss is <i>before</i> you enter a trade.</p>"),
- lesson("candles", 3, "How to read a candlestick", "3 min read",
+ lesson("candles", 3, "How to read a candlestick", "6 min read",
   "<p>Each candle shows four prices for a time period: <b>open, high, low and close</b>.</p><ul><li>A <b>green</b> (bullish) candle closes above where it opened.</li><li>A <b>red</b> (bearish) candle closes below where it opened.</li><li>The thick part is the <b>body</b> (open to close). The thin lines are the <b>wicks</b> (the high and low).</li></ul><p>Long wicks show that price went there but was pushed back. One candle alone means little: read candles together with the trend and key levels.</p>"),
- lesson("sr", 4, "Support and resistance", "3 min read",
+ lesson("sr", 4, "Support and resistance", "6 min read",
   "<p><b>Support</b> is a price area where buying has stopped the price from falling before. <b>Resistance</b> is an area where selling has stopped the price from rising.</p><p>These are zones, not exact lines. When a level breaks clearly, old resistance often acts as new support, and the other way round.</p><div class=\"ex\">Tip: mark only the most obvious levels on a daily chart. Too many lines lead to confusion.</div>"),
 ]))
 L.append(('<div class="cat">Options</div>', [
- lesson("options", 5, "Call and put options, simply explained", "4 min read",
+ lesson("options", 5, "Call and put options, simply explained", "7 min read",
   "<p>An option is a contract that gives the buyer the <b>right, but not the obligation</b>, to buy or sell something at a fixed price (the <b>strike</b>) on or before expiry.</p><ul><li>A <b>call</b> gains value when the price of the underlying goes up.</li><li>A <b>put</b> gains value when the price goes down.</li></ul><p>The buyer pays a <b>premium</b>. The most an option buyer can lose is that premium. The seller receives the premium but can face much larger losses, which is why option selling needs more capital and strict risk control.</p><p>Options lose time value as expiry gets closer. This is called <b>time decay</b>, and it works against the buyer.</p>"),
- lesson("lots", 6, "Lot size, premium and your real risk", "3 min read",
+ lesson("lots", 6, "Lot size, premium and your real risk", "6 min read",
   "<p>Index and stock options trade in fixed <b>lots</b> set by the exchange, and lot sizes can change over time. Always check the current lot size before you trade.</p><div class=\"ex\">Example: if the lot size is 65 (NIFTY at the time of writing) and you buy one lot at a premium of ₹120, you pay 65 × 120 = ₹7,800. If the premium falls to ₹90, the loss is 65 × 30 = ₹1,950, plus charges.</div><p>Think in rupees, not in points. A small move in premium can be a big move in your account.</p>"),
 ]))
 L.append(('<div class="cat">Risk &amp; psychology</div>', [
- lesson("sizing", 7, "Position sizing: the 1% rule", "3 min read",
+ lesson("sizing", 7, "Position sizing: the 1% rule", "6 min read",
   "<p>Many traders risk no more than <b>1% of their capital</b> on a single trade. That way a losing streak hurts, but it does not end your trading.</p><div class=\"ex\">Capital ₹1,00,000 → 1% risk = ₹1,000.<br>Entry ₹500, stop loss ₹480 → risk per share ₹20.<br>Quantity = ₹1,000 ÷ ₹20 = <b>50 shares</b>.</div><p>Our free <a href=\"tools.html\" style=\"color:var(--blue)\">Position Size Calculator</a> does this for you.</p>"),
- lesson("rr", 8, "Risk : reward and win rate", "3 min read",
+ lesson("rr", 8, "Risk : reward and win rate", "6 min read",
   "<p>Risk : reward compares what you can lose with what you aim to make. Risking ₹10 to make ₹20 is <b>1 : 2</b>.</p><p>With 1 : 2, you only need to be right a little more than <b>1 in 3 trades</b> to break even, before charges. With 1 : 1, you need to be right more than half the time.</p><p>Good trades come from a good setup, a clear stop and a realistic target, not from hoping.</p>"),
- lesson("psych", 9, "Trading psychology: fear, greed and revenge", "4 min read",
+ lesson("psych", 9, "Trading psychology: fear, greed and revenge", "7 min read",
   "<ul><li><b>FOMO:</b> jumping in late because the move has already started.</li><li><b>Greed:</b> moving your target or adding size without a plan.</li><li><b>Revenge trading:</b> trading again quickly to win back a loss.</li><li><b>Fear:</b> exiting good trades too early or skipping your setup.</li></ul><p>The fix is boring but it works: written rules, a fixed risk per trade, a daily loss limit and a journal. Our <a href=\"https://journal.stockmarketguruji.co.in/\" style=\"color:var(--blue)\">Trading Journal</a> shows how much each mindset has cost you.</p>"),
 ]))
 lessons_html = "".join(cat + '<div class="lessons">' + "".join(ls) + "</div>" for cat, ls in L)
@@ -1298,7 +1300,7 @@ page("brokerage.html", "Brokerage Calculator: STT, GST & All Charges (Intraday, 
      "Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.", brokerage_body, "Trading Tools")
 
 # ---------------- HINDI PAGES ----------------
-for _f in ("hi.py", "hi2.py", "pa.py", "extra.py", "iv.py", "paper_closed.py", "challenge.py", "chart_game.py", "lessons.py", "book.py"):
+for _f in ("hi.py", "hi2.py", "pa.py", "extra.py", "iv.py", "paper_closed.py", "challenge.py", "chart_game.py", "about.py", "lessons.py", "book.py"):
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), encoding="utf-8").read())
 
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------
@@ -1306,7 +1308,7 @@ import datetime as _dt
 _today = _dt.date.today().isoformat()
 _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "0.9", "monthly"), ("journal.html", "0.8", "monthly"),
           ("courses.html", "0.7", "monthly"), ("learn.html", "0.7", "weekly"), ("community.html", "0.5", "monthly"),
-          ("contact.html", "0.5", "yearly"), ("game.html", "0.5", "monthly"), ("holidays.html", "0.8", "weekly"), ("brokerage.html", "0.8", "monthly"),
+          ("contact.html", "0.5", "yearly"), *[(_h + "about.html", "0.6", "monthly") for _h in ("", "hi/", "pa/")], ("game.html", "0.5", "monthly"), ("holidays.html", "0.8", "weekly"), ("brokerage.html", "0.8", "monthly"),
           ("policies.html", "0.3", "yearly"), ("books.html", "0.9", "monthly"), ("combo.html", "0.8", "monthly"), ("book.html", "0.8", "monthly"), *[(f"book-{_k}.html", "0.8", "monthly") for _k in range(2, 9)],
           ("hi/", "0.9", "weekly"), ("hi/tools.html", "0.8", "weekly"), ("hi/holidays.html", "0.8", "weekly"), ("hi/brokerage.html", "0.8", "monthly"),
           ("hi/courses.html", "0.6", "monthly"), ("hi/sip.html", "0.8", "monthly"), ("hi/journal.html", "0.7", "monthly"), ("hi/learn.html", "0.8", "weekly"),

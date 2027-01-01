@@ -155,6 +155,11 @@ LES = {
    ("नुकसान के बाद सबसे ज़्यादा क्या काम आता है?", ["थोड़ा रुकना और रोज़ की नुकसान सीमा", "तुरंत बड़ा ट्रेड", "Stop loss हटाना"], 0, "रुकना और तय सीमा आपके मन और पूँजी, दोनों को बचाते हैं।")])}),
 }
 
+import more as _more  # the longer part of each lesson: _build/more/
+MORE = {}
+for _l in ("en", "hi", "pa"):
+    if os.path.exists(os.path.join(_more._dir, _l + ".txt")): _more.check([_l]); MORE[_l] = {k: _more.html(v) for k, v in _more.load(_l).items()}
+
 _LANGS = ("en", "hi", "pa")  # the order of LREG
 LES_JS = '<script src="{r}assets/lessons.js?v=2"></script>'
 
@@ -185,6 +190,7 @@ def lesson_page(lang, i):
   <div class="wrap"><article class="lart" data-lesson="{lid}">
     {body}
     {more}
+    {MORE.get(lang, {}).get(lid, "")}
     <p><a class="btn ghost" href="{fix(tool)}">{tlabel} →</a></p>
     <div class="quiz" id="quiz"><h2>{T("Check yourself: 3 questions", "ख़ुद को परखें: 3 सवाल")}</h2>{qs}<p class="qres" id="qres" role="status" hidden></p></div>
     <div class="lnav" role="navigation" aria-label="{T("Lessons", "लेसन")}">{near(i - 1, T("Previous lesson", "पिछला लेसन"), "pv")}{nxt}</div>

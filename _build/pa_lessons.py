@@ -3,23 +3,23 @@
 # LP: id → (title, minutes, first part);  LES_PA: id → (name, Google title, description, tool label, more text, quiz)
 
 LP = {
-"market": ("Share market ਕੀ ਹੈ?", "3 ਮਿੰਟ",
+"market": ("Share market ਕੀ ਹੈ?", "6 ਮਿੰਟ",
   "<p>Share market ਉਹ ਥਾਂ ਹੈ ਜਿੱਥੇ listed companies ਦੇ shares ਖਰੀਦੇ ਤੇ ਵੇਚੇ ਜਾਂਦੇ ਹਨ। India ਵਿੱਚ ਦੋ ਵੱਡੇ exchange ਹਨ, <b>NSE</b> ਤੇ <b>BSE</b>, ਅਤੇ market ਨੂੰ <b>SEBI</b> regulate ਕਰਦਾ ਹੈ।</p><p>Trade ਕਰਨ ਲਈ ਤੁਹਾਨੂੰ broker ਕੋਲ ਇੱਕ trading account ਅਤੇ ਇੱਕ Demat account ਚਾਹੀਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਤੁਹਾਡੇ shares electronic ਰੂਪ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ। ਜਦੋਂ ਤੁਸੀਂ ਇੱਕ share ਖਰੀਦਦੇ ਹੋ, ਤੁਸੀਂ ਉਸ company ਦੇ ਛੋਟੇ ਜਿਹੇ ਹਿੱਸੇ ਦੇ ਮਾਲਕ ਬਣ ਜਾਂਦੇ ਹੋ।</p><p>Price ਮੰਗ ਤੇ ਸਪਲਾਈ ਨਾਲ ਚੱਲਦੀ ਹੈ: ਖ਼ਬਰਾਂ, company ਦੇ ਨਤੀਜੇ, ਦੇਸ਼ ਦੀ economy ਤੇ traders ਦਾ ਮੂਡ, ਸਭ ਦਾ ਅਸਰ ਹੁੰਦਾ ਹੈ।</p>"),
-"orders": ("Order ਦੀਆਂ ਕਿਸਮਾਂ: market, limit ਤੇ stop loss", "4 ਮਿੰਟ",
+"orders": ("Order ਦੀਆਂ ਕਿਸਮਾਂ: market, limit ਤੇ stop loss", "7 ਮਿੰਟ",
   "<ul><li><b>Market order:</b> ਉਸੇ ਵੇਲੇ, ਮਿਲ ਰਹੀ ਸਭ ਤੋਂ ਵਧੀਆ price 'ਤੇ ਖਰੀਦਦਾ ਜਾਂ ਵੇਚਦਾ ਹੈ। ਤੇਜ਼ ਹੈ, ਪਰ price ਦੀ guarantee ਨਹੀਂ।</li><li><b>Limit order:</b> ਸਿਰਫ਼ ਤੁਹਾਡੀ price ਜਾਂ ਉਸ ਤੋਂ ਬਿਹਤਰ 'ਤੇ ਖਰੀਦਦਾ ਜਾਂ ਵੇਚਦਾ ਹੈ। Price ਤੁਹਾਡੇ ਹੱਥ ਵਿੱਚ ਹੈ, ਪਰ ਹੋ ਸਕਦਾ ਹੈ order ਪੂਰਾ ਨਾ ਹੋਵੇ।</li><li><b>Stop-loss order:</b> price ਤੁਹਾਡੇ trigger level 'ਤੇ ਪਹੁੰਚਦੇ ਹੀ ਚਾਲੂ ਹੁੰਦਾ ਹੈ। ਇਹ ਨੁਕਸਾਨ ਨੂੰ ਸੀਮਤ ਰੱਖਣ ਲਈ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।</li></ul><div class=\"ex\">ਉਦਾਹਰਣ: ਤੁਸੀਂ ₹200 'ਤੇ ਖਰੀਦਿਆ ਤੇ ₹190 'ਤੇ stop loss ਲਾਇਆ। ਜੇ price ₹190 ਤੱਕ ਡਿੱਗੇ, ਤਾਂ ਤੁਹਾਡਾ order ਚਾਲੂ ਹੋ ਕੇ ਤੁਹਾਨੂੰ trade ਤੋਂ ਬਾਹਰ ਕੱਢਦਾ ਹੈ, ਤਾਂ ਜੋ ਨੁਕਸਾਨ ਹੋਰ ਨਾ ਵਧੇ।</div><p>Trade ਲੈਣ ਤੋਂ <i>ਪਹਿਲਾਂ</i> ਹਮੇਸ਼ਾ ਪਤਾ ਹੋਵੇ ਕਿ ਤੁਹਾਡਾ stop loss ਕਿੱਥੇ ਹੈ।</p>"),
-"candles": ("Candlestick ਕਿਵੇਂ ਪੜ੍ਹੀਏ", "3 ਮਿੰਟ",
+"candles": ("Candlestick ਕਿਵੇਂ ਪੜ੍ਹੀਏ", "6 ਮਿੰਟ",
   "<p>ਹਰ candle ਕਿਸੇ ਇੱਕ ਸਮੇਂ ਦੀਆਂ ਚਾਰ prices ਦਿਖਾਉਂਦੀ ਹੈ: <b>open, high, low ਤੇ close</b>।</p><ul><li><b>ਹਰੀ</b> (bullish) candle ਜਿੱਥੇ ਖੁੱਲ੍ਹੀ ਸੀ, ਉਸ ਤੋਂ ਉੱਪਰ ਬੰਦ ਹੁੰਦੀ ਹੈ।</li><li><b>ਲਾਲ</b> (bearish) candle ਜਿੱਥੇ ਖੁੱਲ੍ਹੀ ਸੀ, ਉਸ ਤੋਂ ਥੱਲੇ ਬੰਦ ਹੁੰਦੀ ਹੈ।</li><li>ਮੋਟਾ ਹਿੱਸਾ <b>body</b> ਹੈ (open ਤੋਂ close)। ਪਤਲੀਆਂ ਲਾਈਨਾਂ <b>wick</b> ਹਨ (high ਤੇ low)।</li></ul><p>ਲੰਬੀ wick ਦੱਸਦੀ ਹੈ ਕਿ price ਉੱਥੇ ਗਈ ਸੀ, ਪਰ ਵਾਪਸ ਧੱਕ ਦਿੱਤੀ ਗਈ। ਇਕੱਲੀ candle ਦਾ ਬਹੁਤਾ ਮਤਲਬ ਨਹੀਂ: candles ਨੂੰ trend ਤੇ ਮੁੱਖ levels ਦੇ ਨਾਲ ਪੜ੍ਹੋ।</p>"),
-"sr": ("Support ਤੇ resistance", "3 ਮਿੰਟ",
+"sr": ("Support ਤੇ resistance", "6 ਮਿੰਟ",
   "<p><b>Support</b> price ਦਾ ਉਹ ਇਲਾਕਾ ਹੈ ਜਿੱਥੇ ਪਹਿਲਾਂ buying ਨੇ price ਨੂੰ ਡਿੱਗਣ ਤੋਂ ਰੋਕਿਆ ਸੀ। <b>Resistance</b> ਉਹ ਇਲਾਕਾ ਹੈ ਜਿੱਥੇ selling ਨੇ price ਨੂੰ ਵਧਣ ਤੋਂ ਰੋਕਿਆ ਸੀ।</p><p>ਇਹ zone ਹੁੰਦੇ ਹਨ, ਬਿਲਕੁਲ ਪੱਕੀ ਲਾਈਨ ਨਹੀਂ। ਜਦੋਂ ਕੋਈ level ਸਾਫ਼ ਟੁੱਟਦਾ ਹੈ, ਤਾਂ ਪੁਰਾਣਾ resistance ਅਕਸਰ ਨਵਾਂ support ਬਣ ਜਾਂਦਾ ਹੈ, ਤੇ ਇਸ ਤੋਂ ਉਲਟ ਵੀ।</p><div class=\"ex\">ਸੁਝਾਅ: daily chart 'ਤੇ ਸਿਰਫ਼ ਸਭ ਤੋਂ ਸਾਫ਼ ਦਿਸਦੇ levels mark ਕਰੋ। ਬਹੁਤੀਆਂ ਲਾਈਨਾਂ ਨਾਲ ਉਲਝਣ ਪੈਦਾ ਹੁੰਦੀ ਹੈ।</div>"),
-"options": ("Call ਤੇ put option, ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ", "4 ਮਿੰਟ",
+"options": ("Call ਤੇ put option, ਸੌਖੀ ਭਾਸ਼ਾ ਵਿੱਚ", "7 ਮਿੰਟ",
   "<p>Option ਇੱਕ contract ਹੈ ਜੋ ਖਰੀਦਣ ਵਾਲੇ ਨੂੰ ਇੱਕ ਤੈਅ price (<b>strike</b>) 'ਤੇ expiry ਤੱਕ ਕੁਝ ਖਰੀਦਣ ਜਾਂ ਵੇਚਣ ਦਾ <b>ਹੱਕ ਦਿੰਦਾ ਹੈ, ਪਰ ਮਜਬੂਰੀ ਨਹੀਂ</b>।</p><ul><li><b>Call</b> ਦੀ value ਉਦੋਂ ਵਧਦੀ ਹੈ ਜਦੋਂ underlying ਦੀ price ਉੱਪਰ ਜਾਂਦੀ ਹੈ।</li><li><b>Put</b> ਦੀ value ਉਦੋਂ ਵਧਦੀ ਹੈ ਜਦੋਂ price ਥੱਲੇ ਜਾਂਦੀ ਹੈ।</li></ul><p>Buyer <b>premium</b> ਦਿੰਦਾ ਹੈ। Option buyer ਦਾ ਵੱਧ ਤੋਂ ਵੱਧ ਨੁਕਸਾਨ ਉਹੀ premium ਹੈ। Seller ਨੂੰ premium ਮਿਲਦਾ ਹੈ, ਪਰ ਉਸ ਦਾ ਨੁਕਸਾਨ ਕਿਤੇ ਵੱਡਾ ਹੋ ਸਕਦਾ ਹੈ। ਇਸ ਲਈ option selling ਵਿੱਚ ਜ਼ਿਆਦਾ capital ਤੇ ਸਖ਼ਤ risk control ਚਾਹੀਦਾ ਹੈ।</p><p>Expiry ਨੇੜੇ ਆਉਣ 'ਤੇ option ਦੀ time value ਘਟਦੀ ਜਾਂਦੀ ਹੈ। ਇਸਨੂੰ <b>time decay</b> ਕਹਿੰਦੇ ਹਨ, ਤੇ ਇਹ buyer ਦੇ ਖ਼ਿਲਾਫ਼ ਕੰਮ ਕਰਦਾ ਹੈ।</p>"),
-"lots": ("Lot size, premium ਤੇ ਤੁਹਾਡਾ ਅਸਲੀ risk", "3 ਮਿੰਟ",
+"lots": ("Lot size, premium ਤੇ ਤੁਹਾਡਾ ਅਸਲੀ risk", "6 ਮਿੰਟ",
   "<p>Index ਤੇ stock options exchange ਦੇ ਤੈਅ ਕੀਤੇ <b>lot</b> ਵਿੱਚ trade ਹੁੰਦੇ ਹਨ, ਤੇ lot size ਸਮੇਂ ਦੇ ਨਾਲ ਬਦਲ ਸਕਦਾ ਹੈ। Trade ਤੋਂ ਪਹਿਲਾਂ ਹਮੇਸ਼ਾ ਹੁਣ ਵਾਲਾ lot size ਦੇਖੋ।</p><div class=\"ex\">ਉਦਾਹਰਣ: ਜੇ lot size 65 ਹੈ (ਲਿਖਣ ਵੇਲੇ NIFTY ਦਾ) ਤੇ ਤੁਸੀਂ ਇੱਕ lot ₹120 premium 'ਤੇ ਖਰੀਦਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ 65 × 120 = ₹7,800 ਦਿੰਦੇ ਹੋ। ਜੇ premium ₹90 ਹੋ ਜਾਵੇ, ਤਾਂ ਨੁਕਸਾਨ 65 × 30 = ₹1,950, ਤੇ charges ਵੱਖਰੇ।</div><p>Points ਵਿੱਚ ਨਹੀਂ, ਰੁਪਏ ਵਿੱਚ ਸੋਚੋ। Premium ਦੀ ਛੋਟੀ ਜਿਹੀ ਚਾਲ ਵੀ ਤੁਹਾਡੇ account ਵਿੱਚ ਵੱਡੀ ਚਾਲ ਹੋ ਸਕਦੀ ਹੈ।</p>"),
-"sizing": ("Position sizing: 1% ਦਾ ਨਿਯਮ", "3 ਮਿੰਟ",
+"sizing": ("Position sizing: 1% ਦਾ ਨਿਯਮ", "6 ਮਿੰਟ",
   "<p>ਬਹੁਤ ਸਾਰੇ traders ਇੱਕ trade ਵਿੱਚ ਆਪਣੀ <b>capital ਦੇ 1%</b> ਤੋਂ ਵੱਧ risk ਨਹੀਂ ਲੈਂਦੇ। ਇਸ ਨਾਲ ਲਗਾਤਾਰ ਨੁਕਸਾਨ ਚੁਭਦਾ ਤਾਂ ਹੈ, ਪਰ ਤੁਹਾਡੀ trading ਖਤਮ ਨਹੀਂ ਕਰਦਾ।</p><div class=\"ex\">Capital ₹1,00,000 → 1% risk = ₹1,000।<br>Entry ₹500, stop loss ₹480 → ਪ੍ਰਤੀ share risk ₹20।<br>Quantity = ₹1,000 ÷ ₹20 = <b>50 shares</b>।</div><p>ਸਾਡਾ ਫ੍ਰੀ <a href=\"tools.html\" style=\"color:var(--blue)\">Position Size calculator</a> ਇਹ ਹਿਸਾਬ ਤੁਹਾਡੇ ਲਈ ਕਰ ਦਿੰਦਾ ਹੈ।</p>"),
-"rr": ("Risk : reward ਤੇ win rate", "3 ਮਿੰਟ",
+"rr": ("Risk : reward ਤੇ win rate", "6 ਮਿੰਟ",
   "<p>Risk : reward ਦੱਸਦਾ ਹੈ ਕਿ ਤੁਸੀਂ ਕਿੰਨਾ ਗੁਆ ਸਕਦੇ ਹੋ ਤੇ ਕਿੰਨਾ ਕਮਾਉਣ ਦਾ target ਹੈ। ₹20 ਕਮਾਉਣ ਲਈ ₹10 ਦਾ risk <b>1 : 2</b> ਹੈ।</p><p>1 : 2 'ਤੇ, break-even ਲਈ (charges ਤੋਂ ਪਹਿਲਾਂ) ਤੁਹਾਡੇ ਬੱਸ <b>3 ਵਿੱਚੋਂ 1 ਤੋਂ ਥੋੜ੍ਹੇ ਵੱਧ</b> trade ਸਹੀ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ। 1 : 1 'ਤੇ ਅੱਧੇ ਤੋਂ ਵੱਧ ਵਾਰ ਸਹੀ ਹੋਣਾ ਪੈਂਦਾ ਹੈ।</p><p>ਚੰਗੇ trade ਚੰਗੇ setup, ਸਾਫ਼ stop ਤੇ ਸਹੀ target ਤੋਂ ਆਉਂਦੇ ਹਨ, ਉਮੀਦ ਤੋਂ ਨਹੀਂ।</p>"),
-"psych": ("Trading psychology: ਡਰ, ਲਾਲਚ ਤੇ ਬਦਲਾ", "4 ਮਿੰਟ",
+"psych": ("Trading psychology: ਡਰ, ਲਾਲਚ ਤੇ ਬਦਲਾ", "7 ਮਿੰਟ",
   "<ul><li><b>FOMO:</b> ਚਾਲ ਸ਼ੁਰੂ ਹੋ ਜਾਣ ਤੋਂ ਬਾਅਦ ਦੇਰ ਨਾਲ entry ਲੈਣਾ।</li><li><b>ਲਾਲਚ:</b> ਬਿਨਾਂ plan ਦੇ target ਖਿਸਕਾਉਣਾ ਜਾਂ quantity ਵਧਾਉਣਾ।</li><li><b>Revenge trading:</b> ਨੁਕਸਾਨ ਵਾਪਸ ਲਿਆਉਣ ਲਈ ਜਲਦੀ-ਜਲਦੀ ਫਿਰ trade ਕਰਨਾ।</li><li><b>ਡਰ:</b> ਚੰਗੇ trade ਵਿੱਚੋਂ ਜਲਦੀ ਨਿਕਲ ਜਾਣਾ ਜਾਂ ਆਪਣਾ setup ਛੱਡ ਦੇਣਾ।</li></ul><p>ਇਲਾਜ boring ਹੈ, ਪਰ ਕੰਮ ਕਰਦਾ ਹੈ: ਲਿਖੇ ਹੋਏ ਨਿਯਮ, ਹਰ trade 'ਤੇ ਤੈਅ risk, ਦਿਨ ਦੀ loss limit ਤੇ ਇੱਕ journal। ਸਾਡਾ <a href=\"https://journal.stockmarketguruji.co.in/\" style=\"color:var(--blue)\">Trading Journal</a> ਦਿਖਾਉਂਦਾ ਹੈ ਕਿ ਹਰ mindset ਨੇ ਤੁਹਾਡਾ ਕਿੰਨਾ ਨੁਕਸਾਨ ਕਰਵਾਇਆ।</p>"),
 }
 
