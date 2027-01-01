@@ -8,7 +8,7 @@
   {
    "t": "Reading Candlesticks",
    "s": "Ek candle mein buyer aur seller ki poori story",
-   "p": 4
+   "p": 6
   },
   {
    "t": "Trend and Market Structure",
@@ -18,7 +18,7 @@
   {
    "t": "Support and Resistance",
    "s": "Floor aur ceiling, jahan price aksar rukta hai",
-   "p": 4
+   "p": 6
   },
   {
    "t": "Fair Value Gap (FVG)",
@@ -33,32 +33,32 @@
   {
    "t": "Call and Put Options",
    "s": "Token dekar kharidne ka right lena",
-   "p": 4
+   "p": 6
   },
   {
    "t": "Premium, Lot Size and Expiry",
    "s": "Ice ka tukda jo roz melt hota hai",
-   "p": 4
+   "p": 6
   },
   {
    "t": "Position Sizing",
    "s": "Kitna lena hai, yeh pehle. Kya lena hai, yeh baad mein.",
-   "p": 4
+   "p": 6
   },
   {
    "t": "Risk and Reward",
    "s": "Aadhe se zyada baar galat hokar bhi bach sakte ho",
-   "p": 4
+   "p": 6
   },
   {
    "t": "Mindset and Journaling",
    "s": "Sabse mushkil chart aapka mind hai",
-   "p": 4
+   "p": 6
   },
   {
    "t": "My Trading Plan",
    "s": "Ab tak padha, ab likho",
-   "p": 4
+   "p": 10
   }
  ],
  "free": [

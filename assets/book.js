@@ -168,7 +168,7 @@
     if (t.closest(".bedge")) return go(t.closest(".pv") ? -1 : 1);
     if (g && g.dataset.go === "again" && !user && logged()) return account(); if (g) { if (g.dataset.go !== "again") return jump(g.dataset.go === "resume" && resume() || [1, 0]); return show(); }
     if (t.closest(".bcover")) return go(1);
-    if (q) { const w = q.parentNode, all = [...w.querySelectorAll("button")], ok = all.indexOf(q) === +w.dataset.a; all.forEach(x => x.className = ""); q.className = ok ? "ok" : "no"; w.querySelector(".bw").textContent = ok ? SAY[seen][0] + w.dataset.w : SAY[seen][1]; }
+    if (q) { const w = q.parentNode, all = [...w.querySelectorAll("button")], ok = all.indexOf(q) === +w.dataset.a; all.forEach(x => x.className = ""); q.className = ok ? "ok" : "no"; w.querySelector(".bw").textContent = ok ? SAY[seen][0] + w.dataset.w : SAY[seen][1]; const pg = w.closest(".bpage"); if (pg && pg.scrollHeight > pg.clientHeight + 1) pg.classList.add("tall"); }
     if (rm) { rm.disabled = true; const o = await S.call(`book${KX}/unlink`, { id: rm.dataset.rm }); if (o.ok) { user = o.user; show(); } else { rm.disabled = false; $("bSt").textContent = say(o.error); } }
   });
   page.addEventListener("submit", async e => {

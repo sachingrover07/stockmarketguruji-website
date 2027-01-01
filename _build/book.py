@@ -49,7 +49,7 @@ for _b in BOOKS:
     page(_b["file"], f"{_T}, {_N} chapters in {_in3 or 'Hinglish'}, ₹{_b['price']} | Stock Market Guru Ji",
          ("Share market, candlesticks, support and resistance, FVG, options and risk: 12 chapters in simple Hinglish with charts, pictures and quizzes. Chapter 1 is free, full book ₹99 one time." if _k == 1 else
           f"{_b['topic']}: {_b['line']} {_N} chapters in {_in3 or 'simple Hinglish'}. Chapter 1 is free, full book ₹{_b['price']} one time."),
-         _book, "Books", quiet=True, tail='<script src="assets/book.js?v=15"></script>\n',
+         _book, "Books", quiet=True, tail='<script src="assets/book.js?v=16"></script>\n',
          ld=_ldj({"@type": ["Product", "Book"], "name": _T, "description": f"{_b['topic']}: {_b['line']}", "image": [_cover(_k), _S + f"img/share/{_b['file'][:-5]}.jpg"], "url": _S + _b["file"], "sku": f"smg-book-{_k}",
                   "brand": {"@type": "Brand", "name": "Stock Market Guru Ji"}, "publisher": _ORG, "bookFormat": "https://schema.org/EBook", "inLanguage": _lang(_b), "numberOfPages": _b["pages"], "about": _b["topic"],
                   "offers": _offer(_b["price"], _S + _b["file"])}, _crumb(("Books", "books.html"), (_T, _b["file"]))))

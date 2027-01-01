@@ -1,11 +1,11 @@
 """What a reader gets from the 8 books. Used on the home page, books.html, combo.html and in the buy box of each book.
 
 Write only what is really in the book. Never a promise of profit, returns or accuracy: these are skills to learn.
-QUESTIONS counts the questions with an answer in the paid chapters of all books (244 in December 2026).
+QUESTIONS counts the questions with an answer in the paid chapters of all books (292 in January 2027).
 """
-QUESTIONS = "240+"
+QUESTIONS = "290+"
 BOOK = {
-    1: ["Read a candle and see who was stronger: buyers or sellers", "Mark trend, support and resistance yourself", "Fix your quantity and stop-loss before a trade"],
+    1: ["Read a candle and see who was stronger: buyers or sellers", "Mark trend, support and resistance yourself, with practice charts", "Fix your quantity and stop-loss first, then take a 20-question final test"],
     2: ["Use volume, RSI, MACD and VWAP without confusion", "Spot double tops, triangles and flags on a chart", "Test your own system on old charts first"],
     3: ["See BOS, CHOCH and liquidity sweeps on a chart", "Mark order blocks and choose the better FVGs", "Write your SMC trade plan on one page"],
     4: ["Read the option chain, OI and IV step by step", "Understand why a premium falls as time passes", "Learn how spreads limit your loss"],
