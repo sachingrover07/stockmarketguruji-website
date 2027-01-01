@@ -149,7 +149,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 {body}
 {X(RISK_HI) if hi else RISK}
 {foot}
-<script src="{P}assets/site.js?v=24"></script>
+<script src="{P}assets/site.js?v=25"></script>
 <script src="{P}assets/account.js?v=17"></script>
 {'<script src="' + P + 'assets/booklang.js?v=2"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=5"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
 </body>

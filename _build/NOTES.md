@@ -219,3 +219,4 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - After going live, wait until Google has read the new pages (Search Console), then ask for the review in AdSense > Sites.
 - Each lesson ends with a box for one book (`LES_BOOK` in `_build/lessons.py`): a book that goes further than the free lesson. Price and name come from `books.json`.
 - Book 1 got 20 practice pages on 1 Jan 2027 (68 pages, still 12 chapters). Page counts per chapter: `p` in `book_free.json`; they must match the files in the bot, so send the files first, then publish the site.
+- New Year greeting: `assets/newyear.js` (gold 2027 balloons and confetti), loaded by the last part of `assets/site.js` from 1 to 5 January (India time), once per visitor, every year with the right number. Not inside a book or the account page. To see it any day: `index.html?newyear=2028`.

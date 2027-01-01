@@ -265,3 +265,15 @@ addEventListener("hashchange", openLesson); openLesson();
   });
 
 })();
+
+// New Year greeting (newyear.js): 1 to 5 January, India time, once per visitor. Not inside a book or the account page.
+(() => {
+  const d = new Date(Date.now() + 198e5), y = d.getUTCFullYear(), ask = (location.search.match(/[?&]newyear=(20\d\d)/) || [])[1];
+  const src = document.querySelector('script[src*="assets/site.js"]').src.replace(/site\.js.*/, "newyear.js?v=1");
+  if (!ask) {
+    if (d.getUTCMonth() || d.getUTCDate() > 5 || window.SMGBOOK || /account/.test(location.pathname) || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    try { if (localStorage.getItem("smg_ny") == y) return; localStorage.setItem("smg_ny", y); } catch { return; }
+  }
+  window.SMGNY = ask || y;
+  const s = document.createElement("script"); s.src = src; document.body.append(s);
+})();
