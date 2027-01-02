@@ -17,7 +17,7 @@ HOME_T = [
 ("We teach in Hindi, Punjabi and English. We do not give tips or trading calls.","हम हिंदी, पंजाबी और English में सिखाते हैं। हम टिप्स या ट्रेडिंग कॉल नहीं देते।","ਅਸੀਂ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਤੇ English ਵਿੱਚ ਸਿਖਾਉਂਦੇ ਹਾਂ। ਅਸੀਂ tips ਜਾਂ trading calls ਨਹੀਂ ਦਿੰਦੇ।"),
 ("Made-up prices, for practice","बनाए हुए भाव, सिर्फ़ प्रैक्टिस के लिए","ਬਣਾਏ ਹੋਏ ਭਾਅ, ਸਿਰਫ਼ practice ਲਈ"),
 ("Your capital (₹)","आपकी पूँजी (₹)","ਤੁਹਾਡੀ ਪੂੰਜੀ (₹)"),("Risk on one trade","एक ट्रेड पर रिस्क","ਇੱਕ trade 'ਤੇ risk"),("Entry price (₹)","Entry का भाव (₹)","Entry ਦਾ ਭਾਅ (₹)"),("Stop-loss price (₹)","Stop-loss भाव (₹)","Stop-loss ਭਾਅ (₹)"),("lot","lot","lot"),("What do you trade?","क्या ट्रेड करते हैं?","ਕੀ trade ਕਰਦੇ ਹੋ?"),("Futures","फ्यूचर्स","Futures"),("Shares","शेयर","Shares"),
-("Save this plan in my journal","यह प्लान मेरे जर्नल में सेव करें","ਇਹ plan ਮੇਰੇ journal ਵਿੱਚ save ਕਰੋ"),("Trading Journal Premium, ₹49 a month","Trading Journal Premium, ₹49 महीना","Trading Journal Premium, ₹49 ਮਹੀਨਾ"),
+("Save this plan in my journal","यह प्लान मेरे जर्नल में सेव करें","ਇਹ plan ਮੇਰੇ journal ਵਿੱਚ save ਕਰੋ"),("Trading Journal Premium, ₹49 a month or ₹399 a year","Trading Journal Premium, ₹49 महीना या ₹399 साल","Trading Journal Premium, ₹49 ਮਹੀਨਾ ਜਾਂ ₹399 ਸਾਲ"),
 ("Index or stock","इंडेक्स या स्टॉक","Index ਜਾਂ stock"),("Stock or other","स्टॉक या दूसरा","Stock ਜਾਂ ਹੋਰ"),("Lot size","Lot size","Lot size"),
 ("Nine free lessons, in order","नौ फ्री लेसन, सही क्रम में","ਨੌਂ ਫ੍ਰੀ lessons, ਸਹੀ ਤਰਤੀਬ ਵਿੱਚ"),
 ("Each takes 6 to 7 minutes and ends with three quick questions. No sign-up.","हर लेसन 6 से 7 मिनट का है और अंत में तीन छोटे सवाल हैं। कोई साइन-अप नहीं।","ਹਰ lesson 6 ਤੋਂ 7 ਮਿੰਟ ਦਾ ਹੈ ਤੇ ਅੰਤ ਵਿੱਚ ਤਿੰਨ ਛੋਟੇ ਸਵਾਲ ਹਨ। ਕੋਈ sign-up ਨਹੀਂ।"),
@@ -34,7 +34,15 @@ HOME_T = [
 ("Read online in English, Hindi or Hinglish. Chapter 1 of every book is free, so you can try before you pay.","हिंदी, English या Hinglish में ऑनलाइन पढ़ें। हर किताब का चैप्टर 1 फ्री है, तो पहले पढ़कर देखें, फिर पेमेंट करें।","ਕਿਤਾਬਾਂ ਹਿੰਦੀ, English ਤੇ Hinglish ਵਿੱਚ ਹਨ। ਹਰ ਕਿਤਾਬ ਦਾ chapter 1 ਫ੍ਰੀ ਹੈ, ਤਾਂ ਪਹਿਲਾਂ ਪੜ੍ਹ ਕੇ ਦੇਖੋ, ਫਿਰ payment ਕਰੋ।"),
 ("See all books","सभी किताबें देखें","ਸਾਰੀਆਂ ਕਿਤਾਬਾਂ ਦੇਖੋ"),
 ("Pay once, keep access for life. Skill comes from reading and practice; no book can promise profit.","एक बार पेमेंट, लाइफ़टाइम एक्सेस। स्किल पढ़ने और प्रैक्टिस से आती है। कोई भी किताब मुनाफ़े का वादा नहीं कर सकती।","ਇੱਕ ਵਾਰ payment, lifetime access। Skill ਪੜ੍ਹਨ ਤੇ practice ਨਾਲ ਆਉਂਦੀ ਹੈ। ਕੋਈ ਵੀ ਕਿਤਾਬ profit ਦਾ ਵਾਅਦਾ ਨਹੀਂ ਕਰ ਸਕਦੀ।"),
-("Buy the combo","कॉम्बो खरीदें","Combo ਖਰੀਦੋ"),
+("Buy the combo","कॉम्बो खरीदें","Combo ਖਰੀਦੋ"),("Get the pack","पैक खरीदें","Pack ਖਰੀਦੋ"),
+("Write down every trade in your Trading Journal","हर ट्रेड अपने Trading Journal में लिखें","ਹਰ trade ਆਪਣੇ Trading Journal ਵਿੱਚ ਲਿਖੋ"),
+("Net P&amp;L, win rate and a monthly calendar","Net P&amp;L, win rate और महीने का कैलेंडर","Net P&amp;L, win rate ਤੇ ਮਹੀਨੇ ਦਾ calendar"),
+("See which mistakes cost you the most","देखें कौन सी गलती सबसे महँगी पड़ी","ਦੇਖੋ ਕਿਹੜੀ ਗਲਤੀ ਸਭ ਤੋਂ ਮਹਿੰਗੀ ਪਈ"),
+("Opens on your phone and computer with one login","एक ही लॉगिन से फ़ोन और कंप्यूटर पर खुलता है","ਇੱਕੋ login ਨਾਲ phone ਤੇ computer 'ਤੇ ਖੁੱਲ੍ਹਦਾ ਹੈ"),
+("See what is inside","देखें इसमें क्या-क्या है","ਦੇਖੋ ਇਸ ਵਿੱਚ ਕੀ-ਕੀ ਹੈ"),
+("1 year","1 साल","1 ਸਾਲ"),("You save ₹189 on 12 monthly payments","हर महीने देने से ₹189 कम","ਹਰ ਮਹੀਨੇ ਦੇਣ ਨਾਲੋਂ ₹189 ਘੱਟ"),("Get 1 year","1 साल का लें","1 ਸਾਲ ਦਾ ਲਓ"),
+("1 month","1 महीना","1 ਮਹੀਨਾ"),("To try it first","पहले आज़माने के लिए","ਪਹਿਲਾਂ ਅਜ਼ਮਾਉਣ ਲਈ"),("Get 1 month","1 महीने का लें","1 ਮਹੀਨੇ ਦਾ ਲਓ"),
+("Pay by UPI. Nothing renews by itself.","UPI से पेमेंट। कुछ भी अपने आप रिन्यू नहीं होता।","UPI ਨਾਲ payment। ਕੁਝ ਵੀ ਆਪਣੇ ਆਪ renew ਨਹੀਂ ਹੁੰਦਾ।"),
 ("Work it out before you trade","ट्रेड से पहले हिसाब लगाएँ","Trade ਤੋਂ ਪਹਿਲਾਂ ਹਿਸਾਬ ਲਾਓ"),
 ("Position size","Position size","Position size"),("The right quantity for your risk","आपके रिस्क के हिसाब से सही quantity","ਤੁਹਾਡੇ risk ਦੇ ਹਿਸਾਬ ਨਾਲ ਸਹੀ quantity"),
 ("Brokerage and charges","ब्रोकरेज और चार्ज","Brokerage ਤੇ charges"),("Your real profit after all costs","सारे ख़र्च के बाद असली मुनाफ़ा","ਸਾਰੇ ਖ਼ਰਚਿਆਂ ਤੋਂ ਬਾਅਦ ਅਸਲੀ profit"),
@@ -43,7 +51,7 @@ HOME_T = [
 ("SIP calculator","SIP कैलकुलेटर","SIP calculator"),("Monthly, lump sum and step-up","मंथली, एकमुश्त और step-up","Monthly, lump sum ਤੇ step-up"),
 ("Holidays and expiry","छुट्टियाँ और एक्सपायरी","ਛੁੱਟੀਆਂ ਤੇ expiry"),("Is the market open today?","क्या आज मार्केट खुला है?","ਕੀ ਅੱਜ market ਖੁੱਲ੍ਹੀ ਹੈ?"),
 ("Chart practice game","चार्ट प्रैक्टिस गेम","Chart practice game"),("Read 10 made-up charts","10 बनाए हुए चार्ट पढ़ें","10 ਬਣਾਏ ਹੋਏ chart ਪੜ੍ਹੋ"),
-("Trading journal","ट्रेडिंग जर्नल","Trading journal"),("See which mistakes cost you most. ₹49 a month","देखें कौन सी गलती सबसे महँगी पड़ी। ₹49 महीना","ਦੇਖੋ ਕਿਹੜੀ ਗਲਤੀ ਸਭ ਤੋਂ ਮਹਿੰਗੀ ਪਈ। ₹49 ਮਹੀਨਾ"),
+("Trading journal","ट्रेडिंग जर्नल","Trading journal"),("See which mistakes cost you most. ₹49 a month or ₹399 a year","देखें कौन सी गलती सबसे महँगी पड़ी। ₹49 महीना या ₹399 साल","ਦੇਖੋ ਕਿਹੜੀ ਗਲਤੀ ਸਭ ਤੋਂ ਮਹਿੰਗੀ ਪਈ। ₹49 ਮਹੀਨਾ ਜਾਂ ₹399 ਸਾਲ"),
 ("See all tools","सभी टूल्स देखें","ਸਾਰੇ tools ਦੇਖੋ"),
 ("21 days of discipline","21 दिन का डिसिप्लिन चैलेंज","21 ਦਿਨਾਂ ਦਾ discipline challenge"),("One small task a day, about 10 minutes. You do not need to trade.","रोज़ एक छोटा काम, करीब 10 मिनट। ट्रेड करना ज़रूरी नहीं।","ਰੋਜ਼ ਇੱਕ ਛੋਟਾ ਕੰਮ, ਕਰੀਬ 10 ਮਿੰਟ। Trade ਕਰਨਾ ਜ਼ਰੂਰੀ ਨਹੀਂ।"),("Start day 1","पहला दिन शुरू करें","ਪਹਿਲਾ ਦਿਨ ਸ਼ੁਰੂ ਕਰੋ"),
 ("Taught by someone who has taken the losses too","सिखाने वाले ने खुद भी नुकसान झेला है","ਸਿਖਾਉਣ ਵਾਲੇ ਨੇ ਆਪ ਵੀ ਨੁਕਸਾਨ ਝੱਲਿਆ ਹੈ"),
@@ -64,7 +72,7 @@ HOME_T = [
 ("What language are the lessons in?","लेसन किस भाषा में हैं?","Lessons ਕਿਹੜੀ ਭਾਸ਼ਾ ਵਿੱਚ ਹਨ?"),
 ("You can read all nine lessons in English, Hindi and Punjabi.","सभी 9 लेसन आप हिंदी, पंजाबी और English में पढ़ सकते हैं।","ਸਾਰੇ 9 ਫ੍ਰੀ lessons ਸੌਖੀ ਪੰਜਾਬੀ ਵਿੱਚ ਹਨ, ਨਾਲ trading ਦੇ English ਸ਼ਬਦ। Tools ਤੇ website ਦੇ ਬਾਕੀ pages ਹਿੰਦੀ ਤੇ English ਵਿੱਚ ਹਨ।"),
 ("Can I get a refund?","क्या रिफंड मिल सकता है?","ਕੀ refund ਮਿਲ ਸਕਦਾ ਹੈ?"),
-("Trading Journal Premium (₹49 by UPI) is non-refundable. For courses, once they open, refunds are possible within 7 days under the conditions in our ","Trading Journal Premium (₹49, UPI से) नॉन-रिफंडेबल है। कोर्स खुलने के बाद 7 दिन में रिफंड हो सकता है। शर्तें यहाँ पढ़ें: ","Trading Journal Premium (₹49, UPI ਨਾਲ) non-refundable ਹੈ। Courses ਖੁੱਲ੍ਹਣ ਤੋਂ ਬਾਅਦ 7 ਦਿਨਾਂ ਵਿੱਚ refund ਹੋ ਸਕਦਾ ਹੈ। ਸ਼ਰਤਾਂ ਇੱਥੇ ਪੜ੍ਹੋ: "),
+("Trading Journal Premium (₹49 a month or ₹399 a year, by UPI) is non-refundable. For courses, once they open, refunds are possible within 7 days under the conditions in our ","Trading Journal Premium (₹49 महीना या ₹399 साल, UPI से) नॉन-रिफंडेबल है। कोर्स खुलने के बाद 7 दिन में रिफंड हो सकता है। शर्तें यहाँ पढ़ें: ","Trading Journal Premium (₹49 ਮਹੀਨਾ ਜਾਂ ₹399 ਸਾਲ, UPI ਨਾਲ) non-refundable ਹੈ। Courses ਖੁੱਲ੍ਹਣ ਤੋਂ ਬਾਅਦ 7 ਦਿਨਾਂ ਵਿੱਚ refund ਹੋ ਸਕਦਾ ਹੈ। ਸ਼ਰਤਾਂ ਇੱਥੇ ਪੜ੍ਹੋ: "),
 ("Refund Policy","रिफंड पॉलिसी","Refund Policy"),
 ("Risk disclosure.","जोखिम की सूचना।","Risk ਦੀ ਸੂਚਨਾ।"),
 (" Stock Market Guru Ji is not registered with SEBI as an investment adviser or research analyst. All content on this website and our channels is for educational purposes only and is not a recommendation to buy, sell or hold any security. Trading in securities and derivatives involves substantial risk of loss; according to a SEBI study, about 9 out of 10 individual traders in equity F&amp;O incurred net losses. Please consult a SEBI-registered adviser before investing.",
@@ -85,7 +93,7 @@ HOME_ATTR = [  # title and aria texts
 ]
 
 HOME_KEEP = {"Nifty 50", "Bank Nifty", "Fin Nifty", "Midcap Nifty", "Nifty Next 50", "Sensex", "Bankex", "Stock Market", "Guru Ji", "2027", "infocmstech24@gmail.com"}
-HOME_V = 5  # raise it when home.css or planner.js changes
+HOME_V = 6  # raise it when home.css or planner.js changes
 _here = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -119,11 +127,16 @@ def home_page(code):
     if code == "pa": skills = _topa(skills)
     facts = W3(f"{_NCH} chapters, {_NPG} pages and {_hb.QUESTIONS} quiz questions in all.", f"कुल {_NCH} चैप्टर, {_NPG} पेज और {_hb.QUESTIONS} क्विज़ सवाल।", f"ਕੁੱਲ {_NCH} chapters, {_NPG} pages ਤੇ {_hb.QUESTIONS} quiz ਸਵਾਲ।")
     skills = skills.replace("</ul></div>", f'</ul><p class="facts">{facts}</p></div>')
-    price = _sale.both(f"<b>{_sale.rs(_sale.COMBO)}</b>", f"<b>{_sale.rs(_sale.SALE)}</b>"); al = _sale.rs(_sale.ALL)
-    combo = W3(f"{price} for all eight, instead of {al}", f"{price} में सभी आठ, अलग-अलग {al}", f"{price} ਵਿੱਚ ਸਾਰੀਆਂ ਅੱਠ, ਵੱਖ-ਵੱਖ {al}")
+    assert _sale.YEAR == 399 and 12 * 49 - _sale.YEAR == 189, "The year of the journal: change its price in home.html and above too"
+    cb, al, pk, was = (_sale.rs(x) for x in (_sale.COMBO, _sale.ALL, _sale.SALE, _sale.PACK)); nm, till = _sale.NAME[n], _sale.TILL[n]
+    combo = _sale.both(W3(f"<b>{cb}</b> for all eight, instead of {al}", f"<b>{cb}</b> में सभी आठ, अलग-अलग {al}", f"<b>{cb}</b> ਵਿੱਚ ਸਾਰੀਆਂ ਅੱਠ, ਵੱਖ-ਵੱਖ {al}"),
+                       W3(f"<b>{pk}</b> for all eight and the Trading Journal for 1 year, instead of <s>{was}</s>. {nm}, {till}", f"<b>{pk}</b> में सभी आठ किताबें और 1 साल का Trading Journal, पहले <s>{was}</s>। {nm}, {till}", f"<b>{pk}</b> ਵਿੱਚ ਸਾਰੀਆਂ ਅੱਠ ਕਿਤਾਬਾਂ ਤੇ 1 ਸਾਲ ਦਾ Trading Journal, ਪਹਿਲਾਂ <s>{was}</s>। {nm}, {till}"))
+    # the band on top while the sale is on; homebooks.js hides it from members who have the books
+    flake = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.700 7L3.300 17M9.500 3.500L12 6l2.500-2.500M9.500 20.500L12 18l2.500 2.500M3 10.500l3.400-.900L5.500 6M21 13.500l-3.400.900.900 3.600M5.500 18l.900-3.600L3 13.500M18.500 6l-.900 3.600 3.400.900"/></svg>'
+    band = f'''<a class="sale ny1" id="sale" href="@/pack.html"><div class="wrap">{flake}<p><b>{nm}</b> {W3("8 books + Trading Journal for 1 year", "8 किताबें + 1 साल का Trading Journal", "8 ਕਿਤਾਬਾਂ + 1 ਸਾਲ ਦਾ Trading Journal")}</p><p class="pr"><s>{was}</s> <b>{pk}</b> <small>{till}</small></p><span class="button gold">{W3("Get the pack", "पैक खरीदें", "Pack ਖਰੀਦੋ")}</span></div></a>'''
     names = {"en": ("English", "index.html"), "hi": ("हिंदी", "hi/"), "pa": ("ਪੰਜਾਬੀ", "pa/")}
     langs = '<span class="langs">' + "".join(f'<a class="langbtn" href="{up}{names[l][1]}" hreflang="{l}" lang="{l}" data-lang="{l}">{names[l][0]}</a>' for l in names if l != code) + "</span>"
-    for k, v in {"SHELF": f'<ul class="shelf">{shelf}</ul>', "DATA": _json.dumps(_sale.DATA), "COMBO": combo, "SKILLS": skills, "LANGS": langs}.items():
+    for k, v in {"SHELF": f'<ul class="shelf">{shelf}</ul>', "DATA": _json.dumps(_sale.DATA), "COMBO": combo, "SALE": band, "SKILLS": skills, "LANGS": langs}.items():
         assert "{{" + k + "}}" in body, k
         body = body.replace("{{" + k + "}}", v)
     # links: @/ is the site. A Hindi or Punjabi page links to its own language, then to Hindi, then to English.
@@ -144,8 +157,8 @@ def home_page(code):
            f'<link rel="stylesheet" href="{up}assets/booklang.css?v=3">\n<link rel="stylesheet" href="{up}assets/home.css?v={HOME_V}">')
     head, c = _re.subn(r'<link rel="stylesheet" href="[^"]*assets/site\.css[^"]*">', lambda m: css, head); assert c == 1
     head = head.replace('name="theme-color" content="#0b1b33"', 'name="theme-color" content="#e3efe5"').replace("<html ", '<html data-chat="small" ', 1)
-    tail = _re.search(r'<script src="[^"]*assets/site\.js.*', old, _re.S)[0].replace("assets/chat.js?v=3", "assets/chat.js?v=4")
-    assert "chat.js?v=4" in tail and "homebooks.js" in tail and "booklang.js" in tail
+    tail = _re.search(r'<script src="[^"]*assets/site\.js.*', old, _re.S)[0]
+    assert "chat.js?v=5" in tail and "homebooks.js" in tail and "booklang.js" in tail
     open(fn, "w", encoding="utf-8", newline="\n").write(head + "<body>\n" + body + f'<script src="{up}assets/planner.js?v={HOME_V}"></script>\n' + tail)
 
 

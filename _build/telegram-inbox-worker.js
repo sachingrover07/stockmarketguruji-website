@@ -237,8 +237,8 @@ const b64 = t => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/").pa
 const PRICE = { 1: 49, 3: 147, 6: 294, 12: 399 }; // the same in assets/account.js and _build/sale.py (YEAR)
 // Name and price of each book. The same prices are in _build/books.json, which makes the pages.
 const BOOKS = { 1: ["Trading: Zero Se Discipline Tak", 99], 2: ["Trading: Chart Se Confidence Tak", 149], 3: ["Trading: Smart Money Ki Soch", 149], 4: ["Trading: Options Ka Asli Khel", 199], 5: ["Trading: 9:15 Se 3:30 Tak", 149], 6: ["Trading: Din Se Saal Tak", 149], 7: ["Trading: Dar Se Sabr Tak", 99], 8: ["Trading: 100 Chart Ki Practice", 199] }, BOOK_NOS = Object.keys(BOOKS).map(Number);
-const COMBO = 799, SALE = { p: 599, end: Date.UTC(2027, 0, 1, 18, 30), till: "1 Jan" }; // SALE: the combo costs p until end (midnight after 1 January in India), the same as in _build/sale.py
-const onSale = () => Date.now() < SALE.end, comboPrice = () => onSale() ? SALE.p : COMBO;
+const COMBO = 799, SALE = { p: 699, end: Date.UTC(2027, 0, 31, 18, 30), till: "31 Jan" }; // SALE: the pack costs p until end (midnight after 31 January in India), the same as in _build/sale.py
+const onSale = () => Date.now() < SALE.end, packPrice = () => onSale() ? SALE.p : PACK;
 // The combo is all 8 books in one payment. In a payment, "book" is then "all"; qc:<sub> → its latest payment id
 const PACK = 999, PACK_MONTHS = 12; // all 8 books and a year of Premium in one payment: "book" is "all" and "months" is 12. The same price is in _build/sale.py
 // A cart is some of the books in one payment: "book" is "cart" and "books" their numbers. Each of them has this payment in its qb key, so its own page shows it too.
@@ -466,7 +466,7 @@ async function account(env, origin, ip, path, d) {
     if (!u.phone) return no("profile");
     if (!/^[A-Z0-9]{10,22}$/.test(utr) || !/\d{6}/.test(utr)) return no("utr");
     if (book ? !ks.every(k => BOOKS[k]) : !PRICE[months]) return no("plan");
-    if (cart && sumOf(ks) > comboPrice()) return no("combo"); // all 8 cost less than these
+    if (cart && sumOf(ks) > Math.min(COMBO, packPrice())) return no("combo"); // all 8 cost less than these
     if (book) { const has = (await Promise.all(ks.map(k => kget(env, `b${bno(k)}:${sub}`)))).map(b => !!b?.on); if (cart ? has.includes(true) : !has.includes(false)) return no("have", 200, { user: await view(env, sub, u) }); }
     const at = todayIST(), y = { sub, utr, ...(book ? { book } : {}), ...(cart ? { books: ks } : {}), ...(book && !pack ? {} : { months }), st: "wait", at }, kind = orderKind(y);
     const q = await kget(env, qks[0]), last = q && await kget(env, "y:" + q.id);
@@ -476,8 +476,8 @@ async function account(env, origin, ip, path, d) {
     if (limited("pay", sub, 4)) return no("slow", 429);
     const id = rand(12), o = { expirationTtl: PAY_KEEP_DAYS * day };
     const b = (n, t) => ({ text: t, callback_data: `pay:${id}:${n}` });
-    const what = pack ? `<b>PACK: all ${BOOK_NOS.length} books + Premium for ${PACK_MONTHS} months</b>\n₹${PACK}, one time`
-      : all ? `<b>COMBO: all ${BOOK_NOS.length} books</b>\n₹${comboPrice()}, one time${onSale() ? " (New Year sale)" : Date.now() < SALE.end + 3 * 864e5 ? ` (₹${SALE.p} is right if it was paid by ${SALE.till}, in the sale)` : ""}`
+    const what = pack ? `<b>PACK: all ${BOOK_NOS.length} books + Premium for ${PACK_MONTHS} months</b>\n₹${packPrice()}, one time${onSale() ? " (Winter Sale)" : Date.now() < SALE.end + 3 * 864e5 ? ` (₹${SALE.p} is right if it was paid by ${SALE.till}, in the sale)` : ""}`
+      : all ? `<b>COMBO: all ${BOOK_NOS.length} books</b>\n₹${COMBO}, one time`
       : cart ? `<b>CART: ${ks.length} books</b>\n${ks.map(k => `${k}. ${esc(BOOKS[k][0])}, ₹${BOOKS[k][1]}`).join("\n")}\n<b>Total ₹${sumOf(ks)}</b>, one time`
       : book ? `Book ${book}: <b>${esc(BOOKS[book][0])}</b>\n₹${BOOKS[book][1]}, one time` : `Plan: ${months} month${months > 1 ? "s" : ""}, ₹${PRICE[months]}`;
     const give = pack ? `✅ Open all books + ${PACK_MONTHS} months` : all ? `✅ Open all ${BOOK_NOS.length} books` : cart ? `✅ Open these ${ks.length} books` : "✅ Open book " + book;
@@ -762,7 +762,7 @@ async function owners(env, k) {
 }
 async function booksPage(env, q) {
   const n = await Promise.all(BOOK_NOS.map(async k => (await owners(env, k)).length));
-  await show(env, q, `📚 <b>Books</b>\n\n${BOOK_NOS.map((k, i) => `${k}. ${esc(BOOKS[k][0])}, ₹${BOOKS[k][1]}: <b>${n[i]} member${n[i] === 1 ? "" : "s"}</b>`).join("\n")}\n\n🎁 Combo, all ${BOOK_NOS.length} books: ₹${comboPrice()}${onSale() ? ` (New Year sale till ${SALE.till}, then ₹${COMBO})` : ""}\n🎁 Pack, all books and a year of Premium: ₹${PACK}\n\nTap a book to see who has it. To open a book for someone, open the member first.`,
+  await show(env, q, `📚 <b>Books</b>\n\n${BOOK_NOS.map((k, i) => `${k}. ${esc(BOOKS[k][0])}, ₹${BOOKS[k][1]}: <b>${n[i]} member${n[i] === 1 ? "" : "s"}</b>`).join("\n")}\n\n🎁 Combo, all ${BOOK_NOS.length} books: ₹${COMBO}\n🎁 Pack, all books and a year of Premium: ₹${packPrice()}${onSale() ? ` (Winter Sale till ${SALE.till}, then ₹${PACK})` : ""}\n\nTap a book to see who has it. To open a book for someone, open the member first.`,
     [...BOOK_NOS.map((k, i) => [btn(`${k}. ${BOOKS[k][0].replace("Trading: ", "")} (${n[i]})`, `bo:${k}:1`)]), [btn("👥 Members", "ua:1")]]);
 }
 async function bookPage(env, q, k, n) {

@@ -135,7 +135,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
     ADS = '<meta name="robots" content="noindex">' if private else ADSENSE
     if fname in NO_ADS and not private: ADS = ""
     if quiet and not private: ADS = ""  # the book: no ads and no chat button over the text
-    CHAT = "" if private or quiet else f'<script src="{P}assets/chat.js?v=3"></script>\n'
+    CHAT = "" if private or quiet else f'<script src="{P}assets/chat.js?v=5"></script>\n'
     html = f'''<!DOCTYPE html>
 <html lang="{lang}"{alt_attr}>
 <head>
@@ -150,7 +150,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canon}">
 {hreflang}<link rel="icon" href="{ICO}">
-<link rel="stylesheet" href="{P}assets/site.css?v=33">{_sale.HEAD}
+<link rel="stylesheet" href="{P}assets/site.css?v=34">{_sale.HEAD}
 <title>{title}</title>
 {ld}{ADS}
 </head>
@@ -167,9 +167,9 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 {body}
 {X(RISK_HI) if hi else RISK}
 {foot}
-<script src="{P}assets/site.js?v=25"></script>
-<script src="{P}assets/account.js?v=19"></script>
-{'<script src="' + P + 'assets/booklang.js?v=2"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=5"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
+<script src="{P}assets/site.js?v=26"></script>
+<script src="{P}assets/account.js?v=20"></script>
+{'<script src="' + P + 'assets/booklang.js?v=2"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=6"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
 </body>
 </html>
 '''
@@ -511,7 +511,7 @@ def book_shelf(hi):
     """The books on the home page, English and Hindi."""
     T = lambda en, hn: hn if hi else en
     P = "../" if hi else ""
-    li = "".join(f'<li data-h="{b["n"]}"><a href="{P}book{"-" + str(b["n"]) if b["n"] > 1 else ""}.html" data-book="{b["n"]}" data-full="{_full(b)}" data-t="{b["t"]}"><img src="{P}img/books/s{b["n"]}.webp" width="464" height="656" alt="{b["t"]}" loading="lazy"><span>{b["topic"]}</span><b>₹{b["price"]}</b><span class="hbd ny1">{_sale.book_tag(b["price"])}<br>{"सभी 8 लेने पर" if hi else "with all 8 books"}</span></a></li>' for b in _shop)
+    li = "".join(f'<li data-h="{b["n"]}"><a href="{P}book{"-" + str(b["n"]) if b["n"] > 1 else ""}.html" data-book="{b["n"]}" data-full="{_full(b)}" data-t="{b["t"]}"><img src="{P}img/books/s{b["n"]}.webp" width="464" height="656" alt="{b["t"]}" loading="lazy"><span>{b["topic"]}</span><b>₹{b["price"]}</b></a></li>' for b in _shop)
     return f'''<link rel="stylesheet" href="{P}assets/booklang.css?v=3">
 <section class="hbk" id="books" data-c='{_json.dumps(_sale.DATA)}'><div class="wrap">
   <div class="hbk-h"><div><h2>{T("Our Trading Books, <em>from ₹99</em>", "हमारी ट्रेडिंग की किताबें, <em>₹99 से</em>")}</h2><p>{T("8 online books with charts, pictures and quizzes. Pay once, lifetime access. Chapter 1 of every book is free, in English, Hindi or Hinglish.", "चार्ट, तस्वीरों और क्विज़ के साथ 8 ऑनलाइन किताबें। एक बार पेमेंट, लाइफ़टाइम एक्सेस। हर किताब का चैप्टर 1 फ्री, हिंदी, English या Hinglish में।")}</p></div><a class="btn thin" href="{P}books.html">{T("See all books", "सभी किताबें देखें")}</a></div>
@@ -525,7 +525,7 @@ def home_top(hi):
     T = lambda en, hn: hn if hi else en
     L = hil if hi else (lambda h: h)
     free = T("FREE", "फ्री")
-    return _sale.new_year(hi) + f'''
+    return f'''
 <header class="hero dark" style="position:relative;overflow:hidden">
   <span class="bgblob" style="background:#2563eb;top:-260px;right:-160px;opacity:.25"></span><span class="bgblob" style="background:#22c55e;bottom:-300px;left:-200px;animation-delay:-6s;opacity:.18"></span>
   <div class="wrap" style="position:relative">
@@ -746,7 +746,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
         <p><b>Or ₹399 for a year.</b> You save ₹189.</p>
         <p>Full Trading Journal with all reports. The calculators stay free for everyone.</p>
         <a class="btn go" href="#pay">Get access · ₹49/month</a>
-        <p class="member-link">With all 8 books: <a href="pack.html">₹999 for both</a></p>
+        <p class="member-link">With all 8 books: <a href="pack.html">{_sale.both(f"₹{_sale.PACK} for both", f"{_sale.NAME[0]}, ₹{_sale.SALE} for both")}</a></p>
         <p class="member-link">Already a member? <a href="{J}#add">Open the journal →</a></p>
       </div>
     </div>
