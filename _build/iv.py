@@ -43,7 +43,7 @@ def iv_body(hi):
     <div class="card">
       <div class="bk-seg iv-seg" id="ivType" role="tablist"><button data-t="c" class="on">CALL (CE)</button><button data-t="p">PUT (PE)</button></div>
       <div class="bk-row">
-        <div><label for="ivIdx">{T("Index / lot size", "इंडेक्स / lot size")}</label><select id="ivIdx"><option value="65">NIFTY · 65</option><option value="30">BANKNIFTY · 30</option><option value="60">FINNIFTY · 60</option><option value="120">MIDCPNIFTY · 120</option><option value="25">SENSEX · 25</option><option value="30">BANKEX · 30</option><option value="1">{T("Stock / other", "Stock / अन्य")}</option></select></div>
+        <div><label for="ivIdx">{T("Index / lot size", "इंडेक्स / lot size")}</label><select id="ivIdx">{_lots.lot_options(1, T('Stock / other', 'Stock / अन्य'))}</select></div>
         <div><label for="ivLot">{T("Lot size", "Lot size")}</label><input id="ivLot" inputmode="numeric" value="65"></div>
       </div>
       <div class="bk-row">

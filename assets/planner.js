@@ -1,10 +1,8 @@
 // The risk planner on the home page (_build/home.html): how many lots or shares fit the risk the visitor chose. Made-up chart, no market data.
-// Lot sizes: data-lot in _build/home.html, checked on 2 Jan 2027 (NSE: nsearchives.nseindia.com/content/fo/fo_mktlots.csv; Sensex is 25 from the January 2027 expiry).
-// When an exchange changes a lot size, change it there and LOTS below.
+// Lot sizes and their month come from _build/lots.py through the list #idx.
 (() => {
   // Texts of the planner. b() makes a number bold.
   const b = s => `<b>${s}</b>`;
-  const LOTS = { en: "Jan 2027", hi: "जन 2027", pa: "Jan 2027" };
   const T = {
     en: { entry: "Entry", stop: "Stop-loss", unit: q => fo() ? (q === 1 ? "lot" : "lots") : q === 1 ? "share" : "shares",
       lot: "Lot size", ePrem: "Entry premium (₹)", sPrem: "Stop-loss premium (₹)", ePrice: "Entry price (₹)", sPrice: "Stop-loss price (₹)",
@@ -58,7 +56,7 @@
   const $ = id => document.getElementById(id);
   const inr = n => "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
   const num = el => parseFloat(el.value.replace(/[^0-9.]/g, "")) || 0;
-  const cap = $("cap"), entry = $("entry"), stop = $("stop"), chart = $("chart"), line = $("stopLine"), idx = $("idx"), lot = $("lot"), own = $("own");
+  const cap = $("cap"), entry = $("entry"), stop = $("stop"), chart = $("chart"), line = $("stopLine"), idx = $("idx"), lot = $("lot"), own = $("own"), toJr = $("toJr");
   const ownRisk = () => parseFloat(own.value.replace(",", ".").replace(/[^0-9.]/g, "")) || 0; // the visitor's own risk in %; empty: one of the buttons counts
   // opt: options, fut: futures, eq: shares. depth: how far below the entry the chart shows
   let seg = "opt"; const fo = () => seg !== "eq", DEPTH = { opt: .3, fut: .015, eq: .1 };
@@ -88,7 +86,7 @@
   function draw() {
     const A = num(cap), e = num(entry), s = num(stop), r = own.value.trim() ? ownRisk() : +document.querySelector("[name=risk]:checked").value, n = fo() ? Math.floor(num(lot)) : 1; // n: quantity in one lot
     const ok = r >= .1 && r <= 100 && n > 0 && A > 0 && e > 0 && s > 0 && s < e;
-    $("answer").classList.toggle("bad", !ok);
+    $("answer").classList.toggle("bad", !ok); toJr.hidden = true;
     $("zone").hidden = line.hidden = !ok;
     $("entryLine").style.top = y(e) + "px"; $("entryTag").textContent = T.entry + " " + inr(e);
     if (!ok) {
@@ -102,6 +100,8 @@
     line.setAttribute("aria-valuemin", lo.toFixed(2)); line.setAttribute("aria-valuemax", e); line.setAttribute("aria-valuenow", s);
     line.setAttribute("aria-valuetext", `${inr(s)}, ${q} ${T.unit(q)}`);
     $("qty").textContent = q.toLocaleString("en-IN"); $("unit").textContent = T.unit(q);
+    // The same plan as a new trade in the journal app (readPlan there). The part after # is never sent to a server.
+    if (q > 0) { toJr.hidden = false; toJr.href = "https://journal.stockmarketguruji.co.in/#add&" + new URLSearchParams({ seg: seg.toUpperCase(), sym: fo() && idx.value !== "OTHER" ? idx.value : "", qty: q * n, entry: e, sl: s }); }
     $("qty").style.fontSize = q > 99999 ? "40px" : "";
     $("say").innerHTML = can < 1 ? T.dear(inr(e * n))
       : q < 1 ? T.risky(inr(per), inr(limit), inr(Math.ceil(per * 100 / r)))
@@ -137,7 +137,7 @@
   const futPrices = () => { const p = FUT[idx.value]; return [String(p), String(Math.round(p * .996))]; };
   function setLot() {
     const o = idx.selectedOptions[0]; lot.value = o.dataset.lot || "";
-    $("lotLabel").textContent = T.lot + (o.dataset.lot ? ` (${LOTS[document.documentElement.lang]})` : "");
+    $("lotLabel").textContent = T.lot + (o.dataset.lot ? ` (${idx.dataset.month})` : "");
   }
   function setSeg(to) {
     kept[seg] = [entry.value, stop.value]; seg = to;
@@ -148,6 +148,11 @@
   }
   document.querySelectorAll("[name=seg]").forEach(el => el.addEventListener("change", () => { halt(); setSeg(el.value); }));
   idx.addEventListener("change", () => { halt(); setLot(); delete kept.fut; if (seg === "fut") [entry.value, stop.value] = futPrices(); all(); });
+
+  // Counted once per visit, without anything about the visitor: used the planner, opened the journal from it
+  document.querySelector(".planner").addEventListener("input", () => window.SMG?.count?.("plan"));
+  line.addEventListener("pointerdown", () => window.SMG?.count?.("plan"));
+  toJr.addEventListener("click", () => window.SMG?.count?.("tojr"));
 
   $("days").innerHTML = Array.from({ length: 21 }, (_, i) => `<li>${i + 1}</li>`).join("");
   setLot(); setSeg("opt");

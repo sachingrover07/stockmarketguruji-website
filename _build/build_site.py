@@ -32,7 +32,7 @@ I = {
  "cal": '<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
  "rupee": '<svg class="i" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c5 0 7 1.5 7 4s-3 4-7 4l7 6"/></svg>',
 }
-import sale as _sale, benefits as _ben
+import sale as _sale, benefits as _ben, lots as _lots  # lots.py: index lot sizes
 from menu import menu_html  # the top menu lives in _build/menu.py
 from pa_words import to_pa  # the Punjabi pages
 from caps import caps  # capital first letters on the English pages
@@ -41,7 +41,7 @@ HI_PAGES = {"index.html", "tools.html", "holidays.html", "brokerage.html", "cour
             "learn.html", "community.html", "contact.html", "game.html", "about.html", "policies.html", "paper-trading.html", "account.html", "market-recap.html", "glossary.html", "iv-calculator.html", "discipline-challenge.html", "chart-game.html",
             # the free lessons (lessons.py)
             "what-is-stock-market.html", "order-types.html", "candlestick.html", "support-resistance.html", "call-put-options.html", "lot-size-premium.html", "position-sizing.html", "risk-reward.html", "trading-psychology.html"}
-PA_PAGES = {"index.html", "about.html", "learn.html", "discipline-challenge.html", "chart-game.html"}  # also in Punjabi under /pa/; the lessons are added with LFILE below
+PA_PAGES = {"index.html", "about.html", "learn.html", "discipline-challenge.html", "chart-game.html", "holidays.html"}  # also in Punjabi under /pa/; the lessons are added with LFILE below
 def pa_links(s):
     """Links on a Punjabi page: a page without a Punjabi one opens in Hindi."""
     return re.sub(r'href="([a-z0-9-]+\.html)(?=["#?])', lambda m: m[0] if m[1] in PA_PAGES or m[1] not in HI_PAGES else f'href="../hi/{m[1]}', s)
@@ -92,7 +92,25 @@ def share_img(fname, lang="en"):
     return f'<meta property="og:image" content="{u}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:site_name" content="Stock Market Guru Ji">'
 
 NO_ADS = {"game.html", "chart-game.html", "contact.html", "community.html", "about.html"}  # little text: AdSense refused the site for "Low value content" on 31 Dec 2026
+# What Google reads about the free tools and the home page (schema.org). Books, lessons and the glossary have their own. No ratings here: there are no real ones.
+TOOL_LD = {"brokerage.html": ("Brokerage and charges calculator", "ब्रोकरेज और चार्ज कैलकुलेटर"), "iv-calculator.html": ("IV and option Greeks calculator", "IV और ऑप्शन Greeks कैलकुलेटर"),
+           "sip.html": ("SIP, lump sum and step-up calculator", "SIP, लंप सम और स्टेप-अप कैलकुलेटर"), "holidays.html": ("Market holidays and F&O expiry calendar", "मार्केट छुट्टियाँ और एक्सपायरी कैलेंडर", "Market ਦੀਆਂ ਛੁੱਟੀਆਂ ਤੇ expiry calendar")}
+def auto_ld(fname, desc, lang):
+    import json
+    site = "https://stockmarketguruji.co.in/"; here = site + ("" if lang == "en" else lang + "/"); org = {"@type": "Organization", "name": "Stock Market Guru Ji", "url": site}
+    if fname == "index.html":
+        things = [{**org, "logo": site + "apple-touch-icon.png" if os.path.exists(os.path.join(OUT, "apple-touch-icon.png")) else site + "logo.svg", "parentOrganization": {"@type": "Organization", "name": "CMS Tech Services"},
+                   "sameAs": ["https://www.youtube.com/@stockmarketguruji07", "https://www.youtube.com/@sptraderpunjabi", "https://www.instagram.com/stockmarketguruji/", "https://www.instagram.com/sptraderpunjabi/"]},
+                  {"@type": "WebSite", "name": "Stock Market Guru Ji", "url": here, "inLanguage": lang}]
+    elif fname in TOOL_LD:
+        name = TOOL_LD[fname][{"en": 0, "hi": 1, "pa": 2}[lang]]; tools = {"en": "Trading Tools", "hi": "ट्रेडिंग टूल्स", "pa": "Trading Tools"}[lang]
+        things = [{"@type": "WebApplication", "name": name, "description": desc, "url": here + fname, "inLanguage": lang, "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
+                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "provider": org},
+                  {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": tools, "item": (site + "hi/" if lang == "pa" else here) + "tools.html"}, {"@type": "ListItem", "position": 2, "name": name, "item": here + fname}]}]
+    else: return ""
+    return "".join('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", **t}, ensure_ascii=False).replace("</", "<\\/") + "</script>\n" for t in things)
 def page(fname, title, desc, body, active, lang="en", private=False, quiet=False, tail="", ld=""):
+    ld = ld or auto_ld(fname, desc, lang)
     pa = lang == "pa"; hi = lang != "en"; P = "../" if hi else ""; L = hil if hi else (lambda h: h)  # a Punjabi page starts as the Hindi one, see pa_words.py
     X = (lambda s: pa_links(to_pa(s))) if pa else (lambda s: s)
     links = X(menu_html(active, hi, L)); body = X(body)
@@ -150,7 +168,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 {X(RISK_HI) if hi else RISK}
 {foot}
 <script src="{P}assets/site.js?v=25"></script>
-<script src="{P}assets/account.js?v=17"></script>
+<script src="{P}assets/account.js?v=18"></script>
 {'<script src="' + P + 'assets/booklang.js?v=2"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=5"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
 </body>
 </html>
@@ -582,7 +600,7 @@ home = home_top(False) + f'''
 </section>
 
 <section id="about">
-  <div class="wrap abpic"><img src="img/about-us.webp" width="1624" height="968" alt="About us. Trading is a skill. Learn it with clarity, discipline and confidence. Stock Market Guru Ji is a stock market education platform for beginners and traders. What we believe: clarity, discipline, transparency. Our mission: to make stock market education simple, practical and accessible. Learn the market. Respect the risk. Trade with discipline." loading="lazy" decoding="async"></div>
+  <div class="wrap abpic"><img loading="lazy" decoding="async" src="img/about-us.webp" width="1624" height="968" alt="About us. Trading is a skill. Learn it with clarity, discipline and confidence. Stock Market Guru Ji is a stock market education platform for beginners and traders. What we believe: clarity, discipline, transparency. Our mission: to make stock market education simple, practical and accessible. Learn the market. Respect the risk. Trade with discipline." loading="lazy" decoding="async"></div>
   <div class="wrap about abtxt">
     <div class="abph"><img src="img/about-photo.webp" width="503" height="754" alt="Stock Market Guru Ji" loading="lazy" decoding="async"></div>
     <div>
@@ -617,7 +635,7 @@ home = home_top(False) + f'''
     </div>
   </div>
 </section>'''
-page("index.html", "Stock Market Guru Ji | Learn. Analyze. Connect. Grow.",
+page("index.html", "Free Stock Market Lessons and Risk Calculator | Stock Market Guru Ji",
      "Stock Market Guru Ji: stock market and options education, free trading tools, free lessons and a learning community. Education only, no investment advice.", home, "Home")
 
 # ---------------- COURSES ----------------
@@ -879,7 +897,7 @@ tools = phead("Trading Tools Center", "Free tools to plan every trade", "Calcula
     <p style="color:var(--muted);font-size:14px;margin:0">These tools are for learning and planning only. They do not recommend any trade. Calculator results depend on the numbers you enter.</p>
   </div>
 </section>'''
-page("tools.html", "Trading Tools Center | Stock Market Guru Ji", "Free position size, risk : reward and option P&L calculators for traders. No sign-up.", tools, "Trading Tools")
+page("tools.html", "Free Trading Calculators: Position Size, Brokerage, IV, Option P&L | Stock Market Guru Ji", "Free calculators for Indian traders: position size, risk : reward, option P&L, brokerage and charges, IV and Greeks, SIP, pivot points and F&O expiry dates. No sign-up.", tools, "Trading Tools")
 
 # ---------------- FREE LEARNING ----------------
 PROG = lambda hi: f'<div class="lprog" id="lprog" hidden><b></b><span class="lbar"><i></i></span><small>{"सिर्फ़ इसी डिवाइस पर सेव है।" if hi else "Saved on this device only."}</small></div>'  # filled by assets/lessons.js
@@ -1094,19 +1112,30 @@ holidays_body = phead("Market Calendar", "Stock market holidays &amp; F&amp;O ex
 <script>
 (() => {
   // NSE/BSE weekday trading holidays (equity & F&O). Add the official list for a new year as soon as it is out.
+  // 2027: NSE circulars NSE/CMTR/78111 and NSE/FAOP/78112 of 22 Dec 2026. The journal app has the same dates (HOLIDAYS in its index.html).
   const HOL = {
     "2026-12-25": "Christmas",
-    "2027-01-26": "Republic Day"
+    "2027-01-26": "Republic Day",
+    "2027-03-10": "Id-Ul-Fitr (Ramadan Eid)",
+    "2027-03-22": "Holi",
+    "2027-03-26": "Good Friday",
+    "2027-04-14": "Dr. Baba Saheb Ambedkar Jayanti",
+    "2027-04-15": "Shri Ram Navami",
+    "2027-04-19": "Shri Mahavir Jayanti",
+    "2027-05-17": "Bakri Id",
+    "2027-06-16": "Muharram",
+    "2027-10-29": "Diwali Laxmi Pujan (Muhurat trading in a special session)"
   };
-  const HOL_HI = { "Christmas": "क्रिसमस", "Republic Day": "गणतंत्र दिवस" };
-  const FINAL_UNTIL = "2026-12-31";   // holidays after this date are not final yet (2027 list not published)
+  const HOL_HI = { "Christmas": "क्रिसमस", "Republic Day": "गणतंत्र दिवस", "Id-Ul-Fitr (Ramadan Eid)": "ईद-उल-फ़ित्र (रमज़ान ईद)", "Holi": "होली", "Good Friday": "गुड फ़्राइडे", "Dr. Baba Saheb Ambedkar Jayanti": "डॉ. बाबा साहेब आंबेडकर जयंती", "Shri Ram Navami": "श्री राम नवमी", "Shri Mahavir Jayanti": "श्री महावीर जयंती", "Bakri Id": "बकरीद", "Muharram": "मुहर्रम", "Diwali Laxmi Pujan (Muhurat trading in a special session)": "दिवाली लक्ष्मी पूजन (खास सेशन में मुहूर्त ट्रेडिंग)" };
+  const FINAL_UNTIL = "2027-12-31";   // the official list is in up to this date
   const HI = document.documentElement.lang === "hi", LOC = HI ? "hi-IN" : "en-IN", hname = k => HI ? (HOL_HI[HOL[k]] || HOL[k]) : HOL[k];
+  const dstr = (d, o) => d.toLocaleDateString(LOC, o);
   const pad = n => String(n).padStart(2, "0"), key = d => d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
   const D = (y, m, d) => new Date(Date.UTC(y, m, d));
   const add = (d, n) => D(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + n);
-  const nice = (d, o) => d.toLocaleDateString(LOC, Object.assign({ timeZone: "UTC", day: "numeric", month: "short" }, o || {}));
-  const wd = d => d.toLocaleDateString(LOC, { timeZone: "UTC", weekday: "long" });
-  const wds = d => d.toLocaleDateString(LOC, { timeZone: "UTC", weekday: "short" });
+  const nice = (d, o) => dstr(d, Object.assign({ timeZone: "UTC", day: "numeric", month: "short" }, o || {}));
+  const wd = d => dstr(d, { timeZone: "UTC", weekday: "long" });
+  const wds = d => dstr(d, { timeZone: "UTC", weekday: "short" });
   const trading = d => d.getUTCDay() > 0 && d.getUTCDay() < 6 && !HOL[key(d)];
   const back = d => { while (!trading(d)) d = add(d, -1); return d; };
   const nextTrading = d => { d = add(d, 1); while (!trading(d)) d = add(d, 1); return d; };
@@ -1134,7 +1163,7 @@ holidays_body = phead("Market Calendar", "Stock market holidays &amp; F&amp;O ex
     const tue = days(y, m, 2).map(o => [back(o), o]), thu = days(y, m, 4).map(o => [back(o), o]);
     const lt = tue[tue.length - 1], lh = thu[thu.length - 1];
     tue.forEach(([d]) => first("nw", d)); thu.forEach(([d]) => first("sw", d)); first("nm", lt[0]); first("bm", lh[0]);
-    rows.push("<tr><td class='m'>" + D(y, m, 1).toLocaleDateString(LOC, { timeZone: "UTC", month: "short", year: "numeric" }) + "</td><td>" + cell(tue) + "</td><td>" + cell([lt]) + "</td><td>" + cell(thu) + "</td><td>" + cell([lh]) + "</td></tr>");
+    rows.push("<tr><td class='m'>" + dstr(D(y, m, 1), { timeZone: "UTC", month: "short", year: "numeric" }) + "</td><td>" + cell(tue) + "</td><td>" + cell([lt]) + "</td><td>" + cell(thu) + "</td><td>" + cell([lh]) + "</td></tr>");
   }
   $("exTbl").innerHTML = rows.join("");
   const left = d => { const n = Math.round((d - today) / 864e5); return n === 0 ? (HI ? "आज" : "Today") : n === 1 ? (HI ? "कल" : "Tomorrow") : (HI ? n + " दिन में" : "in " + n + " days"); };
@@ -1147,10 +1176,9 @@ holidays_body = phead("Market Calendar", "Stock market holidays &amp; F&amp;O ex
     return "<tr><td class='m'>" + nice(d, { year: "numeric" }) + "</td><td>" + wd(d) + "</td><td>" + hname(k) + "</td></tr>"; }).join("")
     : "<tr><td colspan='3'>" + (HI ? "अभी हमारी लिस्ट में कोई आने वाली छुट्टी नहीं है।" : "No upcoming holidays in our list yet.") + "</td></tr>";
   const nextYear = +FINAL_UNTIL.slice(0, 4) + 1;
-  $("calNote").innerHTML = T <= FINAL_UNTIL || Object.keys(HOL).some(k => k > FINAL_UNTIL)
-    ? (HI ? "<b>" + nextYear + " के बारे में:</b> NSE और BSE ने अभी " + nextYear + " की आधिकारिक छुट्टियों की लिस्ट जारी नहीं की है (यह आमतौर पर दिसंबर के बीच या आख़िर में आती है)। " + nextYear + " की एक्सपायरी तारीख़ें हफ़्ते के दिन के नियम से दिखाई गई हैं; लिस्ट आने पर कुछ तारीख़ें पहले के दिन पर खिसक सकती हैं। 26 जनवरी (गणतंत्र दिवस) दिखाया गया है क्योंकि उस दिन मार्केट हर साल बंद रहता है। आधिकारिक लिस्ट आते ही हम यह पेज अपडेट करेंगे।"
-          : "<b>Note on " + nextYear + ":</b> NSE and BSE have not published the official " + nextYear + " holiday list yet (it usually comes out in mid to late December). Expiry dates for " + nextYear + " follow the weekday rules and may move to an earlier day once the list is out. Republic Day (26 Jan) is shown because the market is closed on it every year. We will update this page as soon as the official list is published.")
-    : (HI ? "छुट्टी के हिसाब से बदली तारीख़ें एक्सचेंज की आधिकारिक लिस्ट पर आधारित हैं।" : "Holiday-adjusted dates follow the official exchange holiday list.");
+  const fy = FINAL_UNTIL.slice(0, 4);
+  $("calNote").innerHTML = HI ? "<b>" + fy + " की तारीख़ें</b> NSE की आधिकारिक छुट्टियों की लिस्ट (22 दिसंबर 2026 का सर्कुलर) के हिसाब से हैं। " + nextYear + " की तारीख़ें सिर्फ़ हफ़्ते के दिन के नियम से हैं और नई लिस्ट आने पर बदल सकती हैं।"
+    : "<b>Dates in " + fy + "</b> follow the official NSE holiday list (circular of 22 December 2026). Dates in " + nextYear + " follow only the weekday rule and can change when the new list is out.";
 })();
 </script>"""
 page("holidays.html", "Stock Market Holidays & F&O Expiry Calendar (NSE, BSE) | Stock Market Guru Ji",
@@ -1187,7 +1215,7 @@ brokerage_body = phead("Brokerage Calculator", "Brokerage &amp; charges calculat
     <div class="card">
       <div class="bk-seg" id="bkSeg" role="tablist"><button data-s="intra" class="on">Intraday</button><button data-s="deliv">Delivery</button><button data-s="fut">Futures</button><button data-s="opt">Options</button></div>
       <div class="bk-row" id="bkLotRow" hidden>
-        <div><label for="bkIdx">Index / lot size</label><select id="bkIdx"><option value="65">NIFTY · 65</option><option value="30">BANKNIFTY · 30</option><option value="60">FINNIFTY · 60</option><option value="120">MIDCPNIFTY · 120</option><option value="25">SENSEX · 25</option><option value="30">BANKEX · 30</option><option value="0">Stock / other</option></select></div>
+        <div><label for="bkIdx">Index / lot size</label><select id="bkIdx">""" + _lots.lot_options(0, "Stock / other") + """</select></div>
         <div><label for="bkLots">Lots</label><input id="bkLots" inputmode="numeric" value="1"></div>
       </div>
       <div class="bk-row">
@@ -1310,7 +1338,7 @@ _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "
           ("courses.html", "0.7", "monthly"), ("learn.html", "0.7", "weekly"), ("community.html", "0.5", "monthly"),
           ("contact.html", "0.5", "yearly"), *[(_h + "about.html", "0.6", "monthly") for _h in ("", "hi/", "pa/")], ("game.html", "0.5", "monthly"), ("holidays.html", "0.8", "weekly"), ("brokerage.html", "0.8", "monthly"),
           ("policies.html", "0.3", "yearly"), ("books.html", "0.9", "monthly"), ("combo.html", "0.8", "monthly"), ("book.html", "0.8", "monthly"), *[(f"book-{_k}.html", "0.8", "monthly") for _k in range(2, 9)],
-          ("hi/", "0.9", "weekly"), ("hi/tools.html", "0.8", "weekly"), ("hi/holidays.html", "0.8", "weekly"), ("hi/brokerage.html", "0.8", "monthly"),
+          ("hi/", "0.9", "weekly"), ("hi/tools.html", "0.8", "weekly"), ("hi/holidays.html", "0.8", "weekly"), ("pa/holidays.html", "0.8", "weekly"), ("hi/brokerage.html", "0.8", "monthly"),
           ("hi/courses.html", "0.6", "monthly"), ("hi/sip.html", "0.8", "monthly"), ("hi/journal.html", "0.7", "monthly"), ("hi/learn.html", "0.8", "weekly"),
           ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly"),
           ("glossary.html", "0.8", "monthly"), ("hi/glossary.html", "0.8", "monthly"),

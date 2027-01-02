@@ -51,7 +51,7 @@ Always `git pull --rebase --autostash` before committing. Another Claude session
 - Lot sizes in `LOTS` (NIFTY 65, BANKNIFTY 30, FINNIFTY 60, MIDCPNIFTY 120, SENSEX 25, BANKEX 30).
   When they change: update `LOTS` **and** bump `LOTS_VER` so saved old values reset.
   SENSEX is 25 from the Jan 2027 contracts (Zerodha, Navia; BSE notice 20260930-58 not read directly). Trades dated up to 31 Dec 2026 still get 20 (`SENSEX_20_TILL`).
-  The brokerage and IV calculators (`build_site.py`, `hi.py`, `iv.py`) and the home page planner keep their own lot sizes: change those too.
+  Change index lot sizes in `_build/lots.py` of the website, which also updates this app (see the section of 2 Jan 2027).
 - After any change, bump `CACHE` in `sw.js` (`trade-journal-vN`) so installed apps update.
 
 ## Course page (`trading-course`)
@@ -224,4 +224,10 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - New home page (2 Jan 2027, branch `new-home-page`): only `index.html`, `hi/index.html` and `pa/index.html` have the new design. `_build/home.py` runs last, keeps the `<head>` from `page()` and puts `_build/home.html` in place of the old body. Hindi and Punjabi texts are in `home.py`; styles in `assets/home.css`, risk planner in `assets/planner.js`. All other pages still use `site.css`. To go back: take `"home.py"` out of the list in `build_site.py` and build.
 - The new home page shows the small chat button on computers too (`data-chat="small"`, `chat.js`), and it has no big sale banner. The combo price still changes by itself during a sale (`sale.py`).
 
-Home page planner (options, futures, shares): index lot sizes are the `data-lot` values in `_build/home.html`, and the month shown next to them is `LOTS` in `assets/planner.js`. Check both when NSE or BSE changes a lot size, then raise `HOME_V` in `_build/home.py` and build.
+## One lot size file, plan to journal, 2027 holidays (2 Jan 2027)
+- **Index lot sizes: only in `_build/lots.py`** (home page planner, brokerage, IV). Change them there, raise nothing else, run `build_site.py`, then `python _build/lots.py ../trading-journal`: it puts the same numbers in the journal and raises `LOTS_VER` and `CACHE`. Lot sizes in the lessons' texts and books are still written by hand.
+- The planner's "Save this plan in my journal" link opens the journal with `#add&seg=&sym=&qty=&entry=&sl=`. `planFromLink()` / `usePlan()` in the journal keep the plan in the tab until the login, Premium and PIN are done, then fill the form. Nothing is saved before Save trade. The journal's position size and risk : reward calculators have the same button.
+- Holidays: `HOL` and `FINAL_UNTIL` in `build_site.py`, and `HOLIDAYS` in the journal (expiry dates). Every December add the new NSE list in both. 2027: NSE/CMTR/78111 and NSE/FAOP/78112. `/pa/holidays.html` is made from the Hindi page by `HOL_PA` in `pa.py`.
+- Journal Reports: "Month by month" (`renderMonths`).
+- Google data for the tools and the home page: `auto_ld()` in `build_site.py`.
+- New counts `plan` and `tojr` in `/stats`: they need the new Worker file pasted in Cloudflare. Until then the old Worker refuses them, and nothing else changes.

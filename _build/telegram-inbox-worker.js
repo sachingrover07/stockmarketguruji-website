@@ -210,7 +210,7 @@ async function command(env, text) {
 // One number for each step and day, so the owner sees where visitors stop. No name, email, address or device is kept.
 // The website sends PAGE_STEPS once per visit; the others are counted here, when they really happen. A count that fails never stops anything else.
 const COUNT_TABLE = "CREATE TABLE IF NOT EXISTS counts (d TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (d, k)) WITHOUT ROWID";
-const PAGE_STEPS = ["lesson", "quiz", "box", "plans", "book"], COUNTS_PER_IP_PER_HOUR = 60;
+const PAGE_STEPS = ["lesson", "quiz", "box", "plans", "book", "plan", "tojr"], COUNTS_PER_IP_PER_HOUR = 60;
 async function count(env, k) {
   try { if (env.DB) await env.DB.prepare("INSERT INTO counts (d, k, n) VALUES (?1, ?2, 1) ON CONFLICT (d, k) DO UPDATE SET n = n + 1").bind(todayIST(), k).run(); } catch {}
 }
@@ -220,7 +220,7 @@ async function statsCommand(env) {
   if (!results.length) return "No counts yet. They start when visitors use the website after this update.";
   const sum = (k, from) => results.filter(r => r.k === k && r.d >= from).reduce((a, r) => a + r.n, 0);
   const line = (k, t) => `${t}: <b>${sum(k, today)}</b> · ${sum(k, week)} · ${sum(k, "")}`;
-  return `📊 <b>Website steps</b>\nToday · last 7 days · last 30 days\n\n<b>Lessons</b>\n${line("lesson", "Opened a lesson")}\n${line("quiz", "Finished a quiz")}\n\n<b>Login</b>\n${line("box", "Saw the paper trading login box")}\n${line("login", "Logged in with Google")}\n${line("new", "New accounts")}\n${line("details", "Finished their details")}\n\n<b>Premium</b>\n${line("plans", "Opened the Premium page")}\n${line("pay", "Sent a payment")}\n${line("prem", "Payment approved by you")}\n\n<b>Book</b>\n${line("book", "Opened the book page")}\n${line("bpay", "Sent a payment")}\n${line("bok", "Payment approved by you")}\n\nThese are visits, not people: one person on two days counts twice.`;
+  return `📊 <b>Website steps</b>\nToday · last 7 days · last 30 days\n\n<b>Lessons</b>\n${line("lesson", "Opened a lesson")}\n${line("quiz", "Finished a quiz")}\n\n<b>Home page planner</b>\n${line("plan", "Used the risk planner")}\n${line("tojr", "Opened the journal from it")}\n\n<b>Login</b>\n${line("box", "Saw the paper trading login box")}\n${line("login", "Logged in with Google")}\n${line("new", "New accounts")}\n${line("details", "Finished their details")}\n\n<b>Premium</b>\n${line("plans", "Opened the Premium page")}\n${line("pay", "Sent a payment")}\n${line("prem", "Payment approved by you")}\n\n<b>Book</b>\n${line("book", "Opened the book page")}\n${line("bpay", "Sent a payment")}\n${line("bok", "Payment approved by you")}\n\nThese are visits, not people: one person on two days counts twice.`;
 }
 
 // ---------- website accounts ----------

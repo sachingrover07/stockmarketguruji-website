@@ -165,7 +165,7 @@ brokerage_hi = phead("ब्रोकरेज कैलकुलेटर", "�
     <div class="card">
       <div class="bk-seg" id="bkSeg" role="tablist"><button data-s="intra" class="on">Intraday</button><button data-s="deliv">Delivery</button><button data-s="fut">Futures</button><button data-s="opt">Options</button></div>
       <div class="bk-row" id="bkLotRow" hidden>
-        <div><label for="bkIdx">इंडेक्स / lot size</label><select id="bkIdx"><option value="65">NIFTY · 65</option><option value="30">BANKNIFTY · 30</option><option value="60">FINNIFTY · 60</option><option value="120">MIDCPNIFTY · 120</option><option value="25">SENSEX · 25</option><option value="30">BANKEX · 30</option><option value="0">Stock / अन्य</option></select></div>
+        <div><label for="bkIdx">इंडेक्स / lot size</label><select id="bkIdx">{_lots.lot_options(0, 'Stock / अन्य')}</select></div>
         <div><label for="bkLots">Lots</label><input id="bkLots" inputmode="numeric" value="1"></div>
       </div>
       <div class="bk-row">

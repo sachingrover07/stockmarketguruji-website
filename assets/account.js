@@ -152,7 +152,7 @@
   // Links into the journal ask for the login first. The journal itself checks Premium.
   document.addEventListener("click", e => {
     const a = e.target.closest?.("a[href]");
-    if (!a || a.dataset.code || get() || !/^https:\/\/journal\.stockmarketguruji\.co\.in\/#(add|list|stats)$/.test(a.href)) return;
+    if (!a || a.dataset.code || get() || !/^https:\/\/journal\.stockmarketguruji\.co\.in\/#(add|list|stats)(&|$)/.test(a.href)) return;
     e.preventDefault(); if (box) return box.scrollIntoView({ behavior: "smooth", block: "center" }); openLogin(JHOME + "/" + a.hash);
   });
   function listen(m) {

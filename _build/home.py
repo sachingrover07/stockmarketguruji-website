@@ -17,6 +17,7 @@ HOME_T = [
 ("We teach in Hindi, Punjabi and English. We do not give tips or trading calls.","हम हिंदी, पंजाबी और English में सिखाते हैं। हम टिप्स या ट्रेडिंग कॉल नहीं देते।","ਅਸੀਂ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਤੇ English ਵਿੱਚ ਸਿਖਾਉਂਦੇ ਹਾਂ। ਅਸੀਂ tips ਜਾਂ trading calls ਨਹੀਂ ਦਿੰਦੇ।"),
 ("Made-up prices, for practice","बनाए हुए भाव, सिर्फ़ प्रैक्टिस के लिए","ਬਣਾਏ ਹੋਏ ਭਾਅ, ਸਿਰਫ਼ practice ਲਈ"),
 ("Your capital (₹)","आपकी पूँजी (₹)","ਤੁਹਾਡੀ ਪੂੰਜੀ (₹)"),("Risk on one trade","एक ट्रेड पर रिस्क","ਇੱਕ trade 'ਤੇ risk"),("Entry price (₹)","Entry का भाव (₹)","Entry ਦਾ ਭਾਅ (₹)"),("Stop-loss price (₹)","Stop-loss भाव (₹)","Stop-loss ਭਾਅ (₹)"),("lot","lot","lot"),("What do you trade?","क्या ट्रेड करते हैं?","ਕੀ trade ਕਰਦੇ ਹੋ?"),("Futures","फ्यूचर्स","Futures"),("Shares","शेयर","Shares"),
+("Save this plan in my journal","यह प्लान मेरे जर्नल में सेव करें","ਇਹ plan ਮੇਰੇ journal ਵਿੱਚ save ਕਰੋ"),("Trading Journal Premium, ₹49 a month","Trading Journal Premium, ₹49 महीना","Trading Journal Premium, ₹49 ਮਹੀਨਾ"),
 ("Index or stock","इंडेक्स या स्टॉक","Index ਜਾਂ stock"),("Stock or other","स्टॉक या दूसरा","Stock ਜਾਂ ਹੋਰ"),("Lot size","Lot size","Lot size"),
 ("Nine free lessons, in order","नौ फ्री लेसन, सही क्रम में","ਨੌਂ ਫ੍ਰੀ lessons, ਸਹੀ ਤਰਤੀਬ ਵਿੱਚ"),
 ("Each takes 6 to 7 minutes and ends with three quick questions. No sign-up.","हर लेसन 6 से 7 मिनट का है और अंत में तीन छोटे सवाल हैं। कोई साइन-अप नहीं।","ਹਰ lesson 6 ਤੋਂ 7 ਮਿੰਟ ਦਾ ਹੈ ਤੇ ਅੰਤ ਵਿੱਚ ਤਿੰਨ ਛੋਟੇ ਸਵਾਲ ਹਨ। ਕੋਈ sign-up ਨਹੀਂ।"),
@@ -84,14 +85,14 @@ HOME_ATTR = [  # title and aria texts
 ]
 
 HOME_KEEP = {"Nifty 50", "Bank Nifty", "Fin Nifty", "Midcap Nifty", "Nifty Next 50", "Sensex", "Bankex", "Stock Market", "Guru Ji", "2027", "infocmstech24@gmail.com"}
-HOME_V = 4  # raise it when home.css or planner.js changes
+HOME_V = 5  # raise it when home.css or planner.js changes
 _here = os.path.dirname(os.path.abspath(__file__))
 
 
 def home_page(code):
     n = {"en": 0, "hi": 1, "pa": 2}[code]; W3 = lambda *t: t[n]; up = "" if code == "en" else "../"
     fn = os.path.join(OUT, "" if code == "en" else code, "index.html")
-    old = open(fn, encoding="utf-8").read(); body = open(os.path.join(_here, "home.html"), encoding="utf-8").read()
+    old = open(fn, encoding="utf-8").read(); body = open(os.path.join(_here, "home.html"), encoding="utf-8").read().replace("{{LOTS}}", _lots.home_options()).replace("{{LOTM}}", _lots.MONTH[code])
     # texts
     words, used, left = {t[0].strip(): t[n] for t in HOME_T}, set(), set()
     def text(m):

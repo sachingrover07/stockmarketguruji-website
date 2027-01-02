@@ -23,7 +23,7 @@
         <label><input type="radio" name="seg" value="opt" autocomplete="off" checked><span>Options</span></label>
         <label><input type="radio" name="seg" value="fut" autocomplete="off"><span>Futures</span></label>
         <label><input type="radio" name="seg" value="eq" autocomplete="off"><span>Shares</span></label></div></fieldset>
-      <label class="fo">Index or stock<select id="idx" autocomplete="off"><option value="NIFTY" data-lot="65">Nifty 50</option><option value="BANKNIFTY" data-lot="30">Bank Nifty</option><option value="FINNIFTY" data-lot="60">Fin Nifty</option><option value="MIDCPNIFTY" data-lot="120">Midcap Nifty</option><option value="NIFTYNXT50" data-lot="25">Nifty Next 50</option><option value="SENSEX" data-lot="25">Sensex</option><option value="BANKEX" data-lot="30">Bankex</option><option value="OTHER">Stock or other</option></select></label>
+      <label class="fo">Index or stock<select id="idx" data-month="{{LOTM}}" autocomplete="off">{{LOTS}}<option value="OTHER">Stock or other</option></select></label>
       <label class="fo"><span id="lotLabel">Lot size</span><input type="text" inputmode="numeric" id="lot" value="65" autocomplete="off"></label>
     </div>
     <div class="work">
@@ -46,6 +46,7 @@
       </div>
     </div>
     <div class="answer" id="answer"><div class="qty"><b id="qty">1</b><span id="unit">lot</span></div><p id="say" aria-live="polite"></p></div>
+    <a class="tojr" id="toJr" href="https://journal.stockmarketguruji.co.in/#add" hidden><b>Save this plan in my journal</b><span>Trading Journal Premium, ₹49 a month</span></a>
   </div>
 </div></div>
 
