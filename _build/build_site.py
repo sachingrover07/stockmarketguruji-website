@@ -1300,7 +1300,7 @@ page("brokerage.html", "Brokerage Calculator: STT, GST & All Charges (Intraday, 
      "Free brokerage and charges calculator for intraday, delivery, futures and options: brokerage, STT, exchange charges, GST, stamp duty, net profit and breakeven. Updated for 2026 STT rates.", brokerage_body, "Trading Tools")
 
 # ---------------- HINDI PAGES ----------------
-for _f in ("hi.py", "hi2.py", "pa.py", "extra.py", "iv.py", "paper_closed.py", "challenge.py", "chart_game.py", "about.py", "lessons.py", "book.py"):
+for _f in ("hi.py", "hi2.py", "pa.py", "extra.py", "iv.py", "paper_closed.py", "challenge.py", "chart_game.py", "about.py", "lessons.py", "book.py", "home.py"):
     exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), _f), encoding="utf-8").read())
 
 # ---------------- SITEMAP + ROBOTS (for Google) ----------------

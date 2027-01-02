@@ -1,0 +1,121 @@
+<a class="skip" href="#main">Skip to the page</a>
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="brand" href="@/index.html"><img src="@/img/logo-icon.svg" width="40" height="40" alt=""><span>Stock Market<br>Guru Ji</span></a>
+  <div class="links" id="links">
+    <a href="@/learn.html">Free lessons</a><a href="@/books.html">Books</a><a href="@/tools.html">Tools</a><a href="@/journal.html">Journal</a><a href="@/courses.html">Courses</a><a href="@/about.html">About</a>
+    {{LANGS}}
+  </div>
+  <button id="menuBtn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+</div></nav>
+
+<main id="main">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Know your loss before you place the trade</h1>
+    <p class="lead">Move the red stop-loss line. See how many shares fit the risk you chose.</p>
+    <div class="acts"><a class="button" href="@/learn.html">Start the free lessons</a><a class="textlink" href="@/tools.html">See all free tools</a></div>
+    <p class="promise">We teach in Hindi, Punjabi and English. We do not give tips or trading calls.</p>
+  </div>
+
+  <div class="planner" role="group" aria-label="Risk planner">
+    <div class="work">
+      <div class="chart" id="chart">
+        <svg id="candles" aria-hidden="true"></svg>
+        <div class="zone" id="zone"></div>
+        <div class="level" id="entryLine"><span id="entryTag"></span></div>
+        <div class="stop" id="stopLine" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Stop-loss price"><span id="stopTag"></span><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg></i></div>
+        <p class="note">Made-up prices, for practice</p>
+      </div>
+      <div class="fields">
+        <label>Your capital (₹)<input type="text" inputmode="numeric" id="cap" value="1,00,000" autocomplete="off"></label>
+        <fieldset><legend>Risk on one trade</legend><div class="pick">
+          <label><input type="radio" name="risk" value="0.5"><span>0.5%</span></label>
+          <label><input type="radio" name="risk" value="1" checked><span>1%</span></label>
+          <label><input type="radio" name="risk" value="2"><span>2%</span></label></div></fieldset>
+        <label>Entry price (₹)<input type="text" inputmode="decimal" id="entry" value="500" autocomplete="off"></label>
+        <label>Stop-loss price (₹)<input type="text" inputmode="decimal" id="stop" value="480" autocomplete="off"></label>
+      </div>
+    </div>
+    <div class="answer" id="answer"><div class="qty"><b id="qty">50</b><span id="unit">shares</span></div><p id="say" aria-live="polite"></p></div>
+  </div>
+</div></div>
+
+<section id="lessons"><div class="wrap">
+  <div class="head"><div><h2>Nine free lessons, in order</h2><p>Each takes 6 to 7 minutes and ends with three quick questions. No sign-up.</p></div><a class="textlink" href="@/glossary.html">Look up a market word</a></div>
+  <div class="lessons">
+    <div><h3>Market basics</h3><ol>
+      <li><a href="@/what-is-stock-market.html"><b>1</b><span>What is the stock market?<small>NSE, BSE, SEBI and Demat</small></span></a></li>
+      <li><a href="@/order-types.html"><b>2</b><span>Order types<small>Market, limit and stop-loss</small></span></a></li>
+      <li><a href="@/candlestick.html"><b>3</b><span>How to read a candlestick</span></a></li>
+      <li><a href="@/support-resistance.html"><b>4</b><span>Support and resistance</span></a></li></ol></div>
+    <div><h3>Options</h3><ol>
+      <li><a href="@/call-put-options.html"><b>5</b><span>Call and put options<small>Strike, premium and the real risk</small></span></a></li>
+      <li><a href="@/lot-size-premium.html"><b>6</b><span>Lot size and premium<small>What one lot can really cost you</small></span></a></li></ol></div>
+    <div><h3>Risk and psychology</h3><ol>
+      <li><a href="@/position-sizing.html"><b>7</b><span>Position sizing<small>The 1% rule, used in the planner above</small></span></a></li>
+      <li><a href="@/risk-reward.html"><b>8</b><span>Risk, reward and win rate</span></a></li>
+      <li><a href="@/trading-psychology.html"><b>9</b><span>Trading psychology<small>Fear, greed and revenge trading</small></span></a></li></ol></div>
+  </div>
+</div></section>
+
+<section class="books" id="books" data-c='{{DATA}}'><div class="wrap">
+  <div class="head"><div><h2>Eight trading books, from ₹99</h2><p>Read online in English, Hindi or Hinglish. Chapter 1 of every book is free, so you can try before you pay.</p></div><a class="textlink" href="@/books.html">See all books</a></div>
+  {{SHELF}}
+  <div class="combo hbk-c"><p class="price">{{COMBO}}</p><p class="terms">Pay once, keep access for life. Skill comes from reading and practice; no book can promise profit.</p><a class="button gold" href="@/combo.html">Buy the combo</a></div>
+  {{SKILLS}}
+</div></section>
+
+<section id="tools"><div class="wrap split">
+  <div><h2>Work it out before you trade</h2>
+    <ul class="tools">
+      <li><a href="https://journal.stockmarketguruji.co.in/#pos"><b>Position size</b>The right quantity for your risk</a></li>
+      <li><a href="@/brokerage.html"><b>Brokerage and charges</b>Your real profit after all costs</a></li>
+      <li><a href="@/iv-calculator.html"><b>IV and Greeks</b>Delta, theta and vega from the premium</a></li>
+      <li><a href="https://journal.stockmarketguruji.co.in/#pcr"><b>Put call ratio</b>Work it out from put and call OI</a></li>
+      <li><a href="@/sip.html"><b>SIP calculator</b>Monthly, lump sum and step-up</a></li>
+      <li><a href="@/holidays.html"><b>Holidays and expiry</b>Is the market open today?</a></li>
+      <li><a href="@/chart-game.html"><b>Chart practice game</b>Read 10 made-up charts</a></li>
+      <li><a href="@/journal.html"><b>Trading journal</b>See which mistakes cost you most. ₹49 a month</a></li>
+    </ul><a class="textlink" href="@/tools.html">See all tools</a></div>
+  <div class="days"><h2>21 days of discipline</h2><p>One small task a day, about 10 minutes. You do not need to trade.</p>
+    <ol id="days" aria-hidden="true"></ol><a class="button" href="@/discipline-challenge.html">Start day 1</a></div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+  <figure><img src="@/img/about-photo.webp" width="503" height="754" alt="Sachin Grover, who runs Stock Market Guru Ji" loading="lazy"></figure>
+  <div class="say"><h2>Taught by someone who has taken the losses too</h2>
+    <blockquote>I have been trading and investing since 2012. In these years I have made profits, and I have also taken many losses. First I learned how the market works. Then I had to learn discipline, and that came from my own mistakes.</blockquote>
+    <p class="who">Sachin Grover, Mohali</p>
+    <ul class="channels">
+      <li><a href="https://www.youtube.com/@stockmarketguruji07"><b>YouTube in Hindi</b>@stockmarketguruji07</a></li>
+      <li><a href="https://www.youtube.com/@sptraderpunjabi"><b>YouTube in Punjabi</b>@sptraderpunjabi</a></li>
+      <li><a href="https://www.instagram.com/stockmarketguruji/"><b>Instagram in Hindi</b>@stockmarketguruji</a></li>
+      <li><a href="https://www.instagram.com/sptraderpunjabi/"><b>Instagram in Punjabi</b>@sptraderpunjabi</a></li>
+    </ul></div>
+</div></section>
+
+<section class="videos"><div class="wrap"><div class="vids" data-videos></div></div></section>
+
+<section id="faq"><div class="wrap faq">
+  <h2>Questions people ask first</h2>
+  <div>
+    <details><summary>Do you provide stock tips or trading calls?</summary><p>No. Our courses, lessons and tools are for education only. We do not recommend buying or selling any security.</p></details>
+    <details><summary>I am a complete beginner. Is this for me?</summary><p>Yes. Start with the free lessons and tools, then move to a course when you are ready.</p></details>
+    <details><summary>Are the tools really free?</summary><p>Yes. There is no fee, and the calculators need no sign-up. What you enter in the tools is saved only on your own device.</p></details>
+    <details><summary>When will the courses launch?</summary><p>Options Trading Foundations opens first. The date is not fixed yet. <a href="@/courses.html#waitlist">Join the free waitlist</a> and we will tell you the date and the final price before enrollment opens.</p></details>
+    <details><summary>What language are the lessons in?</summary><p>You can read all nine lessons in English, Hindi and Punjabi.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Trading Journal Premium (₹49 by UPI) is non-refundable. For courses, once they open, refunds are possible within 7 days under the conditions in our <a href="@/policies.html#refund">Refund Policy</a>.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="risk"><p><b>Risk disclosure.</b> Stock Market Guru Ji is not registered with SEBI as an investment adviser or research analyst. All content on this website and our channels is for educational purposes only and is not a recommendation to buy, sell or hold any security. Trading in securities and derivatives involves substantial risk of loss; according to a SEBI study, about 9 out of 10 individual traders in equity F&amp;O incurred net losses. Please consult a SEBI-registered adviser before investing.</p></div>
+  <div class="cols">
+    <div><h3>Learn</h3><a href="@/learn.html">Free lessons</a><a href="@/books.html">Books</a><a href="@/courses.html">Courses</a><a href="@/glossary.html">Glossary</a></div>
+    <div><h3>Practise</h3><a href="@/tools.html">Tools</a><a href="@/journal.html">Trading journal</a><a href="@/game.html">Bubble game</a><a href="@/community.html">Community</a></div>
+    <div><h3>Contact</h3><a href="@/about.html">About us</a><a href="@/contact.html">Contact us</a><a href="mailto:infocmstech24@gmail.com">infocmstech24@gmail.com</a></div>
+    <div><h3>Legal</h3><a href="@/policies.html#terms">Terms of use</a><a href="@/policies.html#privacy">Privacy policy</a><a href="@/policies.html#refund">Refund policy</a><a href="@/policies.html#disclaimer">Disclaimer</a></div>
+  </div>
+  <p class="legal">© <span id="yr">2027</span> Stock Market Guru Ji, a brand of CMS Tech Services, Mohali. All rights reserved.</p>
+</div></footer>
