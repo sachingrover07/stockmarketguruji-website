@@ -74,7 +74,7 @@ _strip = f'''<div class="cbs ny0" id="combo" data-c='{_js.dumps(_combo)}'><div c
 <p class="bs-k">Want only some books? Tap <b>Add to cart</b> on each one, then pay once for all of them.</p>'''
 page("books.html", f"8 trading books in English, Hindi and Hinglish, from ₹{_lo} | Stock Market Guru Ji",
      f"Basics, technical analysis, smart money, options, intraday, swing, psychology and practice with 100 charts: 8 online books in English, Hindi and Hinglish. Chapter 1 of every book is free, then ₹{_lo} to ₹{_hi} one time.",
-     f'''<link rel="stylesheet" href="assets/books.css?v=9">
+     f'''<link rel="stylesheet" href="assets/books.css?v=10">
 <link rel="stylesheet" href="assets/booklang.css?v=3">
 <main>{_sale.lights()}{phead("Books", "8 trading books, in simple words", "Chapter 1 of every book is free, without login, in English, Hindi or Hinglish. Buy a book only if you like it. Pay once, lifetime access.", "Books")}
 <section class="bs"><div class="wrap">{_strip}<ul class="bs-g">{_cards}</ul></div></section>
@@ -90,7 +90,7 @@ page("books.html", f"8 trading books in English, Hindi and Hinglish, from ₹{_l
 _rows = "".join(f'<li data-b="{b["n"]}"><img src="img/books/s{b["n"]}.webp" width="464" height="656" alt=""><a href="{b["file"]}" {_dk(b)}>{b["t"]}<small>Book {b["n"]} · {b["topic"]}</small><small class="cb-b">{_ben.BOOK[b["n"]][0]}</small></a><b>₹{b["price"]}</b></li>' for b in BOOKS)
 page("combo.html", f"Combo: all 8 trading books, one payment | Stock Market Guru Ji",
      f"All 8 trading books in English, Hindi and Hinglish with one payment. One by one they cost {_in(_sum)}. Chapter 1 of every book is free.",
-     f'''<link rel="stylesheet" href="assets/books.css?v=9">
+     f'''<link rel="stylesheet" href="assets/books.css?v=10">
 <link rel="stylesheet" href="assets/booklang.css?v=3">
 <main>{_sale.lights()}{phead("Combo", "All 8 books, one payment", _sale.both(f"Get all 8 books for {_in(COMBO)}. One by one they cost {_in(_sum)}.", f"{_sale.NAME[0]}: all 8 books and a year of the Trading Journal for {_in(_SP)}, {_sale.TILL[0]}."), "Combo")}
 <section class="cb"><div class="wrap"><div><h2>What you get</h2><ul class="cb-l">{_rows}</ul>
@@ -107,10 +107,10 @@ page("combo.html", f"Combo: all 8 trading books, one payment | Stock Market Guru
 _pack_pts = ["Log every trade and see your P&amp;L, win rate and monthly report", "See which mistakes cost you the most", "Works on 2 of your devices, also without internet"]
 page("pack.html", "8 trading books + Trading Journal for 1 year, one payment | Stock Market Guru Ji",
      f"All 8 trading books with lifetime access and the Trading Journal Premium for 12 months: {_in(PACK)} in one payment ({_in(_SP)} in the {_sale.NAME[0]}, {_sale.TILL[0]} 2027). The combo and the journal cost {_in(_APART)} separately.",
-     f'''<link rel="stylesheet" href="assets/books.css?v=9">
+     f'''<link rel="stylesheet" href="assets/books.css?v=10">
 <link rel="stylesheet" href="assets/booklang.css?v=3">
-<main>{_sale.lights()}{phead("Books and Journal pack", "8 books + Trading Journal for 1 year", f"Learn from the books and write down your own trades. Both for {_sale.price}, in one payment.", "Books and Journal pack")}
-<section class="cb"><div class="wrap"><div><h2>What you get</h2><ul class="cb-l">{_rows}<li><a href="journal.html">Trading Journal Premium, 12 months{"".join(f'<small class="cb-b">{x}</small>' for x in _pack_pts)}</a><b>{_in(YEAR)}</b></li></ul>
+<main>{_sale.hero()}<div class="ny0">{phead("Books and Journal pack", "8 books + Trading Journal for 1 year", f"Learn from the books and write down your own trades. Both for {_sale.price}, in one payment.", "Books and Journal pack")}</div>
+<section class="cb pk"><div class="wrap"><div><h2>What you get</h2><ul class="cb-l">{_rows}<li><a href="journal.html">Trading Journal Premium, 12 months{"".join(f'<small class="cb-b">{x}</small>' for x in _pack_pts)}</a><b>{_in(YEAR)}</b></li></ul>
 <dl class="cb-t"><dt>Books one by one + journal for a year</dt><dd>{_in(_sum + YEAR)}</dd><dt>Combo + journal for a year</dt><dd>{_in(_APART)}</dd><dt class="ny1">This pack, normal price</dt><dd class="ny1">{_in(PACK)}</dd><dt>{_sale.both("This pack", f"This pack in the {_sale.NAME[0]}, {_sale.TILL[0]}")}</dt><dd><b>{_sale.price}</b></dd><dt>You save, compared with the combo and the journal</dt><dd class="g">{_sale.both(_in(_APART - PACK), _in(_APART - _SP))}</dd></dl></div>
 <div class="cb-p"><div class="card" id="cbPay">{_nyk}<div class="cb-pr">{_sale.both(f'<span class="pt"><s>{_APART:,}</s> <b>{_in(PACK)}</b></span>', _sale.sale_tag)}</div><p>One payment. Books: <b>lifetime access</b>. Journal: <b>12 months</b>.</p><noscript>Please turn on JavaScript in your browser to buy.</noscript></div>
 <ul class="cb-n"><li><b>Books:</b> you pay once, and they do not expire. {_ltext}</li><li><b>Journal:</b> Premium runs for 12 months from the day we switch it on. Is your Premium on already? The 12 months are added after it.</li><li>Nothing renews by itself. After 12 months you decide.</li><li>The books open on this website. There is no PDF. Each book works on 2 of your devices.</li><li>Payments are non-refundable (<a href="policies.html#refund">Refund Policy</a>), so please read a free chapter first.</li><li>This is education only. It does not promise any profit.</li></ul></div></div></section></main>
@@ -122,7 +122,7 @@ page("pack.html", "8 trading books + Trading Journal for 1 year, one payment | S
 
 # ---------- the cart ----------
 page("cart.html", "Your book cart | Stock Market Guru Ji", "Choose the books you want and pay for all of them in one payment.",
-     f'''<link rel="stylesheet" href="assets/books.css?v=9">
+     f'''<link rel="stylesheet" href="assets/books.css?v=10">
 <main>{phead("Cart", "Your book cart", "Choose the books you want and pay for all of them in one payment.", "Cart")}
 <section class="cb"><div class="wrap" id="cart"><div><p>Opening your cart…</p><noscript>Please turn on JavaScript in your browser to buy.</noscript></div></div>
 <div class="wrap ctn"><ul class="cb-n"><li>You pay once, and the books do not expire. {_ltext}</li><li>They open on this website. There is no PDF. Each book works on 2 of your devices.</li><li>Payments are non-refundable (<a href="policies.html#refund">Refund Policy</a>), so please read a free chapter first.</li><li>This is education only. No book promises any profit.</li></ul></div></section></main>''',

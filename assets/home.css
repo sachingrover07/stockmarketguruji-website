@@ -264,13 +264,13 @@ footer { padding:52px 0 40px; background:#081b33; color:#b9c8d9; font-size:17px;
 html:not(.ny) .ny1, html.ny .ny0 { display:none !important; } /* sale price, see _build/sale.py */
 
 /* Winter Sale band on top, and the journal's plans (home.py, home.html) */
-.sale { display:block; background:var(--navy); color:#fff; text-decoration:none; }
+.sale { display:block; background:linear-gradient(90deg,#7d0d15,#b3161f 55%,#8c0f17); color:#fff; text-decoration:none; }
 .sale .wrap { display:flex; align-items:center; gap:10px 22px; min-height:72px; padding-top:10px; padding-bottom:10px; }
-.sale svg { width:30px; height:30px; flex:none; color:#a9cdf2; }
+.sale svg { width:30px; height:30px; flex:none; color:#fff; }
 .sale p { font-size:19px; line-height:1.3; }
 .sale p:first-of-type b { color:var(--gold); margin-right:8px; }
 .sale .pr { margin-left:auto; white-space:nowrap; } .sale .pr b { font-size:30px; font-weight:750; font-stretch:88%; line-height:1; margin:0 8px 0 4px; } .sale s, .combo .price s { opacity:.75; }
-.sale small { font-size:16px; color:#c9d6e5; }
+.sale small { font-size:16px; color:#ffe3dc; }
 .sale .button { min-height:44px; flex:none; }
 .sale:hover .button { background:#ffd772; }
 .jr { background:var(--leaf); }

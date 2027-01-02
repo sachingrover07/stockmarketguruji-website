@@ -265,3 +265,9 @@ addEventListener("hashchange", openLesson); openLesson();
   });
 
 })();
+
+// While a sale is on (_build/sale.py): winter.js shows the sale box once a day on a few pages, and counts down on pack.html. ?sale=1 shows the box at once.
+(() => {
+  if (!window.SMGSALE || !document.documentElement.classList.contains("ny")) return;
+  const s = document.createElement("script"); s.src = document.querySelector('script[src*="assets/site.js"]').src.replace(/site\.js.*/, "winter.js?v=1"); document.body.append(s);
+})();
