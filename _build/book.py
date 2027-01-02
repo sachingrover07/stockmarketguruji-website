@@ -99,7 +99,7 @@ page("combo.html", f"Combo: all 8 trading books, one payment | Stock Market Guru
 <ul class="cb-n"><li><b>Lifetime access:</b> you pay once, and the books do not expire. There is no monthly fee.</li><li>{_ltext}</li><li>They open on this website. There is no PDF.</li><li>Each book works on 2 of your devices, like a phone and a computer.</li><li>Payments are non-refundable (<a href="policies.html#refund">Refund Policy</a>), so please read a free chapter first.</li><li>This is education only. No book promises any profit.</li></ul></div></div></section>
 <section class="bnw"><div class="wrap">{_ben.section(False, _NCH, _NPG)}</div></section></main>
 <script>window.SMGCOMBO = {_js.dumps(_combo)};</script>''',
-     "Books", quiet=True, tail='<script src="assets/combo.js?v=5"></script>\n',
+     "Books", quiet=True, tail='<script src="assets/combo.js?v=6"></script>\n',
      ld=_ldj({"@type": "Product", "name": "Combo: all 8 trading books", "description": "All 8 online trading books in English, Hindi and Hinglish with one payment.", "image": [_S + "img/share/combo.jpg"], "url": _S + "combo.html", "sku": "smg-combo",
               "brand": {"@type": "Brand", "name": "Stock Market Guru Ji"}, "offers": _offer(COMBO, _S + "combo.html")}, _crumb(("Books", "books.html"), ("Combo", "combo.html"))))
 
@@ -115,7 +115,7 @@ page("pack.html", "8 trading books + Trading Journal for 1 year, one payment | S
 <div class="cb-p"><div class="card" id="cbPay">{_nyk}<div class="cb-pr">{_sale.both(f'<span class="pt"><s>{_APART:,}</s> <b>{_in(PACK)}</b></span>', _sale.sale_tag)}</div><p>One payment. Books: <b>lifetime access</b>. Journal: <b>12 months</b>.</p><noscript>Please turn on JavaScript in your browser to buy.</noscript></div>
 <ul class="cb-n"><li><b>Books:</b> you pay once, and they do not expire. {_ltext}</li><li><b>Journal:</b> Premium runs for 12 months from the day we switch it on. Is your Premium on already? The 12 months are added after it.</li><li>Nothing renews by itself. After 12 months you decide.</li><li>The books open on this website. There is no PDF. Each book works on 2 of your devices.</li><li>Payments are non-refundable (<a href="policies.html#refund">Refund Policy</a>), so please read a free chapter first.</li><li>This is education only. It does not promise any profit.</li></ul></div></div></section></main>
 <script>window.SMGCOMBO = {_js.dumps({"p": PACK, "s": _SP, "all": _combo["all"], "plan": "pack", "year": YEAR})};</script>''',
-     "Books", quiet=True, tail='<script src="assets/combo.js?v=5"></script>\n',
+     "Books", quiet=True, tail='<script src="assets/combo.js?v=6"></script>\n',
      ld=_ldj({"@type": "Product", "name": "8 trading books and Trading Journal Premium for 12 months", "description": "All 8 online trading books with lifetime access, and the Trading Journal Premium for 12 months.", "image": [_S + "img/share/combo.jpg"], "url": _S + "pack.html", "sku": "smg-pack",
               "brand": {"@type": "Brand", "name": "Stock Market Guru Ji"}, "offers": _offer(PACK, _S + "pack.html")}, _crumb(("Books", "books.html"), ("Books and Journal pack", "pack.html")))  # the normal price; while the sale is on, this script puts in the sale price, as on the page itself
      + f'<script>if(Date.now()<{_sale.END}){{const e=document.querySelector("script[type=\'application/ld+json\']"),d=JSON.parse(e.textContent);d.offers.price={_sale.SALE};d.offers.priceValidUntil=new Date({_sale.END}).toISOString();e.textContent=JSON.stringify(d)}}</script>\n')
