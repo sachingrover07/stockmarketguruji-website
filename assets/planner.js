@@ -108,3 +108,10 @@
     intro = requestAnimationFrame(go);
   }
 })();
+
+// Refresh (F5) opens the home page from the top. The Back button still returns to the place where the visitor was.
+if (performance.getEntriesByType("navigation")[0]?.type === "reload" && !location.hash) {
+  history.scrollRestoration = "manual";
+  scrollTo({ top: 0, behavior: "instant" });
+  addEventListener("pagehide", () => { history.scrollRestoration = "auto"; });
+}

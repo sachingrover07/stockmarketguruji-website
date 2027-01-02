@@ -81,7 +81,7 @@ HOME_ATTR = [  # title and aria texts
 ]
 
 HOME_KEEP = {"Stock Market", "Guru Ji", "2027", "infocmstech24@gmail.com"}
-HOME_V = 1  # raise it when home.css or planner.js changes
+HOME_V = 2  # raise it when home.css or planner.js changes
 _here = os.path.dirname(os.path.abspath(__file__))
 
 
