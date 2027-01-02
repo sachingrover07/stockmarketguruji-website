@@ -77,12 +77,14 @@ HOME_T = [
 HOME_ATTR = [  # title and aria texts
 ('aria-label="Main"','aria-label="मुख्य मेन्यू"','aria-label="ਮੁੱਖ menu"'),
 ('aria-label="Risk planner"','aria-label="रिस्क प्लानर"','aria-label="Risk planner"'),
+('placeholder="Other"','placeholder="अपना"','placeholder="ਆਪਣਾ"'),
+('aria-label="Your own risk in %"','aria-label="अपना रिस्क, % में"','aria-label="ਆਪਣਾ risk, % ਵਿੱਚ"'),
 ('aria-label="Stop-loss price"','aria-label="Stop-loss भाव"','aria-label="Stop-loss ਭਾਅ"'),
 ('alt="Sachin Grover, who runs Stock Market Guru Ji"','alt="Sachin Grover, Stock Market Guru Ji"','alt="Sachin Grover, Stock Market Guru Ji"'),
 ]
 
 HOME_KEEP = {"Nifty 50", "Bank Nifty", "Fin Nifty", "Midcap Nifty", "Nifty Next 50", "Sensex", "Bankex", "Stock Market", "Guru Ji", "2027", "infocmstech24@gmail.com"}
-HOME_V = 3  # raise it when home.css or planner.js changes
+HOME_V = 4  # raise it when home.css or planner.js changes
 _here = os.path.dirname(os.path.abspath(__file__))
 
 

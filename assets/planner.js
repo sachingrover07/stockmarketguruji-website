@@ -18,6 +18,9 @@
       loss: x => `If the stop-loss hits, you lose about ${b(x)} plus charges. `,
       few: (A, n) => `Your risk limit allows more, but ${A} buys only ${n}.`,
       ten: (x, A) => `Ten such losses in a row would cost ${b(x)}, out of ${A}.`,
+      high: "More than 2% on one trade is a high risk.",
+      wipe: n => n === 1 ? "One such loss would finish your capital." : `${b(n)} such losses in a row would finish your capital.`,
+      badRisk: "Enter your risk as a number from 0.1 to 100.",
       margin: "Check the margin with your broker too." },
     hi: { entry: "Entry", stop: "Stop-loss", unit: () => fo() ? "lot" : "शेयर",
       lot: "Lot size", ePrem: "Entry प्रीमियम (₹)", sPrem: "Stop-loss प्रीमियम (₹)", ePrice: "Entry का भाव (₹)", sPrice: "Stop-loss भाव (₹)",
@@ -31,6 +34,9 @@
       loss: x => `Stop-loss लगा तो करीब ${b(x)} का नुकसान होगा, चार्ज अलग। `,
       few: (A, n) => `आपकी रिस्क सीमा में इससे ज़्यादा आते हैं, पर ${A} में सिर्फ़ ${n} ही खरीद सकते हैं।`,
       ten: (x, A) => `लगातार दस बार ऐसा हुआ तो ${A} में से ${b(x)} जाएँगे।`,
+      high: "एक ट्रेड पर 2% से ज़्यादा बहुत बड़ा रिस्क है।",
+      wipe: n => n === 1 ? "एक ही बार में पूरी पूँजी खत्म हो जाएगी।" : `लगातार ${b(n)} बार ऐसा हुआ तो पूरी पूँजी खत्म हो जाएगी।`,
+      badRisk: "रिस्क 0.1 से 100 के बीच भरें।",
       margin: "मार्जिन अपने ब्रोकर से ज़रूर देखें।" },
     pa: { entry: "Entry", stop: "Stop-loss", unit: q => fo() ? (q === 1 ? "lot" : "lots") : q === 1 ? "share" : "shares",
       lot: "Lot size", ePrem: "Entry premium (₹)", sPrem: "Stop-loss premium (₹)", ePrice: "Entry ਦਾ ਭਾਅ (₹)", sPrice: "Stop-loss ਭਾਅ (₹)",
@@ -44,12 +50,16 @@
       loss: x => `Stop-loss ਲੱਗਿਆ ਤਾਂ ਕਰੀਬ ${b(x)} ਦਾ ਨੁਕਸਾਨ ਹੋਵੇਗਾ, charges ਵੱਖਰੇ। `,
       few: (A, n) => `ਤੁਹਾਡੀ risk ਦੀ ਹੱਦ ਵਿੱਚ ਇਸ ਤੋਂ ਵੱਧ ਆਉਂਦੇ ਹਨ, ਪਰ ${A} ਵਿੱਚ ਸਿਰਫ਼ ${n} ਹੀ ਖਰੀਦ ਸਕਦੇ ਹੋ।`,
       ten: (x, A) => `ਲਗਾਤਾਰ ਦਸ ਵਾਰ ਇਹੀ ਹੋਇਆ ਤਾਂ ${A} ਵਿੱਚੋਂ ${b(x)} ਜਾਣਗੇ।`,
+      high: "ਇੱਕ trade 'ਤੇ 2% ਤੋਂ ਵੱਧ ਬਹੁਤ ਵੱਡਾ risk ਹੈ।",
+      wipe: n => n === 1 ? "ਇੱਕੋ ਵਾਰ ਵਿੱਚ ਸਾਰੀ ਪੂੰਜੀ ਖ਼ਤਮ ਹੋ ਜਾਵੇਗੀ।" : `ਲਗਾਤਾਰ ${b(n)} ਵਾਰ ਇਹੀ ਹੋਇਆ ਤਾਂ ਸਾਰੀ ਪੂੰਜੀ ਖ਼ਤਮ ਹੋ ਜਾਵੇਗੀ।`,
+      badRisk: "Risk 0.1 ਤੋਂ 100 ਦੇ ਵਿਚਕਾਰ ਭਰੋ।",
       margin: "Margin ਆਪਣੇ broker ਤੋਂ ਜ਼ਰੂਰ ਦੇਖੋ।" }
   }[document.documentElement.lang];
   const $ = id => document.getElementById(id);
   const inr = n => "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
   const num = el => parseFloat(el.value.replace(/[^0-9.]/g, "")) || 0;
-  const cap = $("cap"), entry = $("entry"), stop = $("stop"), chart = $("chart"), line = $("stopLine"), idx = $("idx"), lot = $("lot");
+  const cap = $("cap"), entry = $("entry"), stop = $("stop"), chart = $("chart"), line = $("stopLine"), idx = $("idx"), lot = $("lot"), own = $("own");
+  const ownRisk = () => parseFloat(own.value.replace(",", ".").replace(/[^0-9.]/g, "")) || 0; // the visitor's own risk in %; empty: one of the buttons counts
   // opt: options, fut: futures, eq: shares. depth: how far below the entry the chart shows
   let seg = "opt"; const fo = () => seg !== "eq", DEPTH = { opt: .3, fut: .015, eq: .1 };
   // Example prices (made up, round numbers) for each kind; a price the visitor typed is kept
@@ -76,13 +86,13 @@
   }
 
   function draw() {
-    const A = num(cap), e = num(entry), s = num(stop), r = +document.querySelector("[name=risk]:checked").value, n = fo() ? Math.floor(num(lot)) : 1; // n: quantity in one lot
-    const ok = n > 0 && A > 0 && e > 0 && s > 0 && s < e;
+    const A = num(cap), e = num(entry), s = num(stop), r = own.value.trim() ? ownRisk() : +document.querySelector("[name=risk]:checked").value, n = fo() ? Math.floor(num(lot)) : 1; // n: quantity in one lot
+    const ok = r >= .1 && r <= 100 && n > 0 && A > 0 && e > 0 && s > 0 && s < e;
     $("answer").classList.toggle("bad", !ok);
     $("zone").hidden = line.hidden = !ok;
     $("entryLine").style.top = y(e) + "px"; $("entryTag").textContent = T.entry + " " + inr(e);
     if (!ok) {
-      $("say").textContent = !(n > 0) ? T.noLot : !(A > 0) ? T.noCap : !(e > 0) ? T.noEntry : !(s > 0) ? T.noStop : T.above;
+      $("say").textContent = !(n > 0) ? T.noLot : !(A > 0) ? T.noCap : !(r >= .1 && r <= 100) ? T.badRisk : !(e > 0) ? T.noEntry : !(s > 0) ? T.noStop : T.above;
       return;
     }
     $("zone").style.top = y(e) + "px"; $("zone").style.height = y(s) - y(e) + "px";
@@ -95,7 +105,7 @@
     $("qty").style.fontSize = q > 99999 ? "40px" : "";
     $("say").innerHTML = can < 1 ? T.dear(inr(e * n))
       : q < 1 ? T.risky(inr(per), inr(limit), inr(Math.ceil(per * 100 / r)))
-      : (fo() ? T.qty((q * n).toLocaleString("en-IN")) : "") + T.loss(inr(loss)) + (want > can ? T.few(inr(A), can.toLocaleString("en-IN") + (fo() ? " " + T.unit(can) : "")) : T.ten(inr(loss * 10), inr(A))) + (seg === "fut" ? " " + T.margin : "");
+      : (fo() ? T.qty((q * n).toLocaleString("en-IN")) : "") + T.loss(inr(loss)) + (want > can ? T.few(inr(A), can.toLocaleString("en-IN") + (fo() ? " " + T.unit(can) : "")) : loss * 10 >= A ? T.wipe(Math.ceil(A / loss - 1e-9)) : T.ten(inr(loss * 10), inr(A))) + (r > 2 ? " " + T.high : "") + (seg === "fut" ? " " + T.margin : "");
   }
   const all = () => { range(); candles(); draw(); };
 
@@ -116,7 +126,12 @@
   });
   [cap, entry, stop, lot].forEach(el => { el.addEventListener("focus", halt); el.addEventListener("input", () => { halt(); all(); }); });
   cap.addEventListener("blur", () => { if (num(cap)) cap.value = num(cap).toLocaleString("en-IN"); });
-  document.querySelectorAll("[name=risk]").forEach(el => el.addEventListener("change", () => { halt(); draw(); }));
+  // The own-% box and the three buttons: only one of them is on. Emptying the box brings back the last button.
+  const risks = [...document.querySelectorAll("[name=risk]")]; let lastRisk = risks[1];
+  risks.forEach(el => el.addEventListener("change", () => { halt(); lastRisk = el; own.value = ""; own.classList.remove("on"); draw(); }));
+  own.addEventListener("focus", () => { halt(); own.select(); });
+  own.addEventListener("input", () => { halt(); const on = !!own.value.trim(); own.classList.toggle("on", on); lastRisk.checked = !on; draw(); });
+  own.addEventListener("blur", () => { if (ownRisk()) own.value = ownRisk() + "%"; });
   addEventListener("resize", all);
 
   const futPrices = () => { const p = FUT[idx.value]; return [String(p), String(Math.round(p * .996))]; };
