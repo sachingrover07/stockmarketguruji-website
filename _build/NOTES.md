@@ -48,9 +48,10 @@ Always `git pull --rebase --autostash` before committing. Another Claude session
 ## Trading journal app (`trading-journal`)
 - Single `index.html` + `sw.js` + manifest. Data stays in the visitor's browser (localStorage `tj_trades`, `tj_settings`).
 - Routes: `#home`, journal `#add` `#list` `#stats`, calculators `#pos` `#rr` `#opt` `#sip`.
-- Lot sizes in `LOTS` (NIFTY 65, BANKNIFTY 30, FINNIFTY 60, MIDCPNIFTY 120, SENSEX 20, BANKEX 30).
+- Lot sizes in `LOTS` (NIFTY 65, BANKNIFTY 30, FINNIFTY 60, MIDCPNIFTY 120, SENSEX 25, BANKEX 30).
   When they change: update `LOTS` **and** bump `LOTS_VER` so saved old values reset.
-  To check: one site said SENSEX may become 25 from the Jan 2027 contracts — confirm with a BSE circular.
+  SENSEX is 25 from the Jan 2027 contracts (Zerodha, Navia; BSE notice 20260930-58 not read directly). Trades dated up to 31 Dec 2026 still get 20 (`SENSEX_20_TILL`).
+  The brokerage and IV calculators (`build_site.py`, `hi.py`, `iv.py`) and the home page planner keep their own lot sizes: change those too.
 - After any change, bump `CACHE` in `sw.js` (`trade-journal-vN`) so installed apps update.
 
 ## Course page (`trading-course`)
