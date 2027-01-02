@@ -7,7 +7,10 @@ For a new sale: change SALE and END here and in the Worker, and the words in new
 import datetime, json, os
 BOOK_PRICES = [b["price"] for b in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "books.json"), encoding="utf-8"))]
 COMBO, SALE, ALL = 799, 599, sum(BOOK_PRICES)
+YEAR, PACK = 399, 999  # a year of the journal, and the pack (all 8 books and that year). The same numbers are in the Worker (PRICE, PACK), and YEAR in assets/account.js
+PACK_APART = COMBO + YEAR  # the combo and the year bought separately
 END = int(datetime.datetime(2027, 1, 1, 18, 30, tzinfo=datetime.timezone.utc).timestamp() * 1000)  # midnight after 1 January, India time
+assert PACK < (SALE if datetime.datetime.now().timestamp() * 1000 < END else COMBO) + YEAR, "The pack must cost less than the combo and a year of the journal"
 DATA = {"p": COMBO, "s": SALE, "all": BOOK_PRICES}
 HEAD = f'<script>if(Date.now()<{END})document.documentElement.classList.add("ny")</script>'
 rs = lambda x: f"₹{x:,}"

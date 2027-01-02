@@ -109,8 +109,10 @@ journal_hi = phead("ट्रेडिंग जर्नल · Premium", "आ�
       <div class="card price-card">
         <div class="kicker">Premium</div>
         <div class="price"><b>₹49</b> <span>/ महीना</span></div>
+        <p><b>या पूरे साल के ₹399।</b> ₹189 की बचत।</p>
         <p>सारी रिपोर्ट के साथ पूरा ट्रेडिंग जर्नल। कैलकुलेटर सबके लिए फ्री रहेंगे।</p>
         <a class="btn go" href="#pay">एक्सेस लें · ₹49/महीना</a>
+        <p class="member-link">सभी 8 किताबों के साथ: <a href="../pack.html">दोनों ₹999 में</a></p>
         <p class="member-link">पहले से मेंबर हैं? <a href="{J}#add">जर्नल खोलें →</a></p>
       </div>
     </div>
@@ -174,7 +176,7 @@ journal_hi = phead("ट्रेडिंग जर्नल · Premium", "आ�
       <div class="kicker">पे करने से पहले पढ़ें</div>
       <h3>आपको क्या मिलेगा, और हमें क्या चाहिए</h3>
       <dl>
-        <div><dt>कीमत</dt><dd>1 महीने के लिए ₹49 (3 / 6 / 12 महीने के लिए ₹147 / ₹294 / ₹588), ऊपर दिए हमारे QR पर UPI से। कोई कार्ड पेमेंट या पेमेंट गेटवे नहीं है।</dd></div>
+        <div><dt>कीमत</dt><dd>1 महीने के लिए ₹49 (3 / 6 / 12 महीने के लिए ₹147 / ₹294 / ₹399), ऊपर दिए हमारे QR पर UPI से। कोई कार्ड पेमेंट या पेमेंट गेटवे नहीं है।</dd></div>
         <div><dt>एक्सेस कब मिलेगा</dt><dd>हम आपका UTR अपने बैंक स्टेटमेंट से मिलाते हैं और WhatsApp पर access code भेजते हैं, आमतौर पर 24 घंटे में (सोमवार से शनिवार, सुबह 10 से शाम 6 बजे IST)।</dd></div>
         <div><dt>एक फ़ोन</dt><dd>हर कोड एक फ़ोन पर चलता है। फ़ोन बदल रहे हैं? हमसे संपर्क करें, हम कोड शिफ़्ट कर देंगे।</dd></div>
         <div><dt>रिफंड</dt><dd><b>नॉन-रिफंडेबल।</b> कुछ भी अपने आप रिन्यू नहीं होता, इसलिए कैंसिल करने को कुछ नहीं है। अगर हमारी तरफ़ की किसी दिक्कत से कोड न चले, तो हम ठीक करेंगे।</dd></div>
@@ -191,7 +193,7 @@ journal_hi = phead("ट्रेडिंग जर्नल · Premium", "आ�
       <label>WhatsApp नंबर<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+0-9 ()-]{{10,16}}" placeholder="इसी नंबर पर WhatsApp पर कोड भेजेंगे"></label>
       <label>आपका ईमेल (अपनी मर्ज़ी से)<input name="email" type="email" autocomplete="email"></label>
       <label>UTR / ट्रांज़ैक्शन नंबर<input name="utr" inputmode="numeric" maxlength="22" placeholder="UPI ऐप से 12 अंकों का नंबर"></label>
-      <label>प्लान<select name="plan"><option value="1 month · ₹49">1 महीना · ₹49</option><option value="3 months · ₹147">3 महीने · ₹147</option><option value="6 months · ₹294">6 महीने · ₹294</option><option value="12 months · ₹588">12 महीने · ₹588</option></select></label>
+      <label>प्लान<select name="plan"><option value="1 month · ₹49">1 महीना · ₹49</option><option value="3 months · ₹147">3 महीने · ₹147</option><option value="6 months · ₹294">6 महीने · ₹294</option><option value="12 months · ₹399">12 महीने · ₹399</option></select></label>
       <label>कुछ और? (अपनी मर्ज़ी से)<textarea name="message" rows="3" placeholder="जैसे: मेरा कोड रिन्यू करना है"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <button class="btn go" type="submit" style="justify-content:center;cursor:pointer">रिक्वेस्ट भेजें</button>
@@ -432,7 +434,7 @@ policies_hi = phead("नीतियाँ", "नीतियाँ (Policies)",
       </ul>
       <h3>ऑनलाइन किताबें</h3>
       <ul>
-        <li>हर किताब की अपनी कीमत है, जो उसके पेज पर लिखी है (₹99 से ₹199), एक बार का पेमेंट। कॉम्बो में <span class="ny0">₹799</span><span class="ny1">₹599 (न्यू ईयर सेल, 1 जनवरी 2027 तक)</span> के एक पेमेंट से सभी 8 किताबें खुलती हैं। पेमेंट <b>नॉन-रिफंडेबल</b> है, क्योंकि पूरी किताब एक साथ खुल जाती है। हर किताब का चैप्टर 1 फ्री है: पे करने से पहले उसे पढ़ लें।</li>
+        <li>हर किताब की अपनी कीमत है, जो उसके पेज पर लिखी है (₹99 से ₹199), एक बार का पेमेंट। कॉम्बो में <span class="ny0">₹799</span><span class="ny1">₹599 (न्यू ईयर सेल, 1 जनवरी 2027 तक)</span> के एक पेमेंट से सभी 8 किताबें खुलती हैं। कार्ट में चुनी हुई किताबों का एक पेमेंट होता है। ₹999 के पैक में सभी 8 किताबें और 12 महीने का Trading Journal Premium मिलता है। पेमेंट <b>नॉन-रिफंडेबल</b> है, क्योंकि पूरी किताब एक साथ खुल जाती है। हर किताब का चैप्टर 1 फ्री है: पे करने से पहले उसे पढ़ लें।</li>
         <li><b>लाइफ़टाइम एक्सेस:</b> खरीदी हुई किताब की कोई आखिरी तारीख नहीं है और कोई मासिक फ़ीस नहीं है। जब तक यह वेबसाइट चलती है, आप उसे अपने अकाउंट में पढ़ सकते हैं।</li>
         <li>UPI पेमेंट मिल जाने पर किताब आम तौर पर 24 घंटे में आपके अकाउंट में खुल जाती है (सोमवार से शनिवार, सुबह 10 से शाम 6 बजे)।</li>
         <li>दो बार पेमेंट हो गया हो, या हमारी तरफ़ की दिक्कत से किताब न खुले, तो UTR नंबर के साथ संपर्क करें। हम उसे ठीक करेंगे या ज़्यादा आया पेमेंट लौटाएँगे।</li>

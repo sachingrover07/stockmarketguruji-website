@@ -31,6 +31,7 @@
   const offer0 = () => `<h3>Buy the full book</h3><div class="pr">₹${B.price}</div><p><b>All ${N} chapters together.</b> One payment, <b>lifetime access</b>. No monthly fee, and no separate charge for each chapter.</p>${B.ben ? `<p><b>After this book you will be able to:</b></p><ul>${B.ben.map(t => `<li>${t}</li>`).join("")}</ul><p><b>What you get:</b></p>` : ""}<ul><li>${langs()}</li><li>With charts, pictures and quizzes</li><li>Works on 2 of your devices, like a phone and a computer</li><li>Opens only on this website. There is no PDF</li></ul>`;
   // The combo is offered only while it costs less than the books this member does not have yet
   if (document.documentElement.classList.contains("ny")) if (B.combo) B.combo.p = B.combo.s; // the New Year sale (_build/sale.py)
+  const cart = () => { const c = window.SMGCart; if (!c) return ""; const v = c.get(), on = v.includes(K); return `<p class="bct">${on ? `<b>In your cart:</b> ${c.text()}. <a class="bcm" href="cart.html">View cart</a>` : `Buying more than one book? <button class="blk" type="button" data-cart>Add this one to the cart</button>${v.length ? ` (${c.text()} in it now)` : ""}`}</p>`; };
   const combo = () => { const c = B.combo, own1 = i => i ? user?.books?.[i + 1]?.on : user?.book?.on; return c && c.all.reduce((a, p, i) => a + (own1(i) ? 0 : p), 0) > c.p ? `<a class="bcm" href="combo.html">Or buy all 8 books together: ₹${c.p}, lifetime access</a>` : ""; };
   function lock(n) {
     const b = mine(), y = b?.pay, top = head(n), offer = offer0() + combo(), X = "</div>", D = `<div class="block">`;
@@ -39,7 +40,7 @@
     if (!user.done) return [top + D + offer + X, D + `<div class="gb"><a href="account.html?next=${FILE}">Finish your details</a></div></div>`];
     if (y?.st === "wait") return [top, D + `<div class="bwait"><b>We are checking your payment</b><br>UTR ${h(y.utr)}. Usually within 24 hours, Monday to Saturday. This page will open by itself.</div><p>Until then, <button class="blk" type="button" data-ch="1">read Chapter 1</button></p></div>`];
     return [top + D + offer + X, D + (y?.st === "no" ? `<div class="bwait bad">We could not find the payment with UTR ${h(y.utr)}. Check the number and send it again, or <a href="contact.html">contact us</a>.</div>` : "") +
-      `<div class="bqr"><img src="img/upi-qr.jpg" width="150" height="152" alt="UPI QR code of Stock Market Guru Ji"><ol><li>Scan with any UPI app and pay <b>₹${B.price}</b>.</li><li>Copy the UTR number from the payment details.</li><li>Enter it below. We check it and open the book for you.</li></ol></div><a class="blk" href="img/upi-qr.jpg" download="stockmarketguruji-upi-qr.jpg">On a phone? Download the QR code</a>
+      cart() + `<div class="bqr"><img src="img/upi-qr.jpg" width="150" height="152" alt="UPI QR code of Stock Market Guru Ji"><ol><li>Scan with any UPI app and pay <b>₹${B.price}</b>.</li><li>Copy the UTR number from the payment details.</li><li>Enter it below. We check it and open the book for you.</li></ol></div><a class="blk" href="img/upi-qr.jpg" download="stockmarketguruji-upi-qr.jpg">On a phone? Download the QR code</a>
       <form id="bPay"><label class="bf">UTR / transaction number<input name="utr" inputmode="numeric" maxlength="26" autocomplete="off" placeholder="12-digit number from your UPI app"></label><button class="bgo" type="submit">Send for checking</button><p class="bst" id="bSt" role="status"></p></form><small>Payments are non-refundable (<a href="policies.html#refund">Refund Policy</a>), so please read Chapter 1 first. The book is only for you: it can be closed if you share it. Never tell anyone your UPI PIN or OTP.</small></div>`];
   }
   // The home page of the book: start or go on, and every chapter to tap
@@ -165,6 +166,7 @@
   $("book").addEventListener("click", async e => {
     const t = e.target, c = t.closest("[data-ch]"), g = t.closest("[data-go]"), rm = t.closest("[data-rm]"), q = t.closest(".bq button");
     if (c) { menu(false); return jump([+c.dataset.ch, 0]); }
+    if (t.closest("[data-cart]")) { window.SMGCart.add(K); return show(); }
     if (t.closest(".bedge")) return go(t.closest(".pv") ? -1 : 1);
     if (g && g.dataset.go === "again" && !user && logged()) return account(); if (g) { if (g.dataset.go !== "again") return jump(g.dataset.go === "resume" && resume() || [1, 0]); return show(); }
     if (t.closest(".bcover")) return go(1);

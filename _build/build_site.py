@@ -85,7 +85,7 @@ FOOT_HI = f'''<footer>
 
 def share_img(fname, lang="en"):
     """The picture shown with a shared link: img/share/, made by _build/share.py. A page without its own one gets that of the home page."""
-    for n in (fname, "index.html"):
+    for n in (fname, "combo.html" if fname == "pack.html" else fname, "index.html"):
         p = "img/share/" + ("" if lang == "en" else lang + "-") + n.replace(".html", ".jpg")
         if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", p)): break
     u = "https://stockmarketguruji.co.in/" + p
@@ -168,7 +168,7 @@ def page(fname, title, desc, body, active, lang="en", private=False, quiet=False
 {X(RISK_HI) if hi else RISK}
 {foot}
 <script src="{P}assets/site.js?v=25"></script>
-<script src="{P}assets/account.js?v=18"></script>
+<script src="{P}assets/account.js?v=19"></script>
 {'<script src="' + P + 'assets/booklang.js?v=2"></script>\n' if "data-book=" in body or "SMGBOOK" in body else ""}{'<script src="' + P + 'assets/homebooks.js?v=5"></script>\n' if 'class="hbk"' in body else ""}{tail}{CHAT}{CF_BEACON}
 </body>
 </html>
@@ -743,8 +743,10 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
       <div class="card price-card">
         <div class="kicker">Premium</div>
         <div class="price"><b>₹49</b> <span>/ month</span></div>
+        <p><b>Or ₹399 for a year.</b> You save ₹189.</p>
         <p>Full Trading Journal with all reports. The calculators stay free for everyone.</p>
         <a class="btn go" href="#pay">Get access · ₹49/month</a>
+        <p class="member-link">With all 8 books: <a href="pack.html">₹999 for both</a></p>
         <p class="member-link">Already a member? <a href="{J}#add">Open the journal →</a></p>
       </div>
     </div>
@@ -808,7 +810,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
       <div class="kicker">Read before you pay</div>
       <h3>What you get, and what we need</h3>
       <dl>
-        <div><dt>Price</dt><dd>₹49 for 1 month (₹147 / ₹294 / ₹588 for 3 / 6 / 12 months), paid by UPI to our QR above. There is no card payment or payment gateway.</dd></div>
+        <div><dt>Price</dt><dd>₹49 for 1 month (₹147 / ₹294 / ₹399 for 3 / 6 / 12 months), paid by UPI to our QR above. There is no card payment or payment gateway.</dd></div>
         <div><dt>Access delivery</dt><dd>We match your UTR with our bank statement and send an access code on WhatsApp, usually within 24 hours (Monday to Saturday, 10 AM to 6 PM IST).</dd></div>
         <div><dt>One phone</dt><dd>Each code works on one phone. Changing your phone? Contact us and we will move it.</dd></div>
         <div><dt>Refund</dt><dd><b>Non-refundable.</b> Nothing renews automatically, so there is nothing to cancel. If the code fails because of a problem on our side, we fix it.</dd></div>
@@ -825,7 +827,7 @@ journal = phead("Trading Journal · Premium", "Your trading journal, on your pho
       <label>WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+0-9 ()-]{10,16}" placeholder="we send your code here on WhatsApp"></label>
       <label>Your email (optional)<input name="email" type="email" autocomplete="email"></label>
       <label>UTR / transaction number<input name="utr" inputmode="numeric" maxlength="22" placeholder="12-digit number from your UPI app"></label>
-      <label>Plan<select name="plan"><option>1 month · ₹49</option><option>3 months · ₹147</option><option>6 months · ₹294</option><option>12 months · ₹588</option></select></label>
+      <label>Plan<select name="plan"><option>1 month · ₹49</option><option>3 months · ₹147</option><option>6 months · ₹294</option><option>12 months · ₹399</option></select></label>
       <label>Anything else? (optional)<textarea name="message" rows="3" placeholder="For example: renewing my code"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <button class="btn go" type="submit" style="justify-content:center;cursor:pointer">Send request</button>
@@ -1337,7 +1339,7 @@ _today = _dt.date.today().isoformat()
 _pages = [("", "1.0", "weekly"), ("tools.html", "0.9", "weekly"), ("sip.html", "0.9", "monthly"), ("journal.html", "0.8", "monthly"),
           ("courses.html", "0.7", "monthly"), ("learn.html", "0.7", "weekly"), ("community.html", "0.5", "monthly"),
           ("contact.html", "0.5", "yearly"), *[(_h + "about.html", "0.6", "monthly") for _h in ("", "hi/", "pa/")], ("game.html", "0.5", "monthly"), ("holidays.html", "0.8", "weekly"), ("brokerage.html", "0.8", "monthly"),
-          ("policies.html", "0.3", "yearly"), ("books.html", "0.9", "monthly"), ("combo.html", "0.8", "monthly"), ("book.html", "0.8", "monthly"), *[(f"book-{_k}.html", "0.8", "monthly") for _k in range(2, 9)],
+          ("policies.html", "0.3", "yearly"), ("books.html", "0.9", "monthly"), ("combo.html", "0.8", "monthly"), ("pack.html", "0.8", "monthly"), ("book.html", "0.8", "monthly"), *[(f"book-{_k}.html", "0.8", "monthly") for _k in range(2, 9)],
           ("hi/", "0.9", "weekly"), ("hi/tools.html", "0.8", "weekly"), ("hi/holidays.html", "0.8", "weekly"), ("pa/holidays.html", "0.8", "weekly"), ("hi/brokerage.html", "0.8", "monthly"),
           ("hi/courses.html", "0.6", "monthly"), ("hi/sip.html", "0.8", "monthly"), ("hi/journal.html", "0.7", "monthly"), ("hi/learn.html", "0.8", "weekly"),
           ("hi/community.html", "0.4", "monthly"), ("hi/contact.html", "0.4", "yearly"), ("hi/game.html", "0.5", "monthly"), ("hi/policies.html", "0.3", "yearly"),

@@ -234,12 +234,17 @@ const kget = async (env, k) => { const v = await env.CODES.get(k); return v ? JS
 const kput = (env, k, v, o) => env.CODES.put(k, JSON.stringify(v), o);
 const rand = n => { const r = crypto.getRandomValues(new Uint32Array(n)); return [...r].map(x => ABC[x % ABC.length]).join(""); };
 const b64 = t => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(t.length / 4) * 4, "=")), c => c.charCodeAt(0));
-const PRICE = { 1: 49, 3: 147, 6: 294, 12: 588 };
+const PRICE = { 1: 49, 3: 147, 6: 294, 12: 399 }; // the same in assets/account.js and _build/sale.py (YEAR)
 // Name and price of each book. The same prices are in _build/books.json, which makes the pages.
 const BOOKS = { 1: ["Trading: Zero Se Discipline Tak", 99], 2: ["Trading: Chart Se Confidence Tak", 149], 3: ["Trading: Smart Money Ki Soch", 149], 4: ["Trading: Options Ka Asli Khel", 199], 5: ["Trading: 9:15 Se 3:30 Tak", 149], 6: ["Trading: Din Se Saal Tak", 149], 7: ["Trading: Dar Se Sabr Tak", 99], 8: ["Trading: 100 Chart Ki Practice", 199] }, BOOK_NOS = Object.keys(BOOKS).map(Number);
 const COMBO = 799, SALE = { p: 599, end: Date.UTC(2027, 0, 1, 18, 30), till: "1 Jan" }; // SALE: the combo costs p until end (midnight after 1 January in India), the same as in _build/sale.py
 const onSale = () => Date.now() < SALE.end, comboPrice = () => onSale() ? SALE.p : COMBO;
-// // all 8 books in one payment. The same price is in _build/book.py. In a payment, "book" is then "all"; qc:<sub> → its latest payment id
+// The combo is all 8 books in one payment. In a payment, "book" is then "all"; qc:<sub> → its latest payment id
+const PACK = 999, PACK_MONTHS = 12; // all 8 books and a year of Premium in one payment: "book" is "all" and "months" is 12. The same price is in _build/sale.py
+// A cart is some of the books in one payment: "book" is "cart" and "books" their numbers. Each of them has this payment in its qb key, so its own page shows it too.
+const sumOf = ks => ks.reduce((a, k) => a + BOOKS[k][1], 0);
+const orderKind = y => y.book === "cart" ? "cart " + y.books : y.book === "all" ? y.months ? "pack" : "all" : y.book || 0;
+const orderName = y => y.book === "cart" ? "Books " + y.books.join(", ") : y.book === "all" ? y.months ? "All books + Premium 1 year" : "Combo, all books" : y.book ? "Book " + y.book : `Premium ${y.months} month${y.months > 1 ? "s" : ""}`;
 const bno = k => k > 1 ? String(k) : ""; // book 1 came first: its keys have no number
 let certs = { at: 0, keys: [] };
 async function googleKey(kid) {
@@ -302,7 +307,7 @@ async function view(env, sub, u, cy) {
   u = u || await kget(env, "u:" + sub);
   const [exp, q, v, all, c] = await Promise.all([premiumOf(env, sub), kget(env, "q:" + sub), kget(env, "v:" + sub), Promise.all(BOOK_NOS.map(k => bookView(env, sub, k))), cy ? null : kget(env, "qc:" + sub)]);
   const y = q ? await kget(env, "y:" + q.id) : null;
-  cy = cy || c && await kget(env, "y:" + c.id); const combo = cy ? { st: cy.st, utr: cy.utr, at: cy.at } : null; comboWait(all, combo);
+  cy = cy || c && await kget(env, "y:" + c.id); const combo = cy ? { st: cy.st, utr: cy.utr, at: cy.at, ...(cy.months ? { pack: true } : {}) } : null; comboWait(all, combo);
   return { combo, name: u.name, email: u.email, phone: u.phone || "", wa: !!u.wa, done: !!u.phone, premium: premView(exp),
     pay: y ? { st: y.st, utr: y.utr, months: y.months, at: y.at } : null, devices: devView(v), max: DEVICES,
     book: all[0], books: booksOf(all) };
@@ -453,25 +458,38 @@ async function account(env, origin, ip, path, d) {
   }
 
   if (path === "/acc/pay") {
-    const utr = String(d.utr || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), book = d.plan === "combo" ? "all" : d.plan === "book" ? 1 : +(/^book([2-9])$/.exec(d.plan || "")?.[1] || 0), months = +d.months, all = book === "all", qk = (all ? "qc:" : book ? `qb${bno(book)}:` : "q:") + sub;
+    const utr = String(d.utr || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), pack = d.plan === "pack", all = pack || d.plan === "combo";
+    const list = d.plan === "cart" && Array.isArray(d.books) ? [...new Set(d.books.slice(0, 20).map(Number))].sort((a, b) => a - b) : [];
+    const cart = list.length > 1, months = pack ? PACK_MONTHS : +d.months;
+    const book = all ? "all" : cart ? "cart" : d.plan === "cart" ? list[0] || -1 : d.plan === "book" ? 1 : +(/^book([2-9])$/.exec(d.plan || "")?.[1] || 0), ks = all ? BOOK_NOS : cart ? list : book ? [book] : [];
+    const qks = all ? ["qc:" + sub, ...(pack ? ["q:" + sub] : [])] : book ? ks.map(k => `qb${bno(k)}:${sub}`) : ["q:" + sub];
     if (!u.phone) return no("profile");
     if (!/^[A-Z0-9]{10,22}$/.test(utr) || !/\d{6}/.test(utr)) return no("utr");
-    if (book ? !all && !BOOKS[book] : !PRICE[months]) return no("plan");
-    if (book && (await Promise.all((all ? BOOK_NOS : [book]).map(k => kget(env, `b${bno(k)}:${sub}`)))).every(b => b?.on)) return no("have", 200, { user: await view(env, sub, u) });
-    const q = await kget(env, qk), last = q && await kget(env, "y:" + q.id);
-    if (last && last.st === "wait" && last.utr === utr) return ok({ user: await view(env, sub, u) });
+    if (book ? !ks.every(k => BOOKS[k]) : !PRICE[months]) return no("plan");
+    if (cart && sumOf(ks) > comboPrice()) return no("combo"); // all 8 cost less than these
+    if (book) { const has = (await Promise.all(ks.map(k => kget(env, `b${bno(k)}:${sub}`)))).map(b => !!b?.on); if (cart ? has.includes(true) : !has.includes(false)) return no("have", 200, { user: await view(env, sub, u) }); }
+    const at = todayIST(), y = { sub, utr, ...(book ? { book } : {}), ...(cart ? { books: ks } : {}), ...(book && !pack ? {} : { months }), st: "wait", at }, kind = orderKind(y);
+    const q = await kget(env, qks[0]), last = q && await kget(env, "y:" + q.id);
+    if (last && last.st === "wait" && last.utr === utr && orderKind(last) === kind) return ok({ user: await view(env, sub, u) });
     const seen = await kget(env, "t:" + utr), was = seen && await kget(env, "y:" + seen);
-    if (was && was.sub === sub && (was.st === "ok" || was.st === "wait" && (was.book || 0) !== book)) return no("used"); // one payment buys one thing
+    if (was && was.sub === sub && (was.st === "ok" || was.st === "wait" && orderKind(was) !== kind)) return no("used"); // one payment buys one thing
     if (limited("pay", sub, 4)) return no("slow", 429);
-    const id = rand(12), y = { sub, utr, ...(book ? { book } : { months }), st: "wait", at: todayIST() }, o = { expirationTtl: PAY_KEEP_DAYS * day };
+    const id = rand(12), o = { expirationTtl: PAY_KEEP_DAYS * day };
     const b = (n, t) => ({ text: t, callback_data: `pay:${id}:${n}` });
-    const res = await send(env, `💳 <b>New ${book ? "BOOK" : "Premium"} payment</b>\n${whoText(u)}\n\n${all ? `<b>COMBO: all ${BOOK_NOS.length} books</b>\n₹${comboPrice()}, one time${onSale() ? " (New Year sale)" : Date.now() < SALE.end + 3 * 864e5 ? ` (₹${SALE.p} is right if it was paid by ${SALE.till}, in the sale)` : ""}` : book ? `Book ${book}: <b>${esc(BOOKS[book][0])}</b>\n₹${BOOKS[book][1]}, one time` : `Plan: ${months} month${months > 1 ? "s" : ""}, ₹${PRICE[months]}`}\nUTR: <code>${esc(utr)}</code>\n` +
+    const what = pack ? `<b>PACK: all ${BOOK_NOS.length} books + Premium for ${PACK_MONTHS} months</b>\n₹${PACK}, one time`
+      : all ? `<b>COMBO: all ${BOOK_NOS.length} books</b>\n₹${comboPrice()}, one time${onSale() ? " (New Year sale)" : Date.now() < SALE.end + 3 * 864e5 ? ` (₹${SALE.p} is right if it was paid by ${SALE.till}, in the sale)` : ""}`
+      : cart ? `<b>CART: ${ks.length} books</b>\n${ks.map(k => `${k}. ${esc(BOOKS[k][0])}, ₹${BOOKS[k][1]}`).join("\n")}\n<b>Total ₹${sumOf(ks)}</b>, one time`
+      : book ? `Book ${book}: <b>${esc(BOOKS[book][0])}</b>\n₹${BOOKS[book][1]}, one time` : `Plan: ${months} month${months > 1 ? "s" : ""}, ₹${PRICE[months]}`;
+    const give = pack ? `✅ Open all books + ${PACK_MONTHS} months` : all ? `✅ Open all ${BOOK_NOS.length} books` : cart ? `✅ Open these ${ks.length} books` : "✅ Open book " + book;
+    const res = await send(env, `💳 <b>New ${pack ? "PACK" : book ? "BOOK" : "Premium"} payment</b>\n${whoText(u)}\n\n${what}\nUTR: <code>${esc(utr)}</code>\n` +
       (was && was.sub !== sub ? `\n⚠️ <b>Another member already sent this UTR.</b> Check carefully.\n` : "") + `\nFind this UTR in your bank or UPI app first, then tap:`,
-      { inline_keyboard: book ? [[b("book", all ? "✅ Open all " + BOOK_NOS.length + " books" : "✅ Open book " + book)], [b("no", "Payment not found")]] : [[b(1, "✅ 1 month"), b(3, "✅ 3 months")], [b(6, "✅ 6 months"), b(12, "✅ 12 months")], [b("no", "Payment not found")]] });
+      { inline_keyboard: book ? [[b("book", give)], [b("no", "Payment not found")]] : [[b(1, "✅ 1 month"), b(3, "✅ 3 months")], [b(6, "✅ 6 months"), b(12, "✅ 12 months")], [b("no", "Payment not found")]] });
     if (!res.ok) return no("telegram", 502);
-    await Promise.all([kput(env, "y:" + id, y, o), kput(env, qk, { id }, o), was && was.sub !== sub ? null : kput(env, "t:" + utr, id, o)]);
+    await Promise.all([kput(env, "y:" + id, y, o), ...qks.map(k => kput(env, k, { id }, o)), was && was.sub !== sub ? null : kput(env, "t:" + utr, id, o)]);
     await count(env, book ? "bpay" : "pay");
-    const user = await view(env, sub, u, all ? y : null); if (all) return ok({ user }); if (book) (book > 1 ? user.books[book] ||= { t: BOOKS[book][0], on: false, at: "", devices: [] } : user.book).pay = { st: "wait", utr, at: y.at }; else user.pay = { st: "wait", utr, months, at: y.at };
+    const user = await view(env, sub, u, all ? y : null), pay = { st: "wait", utr, at }; // KV can be a moment behind: put the new payment in by hand
+    if (!book || pack) user.pay = { ...pay, months };
+    if (book && !all) for (const k of ks) (k > 1 ? user.books[k] ||= { t: BOOKS[k][0], on: false, at: "", devices: [] } : user.book).pay = pay;
     return ok({ user });
   }
 
@@ -565,6 +583,10 @@ async function tapped(env, q) {
   else if (y.book === "all") {
     if (what !== "book") return answer("Unknown plan");
     for (const k of BOOK_NOS) await giveBook(env, y.sub, k); y.st = "ok"; line = `✅ <b>All ${BOOK_NOS.length} books are open for this member</b>`;
+    if (y.months) line += `\n✅ <b>Premium is on till ${nice(await addMonthsTo(env, y.sub, y.months, id))}</b>`;
+  } else if (y.book === "cart") {
+    if (what !== "book") return answer("Unknown plan");
+    for (const k of y.books) await giveBook(env, y.sub, k); y.st = "ok"; line = `✅ <b>${y.books.length} books are open for this member</b>\n${y.books.map(k => `${k}. ${esc(BOOKS[k][0])}`).join("\n")}`;
   } else if (y.book) {
     if (what !== "book") return answer("Unknown plan");
     if (!BOOKS[y.book]) return answer("Unknown book");
@@ -576,7 +598,7 @@ async function tapped(env, q) {
   }
   await kput(env, "y:" + id, y, { expirationTtl: PAY_KEEP_DAYS * day });
   if (what !== "no") await count(env, y.book ? "bok" : "prem");
-  await answer(what === "no" ? "Marked as not found" : y.book === "all" ? "All books are open" : y.book ? "The book is open" : "Premium is on");
+  await answer(what === "no" ? "Marked as not found" : y.book === "all" ? y.months ? "All books and Premium are on" : "All books are open" : y.book === "cart" ? "The books are open" : y.book ? "The book is open" : "Premium is on");
   return close(`${line}\n\n${whoText(u)}\nUTR: <code>${esc(y.utr)}</code>`);
 }
 // ---------- the paid books ----------
@@ -740,7 +762,7 @@ async function owners(env, k) {
 }
 async function booksPage(env, q) {
   const n = await Promise.all(BOOK_NOS.map(async k => (await owners(env, k)).length));
-  await show(env, q, `📚 <b>Books</b>\n\n${BOOK_NOS.map((k, i) => `${k}. ${esc(BOOKS[k][0])}, ₹${BOOKS[k][1]}: <b>${n[i]} member${n[i] === 1 ? "" : "s"}</b>`).join("\n")}\n\n🎁 Combo, all ${BOOK_NOS.length} books: ₹${comboPrice()}${onSale() ? ` (New Year sale till ${SALE.till}, then ₹${COMBO})` : ""}\n\nTap a book to see who has it. To open a book for someone, open the member first.`,
+  await show(env, q, `📚 <b>Books</b>\n\n${BOOK_NOS.map((k, i) => `${k}. ${esc(BOOKS[k][0])}, ₹${BOOKS[k][1]}: <b>${n[i]} member${n[i] === 1 ? "" : "s"}</b>`).join("\n")}\n\n🎁 Combo, all ${BOOK_NOS.length} books: ₹${comboPrice()}${onSale() ? ` (New Year sale till ${SALE.till}, then ₹${COMBO})` : ""}\n🎁 Pack, all books and a year of Premium: ₹${PACK}\n\nTap a book to see who has it. To open a book for someone, open the member first.`,
     [...BOOK_NOS.map((k, i) => [btn(`${k}. ${BOOKS[k][0].replace("Trading: ", "")} (${n[i]})`, `bo:${k}:1`)]), [btn("👥 Members", "ua:1")]]);
 }
 async function bookPage(env, q, k, n) {
@@ -837,7 +859,7 @@ async function backup(env) {
   const books = s => BOOK_NOS.filter(k => get(`b${bno(k)}:${s}`)?.on);
   const members = [["Name", "Email", "Phone", "WhatsApp messages", "Joined", "Last login", "Premium till", "Books"], ...subs.map(s => { const u = get("u:" + s); return [u.name, u.email, phone(u), u.wa ? "YES" : "NO", u.made, u.at, till(s), books(s).join(" ")]; })];
   const pays = of("y:").map(i => get("y:" + i)).sort((a, b) => (a.at || "").localeCompare(b.at || ""));
-  const payments = [["Date", "Name", "Email", "Phone", "For", "UTR", "Result"], ...pays.map(y => { const u = get("u:" + y.sub); return [y.at, u ? u.name : "(account deleted)", u?.email, phone(u), y.book === "all" ? "Combo, all books" : y.book ? "Book " + y.book : `Premium ${y.months} month${y.months > 1 ? "s" : ""}`, "UTR " + y.utr, { wait: "waiting for you", ok: "approved", no: "not found" }[y.st] || y.st]; })];
+  const payments = [["Date", "Name", "Email", "Phone", "For", "UTR", "Result"], ...pays.map(y => { const u = get("u:" + y.sub); return [y.at, u ? u.name : "(account deleted)", u?.email, phone(u), orderName(y), "UTR " + y.utr, { wait: "waiting for you", ok: "approved", no: "not found" }[y.st] || y.st]; })];
   const raw = keys.filter(k => all.has(k.name)).map(k => ({ key: k.name, value: all.get(k.name), ...(k.metadata ? { metadata: k.metadata } : {}), ...(k.expiration ? { expiration: k.expiration } : {}) }));
   await sendFile(env, `members-${today}.csv`, "text/csv", csv(members), `👥 ${subs.length} members. Opens in Excel.`);
   await sendFile(env, `payments-${today}.csv`, "text/csv", csv(payments), `💳 ${pays.length} payments. Opens in Excel.`);

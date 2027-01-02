@@ -230,4 +230,10 @@ post-tool 8765, journal 8766, course 8767, website 8768 — each `python -m http
 - Holidays: `HOL` and `FINAL_UNTIL` in `build_site.py`, and `HOLIDAYS` in the journal (expiry dates). Every December add the new NSE list in both. 2027: NSE/CMTR/78111 and NSE/FAOP/78112. `/pa/holidays.html` is made from the Hindi page by `HOL_PA` in `pa.py`.
 - Journal Reports: "Month by month" (`renderMonths`).
 - Google data for the tools and the home page: `auto_ld()` in `build_site.py`.
-- New counts `plan` and `tojr` in `/stats`: they need the new Worker file pasted in Cloudflare. Until then the old Worker refuses them, and nothing else changes.
+- New counts `plan` and `tojr` in `/stats`: in the Worker since 2 Jan 2027.
+
+## Cart, pack and yearly Premium (2 Jan 2027)
+- **Going live, in this order: the Worker first, then the website and the journal.** The new website on the old Worker cannot sell a cart or the pack.
+- **Yearly Premium ₹399** (was ₹588): `PRICE` in the Worker, `plans` in `assets/account.js`, `YEAR` in `_build/sale.py`, and the words in `build_site.py`, `hi2.py` and the journal's lock screen.
+- **Pack ₹999** (`pack.html`, `assets/combo.js` with `plan: "pack"`): all 8 books and 12 months of Premium. `PACK` in the Worker and in `sale.py`; also written in the policies, `account.js`, `build_site.py` and `hi2.py`. In a payment: `book: "all", months: 12`. It must cost less than the combo and a year together: the build stops if not (a combo sale at ₹599 would need a lower pack price).
+- **Cart** (`cart.html`, `assets/cart.js`): kept in the browser (`smg_cart`), paid with `/acc/pay` `{plan: "cart", books: [1, 7]}`. In a payment: `book: "cart", books: [...]`; every book in it gets the payment in its `qb` key, so each book page shows it as waiting. One tap in Telegram opens them all. A cart that costs more than the combo is refused, and the page offers the combo.
