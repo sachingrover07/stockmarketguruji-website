@@ -201,7 +201,7 @@
     const row = (k, v) => `<div class="acr"><span>${k}</span><b>${v}</b></div>`;
     return `<div class="acg"><div class="card"><span class="acs ${st[0]}">${st[1]}</span><h2>${T("Trading Journal Premium", "ट्रेडिंग जर्नल Premium")}</h2>
       ${p?.on ? `<p>${T("The journal opens with this login. You do not need to log in again.", "जर्नल इसी लॉगिन से खुलता है। दोबारा लॉगिन करने की ज़रूरत नहीं।")}</p><a class="btn primary" href="https://journal.stockmarketguruji.co.in/#add">${T("Open the Journal", "जर्नल खोलें")}</a>` : `<p>${T("₹49 a month, or ₹399 for a year. No code: it opens with your account.", "₹49 महीना, या पूरे साल के ₹399। कोई कोड नहीं: आपके अकाउंट से खुलता है।")}</p>${packLine(u)}`}
-      ${lost}${wait ? waiting : p?.on ? (p.exp >= "2090" ? "" : `<details class="acm"><summary>${T("Add More Months", "और महीने जोड़ें")}</summary>${payForm()}</details>`) : payForm()}
+      ${lost}${wait ? waiting : p?.on ? (p.exp >= "2090" ? "" : `<details class="acm" id="renew"${location.hash === "#renew" ? " open" : ""}><summary>${T("Add More Months", "और महीने जोड़ें")}</summary>${packLine(u)}${payForm()}</details>`) : payForm()}
       ${p?.on ? "" : `<details class="acm"><summary>${T("I Have an Access Code", "मेरे पास access code है")}</summary><form class="form" data-f="link"><label>${T("Access Code", "Access code")}<input name="code" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="SMG-XXXX-XXXX"></label><button class="btn ghost" type="submit">${T("Add to My Account", "मेरे अकाउंट में जोड़ें")}</button><p class="cf-status bad" role="status"></p></form></details>`}
       ${u.devices.length ? `<h3>${T("Journal Devices", "जर्नल वाले डिवाइस")} (${u.devices.length} / ${u.max})</h3>${u.devices.map(d => `<div class="acr"><span>${h(d.name)}<br><small>${T("Since ", "")}${nice(d.at)}${T("", " से")}</small></span><button class="aclk" type="button" data-a="unlink" data-id="${h(d.id)}">${T("Remove", "हटाएँ")}</button></div>`).join("")}` : ""}<p class="cf-status bad" id="acErr" role="status"></p></div>
       ${bookCard(u)}<div class="card"><h2>${T("My Details", "मेरी जानकारी")}</h2>${row(T("Name", "नाम"), h(u.name))}${row(T("Email", "ईमेल"), h(u.email))}${row("WhatsApp", h(u.phone))}${row(T("Lessons on WhatsApp", "WhatsApp पर सीखने की चीज़ें"), u.wa ? T("Yes", "हाँ") : T("No", "नहीं"))}
@@ -222,7 +222,7 @@
     box.innerHTML = u.done ? home(u) : `<div style="max-width:460px">${profile(u, true)}</div>`;
     if (u.pay?.st === "wait") timer = setTimeout(refresh, 45000);
   }
-  function go(u) { if (u.done && next()) location.replace(next()); else draw(u); }
+  function go(u) { if (u.done && next()) location.replace(next()); else { draw(u); if (location.hash === "#renew") $("#renew")?.scrollIntoView({ block: "center" }); } }
   // Redraw only when something changed and the visitor is not typing
   async function refresh() {
     clearTimeout(timer); if (!get()) return;
@@ -259,6 +259,25 @@
   const look = () => { if (!document.hidden && adopt()) changed(); };
   document.addEventListener("visibilitychange", look); addEventListener("pageshow", e => { if (e.persisted) look(); }); addEventListener("focus", look);
   addEventListener("storage", e => { if (e.key !== KEY) return; if (bound !== null && uid() !== bound) location.reload(); else button(); });
+  // Premium ends within 7 days: a reminder to renew, on every second day at most and 4 times in all.
+  // The journal app shows the same reminder. Both count in one cookie: end date|times shown|last day. The journal's index.html has the same code.
+  const RC = "smg_renew", dayIn = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5), ist = () => new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
+  const ends = exp => { const n = exp ? dayIn(ist(), exp) : -1; return n >= 0 && n <= 7 ? n : -1; };
+  const seen = exp => { const [e, n, d] = ((new RegExp("(?:^|; )" + RC + "=([^;]*)").exec(document.cookie) || [])[1] || "").split("|"); return e === exp ? [+n || 0, d] : [0, ""]; };
+  const due = exp => { const [n, d] = seen(exp); return ends(exp) >= 0 && n < 4 && !(d && dayIn(d, ist()) < 2); };
+  async function renew() {
+    const o = await call("me"), u = o.ok && o.user, exp = u && u.premium?.on ? u.premium.exp : ""; // renewed meanwhile, or the payment is being checked: no reminder
+    if (!due(exp) || u.pay?.st === "wait" || u.combo?.st === "wait" && u.combo.pack) return;
+    if (document.hidden || $("dialog[open]") || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+    document.cookie = `${RC}=${exp}|${seen(exp)[0] + 1}|${ist()}; path=/; max-age=1728000; samesite=lax${location.protocol === "https:" ? "; secure" : ""}${/(^|\.)stockmarketguruji\.co\.in$/.test(location.hostname) ? "; domain=stockmarketguruji.co.in" : ""}`;
+    const n = ends(exp), d = document.createElement("dialog"); d.className = "acd"; d.setAttribute("aria-labelledby", "rnH");
+    d.innerHTML = `<button class="acx" data-x type="button" aria-label="${T("Close", "बंद करें", "ਬੰਦ ਕਰੋ")}">×</button><h2 id="rnH" tabindex="-1" autofocus style="outline:0">${n > 1 ? T(`Your Journal ends in ${n} days`, `आपका जर्नल ${n} दिन में खत्म हो रहा है`, `ਤੁਹਾਡਾ journal ${n} ਦਿਨਾਂ ਵਿੱਚ ਖ਼ਤਮ ਹੋ ਰਿਹਾ ਹੈ`) : n ? T("Your Journal ends tomorrow", "आपका जर्नल कल खत्म हो रहा है", "ਤੁਹਾਡਾ journal ਕੱਲ੍ਹ ਖ਼ਤਮ ਹੋ ਰਿਹਾ ਹੈ") : T("Your Journal ends today", "आपका जर्नल आज खत्म हो रहा है", "ਤੁਹਾਡਾ journal ਅੱਜ ਖ਼ਤਮ ਹੋ ਰਿਹਾ ਹੈ")}</h2>
+      <p>${T(`It is on till ${nice(exp)}. New months are added after that date, so you lose no days.`, `यह ${nice(exp)} तक चालू है। नए महीने उसके बाद जुड़ते हैं, इसलिए कोई दिन बेकार नहीं जाता।`, `ਇਹ ${nice(exp)} ਤੱਕ ਚਾਲੂ ਹੈ। ਨਵੇਂ ਮਹੀਨੇ ਉਸ ਤੋਂ ਬਾਅਦ ਜੁੜਦੇ ਹਨ, ਇਸ ਲਈ ਕੋਈ ਦਿਨ ਬੇਕਾਰ ਨਹੀਂ ਜਾਂਦਾ।`)}</p><p><b>${T("₹49 a month, or ₹399 for a year", "₹49 महीना, या पूरे साल के ₹399", "₹49 ਮਹੀਨਾ, ਜਾਂ ਪੂਰੇ ਸਾਲ ਦੇ ₹399")}</b></p>
+      <a href="${accountUrl}#renew" style="display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:8px;background:#0b2545;color:#fff;font-weight:700;text-decoration:none">${T("Renew", "रिन्यू करें", "Renew ਕਰੋ")}</a><button data-x type="button" style="display:block;min-height:44px;margin:8px auto 0;padding:0 14px;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">${T("Not Now", "अभी नहीं", "ਹੁਣੇ ਨਹੀਂ")}</button>`;
+    document.body.append(d); d.addEventListener("close", () => d.remove()); d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-x]")) d.close(); }); d.showModal();
+  }
+  const pe = uid() && get().prem; SMG.ending = ends(pe) >= 0; // winter.js stays quiet in these days
+  if (due(pe) && !box && /\/((hi|pa)\/)?((index|books|journal|tools)\.html)?$/.test(location.pathname)) setTimeout(renew, 2000);
   // Premium can start or end at any time: ask the server now and then
   const me = get(); if (me && !box && (uid() && !own() || me.at === undefined || Date.now() - me.at > (me.prem ? 6 * 36e5 : 6e5))) call("me");
 })();

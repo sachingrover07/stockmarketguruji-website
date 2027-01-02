@@ -25,7 +25,7 @@
   if (!/\/((hi|pa)\/)?((index|books|journal|tools)\.html)?$/.test(location.pathname)) return;
   try { if (!ask && localStorage.getItem(KEY) === day) return; } catch { return; }
   setTimeout(async () => {
-    const S = window.SMG || {};
+    const S = window.SMG || {}; if (S.ending && !ask) return; // the journal ends this week: account.js reminds to renew, one box is enough
     if (S.uid?.()) { // a member: only if the pack saves them money and no payment is being checked
       const o = await S.call("me"); if (!o.ok) return; const u = o.user, P = [99, 149, 149, 199, 149, 149, 99, 199], rest = P.reduce((a, p, i) => a + ((i ? u.books?.[i + 1] : u.book)?.on ? 0 : p), 0);
       if (rest + 399 <= 699 || u.combo?.st === "wait") return;
