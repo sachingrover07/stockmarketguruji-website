@@ -12,11 +12,12 @@ HOME_T = [
 ("Free lessons","फ्री लेसन","ਫ੍ਰੀ lessons"),("Books","किताबें","ਕਿਤਾਬਾਂ"),("Tools","टूल्स","Tools"),("Journal","जर्नल","Journal"),("Courses","कोर्स","Courses"),("About","हमारे बारे में","ਸਾਡੇ ਬਾਰੇ"),
 ("Menu","मेन्यू","Menu"),
 ("Know your loss before you place the trade","ट्रेड से पहले अपना नुकसान तय करें","Trade ਤੋਂ ਪਹਿਲਾਂ ਆਪਣਾ ਨੁਕਸਾਨ ਤੈਅ ਕਰੋ"),
-("Move the red stop-loss line. See how many shares fit the risk you chose.","लाल stop-loss लाइन को ऊपर-नीचे करें। देखें कि आपके चुने हुए रिस्क में कितने शेयर आते हैं।","ਲਾਲ stop-loss line ਨੂੰ ਉੱਪਰ-ਹੇਠਾਂ ਕਰੋ। ਦੇਖੋ ਕਿ ਤੁਹਾਡੇ ਚੁਣੇ ਹੋਏ risk ਵਿੱਚ ਕਿੰਨੇ shares ਆਉਂਦੇ ਹਨ।"),
+("Move the red stop-loss line. See how many lots or shares fit the risk you chose.","लाल stop-loss लाइन को ऊपर-नीचे करें। देखें कि आपके चुने हुए रिस्क में कितने lot या शेयर आते हैं।","ਲਾਲ stop-loss line ਨੂੰ ਉੱਪਰ-ਹੇਠਾਂ ਕਰੋ। ਦੇਖੋ ਕਿ ਤੁਹਾਡੇ ਚੁਣੇ ਹੋਏ risk ਵਿੱਚ ਕਿੰਨੇ lots ਜਾਂ shares ਆਉਂਦੇ ਹਨ।"),
 ("Start the free lessons","फ्री लेसन शुरू करें","ਫ੍ਰੀ lessons ਸ਼ੁਰੂ ਕਰੋ"),("See all free tools","सभी फ्री टूल्स देखें","ਸਾਰੇ ਫ੍ਰੀ tools ਦੇਖੋ"),
 ("We teach in Hindi, Punjabi and English. We do not give tips or trading calls.","हम हिंदी, पंजाबी और English में सिखाते हैं। हम टिप्स या ट्रेडिंग कॉल नहीं देते।","ਅਸੀਂ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਤੇ English ਵਿੱਚ ਸਿਖਾਉਂਦੇ ਹਾਂ। ਅਸੀਂ tips ਜਾਂ trading calls ਨਹੀਂ ਦਿੰਦੇ।"),
 ("Made-up prices, for practice","बनाए हुए भाव, सिर्फ़ प्रैक्टिस के लिए","ਬਣਾਏ ਹੋਏ ਭਾਅ, ਸਿਰਫ਼ practice ਲਈ"),
-("Your capital (₹)","आपकी पूँजी (₹)","ਤੁਹਾਡੀ ਪੂੰਜੀ (₹)"),("Risk on one trade","एक ट्रेड पर रिस्क","ਇੱਕ trade 'ਤੇ risk"),("Entry price (₹)","Entry का भाव (₹)","Entry ਦਾ ਭਾਅ (₹)"),("Stop-loss price (₹)","Stop-loss भाव (₹)","Stop-loss ਭਾਅ (₹)"),("shares","शेयर","shares"),
+("Your capital (₹)","आपकी पूँजी (₹)","ਤੁਹਾਡੀ ਪੂੰਜੀ (₹)"),("Risk on one trade","एक ट्रेड पर रिस्क","ਇੱਕ trade 'ਤੇ risk"),("Entry price (₹)","Entry का भाव (₹)","Entry ਦਾ ਭਾਅ (₹)"),("Stop-loss price (₹)","Stop-loss भाव (₹)","Stop-loss ਭਾਅ (₹)"),("lot","lot","lot"),("What do you trade?","क्या ट्रेड करते हैं?","ਕੀ trade ਕਰਦੇ ਹੋ?"),("Futures","फ्यूचर्स","Futures"),("Shares","शेयर","Shares"),
+("Index or stock","इंडेक्स या स्टॉक","Index ਜਾਂ stock"),("Stock or other","स्टॉक या दूसरा","Stock ਜਾਂ ਹੋਰ"),("Lot size","Lot size","Lot size"),
 ("Nine free lessons, in order","नौ फ्री लेसन, सही क्रम में","ਨੌਂ ਫ੍ਰੀ lessons, ਸਹੀ ਤਰਤੀਬ ਵਿੱਚ"),
 ("Each takes 6 to 7 minutes and ends with three quick questions. No sign-up.","हर लेसन 6 से 7 मिनट का है और अंत में तीन छोटे सवाल हैं। कोई साइन-अप नहीं।","ਹਰ lesson 6 ਤੋਂ 7 ਮਿੰਟ ਦਾ ਹੈ ਤੇ ਅੰਤ ਵਿੱਚ ਤਿੰਨ ਛੋਟੇ ਸਵਾਲ ਹਨ। ਕੋਈ sign-up ਨਹੀਂ।"),
 ("Look up a market word","मार्केट का कोई शब्द देखें","Market ਦਾ ਕੋਈ ਸ਼ਬਦ ਦੇਖੋ (ਹਿੰਦੀ ਵਿੱਚ)"),
@@ -80,8 +81,8 @@ HOME_ATTR = [  # title and aria texts
 ('alt="Sachin Grover, who runs Stock Market Guru Ji"','alt="Sachin Grover, Stock Market Guru Ji"','alt="Sachin Grover, Stock Market Guru Ji"'),
 ]
 
-HOME_KEEP = {"Stock Market", "Guru Ji", "2027", "infocmstech24@gmail.com"}
-HOME_V = 2  # raise it when home.css or planner.js changes
+HOME_KEEP = {"Nifty 50", "Bank Nifty", "Fin Nifty", "Midcap Nifty", "Nifty Next 50", "Sensex", "Bankex", "Stock Market", "Guru Ji", "2027", "infocmstech24@gmail.com"}
+HOME_V = 3  # raise it when home.css or planner.js changes
 _here = os.path.dirname(os.path.abspath(__file__))
 
 
